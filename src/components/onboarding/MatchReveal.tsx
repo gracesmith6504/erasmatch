@@ -61,9 +61,12 @@ export const MatchReveal = ({ currentProfile, onComplete, onBrowseAll }: MatchRe
   const [candidates, setCandidates] = useState<Profile[]>([]);
   const [index, setIndex] = useState(0);
   const [matchedOnCity, setMatchedOnCity] = useState(false);
+  // People are signed up for this city, but nobody suitable to suggest
+  // (e.g. everyone's exchange has ended). Changes the empty-state copy.
+  const [othersInCity, setOthersInCity] = useState(false);
   const [connectOpen, setConnectOpen] = useState(false);
 
-  const match = candidates[index] ?? null;
+  const match = candidates[Math.min(index, candidates.length - 1)] ?? null;
   const reasons = match ? buildReasons(currentProfile, match, matchedOnCity) : [];
   const activeRecently = !!match && availabilityTier(match) === 0;
 
@@ -72,11 +75,23 @@ export const MatchReveal = ({ currentProfile, onComplete, onBrowseAll }: MatchRe
 
     // Skip people whose exchange has already ended (7% of messages to them got
     // a reply), then rank: recently active first, then photo, then similarity.
+    const now = Date.now();
     const pickTop = (rows: Profile[]) =>
       rows
-        .filter((p) => !exchangeOver(p))
-        .sort((a, b) => compareRecommendation(a, b, currentProfile))
+        .filter((p) => !exchangeOver(p, now))
+        .sort((a, b) => compareRecommendation(a, b, currentProfile, now))
         .slice(0, MAX_CANDIDATES);
+    // Filter finished exchanges in the query too, so they don't use up the 50
+    // rows. exchangeOver() above stays as a backstop.
+    const today = new Date(now).toISOString().slice(0, 10);
+    const stillOnExchange = `departure_date.is.null,departure_date.gte.${today}`;
+
+    const show = (t: Tier, list: Profile[], onCity: boolean) => {
+      setTier(t);
+      setMatchedOnCity(onCity);
+      setCandidates(list);
+      setIndex(0);
+    };
 
     const resolve = async () => {
       if (currentProfile.city) {
@@ -86,15 +101,26 @@ export const MatchReveal = ({ currentProfile, onComplete, onBrowseAll }: MatchRe
           .is("deleted_at", null)
           .neq("id", currentProfile.id)
           .eq("city", currentProfile.city)
+          .or(stillOnExchange)
           .order("last_active_at", { ascending: false, nullsFirst: false })
           .limit(50);
 
         const top = data ? pickTop(data as Profile[]) : [];
         if (!cancelled && top.length > 0) {
-          setTier("city");
-          setMatchedOnCity(true);
-          setCandidates(top);
+          show("city", top, true);
           return;
+        }
+        if (!cancelled && !data?.length) {
+          // Anyone at all in this city, including people who've gone home?
+          const { count } = await supabase
+            .from("profiles")
+            .select("id", { count: "exact", head: true })
+            .is("deleted_at", null)
+            .neq("id", currentProfile.id)
+            .eq("city", currentProfile.city);
+          if (!cancelled) setOthersInCity((count ?? 0) > 0);
+        } else if (!cancelled) {
+          setOthersInCity(true);
         }
       }
 
@@ -120,37 +146,37 @@ export const MatchReveal = ({ currentProfile, onComplete, onBrowseAll }: MatchRe
               .is("deleted_at", null)
               .neq("id", currentProfile.id)
               .in("university", names)
+              .or(stillOnExchange)
               .order("last_active_at", { ascending: false, nullsFirst: false })
               .limit(50);
 
             const top = data ? pickTop(data as Profile[]) : [];
             if (!cancelled && top.length > 0) {
-              setTier("country");
-              setMatchedOnCity(false);
-              setCandidates(top);
+              show("country", top, false);
               return;
             }
           }
         }
       }
 
-      if (!cancelled) {
-        setTier("none");
-        setCandidates([]);
-      }
+      if (!cancelled) show("none", [], false);
     };
 
     resolve();
     return () => {
       cancelled = true;
     };
-  }, [currentProfile]);
+    // Only re-pick when the destination changes, not on every profile refresh
+    // (token refreshes replace the profile object and would reshuffle the card).
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentProfile.id, currentProfile.city, currentProfile.university]);
 
   useEffect(() => {
     if (!tier) return;
     window.posthog?.capture("match_reveal_shown", {
       tier,
       has_match: !!match,
+      others_in_city: othersInCity,
       reason_count: reasons.length,
       candidates: candidates.length,
       match_active_recently: activeRecently,
@@ -189,6 +215,7 @@ export const MatchReveal = ({ currentProfile, onComplete, onBrowseAll }: MatchRe
       >
         {match ? (
           <>
+            <div aria-live="polite" className="flex flex-col items-center gap-6">
             <h1 className="text-2xl sm:text-3xl font-display font-bold text-foreground">
               Say hi to {firstName} 👋
             </h1>
@@ -205,10 +232,11 @@ export const MatchReveal = ({ currentProfile, onComplete, onBrowseAll }: MatchRe
             )}
 
             {activeRecently && (
-              <p className="text-xs font-medium text-erasmatch-green">
-                ● Active in the last {ACTIVE_RECENT_DAYS} days
+              <p className="text-xs font-medium text-emerald-700 dark:text-emerald-400">
+                <span aria-hidden="true">● </span>Active in the last {ACTIVE_RECENT_DAYS} days
               </p>
             )}
+            </div>
 
             <Button size="lg" onClick={() => setConnectOpen(true)} className="mt-2">
               <MessageCircle className="mr-1.5 h-4 w-4" /> Say hi to {firstName}
@@ -222,6 +250,22 @@ export const MatchReveal = ({ currentProfile, onComplete, onBrowseAll }: MatchRe
                 See everyone going to {currentProfile.city || "your destination"}
               </Button>
             )}
+          </>
+        ) : othersInCity ? (
+          <>
+            <h1 className="text-2xl sm:text-3xl font-display font-bold text-foreground">
+              It's quiet in {currentProfile.city} right now
+            </h1>
+            <p className="text-muted-foreground">
+              Everyone who's signed up for {currentProfile.city} so far has finished their exchange.
+              New people join all the time, and you'll be one of the first they see.
+            </p>
+            <Button size="lg" onClick={onComplete} className="mt-2">
+              Continue <ArrowRight className="ml-1 h-4 w-4" />
+            </Button>
+            <Button variant="ghost" size="sm" onClick={handleBrowseAll} className="text-muted-foreground">
+              See everyone going to {currentProfile.city}
+            </Button>
           </>
         ) : (
           <>
