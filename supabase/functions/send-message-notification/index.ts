@@ -113,7 +113,7 @@ serve(async (req) => {
     //    past the cap are still covered by the unread reminder email. ──
     const pairSince = new Date(Date.now() - PAIR_COOLDOWN_MINUTES * 60 * 1000).toISOString()
     const daySince = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()
-    const [{ data: recentPair }, { count: receiverCount }] = await Promise.all([
+    const [{ data: recentPair, error: pairError }, { count: receiverCount, error: countError }] = await Promise.all([
       supabase
         .from('email_notification_log')
         .select('id')
@@ -127,6 +127,10 @@ serve(async (req) => {
         .eq('receiver_id', receiverId)
         .gte('sent_at', daySince),
     ])
+
+    // Fail open (send) if a check errors, but make it visible in the logs.
+    if (pairError) console.error("Pair rate-limit check failed", pairError)
+    if (countError) console.error("Daily cap check failed", countError)
 
     const decision = decideSend({
       pairEmailedRecently: !!(recentPair && recentPair.length > 0),
@@ -307,6 +311,16 @@ serve(async (req) => {
 </html>
       `,
     })
+
+    // resend returns { data, error } instead of throwing. Don't log a failed
+    // send, or it would use up one of the receiver's daily email slots.
+    if (emailResponse.error) {
+      console.error("Resend rejected the email:", emailResponse.error)
+      return new Response(JSON.stringify({ error: "email_send_failed" }), {
+        status: 502,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      })
+    }
 
     console.log("Email sent successfully:", emailResponse)
 

@@ -7,10 +7,24 @@
  * only ships the code needed for "/". Each non-landing route is fetched as
  * a separate chunk on first navigation.
  */
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import ProtectedRoute from "./ProtectedRoute";
 import { ProfileProvider } from "@/components/profile/ProfileContext";
+import { safeReturnTo } from "@/lib/safeReturnTo";
+
+/**
+ * Where a signed-in visitor on /auth goes. Google sign-in comes back to
+ * /auth?mode=google-callback, so the page they were trying to reach (saved
+ * before the OAuth redirect) is restored here; otherwise /students.
+ */
+const AuthedRedirect = ({ onboarded }: { onboarded: boolean }) => {
+  const [pending] = useState(() => safeReturnTo(sessionStorage.getItem("pendingReturnTo")));
+  useEffect(() => {
+    if (onboarded) sessionStorage.removeItem("pendingReturnTo");
+  }, [onboarded]);
+  return <Navigate to={onboarded ? pending ?? "/students" : "/onboarding"} replace />;
+};
 
 // Landing page stays eager — it's the most common first paint.
 import Index from "@/pages/Index";
@@ -52,7 +66,7 @@ const AppRoutes = () => {
           path="/auth" 
           element={
             isAuthenticated ? 
-            <Navigate to={currentUserProfile?.onboarding_complete ? "/students" : "/onboarding"} /> : 
+            <AuthedRedirect onboarded={!!currentUserProfile?.onboarding_complete} /> : 
             <Auth onLogin={handleLogin} />
           } 
         />
