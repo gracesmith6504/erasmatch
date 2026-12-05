@@ -85,7 +85,7 @@
       "destination": "/site.webmanifest"
     },
     {
-      "source": "/(.*)",
+      "source": "/((?!assets/).*)",
       "destination": "/"
     }
   ]

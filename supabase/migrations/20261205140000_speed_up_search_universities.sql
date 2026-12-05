@@ -11,6 +11,25 @@
 -- expressions are identical, only normalize_text(col) is replaced by the stored
 -- value of normalize_text(col).
 
+-- normalize_text called unaccent() without a schema. Generated columns are part
+-- of CREATE TABLE, so a pg_dump/restore (empty search_path) would fail to
+-- recreate the universities tables. Same body, schema-qualified.
+CREATE OR REPLACE FUNCTION public.normalize_text(t text)
+ RETURNS text
+ LANGUAGE sql
+ IMMUTABLE PARALLEL SAFE
+AS $function$
+  SELECT btrim(
+    regexp_replace(
+      regexp_replace(
+        lower(public.unaccent('public.unaccent'::regdictionary, coalesce(t, ''))),
+        '[''’`\-.,/()_:;!?&]+', ' ', 'g'
+      ),
+      '\s+', ' ', 'g'
+    )
+  )
+$function$;
+
 ALTER TABLE public.universities
   ADD COLUMN IF NOT EXISTS name_norm    text GENERATED ALWAYS AS (public.normalize_text(name))    STORED,
   ADD COLUMN IF NOT EXISTS city_norm    text GENERATED ALWAYS AS (public.normalize_text(city))    STORED,
