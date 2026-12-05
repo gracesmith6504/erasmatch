@@ -1,6 +1,7 @@
 -- Stop users from writing profile columns they should not control.
 --
--- The "Users can update own profile" policy (20260723160100) lets a user
+-- The profiles UPDATE policy ("Allow individual edit access to profiles" in
+-- production, "Users can update own profile" in 20260723160100) lets a user
 -- change ANY column of their own row. Abuses this closes:
 --   * featured = true          -> shows up in the homepage hero
 --                                 (get_featured_activity_profiles) and the
@@ -64,6 +65,8 @@ BEGIN
       violation := 'featured cannot be changed';
     ELSIF NEW.email IS DISTINCT FROM OLD.email THEN
       violation := 'email cannot be changed here';
+    ELSIF NEW.deleted_at IS DISTINCT FROM OLD.deleted_at THEN
+      violation := 'deleted_at cannot be changed';
     ELSIF OLD.onboarding_complete IS TRUE AND NEW.onboarding_complete IS NOT TRUE THEN
       violation := 'onboarding_complete cannot be reset';
     ELSIF NEW.ref_code IS DISTINCT FROM OLD.ref_code AND OLD.ref_code IS NOT NULL THEN
