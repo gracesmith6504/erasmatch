@@ -7,7 +7,7 @@ import { ArrowRight, MessageCircle } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Profile } from "@/types";
 import { PERSONALITY_TAGS } from "@/components/profile/constants";
-import { compareRecommendation, daysBetween } from "@/lib/studentOrdering";
+import { ACTIVE_RECENT_DAYS, availabilityTier, compareRecommendation, daysBetween, exchangeOver } from "@/lib/studentOrdering";
 import ConnectModal from "@/components/student/ConnectModal";
 
 interface MatchRevealProps {
@@ -19,7 +19,11 @@ interface MatchRevealProps {
 type Tier = "city" | "country" | "none";
 
 const PROFILE_SELECT =
-  "id, name, avatar_url, university, city, semester, personality_tags, arrival_date, last_active_at";
+  "id, name, avatar_url, university, city, semester, personality_tags, arrival_date, departure_date, last_active_at";
+
+/** How many people "Show me someone else" cycles through before sending the
+ * user to the full list. */
+const MAX_CANDIDATES = 3;
 
 const tagLabel = (value: string) => {
   const tag = PERSONALITY_TAGS.find((t) => t.value === value);
@@ -54,15 +58,25 @@ const buildReasons = (me: Profile, match: Profile, matchedOnCity: boolean): stri
 
 export const MatchReveal = ({ currentProfile, onComplete, onBrowseAll }: MatchRevealProps) => {
   const [tier, setTier] = useState<Tier | null>(null);
-  const [match, setMatch] = useState<Profile | null>(null);
-  const [reasons, setReasons] = useState<string[]>([]);
+  const [candidates, setCandidates] = useState<Profile[]>([]);
+  const [index, setIndex] = useState(0);
+  const [matchedOnCity, setMatchedOnCity] = useState(false);
   const [connectOpen, setConnectOpen] = useState(false);
+
+  const match = candidates[index] ?? null;
+  const reasons = match ? buildReasons(currentProfile, match, matchedOnCity) : [];
+  const activeRecently = !!match && availabilityTier(match) === 0;
 
   useEffect(() => {
     let cancelled = false;
 
-    const pickBest = (rows: Profile[]) =>
-      [...rows].sort((a, b) => compareRecommendation(a, b, currentProfile))[0];
+    // Skip people whose exchange has already ended (7% of messages to them got
+    // a reply), then rank: recently active first, then photo, then similarity.
+    const pickTop = (rows: Profile[]) =>
+      rows
+        .filter((p) => !exchangeOver(p))
+        .sort((a, b) => compareRecommendation(a, b, currentProfile))
+        .slice(0, MAX_CANDIDATES);
 
     const resolve = async () => {
       if (currentProfile.city) {
@@ -72,13 +86,14 @@ export const MatchReveal = ({ currentProfile, onComplete, onBrowseAll }: MatchRe
           .is("deleted_at", null)
           .neq("id", currentProfile.id)
           .eq("city", currentProfile.city)
+          .order("last_active_at", { ascending: false, nullsFirst: false })
           .limit(50);
 
-        if (!cancelled && data && data.length > 0) {
-          const best = pickBest(data as Profile[]);
+        const top = data ? pickTop(data as Profile[]) : [];
+        if (!cancelled && top.length > 0) {
           setTier("city");
-          setMatch(best);
-          setReasons(buildReasons(currentProfile, best, true));
+          setMatchedOnCity(true);
+          setCandidates(top);
           return;
         }
       }
@@ -105,13 +120,14 @@ export const MatchReveal = ({ currentProfile, onComplete, onBrowseAll }: MatchRe
               .is("deleted_at", null)
               .neq("id", currentProfile.id)
               .in("university", names)
+              .order("last_active_at", { ascending: false, nullsFirst: false })
               .limit(50);
 
-            if (!cancelled && data && data.length > 0) {
-              const best = pickBest(data as Profile[]);
+            const top = data ? pickTop(data as Profile[]) : [];
+            if (!cancelled && top.length > 0) {
               setTier("country");
-              setMatch(best);
-              setReasons(buildReasons(currentProfile, best, false));
+              setMatchedOnCity(false);
+              setCandidates(top);
               return;
             }
           }
@@ -120,8 +136,7 @@ export const MatchReveal = ({ currentProfile, onComplete, onBrowseAll }: MatchRe
 
       if (!cancelled) {
         setTier("none");
-        setMatch(null);
-        setReasons([]);
+        setCandidates([]);
       }
     };
 
@@ -137,6 +152,8 @@ export const MatchReveal = ({ currentProfile, onComplete, onBrowseAll }: MatchRe
       tier,
       has_match: !!match,
       reason_count: reasons.length,
+      candidates: candidates.length,
+      match_active_recently: activeRecently,
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tier]);
@@ -147,8 +164,14 @@ export const MatchReveal = ({ currentProfile, onComplete, onBrowseAll }: MatchRe
   const initials = firstName[0]?.toUpperCase() ?? "?";
 
   const handleBrowseAll = () => {
-    window.posthog?.capture("match_reveal_dismissed", { tier });
+    window.posthog?.capture("match_reveal_dismissed", { tier, shown: index + 1 });
     onBrowseAll();
+  };
+
+  const hasNext = index + 1 < candidates.length;
+  const handleNext = () => {
+    window.posthog?.capture("match_reveal_next", { tier, from_position: index + 1 });
+    setIndex((i) => i + 1);
   };
 
   const initialNote =
@@ -181,12 +204,24 @@ export const MatchReveal = ({ currentProfile, onComplete, onBrowseAll }: MatchRe
               </p>
             )}
 
+            {activeRecently && (
+              <p className="text-xs font-medium text-erasmatch-green">
+                ● Active in the last {ACTIVE_RECENT_DAYS} days
+              </p>
+            )}
+
             <Button size="lg" onClick={() => setConnectOpen(true)} className="mt-2">
               <MessageCircle className="mr-1.5 h-4 w-4" /> Say hi to {firstName}
             </Button>
-            <Button variant="ghost" size="sm" onClick={handleBrowseAll} className="text-muted-foreground">
-              Not feeling it? See everyone going to {currentProfile.city || "your destination"}
-            </Button>
+            {hasNext ? (
+              <Button variant="ghost" size="sm" onClick={handleNext} className="text-muted-foreground">
+                Show me someone else
+              </Button>
+            ) : (
+              <Button variant="ghost" size="sm" onClick={handleBrowseAll} className="text-muted-foreground">
+                See everyone going to {currentProfile.city || "your destination"}
+              </Button>
+            )}
           </>
         ) : (
           <>
@@ -220,7 +255,7 @@ export const MatchReveal = ({ currentProfile, onComplete, onBrowseAll }: MatchRe
           sharedCity={tier === "city" ? currentProfile.city : null}
           sharedUniversity={tier === "country" && match.university === currentProfile.university ? currentProfile.university : null}
           initialNote={initialNote}
-          onSent={() => window.posthog?.capture("match_reveal_message_sent", { tier })}
+          onSent={() => window.posthog?.capture("match_reveal_message_sent", { tier, position: index + 1, match_active_recently: activeRecently })}
         />
       )}
     </div>

@@ -26,6 +26,32 @@ export const daysBetween = (a?: string | null, b?: string | null): number | null
 
 export const hasPhoto = (p: Profile) => Boolean(p.avatar_url);
 
+// ---- Availability: will this person actually reply? ----
+// Production data (Dec 2026): first messages to people who had been active in
+// the previous 2 weeks got a reply 49% of the time vs 21% otherwise, and only
+// 7% when the receiver's exchange had already ended (vs 31%). Recommendations
+// rank on this first.
+export const ACTIVE_RECENT_DAYS = 14;
+export const ACTIVE_SEASON_DAYS = 60;
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/** True once the person's stated departure date has passed. */
+export const exchangeOver = (p: Profile, now = Date.now()): boolean => {
+  if (!p.departure_date) return false;
+  const end = new Date(`${p.departure_date.slice(0, 10)}T23:59:59Z`).getTime();
+  return Number.isFinite(end) && end < now;
+};
+
+/** 0 = active in the last 2 weeks, 1 = active in the last 60 days,
+ *  2 = quiet longer / never, 3 = exchange already over. Lower is better. */
+export const availabilityTier = (p: Profile, now = Date.now()): 0 | 1 | 2 | 3 => {
+  if (exchangeOver(p, now)) return 3;
+  const active = ts(p.last_active_at);
+  if (active > 0 && now - active <= ACTIVE_RECENT_DAYS * DAY_MS) return 0;
+  if (active > 0 && now - active <= ACTIVE_SEASON_DAYS * DAY_MS) return 1;
+  return 2;
+};
+
 export const profileCompleteness = (p: Profile) => {
   const fields = [
     p.name, p.university, p.avatar_url, p.bio, p.semester,
@@ -74,10 +100,13 @@ export const compareFiltered = (a: Profile, b: Profile, now = Date.now()): numbe
   return profileCompleteness(b) - profileCompleteness(a);
 };
 
-// Photo > score > filtered tail. Used by PeopleToMeet recommendations.
+// Availability > photo > score > filtered tail. Used by PeopleToMeet and the
+// post-onboarding match reveal.
 export const compareRecommendation = (
   a: Profile, b: Profile, me: Profile, now = Date.now()
 ): number => {
+  const tA = availabilityTier(a, now), tB = availabilityTier(b, now);
+  if (tA !== tB) return tA - tB;
   if (PROFILE_PHOTO_PRIORITY) {
     const ap = hasPhoto(a), bp = hasPhoto(b);
     if (ap !== bp) return ap ? -1 : 1;
