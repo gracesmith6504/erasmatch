@@ -43,7 +43,11 @@ const Auth = ({ onLogin }: AuthProps) => {
   
   const activeTab = searchParams.get("mode") || "login";
   const refCode = searchParams.get("ref");
-  const returnTo = searchParams.get("returnTo");
+  // Only allow same-site paths like "/u/abc". Block "//evil.com", "/\evil.com"
+  // and absolute URLs, which React Router can turn into an open redirect.
+  const rawReturnTo = searchParams.get("returnTo");
+  const returnTo =
+    rawReturnTo && /^\/(?![/\\])[^\s\\]*$/.test(rawReturnTo) ? rawReturnTo : null;
 
   // Fetch the referrer's profile when ref code is present
   useEffect(() => {
