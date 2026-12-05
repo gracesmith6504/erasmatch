@@ -1,4 +1,5 @@
 import { useState, FormEvent, useEffect, useMemo, useRef } from "react";
+import { safeReturnTo } from "@/lib/safeReturnTo";
 import { useNavigate, useSearchParams, Link } from "react-router-dom";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -43,11 +44,7 @@ const Auth = ({ onLogin }: AuthProps) => {
   
   const activeTab = searchParams.get("mode") || "login";
   const refCode = searchParams.get("ref");
-  // Only allow same-site paths like "/u/abc". Block "//evil.com", "/\evil.com"
-  // and absolute URLs, which React Router can turn into an open redirect.
-  const rawReturnTo = searchParams.get("returnTo");
-  const returnTo =
-    rawReturnTo && /^\/(?![/\\])[^\s\\]*$/.test(rawReturnTo) ? rawReturnTo : null;
+  const returnTo = safeReturnTo(searchParams.get("returnTo"));
 
   // Fetch the referrer's profile when ref code is present
   useEffect(() => {
