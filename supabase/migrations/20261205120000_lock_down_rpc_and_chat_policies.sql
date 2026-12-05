@@ -27,3 +27,25 @@ DROP POLICY IF EXISTS "Anyone can view group messages" ON public.group_messages;
 --    direct messages: permissive policies are OR-ed, so it bypassed the
 --    is_blocked() check in "Users can send messages as themselves".
 DROP POLICY IF EXISTS "Allow users to send messages as themselves" ON public.messages;
+
+-- Safety check: abort if the lock-down did not fully apply.
+DO $$
+DECLARE bad text;
+BEGIN
+  SELECT string_agg(tablename||': '||policyname, ', ') INTO bad
+  FROM pg_policies
+  WHERE schemaname='public'
+    AND ((tablename IN ('city_messages','group_messages') AND cmd IN ('SELECT','ALL')
+          AND roles @> ARRAY['public']::name[])
+      OR (tablename='messages' AND cmd IN ('INSERT','ALL')
+          AND policyname <> 'Users can send messages as themselves'));
+  IF bad IS NOT NULL THEN
+    RAISE EXCEPTION 'Lockdown incomplete, policies still present: %', bad;
+  END IF;
+  IF has_function_privilege('anon','public.find_pending_nudges()','EXECUTE')
+     OR has_function_privilege('authenticated','public.find_pending_nudges()','EXECUTE')
+     OR has_function_privilege('anon','public.has_role(uuid,public.app_role)','EXECUTE')
+     OR has_function_privilege('anon','public.is_blocked(uuid)','EXECUTE') THEN
+    RAISE EXCEPTION 'Lockdown incomplete: anon/authenticated still has EXECUTE';
+  END IF;
+END $$;
