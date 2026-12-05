@@ -104,5 +104,8 @@ export const initPostHog = (): void => {
   e.init(POSTHOG_KEY, {
     api_host: POSTHOG_HOST,
     person_profiles: "identified_only",
+    // Report uncaught JavaScript errors so broken pages show up in PostHog
+    // Error tracking instead of going unnoticed.
+    capture_exceptions: true,
   });
 };

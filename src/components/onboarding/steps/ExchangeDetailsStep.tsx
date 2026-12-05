@@ -91,7 +91,7 @@ export const ExchangeDetailsStep = ({
             onChange={(iso) => setDepartureDate(iso || "")}
             label="When do you leave?"
             icon={Calendar}
-            placeholder="Pick your departure date"
+            placeholder={arrivalDate ? "Pick your departure date" : "Pick your arrival date first"}
             minDate={arrivalDate ? new Date(arrivalDate) : undefined}
             maxDate={new Date(new Date().getFullYear() + 4, 11, 31)}
             disabled={!arrivalDate}

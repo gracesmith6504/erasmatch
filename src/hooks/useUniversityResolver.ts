@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useUniversitiesCache } from "./useUniversitiesCache";
 import { buildResolver, type AliasRow, type UniversityResolver } from "@/lib/universityResolver";
@@ -32,6 +32,9 @@ export function useUniversityResolver(): { resolver: UniversityResolver; ready: 
       });
   }, []);
 
-  const resolver = buildResolver(universities, aliases);
+  // Memoised: a new resolver object on every render made GroupChatPanel's
+  // effects (which depend on it) re-run every render, re-fetching messages and
+  // re-subscribing realtime in a loop.
+  const resolver = useMemo(() => buildResolver(universities, aliases), [universities, aliases]);
   return { resolver, ready: !unisLoading && !aliasesLoading };
 }

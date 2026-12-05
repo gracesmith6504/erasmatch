@@ -19,6 +19,8 @@ const Layout = ({ children }: LayoutProps) => {
     if (!currentUserId) return;
 
     const updateActivity = () => {
+      // Background tabs don't need to report activity every minute.
+      if (document.hidden) return;
       supabase
         .from("profiles")
         .update({ last_active_at: new Date().toISOString() })
@@ -28,7 +30,11 @@ const Layout = ({ children }: LayoutProps) => {
 
     updateActivity();
     const interval = setInterval(updateActivity, 60000);
-    return () => clearInterval(interval);
+    document.addEventListener("visibilitychange", updateActivity);
+    return () => {
+      clearInterval(interval);
+      document.removeEventListener("visibilitychange", updateActivity);
+    };
   }, [currentUserId]);
 
   const handleLogoutClick = () => {

@@ -78,7 +78,7 @@ export const DestinationUniversityStep = ({
         setSearchedUniversities((data ?? []) as UniRow[]);
       }
       setIsSearching(false);
-    }, uniSearch.trim() ? 100 : 0);
+    }, uniSearch.trim() ? 250 : 0);
     return () => {
       if (debounceRef.current) clearTimeout(debounceRef.current);
     };
