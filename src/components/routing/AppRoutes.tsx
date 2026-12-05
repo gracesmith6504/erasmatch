@@ -62,14 +62,20 @@ const AppRoutes = () => {
         <Route path="/terms" element={<TermsOfService />} />
         <Route 
           path="/students" 
-          element={<Students currentUserId={currentUserId} />} 
+          element={
+            <ProtectedRoute>
+              <Students currentUserId={currentUserId} />
+            </ProtectedRoute>
+          } 
         />
         <Route 
           path="/profile/:id" 
           element={
-            <ProfileView 
-              currentUserId={currentUserId}
-            />
+            <ProtectedRoute>
+              <ProfileView 
+                currentUserId={currentUserId}
+              />
+            </ProtectedRoute>
           } 
         />
         <Route path="/u/:refCode" element={<PublicProfile />} />

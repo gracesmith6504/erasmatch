@@ -21,4 +21,4 @@ AS $$
   ORDER BY c;
 $$;
 
-GRANT EXECUTE ON FUNCTION public.get_distinct_cities() TO anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.get_distinct_cities() TO authenticated;

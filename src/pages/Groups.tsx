@@ -49,7 +49,7 @@ const Groups = () => {
 
   if (selectedGroupChat || selectedCityChat) {
     return (
-      <div className="h-[calc(100vh-64px)] flex flex-col">
+      <div className="h-[calc(100dvh-64px)] flex flex-col">
         <div className="flex-1 overflow-hidden">
           {selectedGroupChat ? (
             <GroupChatPanel 

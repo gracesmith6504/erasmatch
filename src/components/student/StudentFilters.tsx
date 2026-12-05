@@ -99,7 +99,7 @@ const StudentFilters = ({
         return;
       }
       setRpcMatches((data as Array<{ name: string }>).map((r) => r.name));
-    }, 150);
+    }, 250);
     return () => clearTimeout(t);
   }, [uniSearch]);
 

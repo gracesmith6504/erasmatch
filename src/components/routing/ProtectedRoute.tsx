@@ -34,7 +34,8 @@ const ProtectedRoute = ({ children }: ProtectedRouteProps) => {
   if (loading || !sessionChecked) return <Spinner />;
 
   if (!isAuthenticated && !hasSession) {
-    return <Navigate to="/auth?mode=login" replace />;
+    const returnTo = encodeURIComponent(location.pathname + location.search);
+    return <Navigate to={`/auth?mode=login&returnTo=${returnTo}`} replace />;
   }
 
   return children;
