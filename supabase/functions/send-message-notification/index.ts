@@ -2,6 +2,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts"
 import { Resend } from "npm:resend@2.0.0"
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2"
+import { buildReplyUrl, decideSend, PAIR_COOLDOWN_MINUTES } from "./rules.ts"
 
 const resend = new Resend(Deno.env.get("RESEND_API_KEY"))
 
@@ -107,19 +108,33 @@ serve(async (req) => {
 
     const receiverFirst = firstName(receiverProfile.name || '')
 
-    // ── Rate limit: 1 email per sender→receiver pair every 15 minutes ──
-    const fifteenMinutesAgo = new Date(Date.now() - 15 * 60 * 1000).toISOString()
-    const { data: recentLog } = await supabase
-      .from('email_notification_log')
-      .select('id')
-      .eq('sender_id', senderId)
-      .eq('receiver_id', receiverId)
-      .gte('sent_at', fifteenMinutesAgo)
-      .limit(1)
+    // ── Rate limits: 1 email per sender→receiver pair every 15 minutes, and at
+    //    most DAILY_EMAIL_CAP instant emails per receiver per 24 hours. Messages
+    //    past the cap are still covered by the unread reminder email. ──
+    const pairSince = new Date(Date.now() - PAIR_COOLDOWN_MINUTES * 60 * 1000).toISOString()
+    const daySince = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()
+    const [{ data: recentPair }, { count: receiverCount }] = await Promise.all([
+      supabase
+        .from('email_notification_log')
+        .select('id')
+        .eq('sender_id', senderId)
+        .eq('receiver_id', receiverId)
+        .gte('sent_at', pairSince)
+        .limit(1),
+      supabase
+        .from('email_notification_log')
+        .select('id', { count: 'exact', head: true })
+        .eq('receiver_id', receiverId)
+        .gte('sent_at', daySince),
+    ])
 
-    if (recentLog && recentLog.length > 0) {
-      console.log("Skipping email — already notified within 15 minutes", { senderId, receiverId })
-      return new Response(JSON.stringify({ skipped: true, reason: "rate_limited" }), {
+    const decision = decideSend({
+      pairEmailedRecently: !!(recentPair && recentPair.length > 0),
+      receiverEmailsLast24h: receiverCount ?? 0,
+    })
+    if (!decision.send) {
+      console.log("Skipping email", { reason: decision.reason, senderId, receiverId })
+      return new Response(JSON.stringify({ skipped: true, reason: decision.reason }), {
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       })
     }
@@ -160,7 +175,8 @@ serve(async (req) => {
     const contextLine = contextParts.join(' &nbsp;·&nbsp; ')
 
     // Reply CTA URL with tracking
-    const replyUrl = 'https://www.erasmatch.com/messages?utm_source=erasmatch&utm_medium=email&utm_campaign=message_notification&utm_content=reply_cta'
+    // Opens the conversation with the sender directly
+    const replyUrl = buildReplyUrl(senderId)
 
     // Avatar HTML — show sender's photo if available, otherwise a gradient initial
     const initial = senderFirst.charAt(0).toUpperCase()
