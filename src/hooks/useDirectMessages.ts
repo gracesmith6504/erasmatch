@@ -1,6 +1,7 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { uniqueChannelName } from "@/lib/realtimeChannel";
+import { fetchAll } from "@/lib/fetchAll";
 import { Message } from "@/types";
 import { useEffect } from "react";
 
@@ -17,15 +18,20 @@ export function useDirectMessages(currentUserId: string | null) {
     queryFn: async () => {
       if (!currentUserId) return [];
 
-      const { data, error } = await supabase
-        .from("messages")
-        .select("id, sender_id, receiver_id, content, created_at, read_by")
-        .or(`sender_id.eq.${currentUserId},receiver_id.eq.${currentUserId}`)
-        .order("created_at", { ascending: false })
-        .limit(200);
-
-      if (error) throw error;
-      return (data ?? []) as Message[];
+      // All of the user's DMs, paged. A flat .limit(200) dropped whole
+      // conversations (and older history) for anyone with 200+ messages.
+      // Heaviest inbox is ~250 messages (Dec 2026), so this is one request for
+      // almost everyone; move to a per-thread RPC if inboxes get much bigger.
+      const data = await fetchAll((from, to) =>
+        supabase
+          .from("messages")
+          .select("id, sender_id, receiver_id, content, created_at, read_by")
+          .or(`sender_id.eq.${currentUserId},receiver_id.eq.${currentUserId}`)
+          .order("created_at", { ascending: false })
+          .order("id", { ascending: false })
+          .range(from, to)
+      );
+      return data as Message[];
     },
     enabled: !!currentUserId,
     staleTime: 30_000, // 30s — realtime subscription handles new messages

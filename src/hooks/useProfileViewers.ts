@@ -2,7 +2,6 @@
 import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Profile } from "@/types";
-import { createNotification } from "@/utils/notifications";
 
 interface ProfileViewer {
   profile: Profile;
@@ -90,21 +89,8 @@ export const recordProfileView = async (viewedId: string) => {
       });
 
     if (!insertError) {
-      // New view — send notification
-      const { data: viewerProfile } = await supabase
-        .from('profiles')
-        .select('name')
-        .eq('id', authenticatedViewerId)
-        .single();
-
-      createNotification({
-        userId: viewedId,
-        type: 'profile_view',
-        actorId: authenticatedViewerId,
-        referenceId: viewedId,
-        title: 'Profile view',
-        body: `${viewerProfile?.name || 'Someone'} viewed your profile`,
-      });
+      // New view: the "viewed your profile" notification is created by a
+      // database trigger (notify_on_profile_view).
       return;
     }
 

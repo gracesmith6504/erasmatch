@@ -64,7 +64,7 @@ export const GroupChatInput = ({
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
-    if (e.key === "Enter" && !e.shiftKey) {
+    if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
       e.preventDefault();
       send();
     }
@@ -104,9 +104,13 @@ export const GroupChatInput = ({
           }}
           onKeyDown={handleKeyDown}
           maxLength={MAX_LENGTH}
-          disabled={isSending}
         />
-        <Button type="submit" disabled={!newMessage.trim() || isSending}>
+        <Button
+          type="submit"
+          disabled={!newMessage.trim() || isSending}
+          // Keep focus in the textarea so the phone keyboard stays open.
+          onMouseDown={(e) => e.preventDefault()}
+        >
           <Send className="h-4 w-4" />
         </Button>
       </form>

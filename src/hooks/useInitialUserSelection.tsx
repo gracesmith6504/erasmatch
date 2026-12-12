@@ -1,5 +1,5 @@
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { Profile, ChatThread } from "@/types";
 
 interface InitialUserSelectionProps {
@@ -29,8 +29,16 @@ export const useInitialUserSelection = ({
   setSelectedView = () => {},
   refreshKey = 0
 }: InitialUserSelectionProps) => {
+  // Open the ?user= conversation once per value, then let the user move freely.
+  // Without this, picking any other thread snapped straight back to ?user=.
+  const appliedFor = useRef<string | null>(null);
+
   useEffect(() => {
-    if (!initialSelectedUserId || selectedThread?.partner?.id === initialSelectedUserId) {
+    if (!initialSelectedUserId || appliedFor.current === initialSelectedUserId) {
+      return;
+    }
+    if (selectedThread?.partner?.id === initialSelectedUserId) {
+      appliedFor.current = initialSelectedUserId;
       return;
     }
 
@@ -41,6 +49,8 @@ export const useInitialUserSelection = ({
     // Find or create a thread for this user
     const existingThread = threads.find(t => t.partner.id === initialSelectedUserId);
     
+    appliedFor.current = initialSelectedUserId;
+
     if (existingThread) {
       setSelectedThread(existingThread);
       

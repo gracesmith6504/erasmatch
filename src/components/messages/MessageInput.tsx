@@ -62,7 +62,7 @@ export const MessageInput = ({
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
-    if (e.key === "Enter" && !e.shiftKey) {
+    if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
       e.preventDefault();
       if (hasText && !isSending) {
         onSendMessage();
@@ -100,7 +100,6 @@ export const MessageInput = ({
             }}
             onKeyDown={handleKeyDown}
             maxLength={MAX_LENGTH}
-            disabled={isSending}
           />
         </div>
 
@@ -108,6 +107,8 @@ export const MessageInput = ({
         <button
           type="submit"
           disabled={!hasText || isSending}
+          // Keep focus in the textarea so the phone keyboard stays open.
+          onMouseDown={(e) => e.preventDefault()}
           className={cn(
             "shrink-0 flex items-center justify-center rounded-full w-9 h-9 transition-all duration-200",
             hasText

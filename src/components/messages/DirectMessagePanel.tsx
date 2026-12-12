@@ -70,12 +70,30 @@ export const DirectMessagePanel = ({
     setShowSuggestedPrompts(localMessages.length === 0);
   }, [localMessages]);
 
-  // Mark messages as read when opening the thread
-  useEffect(() => {
-    if (currentUserId && thread?.partner?.id) {
-      markMessagesAsRead(currentUserId, thread.partner.id);
+  // Mark the thread read when it's opened, and again whenever a new message from
+  // the partner arrives while it's open and on screen. Otherwise live replies
+  // stayed "unread": the badge stuck on and the 24h reminder email went out for
+  // messages the person had already seen.
+  const partnerId = thread?.partner?.id;
+  const latestUnreadFromPartner = useMemo(() => {
+    for (let i = localMessages.length - 1; i >= 0; i--) {
+      const m = localMessages[i];
+      if (m.sender_id === partnerId && !(m.read_by ?? []).includes(currentUserId)) return m.id;
     }
-  }, [currentUserId, thread?.partner?.id]);
+    return null;
+  }, [localMessages, partnerId, currentUserId]);
+
+  useEffect(() => {
+    if (!currentUserId || !partnerId) return;
+    const mark = () => {
+      if (!document.hidden) markMessagesAsRead(currentUserId, partnerId);
+    };
+    mark();
+    // A message that arrived while the tab was in the background counts as
+    // read once the person comes back to this conversation.
+    document.addEventListener("visibilitychange", mark);
+    return () => document.removeEventListener("visibilitychange", mark);
+  }, [currentUserId, partnerId, latestUnreadFromPartner]);
 
   useEffect(() => {
     scrollToBottom(true);
@@ -106,7 +124,8 @@ export const DirectMessagePanel = ({
 
     try {
       const sent = await onSendMessage(thread.partner.id, content);
-      setNewMessage("");
+      // Keep anything typed while this one was sending.
+      setNewMessage((current) => (current === content ? "" : current));
       setShowSuggestedPrompts(false);
 
       // Swap the temp message for the real row. A cache refetch (or realtime
