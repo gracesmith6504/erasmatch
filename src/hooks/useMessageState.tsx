@@ -1,5 +1,5 @@
 
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo } from "react";
 import { Message, Profile, ChatThread } from "@/types";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -101,12 +101,7 @@ export function useMessageState(
     }
   };
 
-  // Modify the effect or add a new effect to handle thread selection
-  useEffect(() => {
-    if (selectedThread) {
-      markThreadMessagesAsRead(selectedThread.partner.id);
-    }
-  }, [selectedThread, currentUserId]);
+  // Marking as read happens in DirectMessagePanel (on open and on new messages).
 
   // Modify threads to include unread status
   const enhancedThreads = useMemo(() => {

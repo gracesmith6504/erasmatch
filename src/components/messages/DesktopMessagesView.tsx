@@ -17,6 +17,8 @@ interface DesktopMessagesViewProps {
   onPromptUsed?: () => void;
   onBack?: () => void;
   onUserBlocked?: () => void;
+  /** False while the conversation is off-screen (mobile thread list). */
+  isActive?: boolean;
 }
 
 export const DesktopMessagesView = ({
@@ -32,6 +34,7 @@ export const DesktopMessagesView = ({
   onPromptUsed = () => {},
   onBack,
   onUserBlocked,
+  isActive = true,
 }: DesktopMessagesViewProps) => {
   return (
     <div className="flex flex-1 bg-card rounded-2xl shadow-soft border border-border overflow-hidden h-full">
@@ -60,6 +63,7 @@ export const DesktopMessagesView = ({
           onSendMessage={onSendMessage}
           onPromptUsed={onPromptUsed}
           onUserBlocked={onUserBlocked}
+          isActive={isActive}
         />
       </div>
       ) : (

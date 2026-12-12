@@ -2,7 +2,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts"
 import { Resend } from "npm:resend@2.0.0"
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2"
-import { buildReplyUrl, decideSend, PAIR_COOLDOWN_MINUTES } from "./rules.ts"
+import { buildReplyUrl, DAILY_EMAIL_CAP, decideSend, PAIR_COOLDOWN_MINUTES } from "./rules.ts"
 
 const resend = new Resend(Deno.env.get("RESEND_API_KEY"))
 
@@ -38,6 +38,11 @@ serve(async (req) => {
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsHeaders })
   }
+
+  // Email slot reserved by claim_message_email. Released again if the email
+  // doesn't go out, so a failure doesn't use up the receiver's daily slots.
+  let claimId: string | null = null
+  let releaseClaim = async () => {}
 
   try {
     const { receiverId, messageId } = await req.json()
@@ -108,41 +113,6 @@ serve(async (req) => {
 
     const receiverFirst = firstName(receiverProfile.name || '')
 
-    // ── Rate limits: 1 email per sender→receiver pair every 15 minutes, and at
-    //    most DAILY_EMAIL_CAP instant emails per receiver per 24 hours. Messages
-    //    past the cap are still covered by the unread reminder email. ──
-    const pairSince = new Date(Date.now() - PAIR_COOLDOWN_MINUTES * 60 * 1000).toISOString()
-    const daySince = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()
-    const [{ data: recentPair, error: pairError }, { count: receiverCount, error: countError }] = await Promise.all([
-      supabase
-        .from('email_notification_log')
-        .select('id')
-        .eq('sender_id', senderId)
-        .eq('receiver_id', receiverId)
-        .gte('sent_at', pairSince)
-        .limit(1),
-      supabase
-        .from('email_notification_log')
-        .select('id', { count: 'exact', head: true })
-        .eq('receiver_id', receiverId)
-        .gte('sent_at', daySince),
-    ])
-
-    // Fail open (send) if a check errors, but make it visible in the logs.
-    if (pairError) console.error("Pair rate-limit check failed", pairError)
-    if (countError) console.error("Daily cap check failed", countError)
-
-    const decision = decideSend({
-      pairEmailedRecently: !!(recentPair && recentPair.length > 0),
-      receiverEmailsLast24h: receiverCount ?? 0,
-    })
-    if (!decision.send) {
-      console.log("Skipping email", { reason: decision.reason, senderId, receiverId })
-      return new Response(JSON.stringify({ skipped: true, reason: decision.reason }), {
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      })
-    }
-
     // ── Fetch the exact message by ID and verify the sender owns it ──
     const { data: message } = await supabase
       .from('messages')
@@ -157,6 +127,71 @@ serve(async (req) => {
         status: 403,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       })
+    }
+
+    // ── Rate limits: 1 email per sender→receiver pair every 15 minutes, and at
+    //    most DAILY_EMAIL_CAP instant emails per receiver per 24 hours. Messages
+    //    past the cap are still covered by the unread reminder email.
+    //    claim_message_email checks both and reserves the slot in one locked
+    //    step, so two messages sent a second apart can't both email. ──
+    const { data: claim, error: claimError } = await supabase.rpc('claim_message_email', {
+      p_sender_id: senderId,
+      p_receiver_id: receiverId,
+      p_cooldown_minutes: PAIR_COOLDOWN_MINUTES,
+      p_daily_cap: DAILY_EMAIL_CAP,
+    })
+
+    if (!claimError) {
+      const row = Array.isArray(claim) ? claim[0] : claim
+      if (!row?.claim_id) {
+        const reason = row?.reason ?? "rate_limited"
+        console.log("Skipping email", { reason, senderId, receiverId })
+        return new Response(JSON.stringify({ skipped: true, reason }), {
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        })
+      }
+      claimId = row.claim_id
+      releaseClaim = async () => {
+        const id = claimId
+        claimId = null
+        if (id) {
+          const { error } = await supabase.from('email_notification_log').delete().eq('id', id)
+          if (error) console.error("Failed to release email slot", error)
+        }
+      }
+    } else {
+      // Fallback (e.g. the SQL function isn't installed yet): the old,
+      // non-atomic check. Logged so it shows up.
+      console.error("claim_message_email failed, using fallback check", claimError)
+      const pairSince = new Date(Date.now() - PAIR_COOLDOWN_MINUTES * 60 * 1000).toISOString()
+      const daySince = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()
+      const [{ data: recentPair, error: pairError }, { count: receiverCount, error: countError }] = await Promise.all([
+        supabase
+          .from('email_notification_log')
+          .select('id')
+          .eq('sender_id', senderId)
+          .eq('receiver_id', receiverId)
+          .gte('sent_at', pairSince)
+          .limit(1),
+        supabase
+          .from('email_notification_log')
+          .select('id', { count: 'exact', head: true })
+          .eq('receiver_id', receiverId)
+          .gte('sent_at', daySince),
+      ])
+      if (pairError) console.error("Pair rate-limit check failed", pairError)
+      if (countError) console.error("Daily cap check failed", countError)
+
+      const decision = decideSend({
+        pairEmailedRecently: !!(recentPair && recentPair.length > 0),
+        receiverEmailsLast24h: receiverCount ?? 0,
+      })
+      if (!decision.send) {
+        console.log("Skipping email", { reason: decision.reason, senderId, receiverId })
+        return new Response(JSON.stringify({ skipped: true, reason: decision.reason }), {
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        })
+      }
     }
 
     // ── Truncate message to 60 chars to create curiosity gap ──
@@ -316,6 +351,7 @@ serve(async (req) => {
     // send, or it would use up one of the receiver's daily email slots.
     if (emailResponse.error) {
       console.error("Resend rejected the email:", emailResponse.error)
+      await releaseClaim()
       return new Response(JSON.stringify({ error: "email_send_failed" }), {
         status: 502,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
@@ -323,20 +359,24 @@ serve(async (req) => {
     }
 
     console.log("Email sent successfully:", emailResponse)
+    releaseClaim = async () => {} // sent: the slot is used for real
 
-    // Log the notification
-    await supabase.from('email_notification_log').insert({
-      sender_id: senderId,
-      receiver_id: receiverId,
-    })
+    // Log the notification (already logged when the slot was claimed)
+    if (!claimId) {
+      await supabase.from('email_notification_log').insert({
+        sender_id: senderId,
+        receiver_id: receiverId,
+      })
+    }
 
     return new Response(JSON.stringify(emailResponse), {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     })
   } catch (error) {
     console.error("Error sending email:", error)
+    try { await releaseClaim() } catch (e) { console.error("Failed to release email slot", e) }
     return new Response(
-      JSON.stringify({ error: error.message }),
+      JSON.stringify({ error: error instanceof Error ? error.message : String(error) }),
       {
         status: 500,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' }

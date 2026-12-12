@@ -1,4 +1,5 @@
 
+import { isSendEnter, keepTypedAfterSend } from "@/lib/messageInput";
 import { useState, useRef, useCallback, useEffect } from "react";
 import { Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -51,7 +52,7 @@ export const GroupChatInput = ({
     } catch {
       return;
     }
-    setNewMessage((current) => (current === text ? "" : current));
+    setNewMessage((current) => keepTypedAfterSend(current, text));
     if (showPrompts) {
       setShowPrompts(false);
       onSuggestionUsed();
@@ -64,7 +65,7 @@ export const GroupChatInput = ({
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
-    if (e.key === "Enter" && !e.shiftKey) {
+    if (isSendEnter(e)) {
       e.preventDefault();
       send();
     }
@@ -104,9 +105,13 @@ export const GroupChatInput = ({
           }}
           onKeyDown={handleKeyDown}
           maxLength={MAX_LENGTH}
-          disabled={isSending}
         />
-        <Button type="submit" disabled={!newMessage.trim() || isSending}>
+        <Button
+          type="submit"
+          disabled={!newMessage.trim() || isSending}
+          // Keep focus in the textarea so the phone keyboard stays open.
+          onMouseDown={(e) => e.preventDefault()}
+        >
           <Send className="h-4 w-4" />
         </Button>
       </form>

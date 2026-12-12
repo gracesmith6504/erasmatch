@@ -46,13 +46,16 @@ export function useSendMessage() {
       // function looks up the sender name server-side from the JWT, and
       // fetches the exact message by ID (verifying the caller is the sender)
       // so nothing in the email can be spoofed.
-      const response = await supabase.functions.invoke("send-message-notification", {
-        body: { receiverId, messageId: messageData?.id },
-      });
-
-      if (response.error) {
-        console.error("Error sending email notification:", response.error);
-      }
+      // Not awaited: the message is already saved, so the sender shouldn't sit
+      // waiting on the email provider. Failures are only logged.
+      supabase.functions
+        .invoke("send-message-notification", {
+          body: { receiverId, messageId: messageData?.id },
+        })
+        .then(({ error }) => {
+          if (error) console.error("Error sending email notification:", error);
+        })
+        .catch((error) => console.error("Error sending email notification:", error));
 
       // In-app notification is created automatically by a database trigger
       // on the messages table (notify_on_direct_message), so no client-side
