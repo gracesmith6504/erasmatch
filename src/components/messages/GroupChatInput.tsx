@@ -1,4 +1,5 @@
 
+import { isSendEnter, keepTypedAfterSend } from "@/lib/messageInput";
 import { useState, useRef, useCallback, useEffect } from "react";
 import { Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -51,7 +52,7 @@ export const GroupChatInput = ({
     } catch {
       return;
     }
-    setNewMessage((current) => (current === text ? "" : current));
+    setNewMessage((current) => keepTypedAfterSend(current, text));
     if (showPrompts) {
       setShowPrompts(false);
       onSuggestionUsed();
@@ -64,7 +65,7 @@ export const GroupChatInput = ({
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
-    if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
+    if (isSendEnter(e)) {
       e.preventDefault();
       send();
     }

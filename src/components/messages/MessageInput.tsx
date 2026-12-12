@@ -1,4 +1,5 @@
 
+import { isSendEnter } from "@/lib/messageInput";
 import { useState, useRef, useCallback, useEffect } from "react";
 import { Send } from "lucide-react";
 import { SuggestedPrompts } from "./SuggestedPrompts";
@@ -62,7 +63,7 @@ export const MessageInput = ({
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
-    if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
+    if (isSendEnter(e)) {
       e.preventDefault();
       if (hasText && !isSending) {
         onSendMessage();

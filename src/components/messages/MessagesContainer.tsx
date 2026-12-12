@@ -140,6 +140,9 @@ export const MessagesContainer = ({
             onPromptUsed={handlePromptUsed}
             onBack={handleBackToThreadList}
             onUserBlocked={handleUserBlocked}
+            // On mobile the chat stays mounted (slid off-screen) after Back, so
+            // it must not mark new messages read while the list is showing.
+            isActive={!showMobileThreadList}
           />
         </div>
       </div>

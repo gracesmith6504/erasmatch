@@ -39,6 +39,11 @@ serve(async (req) => {
     return new Response(null, { headers: corsHeaders })
   }
 
+  // Email slot reserved by claim_message_email. Released again if the email
+  // doesn't go out, so a failure doesn't use up the receiver's daily slots.
+  let claimId: string | null = null
+  let releaseClaim = async () => {}
+
   try {
     const { receiverId, messageId } = await req.json()
 
@@ -129,7 +134,6 @@ serve(async (req) => {
     //    past the cap are still covered by the unread reminder email.
     //    claim_message_email checks both and reserves the slot in one locked
     //    step, so two messages sent a second apart can't both email. ──
-    let claimId: string | null = null
     const { data: claim, error: claimError } = await supabase.rpc('claim_message_email', {
       p_sender_id: senderId,
       p_receiver_id: receiverId,
@@ -147,6 +151,14 @@ serve(async (req) => {
         })
       }
       claimId = row.claim_id
+      releaseClaim = async () => {
+        const id = claimId
+        claimId = null
+        if (id) {
+          const { error } = await supabase.from('email_notification_log').delete().eq('id', id)
+          if (error) console.error("Failed to release email slot", error)
+        }
+      }
     } else {
       // Fallback (e.g. the SQL function isn't installed yet): the old,
       // non-atomic check. Logged so it shows up.
@@ -339,7 +351,7 @@ serve(async (req) => {
     // send, or it would use up one of the receiver's daily email slots.
     if (emailResponse.error) {
       console.error("Resend rejected the email:", emailResponse.error)
-      if (claimId) await supabase.from('email_notification_log').delete().eq('id', claimId)
+      await releaseClaim()
       return new Response(JSON.stringify({ error: "email_send_failed" }), {
         status: 502,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
@@ -347,6 +359,7 @@ serve(async (req) => {
     }
 
     console.log("Email sent successfully:", emailResponse)
+    releaseClaim = async () => {} // sent: the slot is used for real
 
     // Log the notification (already logged when the slot was claimed)
     if (!claimId) {
@@ -361,6 +374,7 @@ serve(async (req) => {
     })
   } catch (error) {
     console.error("Error sending email:", error)
+    try { await releaseClaim() } catch (e) { console.error("Failed to release email slot", e) }
     return new Response(
       JSON.stringify({ error: error instanceof Error ? error.message : String(error) }),
       {

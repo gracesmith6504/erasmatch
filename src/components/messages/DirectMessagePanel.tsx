@@ -13,6 +13,7 @@ import { ArrowDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { appendUniqueById } from "@/lib/realtimeChannel";
+import { keepTypedAfterSend } from "@/lib/messageInput";
 
 interface DirectMessagePanelProps {
   thread: ChatThread;
@@ -24,6 +25,8 @@ interface DirectMessagePanelProps {
   onSendMessage: (receiverId: string, content: string) => Promise<Message | void>;
   onPromptUsed?: () => void;
   onUserBlocked?: () => void;
+  /** False while the conversation is off-screen (mobile thread list). */
+  isActive?: boolean;
 }
 
 export const DirectMessagePanel = ({
@@ -36,6 +39,7 @@ export const DirectMessagePanel = ({
   onSendMessage,
   onPromptUsed = () => {},
   onUserBlocked,
+  isActive = true,
 }: DirectMessagePanelProps) => {
   const [newMessage, setNewMessage] = useState("");
   const [isSending, setIsSending] = useState(false);
@@ -84,7 +88,7 @@ export const DirectMessagePanel = ({
   }, [localMessages, partnerId, currentUserId]);
 
   useEffect(() => {
-    if (!currentUserId || !partnerId) return;
+    if (!currentUserId || !partnerId || !isActive || !latestUnreadFromPartner) return;
     const mark = () => {
       if (!document.hidden) markMessagesAsRead(currentUserId, partnerId);
     };
@@ -93,7 +97,7 @@ export const DirectMessagePanel = ({
     // read once the person comes back to this conversation.
     document.addEventListener("visibilitychange", mark);
     return () => document.removeEventListener("visibilitychange", mark);
-  }, [currentUserId, partnerId, latestUnreadFromPartner]);
+  }, [currentUserId, partnerId, latestUnreadFromPartner, isActive]);
 
   useEffect(() => {
     scrollToBottom(true);
@@ -124,8 +128,8 @@ export const DirectMessagePanel = ({
 
     try {
       const sent = await onSendMessage(thread.partner.id, content);
-      // Keep anything typed while this one was sending.
-      setNewMessage((current) => (current === content ? "" : current));
+      // Keep only what was typed after this one started sending.
+      setNewMessage((current) => keepTypedAfterSend(current, content));
       setShowSuggestedPrompts(false);
 
       // Swap the temp message for the real row. A cache refetch (or realtime

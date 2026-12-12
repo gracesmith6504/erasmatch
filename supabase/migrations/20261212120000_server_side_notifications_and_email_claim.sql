@@ -40,6 +40,16 @@ BEGIN
     RETURN NEW;
   END IF;
 
+  -- Viewers can delete and re-insert their view row; don't re-notify the same
+  -- person about the same viewer more than once a week.
+  IF EXISTS (
+    SELECT 1 FROM notifications
+    WHERE type = 'profile_view' AND user_id = NEW.viewed_id AND actor_id = NEW.viewer_id
+      AND created_at > now() - interval '7 days'
+  ) THEN
+    RETURN NEW;
+  END IF;
+
   SELECT COALESCE(NULLIF(name, ''), 'Someone') INTO _viewer_name
   FROM profiles WHERE id = NEW.viewer_id AND deleted_at IS NULL;
   IF NOT FOUND THEN
@@ -74,6 +84,14 @@ BEGIN
   IF EXISTS (
     SELECT 1 FROM city_messages
     WHERE city_name = NEW.city_name AND sender_id = NEW.sender_id AND id <> NEW.id
+  ) THEN
+    RETURN NEW;
+  END IF;
+
+  -- Posting, deleting and posting again would otherwise re-announce the join.
+  IF EXISTS (
+    SELECT 1 FROM notifications
+    WHERE type = 'city_join' AND actor_id = NEW.sender_id AND reference_id = NEW.city_name
   ) THEN
     RETURN NEW;
   END IF;
@@ -156,3 +174,20 @@ END;
 $$;
 REVOKE EXECUTE ON FUNCTION public.claim_message_email(text, text, int, int) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.claim_message_email(text, text, int, int) TO service_role;
+
+-- Safety check: no client-facing INSERT policy may remain on notifications
+-- (e.g. one created in the dashboard under another name).
+DO $$
+BEGIN
+  IF EXISTS (
+    SELECT 1 FROM pg_policies
+    WHERE schemaname = 'public' AND tablename = 'notifications'
+      AND cmd IN ('INSERT', 'ALL')
+      AND roles && ARRAY['authenticated', 'anon', 'public']::name[]
+  ) THEN
+    RAISE EXCEPTION 'notifications still has a client INSERT policy';
+  END IF;
+END $$;
+
+CREATE INDEX IF NOT EXISTS notifications_dedupe_idx
+  ON public.notifications (actor_id, type, reference_id);

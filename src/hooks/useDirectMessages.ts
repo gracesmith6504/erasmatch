@@ -20,8 +20,9 @@ export function useDirectMessages(currentUserId: string | null) {
 
       // All of the user's DMs, paged. A flat .limit(200) dropped whole
       // conversations (and older history) for anyone with 200+ messages.
-      // Heaviest inbox is ~250 messages (Dec 2026), so this is one request for
-      // almost everyone; move to a per-thread RPC if inboxes get much bigger.
+      // Heaviest inbox is ~250 messages (Dec 2026), so this is one page of data
+      // (plus an empty page to confirm the end); move to a per-thread RPC if
+      // inboxes get much bigger.
       const data = await fetchAll((from, to) =>
         supabase
           .from("messages")

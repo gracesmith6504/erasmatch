@@ -34,7 +34,11 @@ export const useInitialUserSelection = ({
   const appliedFor = useRef<string | null>(null);
 
   useEffect(() => {
-    if (!initialSelectedUserId || appliedFor.current === initialSelectedUserId) {
+    if (!initialSelectedUserId) {
+      appliedFor.current = null; // so a later ?user= for the same person applies again
+      return;
+    }
+    if (appliedFor.current === initialSelectedUserId) {
       return;
     }
     if (selectedThread?.partner?.id === initialSelectedUserId) {
