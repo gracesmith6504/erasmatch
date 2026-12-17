@@ -11,8 +11,7 @@ import { Users, MapPin } from "lucide-react";
 import { useLocation, Link } from "react-router-dom";
 import { WelcomeBanner } from "@/components/WelcomeBanner";
 import { ESimRecommendation } from "@/components/esim/ESimRecommendation";
-import { HousingTip } from "@/components/housing/HousingTip";
-import { housingLinkFor, HOUSING_MIN_DAYS } from "@/lib/housing";
+import { FlatmateHousingCard, flatmateCardDismissed } from "@/components/flatmates/FlatmateHousingCard";
 import { daysUntil, ESIM_SOON_DAYS } from "@/lib/airalo";
 import { useOnboardingBanner } from "@/hooks/useOnboardingBanner";
 import PeopleToMeet from "@/components/student/PeopleToMeet";
@@ -212,12 +211,17 @@ const Students = ({ currentUserId }: StudentsProps) => {
     />
   ) : null;
 
-  // Room tip: while arrival is still weeks away (or unknown), a room search is
-  // the more useful nudge, so it takes the eSIM card's place below People to meet.
-  const housingCity = currentProfile?.city || "";
-  const showHousing =
-    !!housingLinkFor(housingCity) &&
-    (esimDays === null || esimDays >= HOUSING_MIN_DAYS);
+  // Flatmate card: shown to anyone with a host city until a couple of months
+  // after arrival. Once hidden, the eSIM tip gets its place back.
+  const housingCity = currentProfile?.city?.trim() || "";
+  const [flatmateCardHidden, setFlatmateCardHidden] = useState(flatmateCardDismissed);
+  const showFlatmateCard =
+    !!housingCity && !flatmateCardHidden && (esimDays === null || esimDays >= -60);
+  // People who said they want a flatmate see it first.
+  const flatmateFirst = showFlatmateCard && !!currentProfile?.looking_for?.includes("flatmate");
+  const flatmateCard = showFlatmateCard ? (
+    <FlatmateHousingCard city={housingCity} onDismiss={() => setFlatmateCardHidden(true)} />
+  ) : null;
 
   // Rendering skeleton loaders during loading state
   if (loading || profilesLoading) {
@@ -238,6 +242,8 @@ const Students = ({ currentUserId }: StudentsProps) => {
 
       {esimBanner && esimSoon && esimBanner}
 
+      {flatmateFirst && flatmateCard}
+
       {showPeopleToMeet && currentProfile && currentUserId && (
         <PeopleToMeet
           profiles={profiles}
@@ -249,7 +255,7 @@ const Students = ({ currentUserId }: StudentsProps) => {
         />
       )}
 
-      {showHousing ? <HousingTip city={housingCity} /> : esimBanner && !esimSoon && esimBanner}
+      {showFlatmateCard ? (!flatmateFirst && flatmateCard) : esimBanner && !esimSoon && esimBanner}
       
       {!showFullRecommendations && (
         <>

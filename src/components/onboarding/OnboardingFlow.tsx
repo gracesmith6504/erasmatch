@@ -314,6 +314,7 @@ export const OnboardingFlow = () => {
         return (
           <InterestsStep
             initialValue={currentUserProfile?.personality_tags || []}
+            initialLookingFor={currentUserProfile?.looking_for || []}
             onComplete={goToNextStep}
             onUpdateProfile={handleUpdateProfile}
             onBack={goToPreviousStep}

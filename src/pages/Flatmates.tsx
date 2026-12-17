@@ -1,0 +1,542 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import {
+  ArrowRight,
+  CheckCircle2,
+  Loader2,
+  MapPin,
+  Pause,
+  Pencil,
+  Play,
+  ShieldCheck,
+  Trash2,
+  UserPlus,
+  Home,
+} from "lucide-react";
+import { PageTitle } from "@/components/PageTitle";
+import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
+import { toast } from "@/hooks/use-toast";
+import { useAuth } from "@/contexts/AuthContext";
+import { useDirectMessages } from "@/hooks/useDirectMessages";
+import { useBlockedUsers } from "@/hooks/useBlockedUsers";
+import ConnectModal from "@/components/student/ConnectModal";
+import InviteFriendModal from "@/components/share/InviteFriendModal";
+import { BlockUserDialog, type ReportReason } from "@/components/block/BlockUserDialog";
+import { FlatmateForm } from "@/components/flatmates/FlatmateForm";
+import { FlatmateMatchCard } from "@/components/flatmates/FlatmateMatchCard";
+import { useOutboundLink } from "@/lib/analytics";
+import { housingLinkFor } from "@/lib/housing";
+import {
+  cityKey,
+  defaultDraft,
+  euros,
+  draftFromListing,
+  openingNote,
+  shortDate,
+  type FlatmateDraft,
+  type FlatmateMatch,
+} from "@/lib/flatmates";
+import {
+  flatmateErrorMessage,
+  useDeleteFlatmateListing,
+  useFlatmateCityCount,
+  useFlatmateMatches,
+  useMoveFlatmateListing,
+  useMyFlatmateListing,
+  useSaveFlatmateListing,
+  useSetFlatmateStatus,
+} from "@/hooks/useFlatmates";
+
+const track = (event: string, props?: Record<string, unknown>) => {
+  try {
+    window.posthog?.capture(event, props);
+  } catch {
+    // analytics is best-effort
+  }
+};
+
+const RoomsLink = ({ city }: { city: string }) => {
+  const url = housingLinkFor(city);
+  const linkProps = useOutboundLink({
+    partner: "housinganywhere",
+    url: url ?? "https://housinganywhere.com",
+    placement: "flatmates_page",
+    city,
+    category: "housing",
+  });
+  if (!url) return null;
+  return (
+    <a
+      {...linkProps}
+      className="group flex items-center gap-3 rounded-2xl border border-border bg-card p-4 transition-colors hover:border-foreground/30"
+    >
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent/10">
+        <Home className="h-5 w-5 text-accent" aria-hidden="true" />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block font-semibold text-foreground">Browse rooms in {city}</span>
+        <span className="block text-sm text-muted-foreground">
+          Rooms you can book online on HousingAnywhere. Your first month's rent is held until you move in.
+        </span>
+      </span>
+      <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+    </a>
+  );
+};
+
+const SafetyNote = () => (
+  <div className="flex items-start gap-2.5 rounded-xl bg-secondary/60 px-4 py-3 text-sm text-foreground">
+    <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+    <p>
+      Never pay a deposit or rent before you've seen the place (in person or on a live video call) and signed a
+      contract. Report anyone who asks you to.
+    </p>
+  </div>
+);
+
+const ListSkeleton = () => (
+  <div className="grid gap-4 md:grid-cols-2" aria-busy="true" aria-label="Loading matches">
+    {[0, 1].map((i) => (
+      <div key={i} className="space-y-3 rounded-2xl border border-border p-5">
+        <div className="flex items-center gap-3">
+          <Skeleton className="h-14 w-14 rounded-full" />
+          <div className="flex-1 space-y-2">
+            <Skeleton className="h-4 w-28" />
+            <Skeleton className="h-3 w-40" />
+          </div>
+        </div>
+        <Skeleton className="h-4 w-full" />
+        <Skeleton className="h-9 w-full rounded-full" />
+      </div>
+    ))}
+  </div>
+);
+
+const Flatmates = () => {
+  const navigate = useNavigate();
+  const { currentUserId, currentUserProfile } = useAuth();
+  const city = currentUserProfile?.city?.trim() || "";
+
+  const mine = useMyFlatmateListing();
+  const listing = mine.data ?? null;
+  const hasListing = !!listing;
+  const matchesQuery = useFlatmateMatches(hasListing && listing.status !== "found");
+  const cityCount = useFlatmateCityCount(hasListing ? null : city);
+  const save = useSaveFlatmateListing();
+  const setStatus = useSetFlatmateStatus();
+  const move = useMoveFlatmateListing();
+  const remove = useDeleteFlatmateListing();
+  const { data: messages = [] } = useDirectMessages(currentUserId);
+  const { blockUser, reportUser } = useBlockedUsers();
+
+  const [editing, setEditing] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const [inviteOpen, setInviteOpen] = useState(false);
+  const [connect, setConnect] = useState<FlatmateMatch | null>(null);
+  const [moderate, setModerate] = useState<{ match: FlatmateMatch; mode: "block" | "report" } | null>(null);
+  const [hidden, setHidden] = useState<Set<string>>(new Set());
+  const topRef = useRef<HTMLDivElement>(null);
+
+  const talkedTo = useMemo(() => {
+    const s = new Set<string>();
+    for (const m of messages) {
+      if (m.sender_id === currentUserId) s.add(m.receiver_id);
+      else s.add(m.sender_id);
+    }
+    return s;
+  }, [messages, currentUserId]);
+
+  const matches = (matchesQuery.data ?? []).filter((m) => !hidden.has(m.user_id));
+  const close = matches.filter((m) => !m.is_near);
+  const near = matches.filter((m) => m.is_near);
+  const drifted = hasListing && !!city && cityKey(city) !== cityKey(listing.city_label);
+  const showForm = !hasListing || editing;
+
+  useEffect(() => {
+    if (hasListing && matchesQuery.isSuccess) {
+      track("flatmate_matches_viewed", { close: close.length, near: near.length, status: listing.status });
+    }
+    // once per load of the list
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hasListing, matchesQuery.isSuccess]);
+
+  const initialDraft: FlatmateDraft = useMemo(
+    () => (listing ? draftFromListing(listing) : defaultDraft(currentUserProfile)),
+    [listing, currentUserProfile]
+  );
+
+  const handleSave = (draft: FlatmateDraft) => {
+    const isNew = !hasListing;
+    save.mutate(
+      { draft, isNew },
+      {
+        onSuccess: () => {
+          setEditing(false);
+          track("flatmate_listing_saved", {
+            is_new: isNew,
+            mode: draft.mode,
+            has_note: !!draft.note.trim(),
+            habits_answered: [draft.tidiness, draft.schedule, draft.vibe, draft.smoker].filter((v) => v !== null).length,
+            restricted: draft.live_with !== "anyone",
+          });
+          toast({
+            title: isNew ? "Your flatmate search is live" : "Saved",
+            description: isNew ? `We'll let you know when someone new in ${city} is looking too.` : undefined,
+          });
+          topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+        },
+        onError: (err) => toast({ title: "Couldn't save", description: flatmateErrorMessage(err), variant: "destructive" }),
+      }
+    );
+  };
+
+  const changeStatus = (status: "looking" | "paused" | "found") => {
+    setStatus.mutate(status, {
+      onSuccess: () => {
+        track("flatmate_status_changed", { status });
+        toast({
+          title:
+            status === "found"
+              ? "Congrats on finding a place!"
+              : status === "paused"
+                ? "Search paused"
+                : "You're looking again",
+          description:
+            status === "looking" ? undefined : "Your search is hidden from other students until you turn it back on.",
+        });
+      },
+      onError: (err) => toast({ title: "Couldn't update", description: flatmateErrorMessage(err), variant: "destructive" }),
+    });
+  };
+
+  const handleMessage = (m: FlatmateMatch) => {
+    track("flatmate_message_clicked", { score: m.score, near: m.is_near, existing: talkedTo.has(m.user_id) });
+    if (talkedTo.has(m.user_id)) navigate(`/messages?user=${m.user_id}`);
+    else setConnect(m);
+  };
+
+  if (!currentUserId) return null;
+
+  // ---------- No city yet ----------
+  if (!city) {
+    return (
+      <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
+        <PageTitle title="Flatmates | ErasMatch" />
+        <h1 className="font-display text-2xl font-bold text-foreground sm:text-3xl">Find a flatmate</h1>
+        <p className="mt-2 text-muted-foreground">
+          Add the city you're going to on your profile first, so we can show you students looking for a flatmate there.
+        </p>
+        <Button asChild className="mt-6 rounded-full">
+          <Link to="/profile">
+            <MapPin className="mr-2 h-4 w-4" aria-hidden="true" /> Add my Erasmus city
+          </Link>
+        </Button>
+      </div>
+    );
+  }
+
+  const status = listing?.status;
+  const listingCity = listing?.city_label || city;
+
+  return (
+    <div ref={topRef} className="mx-auto w-full max-w-4xl scroll-mt-20 px-4 pb-28 pt-6 sm:px-6 sm:pt-8 md:pb-12">
+      <PageTitle title={`Flatmates in ${listingCity} | ErasMatch`} />
+
+      <header className="mb-6">
+        <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Flatmate search</p>
+        <h1 className="mt-1 font-display text-2xl font-bold text-foreground sm:text-3xl">
+          {showForm && !hasListing ? `Find a flatmate in ${city}` : `Flatmates in ${listingCity}`}
+        </h1>
+        {!hasListing && (
+          <p className="mt-2 max-w-2xl text-muted-foreground">
+            Tell us your dates, budget and how you live. You'll see other students heading to {city} who are looking
+            too, best fit first, and you can message them straight away. It's free and takes about a minute.
+          </p>
+        )}
+        {!hasListing && cityCount.data !== undefined && cityCount.data > 0 && (
+          <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-sm font-medium text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300">
+            <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
+            {cityCount.data === 1
+              ? `1 student heading to ${city} is already looking`
+              : `${cityCount.data} students heading to ${city} are already looking`}
+          </p>
+        )}
+      </header>
+
+      {mine.isLoading ? (
+        <ListSkeleton />
+      ) : mine.isError ? (
+        <div className="rounded-2xl border border-border p-6 text-center">
+          <p className="text-foreground">We couldn't load your flatmate search.</p>
+          <Button variant="outline" className="mt-4 rounded-full" onClick={() => mine.refetch()}>
+            Try again
+          </Button>
+        </div>
+      ) : showForm ? (
+        <div className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-7">
+          {editing && <h2 className="mb-5 text-lg font-semibold text-foreground">Edit your search</h2>}
+          <FlatmateForm
+            key={listing?.updated_at ?? "new"}
+            city={city}
+            initial={initialDraft}
+            isNew={!hasListing}
+            saving={save.isPending}
+            onSave={handleSave}
+            onCancel={editing ? () => setEditing(false) : undefined}
+          />
+        </div>
+      ) : (
+        <div className="space-y-6">
+          {/* My search */}
+          <section
+            aria-label="Your search"
+            className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-5"
+          >
+            <div className="flex items-center gap-3">
+              <span
+                className={
+                  status === "looking"
+                    ? "h-2.5 w-2.5 rounded-full bg-emerald-500 shadow-[0_0_0_4px_rgba(16,185,129,0.15)]"
+                    : status === "paused"
+                      ? "h-2.5 w-2.5 rounded-full bg-amber-400"
+                      : "h-2.5 w-2.5 rounded-full bg-muted-foreground"
+                }
+                aria-hidden="true"
+              />
+              <div>
+                <p className="font-semibold text-foreground">
+                  {status === "looking" ? "You're looking" : status === "paused" ? "Paused" : "Found a place"}
+                </p>
+                <p className="text-sm text-muted-foreground">
+                  {listing.mode === "have_room" ? "Room to fill" : "Looking for a flatmate"} · from{" "}
+                  {shortDate(listing.move_in)} · {euros(listing.budget)}/month
+                </p>
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {status === "looking" && (
+                <>
+                  <Button size="sm" variant="outline" className="rounded-full" onClick={() => changeStatus("found")} disabled={setStatus.isPending}>
+                    <CheckCircle2 className="mr-1.5 h-4 w-4" aria-hidden="true" /> Found a place
+                  </Button>
+                  <Button size="sm" variant="ghost" className="rounded-full" onClick={() => changeStatus("paused")} disabled={setStatus.isPending}>
+                    <Pause className="mr-1.5 h-4 w-4" aria-hidden="true" /> Pause
+                  </Button>
+                </>
+              )}
+              {status !== "looking" && (
+                <Button size="sm" className="rounded-full" onClick={() => changeStatus("looking")} disabled={setStatus.isPending}>
+                  <Play className="mr-1.5 h-4 w-4" aria-hidden="true" /> {status === "found" ? "Start looking again" : "Resume"}
+                </Button>
+              )}
+              <Button size="sm" variant="ghost" className="rounded-full" onClick={() => setEditing(true)}>
+                <Pencil className="mr-1.5 h-4 w-4" aria-hidden="true" /> Edit
+              </Button>
+              <Button
+                size="sm"
+                variant="ghost"
+                className="rounded-full text-muted-foreground hover:text-destructive"
+                onClick={() => setConfirmDelete(true)}
+                aria-label="Delete my flatmate search"
+              >
+                <Trash2 className="h-4 w-4" aria-hidden="true" />
+              </Button>
+            </div>
+          </section>
+
+          {drifted && (
+            <div className="flex flex-col gap-3 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-amber-900 dark:border-amber-700 dark:bg-amber-950/30 dark:text-amber-200 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-sm">
+                Your profile now says <strong>{city}</strong>, but your flatmate search is in <strong>{listing.city_label}</strong>.
+                It's hidden until you move it.
+              </p>
+              <Button
+                size="sm"
+                className="shrink-0 rounded-full"
+                disabled={move.isPending}
+                onClick={() =>
+                  move.mutate(undefined, {
+                    onSuccess: () => toast({ title: `Moved to ${city}` }),
+                    onError: (err) => toast({ title: "Couldn't move it", description: flatmateErrorMessage(err), variant: "destructive" }),
+                  })
+                }
+              >
+                {move.isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />}
+                Move my search to {city}
+              </Button>
+            </div>
+          )}
+
+          {drifted ? null : status === "found" ? (
+            <div className="rounded-2xl border border-border bg-card p-6 text-center sm:p-8">
+              <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-500" aria-hidden="true" />
+              <h2 className="mt-3 text-lg font-semibold text-foreground">Nice one. Enjoy {listingCity}!</h2>
+              <p className="mx-auto mt-1 max-w-md text-sm text-muted-foreground">
+                Your search is hidden. If it falls through, tap "Start looking again" and everything's still here.
+              </p>
+            </div>
+          ) : (
+            <>
+              {status === "paused" && (
+                <p className="text-sm text-muted-foreground">
+                  Your search is paused, so nobody sees you. You can still look through the list.
+                </p>
+              )}
+
+              <SafetyNote />
+
+              {matchesQuery.isLoading ? (
+                <ListSkeleton />
+              ) : matchesQuery.isError ? (
+                <div className="rounded-2xl border border-border p-6 text-center">
+                  <p className="text-foreground">We couldn't load the list.</p>
+                  <Button variant="outline" className="mt-4 rounded-full" onClick={() => matchesQuery.refetch()}>
+                    Try again
+                  </Button>
+                </div>
+              ) : (
+                <>
+                  <section aria-labelledby="close-heading">
+                    <h2 id="close-heading" className="mb-3 text-lg font-semibold text-foreground">
+                      {close.length > 0
+                        ? `Moving in around the same time (${close.length})`
+                        : "Moving in around the same time"}
+                    </h2>
+                    {close.length > 0 ? (
+                      <div className="grid gap-4 md:grid-cols-2">
+                        {close.map((m) => (
+                          <FlatmateMatchCard
+                            key={m.user_id}
+                            match={m}
+                            hasConversation={talkedTo.has(m.user_id)}
+                            onMessage={handleMessage}
+                            onReport={(x) => setModerate({ match: x, mode: "report" })}
+                            onBlock={(x) => setModerate({ match: x, mode: "block" })}
+                          />
+                        ))}
+                      </div>
+                    ) : (
+                      <div className="rounded-2xl border border-dashed border-border p-6 text-center sm:p-8">
+                        <p className="font-semibold text-foreground">
+                          {near.length > 0
+                            ? `No one moving in close to ${shortDate(listing.move_in)} yet`
+                            : `You're the first one looking in ${listingCity}`}
+                        </p>
+                        <p className="mx-auto mt-1 max-w-md text-sm text-muted-foreground">
+                          We'll let you know in your notifications as soon as someone with similar dates starts looking.
+                          Know someone going to {listingCity}? Invite them.
+                        </p>
+                        <Button variant="outline" className="mt-4 rounded-full" onClick={() => setInviteOpen(true)}>
+                          <UserPlus className="mr-2 h-4 w-4" aria-hidden="true" /> Invite a friend
+                        </Button>
+                      </div>
+                    )}
+                  </section>
+
+                  {near.length > 0 && (
+                    <section aria-labelledby="near-heading">
+                      <h2 id="near-heading" className="text-lg font-semibold text-foreground">
+                        Also looking in {listingCity} ({near.length})
+                      </h2>
+                      <p className="mb-3 text-sm text-muted-foreground">Different move-in dates, but worth a look.</p>
+                      <div className="grid gap-4 md:grid-cols-2">
+                        {near.map((m) => (
+                          <FlatmateMatchCard
+                            key={m.user_id}
+                            match={m}
+                            hasConversation={talkedTo.has(m.user_id)}
+                            onMessage={handleMessage}
+                            onReport={(x) => setModerate({ match: x, mode: "report" })}
+                            onBlock={(x) => setModerate({ match: x, mode: "block" })}
+                          />
+                        ))}
+                      </div>
+                    </section>
+                  )}
+                </>
+              )}
+            </>
+          )}
+
+          {status !== "found" && <RoomsLink city={city} />}
+        </div>
+      )}
+
+      {connect && (
+        <ConnectModal
+          open={!!connect}
+          onOpenChange={(o) => !o && setConnect(null)}
+          studentId={connect.user_id}
+          studentName={connect.first_name || "Student"}
+          studentAvatarUrl={connect.avatar_url}
+          studentCity={connect.city_label}
+          studentLastActiveAt={connect.last_active_at}
+          sharedCity={connect.city_label}
+          initialNote={openingNote(connect, listing?.mode ?? "together")}
+          onSent={() => track("flatmate_message_sent", { score: connect.score, near: connect.is_near })}
+        />
+      )}
+
+      {moderate && (
+        <BlockUserDialog
+          isOpen={!!moderate}
+          onOpenChange={(o) => !o && setModerate(null)}
+          mode={moderate.mode}
+          userName={moderate.match.first_name || "this student"}
+          onBlock={() => {
+            blockUser(moderate.match.user_id);
+            setHidden((s) => new Set(s).add(moderate.match.user_id));
+          }}
+          onReport={(reason: ReportReason, details: string) => {
+            reportUser(moderate.match.user_id, reason, details);
+            setHidden((s) => new Set(s).add(moderate.match.user_id));
+          }}
+        />
+      )}
+
+      <InviteFriendModal open={inviteOpen} onOpenChange={setInviteOpen} refCode={currentUserProfile?.ref_code || ""} />
+
+      <AlertDialog open={confirmDelete} onOpenChange={setConfirmDelete}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Delete your flatmate search?</AlertDialogTitle>
+            <AlertDialogDescription>
+              Your dates, rent, habits and note are deleted and nobody will see your search. Your profile and messages
+              stay. If you just want a break, pause it instead.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Keep it</AlertDialogCancel>
+            <AlertDialogAction
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              onClick={() =>
+                remove.mutate(undefined, {
+                  onSuccess: () => {
+                    track("flatmate_listing_deleted");
+                    toast({ title: "Flatmate search deleted" });
+                  },
+                  onError: (err) => toast({ title: "Couldn't delete", description: flatmateErrorMessage(err), variant: "destructive" }),
+                })
+              }
+            >
+              Delete
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </div>
+  );
+};
+
+export default Flatmates;

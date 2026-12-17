@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import {
   Dialog,
   DialogContent,
+  DialogTitle,
 } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
@@ -165,6 +166,7 @@ const ConnectModal: React.FC<ConnectModalProps> = ({
           onKeyDown={stop}
           className="sm:max-w-[420px] w-[calc(100vw-2rem)] p-0 gap-0 overflow-hidden rounded-2xl border-border/60"
         >
+          <DialogTitle className="sr-only">Say hi to {firstName}</DialogTitle>
           {/* Header */}
           <div className="relative pt-7 pb-4 px-5 sm:px-6 text-center bg-gradient-to-b from-secondary/40 to-transparent">
             <div className="flex justify-center mb-3">

@@ -15,6 +15,7 @@ import { useProfiles } from "@/hooks/useProfiles";
 import { useSendMessage } from "@/hooks/useSendMessage";
 import { useDirectMessages } from "@/hooks/useDirectMessages";
 import ConnectModal from "@/components/student/ConnectModal";
+import { FlatmateProfilePanel } from "@/components/flatmates/FlatmateProfilePanel";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -39,6 +40,7 @@ const ProfileView = ({ currentUserId }: ProfileViewProps) => {
   const [isBlockedByOther, setIsBlockedByOther] = useState(false);
   const [dialogMode, setDialogMode] = useState<"block" | "report" | null>(null);
   const [connectOpen, setConnectOpen] = useState(false);
+  const [flatmateNote, setFlatmateNote] = useState<string | undefined>(undefined);
 
   const { data: messages = [] } = useDirectMessages(currentUserId);
 
@@ -197,6 +199,21 @@ const ProfileView = ({ currentUserId }: ProfileViewProps) => {
             </div>
           )}
           
+          {!isOwnProfile && currentUserId && id && (
+            <FlatmateProfilePanel
+              userId={id}
+              name={profile.name || "This student"}
+              onMessage={(note) => {
+                if (hasExistingConversation) {
+                  navigate(`/messages?user=${id}`);
+                } else {
+                  setFlatmateNote(note);
+                  setConnectOpen(true);
+                }
+              }}
+            />
+          )}
+
           <ProfileDetails 
             profile={profile} 
             universityCity={universityCity} 
@@ -212,7 +229,10 @@ const ProfileView = ({ currentUserId }: ProfileViewProps) => {
         return (
           <ConnectModal
             open={connectOpen}
-            onOpenChange={setConnectOpen}
+            onOpenChange={(o) => {
+              setConnectOpen(o);
+              if (!o) setFlatmateNote(undefined);
+            }}
             studentId={id}
             studentName={profile.name || "Student"}
             studentAvatarUrl={profile.avatar_url}
@@ -221,7 +241,7 @@ const ProfileView = ({ currentUserId }: ProfileViewProps) => {
             studentLastActiveAt={profile.last_active_at}
             sharedCity={sharedCity}
             sharedUniversity={sharedUniversity}
-            initialNote={isAlumnus ? (city ? `Hey! Saw you went to ${city} — any tips?` : profile.university ? `Hey! Saw you studied at ${profile.university} — any tips?` : `Hey! Saw you've already done your Erasmus — any tips?`) : undefined}
+            initialNote={flatmateNote ?? (isAlumnus ? (city ? `Hey! Saw you went to ${city} — any tips?` : profile.university ? `Hey! Saw you studied at ${profile.university} — any tips?` : `Hey! Saw you've already done your Erasmus — any tips?`) : undefined)}
           />
         );
       })()}

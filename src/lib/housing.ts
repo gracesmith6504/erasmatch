@@ -36,9 +36,6 @@ const HA_CITY_PATHS: Record<string, string> = {
   brussels: "Brussels--Belgium",
 };
 
-/** Days before arrival when a room search still makes sense. */
-export const HOUSING_MIN_DAYS = 21;
-
 export function housingLinkFor(city: string | null | undefined): string | null {
   if (!city) return null;
   const key = city.trim().toLowerCase();

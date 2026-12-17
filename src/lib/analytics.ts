@@ -24,7 +24,8 @@ export type OutboundPlacement =
   | "students_page"
   | "profile"
   | "email"
-  | "home";
+  | "home"
+  | "flatmates_page";
 
 export type OutboundParams = {
   /** Stable partner slug, e.g. "airalo". Becomes the `partner` property. */

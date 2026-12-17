@@ -45,6 +45,10 @@ const PrivacyPolicy = () => {
             <li>Name and email address</li>
             <li>University and course details</li>
             <li>Profile information (bio, interests, destination preferences)</li>
+            <li>
+              If you use flatmate search: your move-in and leaving dates, rent budget, living habits, an optional note,
+              and, only if you choose to give them, your gender and whether you'd like to live with women, men or anyone
+            </li>
             <li>Message content (stored securely and associated with your profile)</li>
             <li>Activity data (e.g. last active time)</li>
             <li>Consent records (when and how you agreed to this policy)</li>
@@ -57,6 +61,11 @@ const PrivacyPolicy = () => {
           <ul className="list-disc pl-5 text-sm md:text-base text-gray-600 space-y-2">
             <li>Provide, operate, and maintain our services</li>
             <li>Connect you with other Erasmus students</li>
+            <li>
+              Show your flatmate search to other students heading to the same city and suggest good matches. Your
+              gender and who you'd like to live with are never shown to anyone: they're only used to decide who sees
+              your search
+            </li>
             <li>Improve and personalize your experience</li>
             <li>Communicate with you about updates and service-related matters</li>
             <li>Ensure the reliability and safety of the platform</li>
@@ -83,6 +92,11 @@ const PrivacyPolicy = () => {
             <li>Impact.com (for affiliate link attribution) - GDPR compliant with Standard Contractual Clauses</li>
             <li>Legal authorities when required by law</li>
           </ul>
+          <p className="text-sm md:text-base text-gray-600 mt-2">
+            If ErasMatch is sold or merged with another company, your data may be transferred to the new owner so the
+            service can continue. They will have to keep to this policy, and we'll tell you before it happens so you
+            can delete your account if you prefer.
+          </p>
           <p className="text-sm md:text-base text-gray-600 mt-2">
             Our providers act as data processors and are bound by Data Processing Agreements that ensure GDPR compliance. All data is processed within the EU/EEA or with adequate safeguards in place.
           </p>
@@ -140,7 +154,7 @@ const PrivacyPolicy = () => {
         <section className="mb-8">
           <h2 className="text-lg md:text-xl font-medium text-gray-800 mb-3">Data Retention</h2>
           <p className="text-sm md:text-base text-gray-600 mb-4">
-            We retain your data only as long as needed to provide the service and fulfill the purposes outlined in this policy. When you delete your account, your data is immediately marked for deletion and removed from our systems. Some data may be retained for legal compliance (e.g. financial records) for the minimum period required by law.
+            We retain your data only as long as needed to provide the service and fulfill the purposes outlined in this policy. When you delete your account, your data is immediately marked for deletion and removed from our systems. A flatmate search is deleted automatically 30 days after the leaving date you gave (or about six months after your move-in date if you didn't give one), and you can delete it yourself at any time. Some data may be retained for legal compliance (e.g. financial records) for the minimum period required by law.
           </p>
         </section>
 
@@ -180,7 +194,7 @@ const PrivacyPolicy = () => {
         </section>
 
         <div className="text-center mt-10 text-sm text-gray-500">
-          <p>Last updated: August 18, 2026</p>
+          <p>Last updated: December 18, 2026</p>
         </div>
       </div>
     </div>

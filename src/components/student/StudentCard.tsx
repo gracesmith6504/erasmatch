@@ -5,7 +5,7 @@ import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Profile } from "@/types";
 import StudentAvatar from "./card/StudentAvatar";
 import StudentCardActions from "./card/StudentCardActions";
-import { Home, MapPin, CalendarClock, GraduationCap } from "lucide-react";
+import { Home, MapPin, CalendarClock, GraduationCap, BedDouble } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { getTagInfo } from "@/components/profile/constants";
 import { LOOKING_FOR_OPTIONS } from "@/components/profile/components/LookingForSection";
@@ -18,16 +18,19 @@ interface StudentCardProps {
   isFeatured?: boolean;
   universityCity?: string | null;
   priority?: boolean;
+  /** Has a flatmate search the viewer can see. */
+  flatmateSearch?: boolean;
 }
 
-const StudentCard = ({ profile, isFeatured = false, universityCity = null, priority = false }: StudentCardProps) => {
+const StudentCard = ({ profile, isFeatured = false, universityCity = null, priority = false, flatmateSearch = false }: StudentCardProps) => {
   const navigate = useNavigate();
   const tags = profile.personality_tags || [];
   const visibleTags = tags.slice(0, 3);
   const extraCount = tags.length - 3;
 
   const lookingFor = profile.looking_for || [];
-  const visibleLookingFor = lookingFor.slice(0, 3);
+  // The live flatmate row below replaces the self-declared "Flatmate" tag.
+  const visibleLookingFor = lookingFor.filter((v) => !(flatmateSearch && v === "flatmate")).slice(0, 3);
 
   const isNew = new Date().getTime() - new Date(profile.created_at).getTime() < 21 * 24 * 60 * 60 * 1000;
   const isAlumnus = isPastSemester(profile.semester);
@@ -111,6 +114,12 @@ const StudentCard = ({ profile, isFeatured = false, universityCity = null, prior
             <div className="flex items-center text-sm text-muted-foreground">
               <span className="mr-2 shrink-0">✈️</span>
               <span className="truncate">{arrivalLabel(profile.arrival_date)}</span>
+            </div>
+          )}
+          {flatmateSearch && !isAlumnus && (
+            <div className="flex items-center text-sm font-medium text-emerald-700 dark:text-emerald-400">
+              <BedDouble className="h-4 w-4 mr-2 shrink-0" aria-hidden="true" />
+              <span className="truncate">Looking for a flatmate</span>
             </div>
           )}
           {isAlumnus && (
