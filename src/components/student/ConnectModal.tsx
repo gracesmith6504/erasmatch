@@ -139,15 +139,15 @@ const ConnectModal: React.FC<ConnectModalProps> = ({
 
   const pct = Math.min(100, (note.length / MAX_CHARS) * 100);
   const barColor =
-    note.length > 90
+    note.length > MAX_CHARS - 20
       ? "bg-erasmatch-coral"
-      : note.length > 75
+      : note.length > MAX_CHARS - 50
         ? "bg-erasmatch-orange"
         : "bg-primary";
   const counterColor =
-    note.length > 90
+    note.length > MAX_CHARS - 20
       ? "text-erasmatch-coral"
-      : note.length > 75
+      : note.length > MAX_CHARS - 50
         ? "text-erasmatch-orange"
         : "text-muted-foreground";
 

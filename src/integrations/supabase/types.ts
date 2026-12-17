@@ -547,6 +547,10 @@ export type Database = {
           first_name: string
         }[]
       }
+      flatmate_city_key: {
+        Args: { t: string }
+        Returns: string
+      }
       get_flatmate_city_count: {
         Args: never
         Returns: number
@@ -604,6 +608,10 @@ export type Database = {
           user_id: string
           vibe: string | null
         }[]
+      }
+      move_flatmate_search: {
+        Args: never
+        Returns: string
       }
       get_landing_page_profiles: {
         Args: never

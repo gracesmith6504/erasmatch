@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import * as SliderPrimitive from "@radix-ui/react-slider";
+import * as ToggleGroupPrimitive from "@radix-ui/react-toggle-group";
 import { CalendarCheck, CalendarX, Home, Users, AlertTriangle, Loader2 } from "lucide-react";
 import { parseISO, addDays } from "date-fns";
 import { Button } from "@/components/ui/button";
@@ -31,46 +32,53 @@ interface FlatmateFormProps {
   onCancel?: () => void;
 }
 
-/** A row of 2-4 options where one (or none) can be picked. Picking the chosen one again clears it. */
+/**
+ * A row of options where one (or none) can be picked; picking the chosen one
+ * again clears it. Radix ToggleGroup gives arrow-key navigation and one tab stop.
+ */
 function Choice<T extends string | boolean>({
   label,
   value,
   options,
   onChange,
   allowClear = true,
-  name,
 }: {
   label: string;
   value: T | null;
   options: { value: T; label: string }[];
   onChange: (v: T | null) => void;
   allowClear?: boolean;
-  name: string;
 }) {
+  const enc = (v: T) => String(v);
   return (
-    <div role="radiogroup" aria-label={label} className="flex flex-wrap gap-2">
-      {options.map((o) => {
-        const selected = value === o.value;
-        return (
-          <button
-            key={String(o.value)}
-            type="button"
-            role="radio"
-            aria-checked={selected}
-            name={name}
-            onClick={() => onChange(selected && allowClear ? null : o.value)}
-            className={cn(
-              "min-h-[40px] rounded-full border px-4 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-              selected
-                ? "border-foreground bg-foreground text-background"
-                : "border-border bg-background text-foreground hover:border-foreground/40 hover:bg-secondary/60"
-            )}
-          >
-            {o.label}
-          </button>
-        );
-      })}
-    </div>
+    <ToggleGroupPrimitive.Root
+      type="single"
+      aria-label={label}
+      value={value === null ? "" : enc(value)}
+      onValueChange={(v) => {
+        if (!v) {
+          if (allowClear) onChange(null);
+          return;
+        }
+        const hit = options.find((o) => enc(o.value) === v);
+        if (hit) onChange(hit.value);
+      }}
+      className="flex flex-wrap gap-2"
+    >
+      {options.map((o) => (
+        <ToggleGroupPrimitive.Item
+          key={enc(o.value)}
+          value={enc(o.value)}
+          className={cn(
+            "min-h-[40px] rounded-full border px-4 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+            "data-[state=on]:border-foreground data-[state=on]:bg-foreground data-[state=on]:text-background",
+            "data-[state=off]:border-border data-[state=off]:bg-background data-[state=off]:text-foreground data-[state=off]:hover:border-foreground/40 data-[state=off]:hover:bg-secondary/60"
+          )}
+        >
+          {o.label}
+        </ToggleGroupPrimitive.Item>
+      ))}
+    </ToggleGroupPrimitive.Root>
   );
 }
 
@@ -118,11 +126,11 @@ export const FlatmateForm = ({ city, initial, isNew, saving, onSave, onCancel }:
 
   return (
     <form onSubmit={submit} noValidate className="divide-y divide-border">
-      <Section title="What are you after?">
-        <div role="radiogroup" aria-label="What are you after?" className="grid gap-2 sm:grid-cols-2">
+      <Section title="What are you looking for?">
+        <div role="radiogroup" aria-label="What are you looking for?" className="grid gap-2 sm:grid-cols-2">
           {[
-            { value: "together" as const, icon: Users, title: "Find a place together", body: "Team up with someone, before you arrive or once you're there." },
-            { value: "have_room" as const, icon: Home, title: "I have a room to fill", body: "You've got a flat and need someone for the spare room." },
+            { value: "together" as const, icon: Users, title: "Someone to find a flat with", body: "Team up and look for a place together, before you arrive or once you're there." },
+            { value: "have_room" as const, icon: Home, title: "I have a free room", body: "You have a flat and need someone for the spare room." },
           ].map((o) => {
             const selected = d.mode === o.value;
             return (
@@ -148,7 +156,7 @@ export const FlatmateForm = ({ city, initial, isNew, saving, onSave, onCancel }:
         </div>
       </Section>
 
-      <Section title="Dates" hint="We filled these in from your profile. Change them if your rental dates differ.">
+      <Section title="Dates" hint={isNew ? "We filled these in from your profile. Change them if your rental dates differ." : undefined}>
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="space-y-1.5">
             <span className="text-sm text-muted-foreground">Moving in</span>
@@ -180,7 +188,7 @@ export const FlatmateForm = ({ city, initial, isNew, saving, onSave, onCancel }:
       </Section>
 
       <Section
-        title={d.mode === "have_room" ? "Rent for the room" : "Max rent"}
+        title={d.mode === "have_room" ? "Rent for the room" : "Most you'd pay"}
         hint={hint ? `Per month. A room in ${city} usually costs ${euros(hint[0])} to ${euros(hint[1])}.` : "Per month, for one room."}
       >
         <div className="flex items-center gap-4">
@@ -196,14 +204,13 @@ export const FlatmateForm = ({ city, initial, isNew, saving, onSave, onCancel }:
               <SliderPrimitive.Range className="absolute h-full bg-foreground" />
             </SliderPrimitive.Track>
             <SliderPrimitive.Thumb
-              aria-label={d.mode === "have_room" ? "Rent for the room" : "Max rent"}
+              aria-label={d.mode === "have_room" ? "Rent for the room" : "Most you'd pay"}
               aria-valuetext={`${euros(d.budget)} per month`}
               className="block h-6 w-6 rounded-full border-2 border-foreground bg-background shadow transition-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 active:scale-110"
             />
           </SliderPrimitive.Root>
           <output className="w-24 shrink-0 text-right text-lg font-semibold tabular-nums text-foreground" aria-hidden="true">
             {euros(d.budget)}
-            {d.budget >= BUDGET_MAX ? "+" : ""}
           </output>
         </div>
       </Section>
@@ -214,7 +221,6 @@ export const FlatmateForm = ({ city, initial, isNew, saving, onSave, onCancel }:
             <div key={pair.key} className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-4">
               <span className="w-24 shrink-0 text-sm text-muted-foreground">{pair.label}</span>
               <Choice
-                name={pair.key}
                 label={pair.label}
                 value={d[pair.key] as string | null}
                 options={pair.options}
@@ -225,7 +231,6 @@ export const FlatmateForm = ({ city, initial, isNew, saving, onSave, onCancel }:
           <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-4">
             <span className="w-24 shrink-0 text-sm text-muted-foreground">Smoking</span>
             <Choice
-              name="smoker"
               label="Smoking"
               value={d.smoker}
               options={[
@@ -240,10 +245,9 @@ export const FlatmateForm = ({ city, initial, isNew, saving, onSave, onCancel }:
 
       <Section
         title="Who you'd like to live with"
-        hint="Private. Never shown on your profile or to anyone else. It only decides who sees your search."
+        hint="Not shown on your search or profile. It decides who sees you and who you see."
       >
         <Choice<LiveWith>
-          name="live_with"
           label="Who you'd like to live with"
           value={d.live_with}
           allowClear={false}
@@ -257,7 +261,6 @@ export const FlatmateForm = ({ city, initial, isNew, saving, onSave, onCancel }:
         <div className="space-y-1.5 pt-1">
           <span className="text-sm text-muted-foreground">I am</span>
           <Choice<Gender>
-            name="gender"
             label="Your gender"
             value={d.gender}
             options={[
@@ -269,9 +272,15 @@ export const FlatmateForm = ({ city, initial, isNew, saving, onSave, onCancel }:
           />
           <p className="text-xs text-muted-foreground">
             {d.gender
-              ? "Also private. Gender isn't checked, so meet people before agreeing to anything."
+              ? "Not shown either. Gender isn't checked, so meet people before agreeing to anything."
               : "Optional. If you skip it, people who only want to live with women or men won't see you."}
           </p>
+          {(d.live_with !== "anyone" || d.gender) && (
+            <p className="text-xs text-muted-foreground">
+              Good to know: because these decide who sees you, someone who only looks for women or men can tell
+              from whether you show up.
+            </p>
+          )}
           {genderChanged && (
             <p className="text-xs font-medium text-foreground">You can change these two once a day.</p>
           )}
@@ -292,19 +301,15 @@ export const FlatmateForm = ({ city, initial, isNew, saving, onSave, onCancel }:
           aria-label="Anything else"
           className="resize-none rounded-xl text-base"
         />
-        <div className="flex items-start justify-between gap-3">
-          {warning ? (
-            <p className="flex items-start gap-1.5 text-xs font-medium text-amber-700 dark:text-amber-400">
-              <AlertTriangle className="mt-px h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              {warning}
-            </p>
-          ) : (
-            <span />
-          )}
-          <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
-            {d.note.length}/{NOTE_MAX}
-          </span>
-        </div>
+        <p className="text-right text-xs tabular-nums text-muted-foreground">
+          {d.note.length}/{NOTE_MAX}
+        </p>
+        {warning && (
+          <p className="flex items-start gap-1.5 text-sm font-medium text-amber-800 dark:text-amber-300" role="status">
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+            {warning}
+          </p>
+        )}
         {err("note")}
       </Section>
 
@@ -314,21 +319,14 @@ export const FlatmateForm = ({ city, initial, isNew, saving, onSave, onCancel }:
             checked={d.adult_confirmed}
             onCheckedChange={(v) => set("adult_confirmed", v === true)}
             className="mt-0.5"
-            aria-describedby="adult-help"
           />
-          <span className="text-sm text-foreground">
-            I'm 18 or older
-            <span id="adult-help" className="block text-xs text-muted-foreground">
-              Flatmate search is for adults only.
-            </span>
-          </span>
+          <span className="text-sm text-foreground">I'm 18 or older</span>
         </label>
         {err("adult_confirmed")}
 
         <p className="text-xs leading-relaxed text-muted-foreground">
-          Other students in {city} on ErasMatch can see that you're looking for a flatmate. The ones who also
-          start a search see your dates, rent, habits and note. You can pause or delete your search any time,
-          and it's deleted 30 days after you leave.
+          Students in {city} can see that you're looking. The ones with a search of their own see your dates,
+          rent, habits and note. Pause or delete it any time. It's deleted 30 days after you leave.
         </p>
 
         <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">

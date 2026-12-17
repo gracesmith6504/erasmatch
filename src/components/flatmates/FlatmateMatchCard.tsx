@@ -8,9 +8,10 @@ import { transformAvatarUrl } from "@/lib/avatar";
 import { cn } from "@/lib/utils";
 import {
   budgetLine,
-  habitLabels,
+  extraHabitLabels,
   mismatchLabel,
   reasonLabels,
+  activeLabel,
   shortDate,
   stayLength,
   type FlatmateMatch,
@@ -29,11 +30,11 @@ export const FlatmateMatchCard = ({ match: m, onMessage, onReport, onBlock, hasC
   const navigate = useNavigate();
   const reasons = reasonLabels(m);
   const mismatch = mismatchLabel(m);
-  // The smoking chip already says it.
-  const habits = habitLabels(m).filter((h) => !(m.mismatch === "smoking" && /smok/i.test(h)));
+  const habits = extraHabitLabels(m);
   const stay = stayLength(m.move_in, m.move_out);
   const name = m.first_name || "Student";
   const uni = m.home_university || m.university;
+  const active = activeLabel(m.last_active_at);
 
   const openProfile = async () => {
     await recordProfileView(m.user_id);
@@ -125,7 +126,7 @@ export const FlatmateMatchCard = ({ match: m, onMessage, onReport, onBlock, hasC
           ))}
           {mismatch && (
             <li className="rounded-full bg-muted px-2.5 py-1 text-xs font-medium text-foreground/80">
-              ≠ {mismatch}
+              {mismatch}
             </li>
           )}
         </ul>
@@ -133,7 +134,7 @@ export const FlatmateMatchCard = ({ match: m, onMessage, onReport, onBlock, hasC
 
       {habits.length > 0 && (
         <p className="mt-3 text-xs text-muted-foreground">
-          <span className="sr-only">Their habits: </span>
+          <span className="sr-only">Also: </span>
           {habits.join(" · ")}
         </p>
       )}
@@ -143,6 +144,8 @@ export const FlatmateMatchCard = ({ match: m, onMessage, onReport, onBlock, hasC
           {m.note}
         </blockquote>
       )}
+
+      {active && <p className="mt-3 text-xs text-muted-foreground">{active}</p>}
 
       <div className="mt-4 flex gap-2 pt-1">
         <Button onClick={() => onMessage(m)} className={cn("h-10 flex-1 rounded-full font-semibold")}>

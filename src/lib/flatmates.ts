@@ -29,7 +29,7 @@ export interface FlatmateDraft {
 }
 
 export const BUDGET_MIN = 200;
-export const BUDGET_MAX = 1500;
+export const BUDGET_MAX = 2000;
 export const BUDGET_STEP = 25;
 export const NOTE_MAX = 280;
 
@@ -108,11 +108,22 @@ const parseDate = (iso: string | null | undefined): Date | null => {
   return isValid(d) ? d : null;
 };
 
-/** "3 Feb" this year, "3 Feb 2027" otherwise. */
-export function shortDate(iso: string | null | undefined, now = new Date()): string {
+/** "3 Feb 2027". */
+export function shortDate(iso: string | null | undefined): string {
   const d = parseDate(iso);
-  if (!d) return "";
-  return format(d, d.getFullYear() === now.getFullYear() ? "d MMM" : "d MMM yyyy");
+  return d ? format(d, "d MMM yyyy") : "";
+}
+
+/** "Active today", "Active 3 days ago", "Active 2 weeks ago", or null if long ago / unknown. */
+export function activeLabel(iso: string | null | undefined, now = new Date()): string | null {
+  const d = iso ? new Date(iso) : null;
+  if (!d || isNaN(d.getTime())) return null;
+  const days = differenceInCalendarDays(now, d);
+  if (days <= 0) return "Active today";
+  if (days === 1) return "Active yesterday";
+  if (days < 14) return `Active ${days} days ago`;
+  if (days < 45) return `Active ${Math.round(days / 7)} weeks ago`;
+  return null;
 }
 
 /** "5 months", "3 weeks", "1 year". */
@@ -185,18 +196,31 @@ export function reasonLabels(m: Pick<FlatmateMatch, "reasons" | "tidiness" | "sc
 export function mismatchLabel(m: Pick<FlatmateMatch, "mismatch" | "smoker">): string | null {
   switch (m.mismatch) {
     case "smoking":
-      return m.smoker ? "Smokes" : "Non-smoker";
+      return m.smoker ? "Smoker" : "Non-smoker";
     case "schedule":
       return "Different schedule";
     case "tidiness":
-      return "Different tidiness";
+      return "Different on tidiness";
     case "vibe":
-      return "Different idea of home";
+      return "Different on quiet vs social";
     case "budget":
       return "Different budget";
     default:
       return null;
   }
+}
+
+/** Their habits that the chips above don't already say. */
+export function extraHabitLabels(
+  m: Pick<FlatmateMatch, "tidiness" | "schedule" | "vibe" | "smoker" | "reasons" | "mismatch">
+): string[] {
+  const r = new Set(m.reasons ?? []);
+  return habitLabels({
+    tidiness: r.has("same_tidiness") || m.mismatch === "tidiness" ? null : m.tidiness,
+    schedule: r.has("same_schedule") || m.mismatch === "schedule" ? null : m.schedule,
+    vibe: r.has("same_vibe") || m.mismatch === "vibe" ? null : m.vibe,
+    smoker: r.has("both_non_smokers") || m.mismatch === "smoking" ? null : m.smoker,
+  });
 }
 
 /** The person's own habits, as short labels. */
@@ -223,7 +247,7 @@ export function noteWarning(note: string): string | null {
     return "Phone numbers are visible to everyone who sees your search. You can share yours in messages instead.";
   }
   if (/\b(deposit|dep[oó]sito|fianza|transfer|western union|bizum|paypal|wire)\b/.test(t)) {
-    return "Mentions of deposits or transfers look like scams to other students. Keep money talk to after a viewing and a contract.";
+    return "Please don't mention deposits or transfers here. Scammers use them, so it puts people off. Talk about money after a viewing and a contract.";
   }
   return null;
 }
@@ -305,17 +329,6 @@ export function draftToRow(userId: string, d: FlatmateDraft) {
     note: d.note.trim() ? d.note.trim().slice(0, NOTE_MAX) : null,
     adult_confirmed: d.adult_confirmed,
   };
-}
-
-/** Same rule as the SQL: does the profile city differ from the listing's? */
-export function cityKey(city: string | null | undefined): string {
-  return (city ?? "")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/['’`\-.,/()_:;!?&]+/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
 }
 
 /** Opening line for a first message, written like a person would. */

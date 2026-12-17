@@ -8,13 +8,19 @@
 --   * flatmate_listings is readable only by its owner (RLS). Everyone else
 --     sees listings only through the SECURITY DEFINER functions below, which
 --     never return gender or live_with.
---   * gender / live_with are a private, mutual filter: someone who only wants
---     to live with women is shown only to women and only sees women, and so
---     on. A null gender matches only people who said "anyone".
---   * You only see other listings once you have one yourself, in the same
---     city. That stops browsing every city's list, and (with the once-a-day
---     limit on changing gender/live_with) stops working out someone's gender
---     by flipping your own preference.
+--   * gender / live_with are a mutual filter that is never displayed:
+--     someone who only wants to live with women is shown only to women and
+--     only sees women. A null gender matches only people who said "anyone".
+--     A filter like this can always be probed a little (whether someone
+--     appears says something), so the UI says so, and the rules below keep
+--     probing slow and visible:
+--       - you only see other listings while your own is live ('looking') in
+--         the same city, so you can't browse without being seen;
+--       - gender / live_with can change once a day, even across delete and
+--         re-create;
+--       - a search can move to another city once a day.
+--   * Only timestamps are kept outside the listing (flatmate_pref_log), so
+--     deleting a search deletes the gender data with it.
 --
 -- Safe to run more than once.
 
@@ -130,15 +136,22 @@ ALTER TABLE public.flatmate_listings ADD CONSTRAINT flatmate_adult_chk
 CREATE INDEX IF NOT EXISTS flatmate_listings_city_idx
   ON public.flatmate_listings (city_key, move_in) WHERE status = 'looking';
 
--- When gender / live_with were last set. Kept outside flatmate_listings so
--- deleting and re-creating a listing doesn't reset the once-a-day limit.
+-- When gender / live_with and the city were last changed. Kept outside
+-- flatmate_listings so deleting and re-creating a listing doesn't reset the
+-- once-a-day limits. Holds no gender data, only times and the last city.
 -- No policies: only the trigger below (SECURITY DEFINER) touches it.
 CREATE TABLE IF NOT EXISTS public.flatmate_pref_log (
   user_id uuid PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
-  gender text,
-  live_with text,
-  changed_at timestamptz NOT NULL DEFAULT now()
+  prefs_changed_at timestamptz,
+  last_city_key text,
+  city_changed_at timestamptz
 );
+ALTER TABLE public.flatmate_pref_log ADD COLUMN IF NOT EXISTS prefs_changed_at timestamptz;
+ALTER TABLE public.flatmate_pref_log ADD COLUMN IF NOT EXISTS last_city_key text;
+ALTER TABLE public.flatmate_pref_log ADD COLUMN IF NOT EXISTS city_changed_at timestamptz;
+ALTER TABLE public.flatmate_pref_log DROP COLUMN IF EXISTS gender;
+ALTER TABLE public.flatmate_pref_log DROP COLUMN IF EXISTS live_with;
+ALTER TABLE public.flatmate_pref_log DROP COLUMN IF EXISTS changed_at;
 ALTER TABLE public.flatmate_pref_log ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON public.flatmate_pref_log FROM PUBLIC, anon, authenticated;
 
@@ -173,18 +186,40 @@ SET search_path = public, pg_temp
 AS $$
 DECLARE
   _city text;
+  _key text;
   _log flatmate_pref_log%ROWTYPE;
+  _end_user boolean := auth.role() = 'authenticated';
+  _restricted boolean := NEW.gender IS NOT NULL OR NEW.live_with <> 'anyone';
 BEGIN
-  -- The listing always lives in the user's current profile city. Saving the
-  -- listing again after changing city moves it.
-  SELECT city INTO _city FROM profiles WHERE id = NEW.user_id AND deleted_at IS NULL;
-  IF NOT FOUND OR public.flatmate_city_key(_city) = '' THEN
-    RAISE EXCEPTION 'Add your Erasmus city to your profile first' USING ERRCODE = '22023';
+  SELECT * INTO _log FROM flatmate_pref_log WHERE user_id = NEW.user_id;
+  IF NOT FOUND THEN
+    INSERT INTO flatmate_pref_log (user_id) VALUES (NEW.user_id) RETURNING * INTO _log;
   END IF;
-  NEW.city_key := public.flatmate_city_key(_city);
-  -- Display name as typed, but "madrid" -> "Madrid".
-  NEW.city_label := left(CASE WHEN btrim(_city) = lower(btrim(_city)) THEN initcap(btrim(_city))
-                              ELSE btrim(_city) END, 80);
+
+  -- City: set from the profile when the search is created, and only moved
+  -- on purpose (move_flatmate_search), at most once a day.
+  IF TG_OP = 'INSERT' OR current_setting('flatmate.move', true) = 'on' THEN
+    SELECT city INTO _city FROM profiles WHERE id = NEW.user_id AND deleted_at IS NULL;
+    _key := public.flatmate_city_key(_city);
+    IF NOT FOUND OR _key = '' THEN
+      RAISE EXCEPTION 'Add your Erasmus city to your profile first' USING ERRCODE = '22023';
+    END IF;
+    IF _log.last_city_key IS NOT NULL AND _log.last_city_key <> _key THEN
+      IF _end_user AND _log.city_changed_at > now() - interval '24 hours' THEN
+        RAISE EXCEPTION 'You can move your flatmate search to another city once a day. Try again tomorrow.'
+          USING ERRCODE = '54000';
+      END IF;
+      UPDATE flatmate_pref_log SET city_changed_at = now() WHERE user_id = NEW.user_id;
+    END IF;
+    UPDATE flatmate_pref_log SET last_city_key = _key WHERE user_id = NEW.user_id;
+    NEW.city_key := _key;
+    NEW.city_label := left(CASE WHEN btrim(_city) = lower(btrim(_city)) THEN initcap(btrim(_city))
+                                ELSE btrim(_city) END, 80);
+  ELSE
+    NEW.city_key := OLD.city_key;
+    NEW.city_label := OLD.city_label;
+  END IF;
+
   NEW.note := NULLIF(btrim(coalesce(NEW.note, '')), '');
 
   IF TG_OP = 'INSERT' THEN
@@ -200,19 +235,15 @@ BEGIN
   END IF;
   NEW.updated_at := now();
 
-  -- gender / live_with can change at most once a day. Every change is
-  -- logged; only end users are held to the limit.
-  SELECT * INTO _log FROM flatmate_pref_log WHERE user_id = NEW.user_id;
-  IF NOT FOUND THEN
-    INSERT INTO flatmate_pref_log (user_id, gender, live_with) VALUES (NEW.user_id, NEW.gender, NEW.live_with);
-  ELSIF _log.gender IS DISTINCT FROM NEW.gender OR _log.live_with IS DISTINCT FROM NEW.live_with THEN
-    IF auth.role() = 'authenticated' AND _log.changed_at > now() - interval '24 hours' THEN
+  -- gender / live_with: at most one change a day. Re-creating a search
+  -- counts as a change if it sets either of them.
+  IF (TG_OP = 'INSERT' AND _restricted)
+     OR (TG_OP = 'UPDATE' AND (NEW.gender IS DISTINCT FROM OLD.gender OR NEW.live_with IS DISTINCT FROM OLD.live_with)) THEN
+    IF _end_user AND _log.prefs_changed_at > now() - interval '24 hours' THEN
       RAISE EXCEPTION 'You can change who you''d like to live with once a day. Try again tomorrow.'
         USING ERRCODE = '54000';
     END IF;
-    UPDATE flatmate_pref_log
-      SET gender = NEW.gender, live_with = NEW.live_with, changed_at = now()
-      WHERE user_id = NEW.user_id;
+    UPDATE flatmate_pref_log SET prefs_changed_at = now() WHERE user_id = NEW.user_id;
   END IF;
 
   RETURN NEW;
@@ -266,7 +297,7 @@ AS $$
     FROM flatmate_listings l
     JOIN profiles p ON p.id = l.user_id
     WHERE l.user_id = p_viewer
-      AND l.status <> 'found'
+      AND l.status = 'looking'
       AND p.deleted_at IS NULL
       AND p.onboarding_complete IS TRUE
       AND public.flatmate_city_key(p.city) = l.city_key
@@ -317,6 +348,8 @@ AS $$
       (public.normalize_text(me.uni) <> '' AND public.normalize_text(me.uni) = public.normalize_text(c.uni)) AS same_uni
     FROM c, me
     WHERE c.eff_out >= public.flatmate_today()
+      -- stays must overlap at all, even for "different dates"
+      AND c.move_in < me.eff_out AND c.eff_out > me.move_in
   )
   SELECT
     s.user_id,
@@ -454,9 +487,9 @@ AS $$
                  l.move_in + 150) >= public.flatmate_today();
 $$;
 
--- How many people are looking in my city, for the teaser before I start.
--- Counted with the same rules as get_flatmate_flags (open listings only),
--- so the number is a floor, never more than I'd actually see.
+-- How many people are openly looking in my city, for the teaser before I
+-- start. Same rules as get_flatmate_flags (open "anyone" listings only). My
+-- own choices (a gender filter, having a room) can still narrow what I see.
 DROP FUNCTION IF EXISTS public.get_flatmate_city_count();
 CREATE FUNCTION public.get_flatmate_city_count()
 RETURNS int
@@ -492,6 +525,36 @@ GRANT EXECUTE ON FUNCTION public.get_flatmate_matches() TO authenticated;
 GRANT EXECUTE ON FUNCTION public.get_flatmate_listing(uuid) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.get_flatmate_flags(uuid[]) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.get_flatmate_city_count() TO authenticated;
+
+-- Move my search to the city now on my profile (at most once a day).
+DROP FUNCTION IF EXISTS public.move_flatmate_search();
+CREATE FUNCTION public.move_flatmate_search()
+RETURNS text
+LANGUAGE plpgsql
+SECURITY INVOKER
+SET search_path = public, pg_temp
+AS $$
+DECLARE
+  _label text;
+BEGIN
+  PERFORM set_config('flatmate.move', 'on', true);
+  UPDATE flatmate_listings SET updated_at = now()
+  WHERE user_id = auth.uid()
+  RETURNING city_label INTO _label;
+  PERFORM set_config('flatmate.move', 'off', true);
+  IF _label IS NULL THEN
+    RAISE EXCEPTION 'You don''t have a flatmate search' USING ERRCODE = 'P0002';
+  END IF;
+  RETURN _label;
+END;
+$$;
+REVOKE EXECUTE ON FUNCTION public.move_flatmate_search() FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.move_flatmate_search() TO authenticated;
+
+-- The city key is harmless and lets the page tell when the profile city and
+-- the search city have drifted apart, with exactly the rule used here.
+REVOKE EXECUTE ON FUNCTION public.flatmate_city_key(text) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.flatmate_city_key(text) TO authenticated;
 
 -- ---------------------------------------------------------------------------
 -- Notifications: tell close matches when someone new starts looking.
@@ -585,6 +648,8 @@ BEGIN
   IF EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'pg_cron') THEN
     PERFORM cron.schedule('purge-expired-flatmate-listings', '17 3 * * *',
                           'SELECT public.purge_expired_flatmate_listings()');
+  ELSE
+    RAISE WARNING 'pg_cron is missing: schedule public.purge_expired_flatmate_listings() daily some other way';
   END IF;
 END $$;
 

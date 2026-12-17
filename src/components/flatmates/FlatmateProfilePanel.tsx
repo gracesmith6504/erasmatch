@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, BedDouble, CalendarDays, Euro } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { budgetLine, habitLabels, mismatchLabel, openingNote, reasonLabels, shortDate, stayLength } from "@/lib/flatmates";
+import { budgetLine, extraHabitLabels, mismatchLabel, openingNote, reasonLabels, shortDate, stayLength } from "@/lib/flatmates";
 import { useFlatmateFlags, useFlatmateListingFor, useMyFlatmateListing } from "@/hooks/useFlatmates";
 
 /**
@@ -28,7 +28,8 @@ export const FlatmateProfilePanel = ({
   if (!flagged) return null;
 
   if (!m) {
-    if (details.isLoading) return null;
+    // Only invite them to start a search if they really don't have one.
+    if (details.isLoading || details.isError || mine.isLoading || mine.data) return null;
     return (
       <section className="mt-4 flex flex-col gap-3 rounded-xl border border-border bg-secondary/40 p-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-3">
@@ -50,8 +51,7 @@ export const FlatmateProfilePanel = ({
   const stay = stayLength(m.move_in, m.move_out);
   const reasons = reasonLabels(m);
   const mismatch = mismatchLabel(m);
-  // The smoking chip already says it.
-  const habits = habitLabels(m).filter((h) => !(m.mismatch === "smoking" && /smok/i.test(h)));
+  const habits = extraHabitLabels(m);
 
   return (
     <section aria-label="Flatmate search" className="mt-4 rounded-xl border border-border bg-secondary/40 p-4">
@@ -84,7 +84,7 @@ export const FlatmateProfilePanel = ({
             </li>
           ))}
           {mismatch && (
-            <li className="rounded-full bg-muted px-2.5 py-1 text-xs font-medium text-foreground/80">≠ {mismatch}</li>
+            <li className="rounded-full bg-muted px-2.5 py-1 text-xs font-medium text-foreground/80">{mismatch}</li>
           )}
         </ul>
       )}
@@ -94,8 +94,8 @@ export const FlatmateProfilePanel = ({
           {m.note}
         </blockquote>
       )}
-      <Button size="sm" className="mt-4 rounded-full" onClick={() => onMessage(openingNote(m, mine.data?.mode ?? "together"))}>
-        Message {first} about sharing a flat
+      <Button size="sm" variant="outline" className="mt-4 rounded-full bg-background" onClick={() => onMessage(openingNote(m, mine.data?.mode ?? "together"))}>
+        {m.mode === "have_room" ? "Ask about the room" : "Message about sharing a flat"}
       </Button>
     </section>
   );

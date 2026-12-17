@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { OnboardingLayout } from "../OnboardingLayout";
 import { Button } from "@/components/ui/button";
 import { PERSONALITY_TAG_GROUPS } from "@/components/profile/constants";
@@ -26,7 +26,16 @@ export const InterestsStep = ({
   const [lookingFor, setLookingFor] = useState<string[]>(initialLookingFor);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  // The profile can arrive after this step mounts: pick up its saved choices
+  // unless the student has already tapped something here.
+  const lookingForTouched = useRef(false);
+  const initialKey = initialLookingFor.join(",");
+  useEffect(() => {
+    if (!lookingForTouched.current) setLookingFor(initialKey ? initialKey.split(",") : []);
+  }, [initialKey]);
+
   const toggleLookingFor = (value: string) => {
+    lookingForTouched.current = true;
     setLookingFor(prev => (prev.includes(value) ? prev.filter(v => v !== value) : [...prev, value]));
   };
 

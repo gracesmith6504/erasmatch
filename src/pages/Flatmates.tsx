@@ -5,6 +5,7 @@ import {
   CheckCircle2,
   Loader2,
   MapPin,
+  MoreHorizontal,
   Pause,
   Pencil,
   Play,
@@ -16,6 +17,7 @@ import {
 import { PageTitle } from "@/components/PageTitle";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -38,7 +40,6 @@ import { FlatmateMatchCard } from "@/components/flatmates/FlatmateMatchCard";
 import { useOutboundLink } from "@/lib/analytics";
 import { housingLinkFor } from "@/lib/housing";
 import {
-  cityKey,
   defaultDraft,
   euros,
   draftFromListing,
@@ -51,6 +52,7 @@ import {
   flatmateErrorMessage,
   useDeleteFlatmateListing,
   useFlatmateCityCount,
+  useFlatmateCityKey,
   useFlatmateMatches,
   useMoveFlatmateListing,
   useMyFlatmateListing,
@@ -89,6 +91,7 @@ const RoomsLink = ({ city }: { city: string }) => {
         <span className="block text-sm text-muted-foreground">
           Rooms you can book online on HousingAnywhere. Your first month's rent is held until you move in.
         </span>
+        <span className="mt-1 block text-xs text-muted-foreground">Partner link</span>
       </span>
       <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
     </a>
@@ -131,7 +134,10 @@ const Flatmates = () => {
   const mine = useMyFlatmateListing();
   const listing = mine.data ?? null;
   const hasListing = !!listing;
-  const matchesQuery = useFlatmateMatches(hasListing && listing.status !== "found");
+  const profileKey = useFlatmateCityKey(city);
+  // Profile city now differs from the search's city (same alias rules as the database).
+  const drifted = hasListing && profileKey.isSuccess && profileKey.data !== listing.city_key;
+  const matchesQuery = useFlatmateMatches(hasListing && listing.status === "looking" && !drifted);
   const cityCount = useFlatmateCityCount(hasListing ? null : city);
   const save = useSaveFlatmateListing();
   const setStatus = useSetFlatmateStatus();
@@ -160,7 +166,6 @@ const Flatmates = () => {
   const matches = (matchesQuery.data ?? []).filter((m) => !hidden.has(m.user_id));
   const close = matches.filter((m) => !m.is_near);
   const near = matches.filter((m) => m.is_near);
-  const drifted = hasListing && !!city && cityKey(city) !== cityKey(listing.city_label);
   const showForm = !hasListing || editing;
 
   useEffect(() => {
@@ -260,16 +265,16 @@ const Flatmates = () => {
         </h1>
         {!hasListing && (
           <p className="mt-2 max-w-2xl text-muted-foreground">
-            Tell us your dates, budget and how you live. You'll see other students heading to {city} who are looking
-            too, best fit first, and you can message them straight away. It's free and takes about a minute.
+            Add your dates, budget and habits. See other students looking in {city}, best fit first, and message them.
+            Free, and takes about a minute.
           </p>
         )}
         {!hasListing && cityCount.data !== undefined && cityCount.data > 0 && (
           <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-sm font-medium text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300">
             <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
             {cityCount.data === 1
-              ? `1 student heading to ${city} is already looking`
-              : `${cityCount.data} students heading to ${city} are already looking`}
+              ? `1 student in ${city} is already looking`
+              : `${cityCount.data} students in ${city} are already looking`}
           </p>
         )}
       </header>
@@ -301,65 +306,75 @@ const Flatmates = () => {
           {/* My search */}
           <section
             aria-label="Your search"
-            className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-5"
+            className="flex items-center justify-between gap-3 rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5"
           >
-            <div className="flex items-center gap-3">
+            <div className="flex min-w-0 items-center gap-3">
               <span
                 className={
                   status === "looking"
-                    ? "h-2.5 w-2.5 rounded-full bg-emerald-500 shadow-[0_0_0_4px_rgba(16,185,129,0.15)]"
+                    ? "h-2.5 w-2.5 shrink-0 rounded-full bg-emerald-500 shadow-[0_0_0_4px_rgba(16,185,129,0.15)]"
                     : status === "paused"
-                      ? "h-2.5 w-2.5 rounded-full bg-amber-400"
-                      : "h-2.5 w-2.5 rounded-full bg-muted-foreground"
+                      ? "h-2.5 w-2.5 shrink-0 rounded-full bg-amber-400"
+                      : "h-2.5 w-2.5 shrink-0 rounded-full bg-muted-foreground"
                 }
                 aria-hidden="true"
               />
-              <div>
+              <div className="min-w-0">
                 <p className="font-semibold text-foreground">
                   {status === "looking" ? "You're looking" : status === "paused" ? "Paused" : "Found a place"}
                 </p>
                 <p className="text-sm text-muted-foreground">
-                  {listing.mode === "have_room" ? "Room to fill" : "Looking for a flatmate"} · from{" "}
-                  {shortDate(listing.move_in)} · {euros(listing.budget)}/month
+                  {status === "looking" ? (listing.mode === "have_room" ? "Room to fill" : "Looking for a flatmate") : "Hidden"}
+                  {" · "}from {shortDate(listing.move_in)} · {euros(listing.budget)}/month
                 </p>
               </div>
             </div>
-            <div className="flex flex-wrap gap-2">
-              {status === "looking" && (
-                <>
-                  <Button size="sm" variant="outline" className="rounded-full" onClick={() => changeStatus("found")} disabled={setStatus.isPending}>
-                    <CheckCircle2 className="mr-1.5 h-4 w-4" aria-hidden="true" /> Found a place
-                  </Button>
-                  <Button size="sm" variant="ghost" className="rounded-full" onClick={() => changeStatus("paused")} disabled={setStatus.isPending}>
-                    <Pause className="mr-1.5 h-4 w-4" aria-hidden="true" /> Pause
-                  </Button>
-                </>
-              )}
-              {status !== "looking" && (
+            <div className="flex shrink-0 items-center gap-1.5">
+              {status === "looking" ? (
+                <Button size="sm" variant="outline" className="hidden rounded-full sm:inline-flex" onClick={() => changeStatus("found")} disabled={setStatus.isPending}>
+                  <CheckCircle2 className="mr-1.5 h-4 w-4" aria-hidden="true" /> Found a place
+                </Button>
+              ) : (
                 <Button size="sm" className="rounded-full" onClick={() => changeStatus("looking")} disabled={setStatus.isPending}>
-                  <Play className="mr-1.5 h-4 w-4" aria-hidden="true" /> {status === "found" ? "Start looking again" : "Resume"}
+                  <Play className="mr-1.5 h-4 w-4" aria-hidden="true" /> {status === "found" ? "Look again" : "Resume"}
                 </Button>
               )}
-              <Button size="sm" variant="ghost" className="rounded-full" onClick={() => setEditing(true)}>
+              <Button size="sm" variant="ghost" className="hidden rounded-full sm:inline-flex" onClick={() => setEditing(true)}>
                 <Pencil className="mr-1.5 h-4 w-4" aria-hidden="true" /> Edit
               </Button>
-              <Button
-                size="sm"
-                variant="ghost"
-                className="rounded-full text-muted-foreground hover:text-destructive"
-                onClick={() => setConfirmDelete(true)}
-                aria-label="Delete my flatmate search"
-              >
-                <Trash2 className="h-4 w-4" aria-hidden="true" />
-              </Button>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button size="icon" variant="ghost" className="h-9 w-9 rounded-full" aria-label="More options for your search">
+                    <MoreHorizontal className="h-4 w-4" />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                  <DropdownMenuItem className="sm:hidden" onClick={() => setEditing(true)}>
+                    <Pencil className="mr-2 h-4 w-4" /> Edit
+                  </DropdownMenuItem>
+                  {status === "looking" && (
+                    <DropdownMenuItem className="sm:hidden" onClick={() => changeStatus("found")}>
+                      <CheckCircle2 className="mr-2 h-4 w-4" /> Found a place
+                    </DropdownMenuItem>
+                  )}
+                  {status === "looking" && (
+                    <DropdownMenuItem onClick={() => changeStatus("paused")}>
+                      <Pause className="mr-2 h-4 w-4" /> Pause
+                    </DropdownMenuItem>
+                  )}
+                  <DropdownMenuItem onClick={() => setConfirmDelete(true)} className="text-destructive focus:text-destructive">
+                    <Trash2 className="mr-2 h-4 w-4" /> Delete search
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
             </div>
           </section>
 
           {drifted && (
             <div className="flex flex-col gap-3 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-amber-900 dark:border-amber-700 dark:bg-amber-950/30 dark:text-amber-200 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-sm">
-                Your profile now says <strong>{city}</strong>, but your flatmate search is in <strong>{listing.city_label}</strong>.
-                It's hidden until you move it.
+                Your profile now says <strong>{city}</strong>, but your flatmate search is in <strong>{listing.city_label}</strong>,
+                so it's hidden. Move it, or change your profile city back. You can move it once a day.
               </p>
               <Button
                 size="sm"
@@ -367,7 +382,7 @@ const Flatmates = () => {
                 disabled={move.isPending}
                 onClick={() =>
                   move.mutate(undefined, {
-                    onSuccess: () => toast({ title: `Moved to ${city}` }),
+                    onSuccess: (label) => toast({ title: `Moved to ${label}` }),
                     onError: (err) => toast({ title: "Couldn't move it", description: flatmateErrorMessage(err), variant: "destructive" }),
                   })
                 }
@@ -388,12 +403,16 @@ const Flatmates = () => {
             </div>
           ) : (
             <>
-              {status === "paused" && (
-                <p className="text-sm text-muted-foreground">
-                  Your search is paused, so nobody sees you. You can still look through the list.
-                </p>
-              )}
-
+              {status === "paused" ? (
+                <div className="rounded-2xl border border-border bg-card p-6 text-center sm:p-8">
+                  <Pause className="mx-auto h-8 w-8 text-amber-500" aria-hidden="true" />
+                  <h2 className="mt-3 text-lg font-semibold text-foreground">Your search is paused</h2>
+                  <p className="mx-auto mt-1 max-w-md text-sm text-muted-foreground">
+                    Nobody sees you while it's paused, and you won't see the list either. Resume whenever you're ready.
+                  </p>
+                </div>
+              ) : (
+              <>
               <SafetyNote />
 
               {matchesQuery.isLoading ? (
@@ -431,10 +450,10 @@ const Flatmates = () => {
                         <p className="font-semibold text-foreground">
                           {near.length > 0
                             ? `No one moving in close to ${shortDate(listing.move_in)} yet`
-                            : `You're the first one looking in ${listingCity}`}
+                            : `No one else in ${listingCity} matches your search yet`}
                         </p>
                         <p className="mx-auto mt-1 max-w-md text-sm text-muted-foreground">
-                          We'll let you know in your notifications as soon as someone with similar dates starts looking.
+                          When someone with similar dates starts looking, you'll get a notification here on ErasMatch.
                           Know someone going to {listingCity}? Invite them.
                         </p>
                         <Button variant="outline" className="mt-4 rounded-full" onClick={() => setInviteOpen(true)}>
@@ -465,6 +484,8 @@ const Flatmates = () => {
                     </section>
                   )}
                 </>
+              )}
+              </>
               )}
             </>
           )}
