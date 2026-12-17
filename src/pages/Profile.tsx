@@ -1,4 +1,5 @@
 import { ProfileProvider } from "@/components/profile/context/ProfileProvider";
+import { PageTitle } from "@/components/PageTitle";
 import { ProfileForm } from "@/components/profile/ProfileForm";
 import { DeleteAccountDialog } from "@/components/profile/DeleteAccountDialog";
 import { DataExportDialog } from "@/components/profile/DataExportDialog";
@@ -51,6 +52,7 @@ const Profile = () => {
 
   return (
     <>
+      <PageTitle title={"Your profile | ErasMatch"} />
     <div className="min-h-screen bg-background py-8">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-card rounded-2xl shadow-card border border-border p-6 md:p-8">

@@ -71,7 +71,7 @@ export const NotificationBell = () => {
           )}
         </button>
       </PopoverTrigger>
-      <PopoverContent className="w-[350px] p-0" align="end" sideOffset={8}>
+      <PopoverContent className="w-[350px] max-w-[calc(100vw-1rem)] p-0" align="end" sideOffset={8}>
         <div className="px-4 py-3 border-b border-border">
           <h3 className="text-sm font-semibold text-foreground">Notifications</h3>
         </div>

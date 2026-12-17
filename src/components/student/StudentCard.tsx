@@ -1,3 +1,4 @@
+import { arrivalLabel } from "@/lib/arrivalLabel";
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
@@ -8,7 +9,6 @@ import { Home, MapPin, CalendarClock, GraduationCap } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { getTagInfo } from "@/components/profile/constants";
 import { LOOKING_FOR_OPTIONS } from "@/components/profile/components/LookingForSection";
-import { format } from "date-fns";
 import { recordProfileView } from "@/hooks/useProfileViewers";
 import { isPastSemester } from "@/lib/semesterParsing";
 import { cn } from "@/lib/utils";
@@ -110,7 +110,7 @@ const StudentCard = ({ profile, isFeatured = false, universityCity = null, prior
           {profile.arrival_date && !isAlumnus && (
             <div className="flex items-center text-sm text-muted-foreground">
               <span className="mr-2 shrink-0">✈️</span>
-              <span className="truncate">Arriving {format(new Date(profile.arrival_date), "d MMM")}</span>
+              <span className="truncate">{arrivalLabel(profile.arrival_date)}</span>
             </div>
           )}
           {isAlumnus && (

@@ -1,4 +1,5 @@
 
+import { PageTitle } from "@/components/PageTitle";
 import { useParams, useNavigate } from "react-router-dom";
 import { useEffect, useState, useMemo } from "react";
 import { Button } from "@/components/ui/button";
@@ -80,7 +81,9 @@ const ProfileView = ({ currentUserId }: ProfileViewProps) => {
   }, [currentUserId, profile?.id]);
 
   const handleBackToStudents = () => {
-    navigate('/students', { state: { fromProfile: true }});
+    // Go back to where they came from (keeps their place in the list); fall back to /students.
+    if (window.history.state?.idx > 0) navigate(-1);
+    else navigate('/students', { state: { fromProfile: true }});
   };
 
   const handleBlock = () => {
@@ -135,6 +138,7 @@ const ProfileView = ({ currentUserId }: ProfileViewProps) => {
 
   return (
     <div className="max-w-3xl mx-auto py-8 px-4 sm:px-6">
+      <PageTitle title={`${profile?.name ?? "Profile"} | ErasMatch`} />
       <div className="mb-4">
         <Button
           variant="ghost"
@@ -172,7 +176,7 @@ const ProfileView = ({ currentUserId }: ProfileViewProps) => {
               </Button>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" size="icon" className="rounded-full h-10 w-10 text-muted-foreground hover:text-foreground shrink-0">
+                  <Button aria-label="More options" variant="ghost" size="icon" className="rounded-full h-10 w-10 text-muted-foreground hover:text-foreground shrink-0">
                     <MoreVertical className="h-4 w-4" />
                   </Button>
                 </DropdownMenuTrigger>

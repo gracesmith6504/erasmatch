@@ -1,4 +1,5 @@
 
+import { PageTitle } from "@/components/PageTitle";
 import { useState, useEffect, useMemo } from "react";
 import { MessagesContainer } from "@/components/messages/MessagesContainer";
 import { useSearchParams } from "react-router-dom";
@@ -71,6 +72,7 @@ const Messages = ({ currentUserId }: MessagesProps) => {
 
   return (
     <div className="h-full min-h-0 overflow-hidden w-full inset-0 pb-0 flex flex-col">
+      <PageTitle title={"Messages | ErasMatch"} />
       <MessagesContainer
         messages={activeMessages}
         profiles={activeProfiles}
