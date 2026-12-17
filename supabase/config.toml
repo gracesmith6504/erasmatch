@@ -15,3 +15,15 @@ verify_jwt = false
 # function itself enforces partner + domain allowlists and input length caps.
 [functions.track-click]
 verify_jwt = false
+
+# Called by a cron job with a purpose-limited job token (x-job-token header),
+# not a user or service JWT, so the gateway JWT check is off. The function
+# checks the token itself against public.job_tokens.
+[functions.shrink-avatars]
+verify_jwt = false
+
+# Called daily by a cron job with a purpose-limited job token (x-job-token), so
+# the gateway JWT check is off; the function accepts that token or the
+# service-role key and nothing else.
+[functions.send-predeparture-email]
+verify_jwt = false

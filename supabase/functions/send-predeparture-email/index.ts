@@ -104,10 +104,26 @@ async function authorizeServiceRole(token: string): Promise<boolean> {
   }
 }
 
+/** The daily cron job authenticates with a purpose-limited job token (see
+ * public.job_tokens) instead of the service-role key. */
+async function hasJobToken(req: Request): Promise<boolean> {
+  const token = req.headers.get("x-job-token") ?? ""
+  if (token.length < 32) return false
+  const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!)
+  const { data } = await admin
+    .from("job_tokens")
+    .select("expires_at")
+    .eq("token", token)
+    .eq("purpose", "predeparture")
+    .maybeSingle()
+  return !!data && (!data.expires_at || Date.parse(data.expires_at) > Date.now())
+}
+
 serve(async (req) => {
   const authHeader = req.headers.get("Authorization") ?? ""
-  if (!authHeader.startsWith("Bearer ") || !(await authorizeServiceRole(authHeader.slice(7).trim()))) {
-    return json({ error: "Forbidden: service_role required" }, 403)
+  const serviceRole = authHeader.startsWith("Bearer ") && (await authorizeServiceRole(authHeader.slice(7).trim()))
+  if (!serviceRole && !(await hasJobToken(req))) {
+    return json({ error: "Forbidden" }, 403)
   }
 
   let opts: { dry_run?: boolean; preview?: boolean } = {}
