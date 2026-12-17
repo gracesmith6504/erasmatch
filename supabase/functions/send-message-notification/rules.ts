@@ -1,5 +1,6 @@
 // Pure decision helpers for send-message-notification, kept separate so they
-// can be unit-tested without Supabase or Resend.
+// can be unit-tested without Supabase or Resend. Tests run in CI before each
+// deploy (.github/workflows/deploy-edge-functions.yml).
 
 /** Most instant message emails one person receives in a rolling 24 hours.
  * Messages beyond this aren't lost: the receiver still gets the unread
