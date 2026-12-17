@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from "react";
+import { avatarExtension } from "@/lib/avatarFileName";
 import { OnboardingLayout } from "../OnboardingLayout";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -143,7 +144,7 @@ export const PhotoStep = ({ onNext, onBack, onUpdateProfile }: PhotoStepProps) =
       setUploadPhase("uploading");
 
       const fileUserId = userData.user.id;
-      const fileExt = compressed.name.split(".").pop();
+      const fileExt = avatarExtension(compressed);
       const fileName = `${fileUserId}/${uuidv4()}.${fileExt}`;
 
       const { error: uploadError } = await supabase.storage

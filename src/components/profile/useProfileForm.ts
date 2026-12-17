@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import { avatarExtension } from "@/lib/avatarFileName";
 import { useProfileContext } from "./context";
 import { supabase } from "@/integrations/supabase/client";
 import { v4 as uuidv4 } from "uuid";
@@ -46,7 +47,7 @@ export const useProfileForm = () => {
       setUploadStatus({ phase: "uploading", uploading: true, error: null });
 
       const userId = userData.user.id;
-      const fileExt = file.name.split('.').pop();
+      const fileExt = avatarExtension(file);
       const fileName = `${userId}/${uuidv4()}.${fileExt}`;
 
       // Upload file to Supabase Storage
