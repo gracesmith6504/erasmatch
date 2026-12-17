@@ -335,6 +335,16 @@ serve(async (req) => {
       `,
     })
 
+    // resend returns { data, error } instead of throwing; don't report a
+    // rejected email as sent (a 422 here went unnoticed in Dec 2026).
+    if (emailResponse.error) {
+      console.error("Resend rejected the welcome email:", emailResponse.error)
+      return new Response(JSON.stringify({ error: "email_send_failed" }), {
+        status: 502,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      })
+    }
+
     console.log("Welcome email sent successfully:", emailResponse)
 
     return new Response(JSON.stringify(emailResponse), {
