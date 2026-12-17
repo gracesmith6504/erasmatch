@@ -5,6 +5,7 @@ import { MobileNav } from "./MobileNav";
 import { MobileNavToggle } from "./MobileNavToggle";
 import { MobileBottomNav } from "./MobileBottomNav";
 import { useNavigation } from "./useNavigation";
+import { NotificationBell } from "./NotificationBell";
 
 type NavbarProps = {
   isAuthenticated: boolean;
@@ -58,8 +59,11 @@ const Navbar = ({ isAuthenticated, onLogout }: NavbarProps) => {
               onLogout={handleLogout}
             />
 
-            {/* Mobile toggle */}
-            <MobileNavToggle isOpen={isOpen} setIsOpen={setIsOpen} />
+            {/* Mobile: bell + menu toggle */}
+            <div className="flex items-center gap-1 md:hidden">
+              {isAuthenticated && <NotificationBell />}
+              <MobileNavToggle isOpen={isOpen} setIsOpen={setIsOpen} />
+            </div>
           </div>
         </div>
 

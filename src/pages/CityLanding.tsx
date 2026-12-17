@@ -1,4 +1,6 @@
-import { useParams, Link, Navigate } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
+import NotFound from "@/pages/NotFound";
+import { flagPrefix } from "@/lib/flagEmoji";
 import { getCityBySlug, cityLandingData } from "@/data/cityLandingData";
 import { useCityLandingData } from "@/hooks/useCityLandingData";
 import { useAuth } from "@/contexts/AuthContext";
@@ -21,7 +23,7 @@ const CityLanding = () => {
   const { studentCount, universityCount, universities, avatars, loading } =
     useCityLandingData(cityInfo?.name ?? "");
 
-  if (!cityInfo) return <Navigate to="/students" replace />;
+  if (!cityInfo) return <NotFound />;
 
   const otherCities = cityLandingData.filter((c) => c.slug !== citySlug);
   const description = cityDescription(cityInfo);
@@ -56,7 +58,7 @@ const CityLanding = () => {
           <div className="max-w-3xl mx-auto text-center">
             <div className="inline-flex items-center gap-2 bg-secondary rounded-full px-4 py-1.5 text-sm text-muted-foreground mb-6">
               <MapPin className="h-4 w-4" />
-              {cityInfo.flag} {cityInfo.country}
+              {flagPrefix(cityInfo.flag)}{cityInfo.country}
             </div>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold font-display mb-3 text-foreground">
               Erasmus in{" "}
@@ -241,7 +243,7 @@ const CityLanding = () => {
                   to={`/erasmus/${city.slug}`}
                   className="inline-flex items-center gap-1.5 px-4 py-2 bg-card border rounded-full text-sm font-medium text-foreground hover:border-accent/50 hover:text-accent transition-colors"
                 >
-                  {city.flag} {city.name}
+                  {flagPrefix(city.flag)}{city.name}
                 </Link>
               ))}
             </div>

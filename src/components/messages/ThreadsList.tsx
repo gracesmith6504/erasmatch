@@ -98,8 +98,8 @@ export const ThreadsList = ({
             key={thread.partner.id}
             className={`w-full px-4 py-3 flex items-center gap-3 transition-colors border-b border-border/50 ${
               isSelected
-                ? "bg-accent/60"
-                : "hover:bg-accent/30"
+                ? "bg-secondary shadow-[inset_3px_0_0_hsl(var(--accent))]"
+                : "hover:bg-secondary/50"
             }`}
             onClick={() => onSelectThread(thread)}
           >

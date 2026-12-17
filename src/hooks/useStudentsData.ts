@@ -86,7 +86,7 @@ export const useStudentsData = (initialProfiles: Profile[], currentUserId: strin
   }, [initialFilters?.city, initialFilters?.university]);
 
   const uniqueUniversities = useMemo(() =>
-    [...new Set(initialProfiles.map(p => p.university).filter(Boolean))]
+    [...new Set(initialProfiles.flatMap(p => [p.university, p.home_university]).filter(Boolean))]
       .sort((a, b) => a!.localeCompare(b!)) as string[],
     [initialProfiles]
   );
@@ -124,7 +124,7 @@ export const useStudentsData = (initialProfiles: Profile[], currentUserId: strin
         blockedIds.includes(profile.id)
       ) return false;
 
-      const uniMatch = !universityFilter || universityFilter === "all-universities" || profile.university === universityFilter;
+      const uniMatch = !universityFilter || universityFilter === "all-universities" || profile.university === universityFilter || profile.home_university === universityFilter;
       const cityMatch = !cityFilter || cityFilter === "all-cities" || profile.city === cityFilter;
       const tagMatch = personalityTagsFilter.length === 0 ||
         (profile.personality_tags && profile.personality_tags.some(tag => personalityTagsFilter.includes(tag)));

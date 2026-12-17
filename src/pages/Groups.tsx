@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { PageTitle } from "@/components/PageTitle";
 import { useLocation } from "react-router-dom";
 import { WelcomeBanner } from "@/components/WelcomeBanner";
 import { useOnboardingBanner } from "@/hooks/useOnboardingBanner";
@@ -75,6 +76,7 @@ const Groups = () => {
 
   return (
     <div className="max-w-7xl mx-auto py-6 md:py-8 px-4 sm:px-6 lg:px-8">
+      <PageTitle title={"Groups | ErasMatch"} />
       {showBanner && (
         <WelcomeBanner cityName={cityName} variant="groups" />
       )}

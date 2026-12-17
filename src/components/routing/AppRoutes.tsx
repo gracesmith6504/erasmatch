@@ -10,6 +10,7 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import ProtectedRoute from "./ProtectedRoute";
+import ScrollToTop from "./ScrollToTop";
 import { ProfileProvider } from "@/components/profile/ProfileContext";
 import { safeReturnTo } from "@/lib/safeReturnTo";
 
@@ -59,6 +60,7 @@ const AppRoutes = () => {
 
   return (
     <Suspense fallback={<RouteFallback />}>
+      <ScrollToTop />
       <Routes>
         {/* Public routes */}
         <Route path="/" element={<Index />} />
