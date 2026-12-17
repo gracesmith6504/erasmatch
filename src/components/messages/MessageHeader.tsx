@@ -5,14 +5,14 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { transformAvatarUrl } from "@/lib/avatar";
 import { Profile } from "@/types";
 import { Link } from "react-router-dom";
-import { ArrowLeft, MoreVertical, Ban } from "lucide-react";
+import { ArrowLeft, MoreVertical, Ban, Flag } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { BlockUserDialog } from "@/components/block/BlockUserDialog";
+import { BlockUserDialog, type ReportReason } from "@/components/block/BlockUserDialog";
 import { useBlockedUsers } from "@/hooks/useBlockedUsers";
 import { differenceInMinutes, differenceInHours, differenceInDays, differenceInWeeks } from "date-fns";
 
@@ -40,8 +40,8 @@ const getActivityStatus = (lastActiveAt?: string | null): { text: string; isOnli
 };
 
 export const MessageHeader = ({ isMobile, onBack, profile, onUserBlocked }: MessageHeaderProps) => {
-  const [showBlockDialog, setShowBlockDialog] = useState(false);
-  const { blockUser } = useBlockedUsers();
+  const [dialogMode, setDialogMode] = useState<"block" | "report" | null>(null);
+  const { blockUser, reportUser } = useBlockedUsers();
   const activity = profile ? getActivityStatus(profile.last_active_at) : null;
 
   const getInitials = (name: string | null) => {
@@ -61,9 +61,8 @@ export const MessageHeader = ({ isMobile, onBack, profile, onUserBlocked }: Mess
     }
   };
 
-  const handleBlockAndReport = async (reason: string) => {
-    if (profile?.id) {
-      await blockUser(profile.id, reason, true);
+  const handleReport = async (reason: ReportReason, details: string) => {
+    if (profile?.id && (await reportUser(profile.id, reason, details))) {
       onUserBlocked?.();
     }
   };
@@ -117,17 +116,21 @@ export const MessageHeader = ({ isMobile, onBack, profile, onUserBlocked }: Mess
             {profile.id && (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" size="icon" className="h-8 w-8">
+                  <Button variant="ghost" size="icon" className="h-8 w-8" aria-label="More options">
                     <MoreVertical className="h-4 w-4" />
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
                   <DropdownMenuItem
-                    onClick={() => setShowBlockDialog(true)}
+                    onClick={() => setDialogMode("report")}
                     className="text-destructive focus:text-destructive"
                   >
+                    <Flag className="mr-2 h-4 w-4" />
+                    Report
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => setDialogMode("block")}>
                     <Ban className="mr-2 h-4 w-4" />
-                    Block User
+                    Block
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
@@ -138,11 +141,12 @@ export const MessageHeader = ({ isMobile, onBack, profile, onUserBlocked }: Mess
 
       {profile && (
         <BlockUserDialog
-          isOpen={showBlockDialog}
-          onOpenChange={setShowBlockDialog}
+          isOpen={dialogMode !== null}
+          onOpenChange={(open) => !open && setDialogMode(null)}
+          mode={dialogMode ?? "block"}
           userName={profile.name || "this user"}
           onBlock={handleBlock}
-          onBlockAndReport={handleBlockAndReport}
+          onReport={handleReport}
         />
       )}
     </>

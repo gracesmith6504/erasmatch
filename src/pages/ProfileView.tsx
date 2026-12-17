@@ -2,14 +2,14 @@
 import { useParams, useNavigate } from "react-router-dom";
 import { useEffect, useState, useMemo } from "react";
 import { Button } from "@/components/ui/button";
-import { MessageSquare, ArrowLeft, MoreVertical, Ban, UserPlus } from "lucide-react";
+import { MessageSquare, ArrowLeft, MoreVertical, Ban, UserPlus, Flag } from "lucide-react";
 import { ProfileHeader } from "@/components/profile/view/ProfileHeader";
 import { ProfileDetails } from "@/components/profile/view/ProfileDetails";
 import { NotFoundView } from "@/components/profile/view/NotFoundView";
 import { useProfileView } from "@/hooks/useProfileView";
 import { recordProfileView } from "@/hooks/useProfileViewers";
 import { useBlockedUsers } from "@/hooks/useBlockedUsers";
-import { BlockUserDialog } from "@/components/block/BlockUserDialog";
+import { BlockUserDialog, type ReportReason } from "@/components/block/BlockUserDialog";
 import { useProfiles } from "@/hooks/useProfiles";
 import { useSendMessage } from "@/hooks/useSendMessage";
 import { useDirectMessages } from "@/hooks/useDirectMessages";
@@ -34,9 +34,9 @@ const ProfileView = ({ currentUserId }: ProfileViewProps) => {
   const { data: profiles = [] } = useProfiles();
   const sendMessage = useSendMessage();
   const profile = profiles.find((p) => p.id === id);
-  const { blockUser, isBlocked } = useBlockedUsers();
+  const { blockUser, reportUser, isBlocked } = useBlockedUsers();
   const [isBlockedByOther, setIsBlockedByOther] = useState(false);
-  const [showBlockDialog, setShowBlockDialog] = useState(false);
+  const [dialogMode, setDialogMode] = useState<"block" | "report" | null>(null);
   const [connectOpen, setConnectOpen] = useState(false);
 
   const { data: messages = [] } = useDirectMessages(currentUserId);
@@ -87,8 +87,8 @@ const ProfileView = ({ currentUserId }: ProfileViewProps) => {
     if (id) blockUser(id);
   };
 
-  const handleBlockAndReport = (reason: string) => {
-    if (id) blockUser(id, reason, true);
+  const handleReport = (reason: ReportReason, details: string) => {
+    if (id) reportUser(id, reason, details);
   };
 
   const handleMessageOrConnect = () => {
@@ -178,11 +178,15 @@ const ProfileView = ({ currentUserId }: ProfileViewProps) => {
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
                   <DropdownMenuItem
-                    onClick={() => setShowBlockDialog(true)}
+                    onClick={() => setDialogMode("report")}
                     className="text-destructive focus:text-destructive"
                   >
+                    <Flag className="mr-2 h-4 w-4" />
+                    Report
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => setDialogMode("block")}>
                     <Ban className="mr-2 h-4 w-4" />
-                    Block User
+                    Block
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
@@ -219,11 +223,12 @@ const ProfileView = ({ currentUserId }: ProfileViewProps) => {
       })()}
 
       <BlockUserDialog
-        isOpen={showBlockDialog}
-        onOpenChange={setShowBlockDialog}
+        isOpen={dialogMode !== null}
+        onOpenChange={(open) => !open && setDialogMode(null)}
+        mode={dialogMode ?? "block"}
         userName={profile.name || "this user"}
         onBlock={handleBlock}
-        onBlockAndReport={handleBlockAndReport}
+        onReport={handleReport}
       />
     </div>
   );
