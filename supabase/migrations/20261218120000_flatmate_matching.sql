@@ -159,7 +159,10 @@ REVOKE ALL ON public.flatmate_pref_log FROM PUBLIC, anon, authenticated;
 -- RLS: owner only.
 -- ---------------------------------------------------------------------------
 ALTER TABLE public.flatmate_listings ENABLE ROW LEVEL SECURITY;
-REVOKE ALL ON public.flatmate_listings FROM PUBLIC, anon;
+-- Supabase's default privileges also hand out TRUNCATE (which ignores RLS),
+-- REFERENCES and TRIGGER on new tables: take everything away, then grant
+-- only what the owner-only policies need.
+REVOKE ALL ON public.flatmate_listings FROM PUBLIC, anon, authenticated;
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.flatmate_listings TO authenticated;
 
 DROP POLICY IF EXISTS "Owner can read own flatmate listing" ON public.flatmate_listings;
@@ -683,6 +686,10 @@ BEGIN
       RAISE EXCEPTION 'anon must not execute %', _f;
     END IF;
   END LOOP;
+  IF has_table_privilege('authenticated', 'public.flatmate_listings', 'TRUNCATE')
+     OR has_table_privilege('authenticated', 'public.flatmate_listings', 'TRIGGER') THEN
+    RAISE EXCEPTION 'authenticated must not truncate or add triggers to flatmate_listings';
+  END IF;
   IF has_function_privilege('authenticated', 'public.flatmate_candidates(uuid)', 'EXECUTE') THEN
     RAISE EXCEPTION 'flatmate_candidates must be internal';
   END IF;
