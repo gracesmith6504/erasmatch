@@ -275,6 +275,72 @@ export const cityLandingData: CityLandingInfo[] = [
       { question: "What is there to do in Warsaw as a student?", answer: "Warsaw has a vibrant nightlife scene, especially around Pawilony bar complex and the Praga district. The city has excellent museums, beautiful parks (Łazienki), and great transport links for weekend trips to Krakow, Gdańsk, or the Tatra Mountains." },
     ],
   },
+
+  {
+    slug: "granada",
+    name: "Granada",
+    country: "Spain",
+    flag: "🇪🇸",
+    tagline: "The Alhambra, free tapas, and one of Europe's biggest Erasmus universities",
+    description: "Granada is a small Andalusian city with a huge student population. The University of Granada welcomes more Erasmus students than almost any university in Europe, so you'll never be short of people to meet. Add the Alhambra, the free tapas tradition and the Sierra Nevada mountains, and it's easy to see why students love it.",
+    faqs: [
+      { question: "Is Granada good for Erasmus?", answer: "Yes. The University of Granada (UGR) is one of the most popular Erasmus universities in Europe, so the international student community is big and very social. The city is compact and walkable, and it's one of the more affordable student cities in Spain." },
+      { question: "Is it true you get free tapas in Granada?", answer: "In most traditional bars, yes: order a drink and a small tapa comes with it. It's one of the reasons Granada is known as a great-value city for students." },
+      { question: "What is there to do around Granada?", answer: "Visit the Alhambra, watch the sunset from the Mirador de San Nicolás in the Albaicín, ski in the Sierra Nevada in winter, and take weekend trips to the coast, Seville, Córdoba or Málaga." },
+    ],
+  },
+  {
+    slug: "valencia",
+    name: "Valencia",
+    country: "Spain",
+    flag: "🇪🇸",
+    tagline: "Beach, paella, and a city built for cycling",
+    description: "Valencia combines a city beach, a huge park running through the middle of town and two big universities with large Erasmus communities. It's sunny most of the year, flat enough to cycle everywhere, and home to Las Fallas, one of Spain's wildest festivals.",
+    faqs: [
+      { question: "Which universities in Valencia take Erasmus students?", answer: "The two biggest are the Universitat de València (UV) and the Universitat Politècnica de València (UPV). Both receive large numbers of Erasmus students every semester and have active student networks." },
+      { question: "What is Las Fallas?", answer: "Las Fallas is Valencia's festival every March, with giant sculptures, fireworks and street parties across the city for several days, ending with the sculptures being burned. If you're on exchange in spring, don't miss it." },
+      { question: "Is Valencia a good city for students?", answer: "Very. It's generally cheaper than Madrid or Barcelona, the Turia gardens and the beach are easy to reach by bike, and there's a busy social scene around the old town and the university areas." },
+    ],
+  },
+  {
+    slug: "bologna",
+    name: "Bologna",
+    country: "Italy",
+    flag: "🇮🇹",
+    tagline: "The oldest university in the Western world, and the best food in Italy",
+    description: "Bologna is a true university town: the University of Bologna, founded in 1088, is the oldest in the Western world, and students fill its arcaded streets. It's famous for its food, has a lively social life, and sits on Italy's main rail lines, so Florence, Venice and Milan are easy weekend trips.",
+    faqs: [
+      { question: "Is Bologna good for Erasmus?", answer: "Bologna is one of Italy's most popular Erasmus cities. The University of Bologna is huge, with a large international community, and the city is small enough that you'll keep bumping into people you know." },
+      { question: "What is Bologna known for?", answer: "Its university, its porticoes (covered walkways that stretch for kilometres), and its food: tortellini, tagliatelle al ragù and mortadella all come from here." },
+      { question: "Can I travel easily from Bologna?", answer: "Yes. Bologna is a major rail hub, so fast trains reach Florence, Milan and Venice quickly, which makes it a great base for exploring Italy." },
+    ],
+  },
+  {
+    slug: "oslo",
+    name: "Oslo",
+    country: "Norway",
+    flag: "🇳🇴",
+    tagline: "Fjords, forests, and city life with nature on the doorstep",
+    description: "Oslo is a compact capital surrounded by forest and fjord, where you can take the metro from the city centre to hiking trails and ski slopes. It's an expensive city, but students get good support, and English is spoken almost everywhere, which makes settling in easy.",
+    faqs: [
+      { question: "Which universities in Oslo take Erasmus students?", answer: "The main ones are the University of Oslo (UiO), Oslo Metropolitan University (OsloMet) and BI Norwegian Business School. Many courses are taught in English." },
+      { question: "Is Oslo expensive for students?", answer: "Oslo is one of the more expensive Erasmus destinations, especially for eating out and drinks. Most students save by cooking at home, using student housing and student discounts on transport." },
+      { question: "Where do exchange students live in Oslo?", answer: "Many exchange students live in student housing run by SiO, the student welfare organisation. Apply as early as you can, because places are in high demand." },
+    ],
+  },
+  {
+    slug: "lund",
+    name: "Lund",
+    country: "Sweden",
+    flag: "🇸🇪",
+    tagline: "A classic Swedish student town, close to Copenhagen",
+    description: "Lund is a small, historic city built around Lund University, one of Scandinavia's oldest and largest. Student life revolves around the 'nations', student clubs that run parties, dinners and sports. Malmö is minutes away by train, and Copenhagen is under an hour.",
+    faqs: [
+      { question: "What are the student nations in Lund?", answer: "Nations are student associations at Lund University. Each one runs its own pubs, dinners, parties and activities, and joining one is the easiest way to make friends as an exchange student." },
+      { question: "Is Lund a good Erasmus destination?", answer: "Yes. Lund University has a big international community and lots of English-taught courses, and the town is built around student life, so it's easy to get involved from your first week." },
+      { question: "How easy is it to find housing in Lund?", answer: "Housing in Lund is tight, so apply for university or student housing as early as possible and look in nearby Malmö if you need to." },
+    ],
+  },
 ];
 
 export const getCityBySlug = (slug: string): CityLandingInfo | undefined => {
