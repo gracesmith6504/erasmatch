@@ -32,11 +32,13 @@ const SAFE_PROTOCOLS = new Set(["http:", "https:"])
 /** Allowed partner slugs — reject anything else to prevent open redirect. */
 const ALLOWED_PARTNERS = new Set([
   "airalo",
+  "housinganywhere",
 ])
 
 /** Known partner domain allowlist — the redirect URL must match. */
 const ALLOWED_DOMAINS: Record<string, string[]> = {
   airalo: ["airalo.pxf.io", "www.airalo.com", "airalo.com"],
+  housinganywhere: ["housinganywhere.com", "www.housinganywhere.com"],
 }
 
 function buildRedirectUrl(
