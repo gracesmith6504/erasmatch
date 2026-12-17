@@ -63,9 +63,11 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             if [ "$REQUESTED" = "all" ]; then list="$all"; else list="$REQUESTED"; fi
           else
-            changed=$(git diff --name-only HEAD^ HEAD -- supabase/functions supabase/config.toml)
-            # A change to shared code or config redeploys everything.
-            if echo "$changed" | grep -qE '^supabase/(functions/_|config\.toml)'; then
+            changed=$(git diff --name-only HEAD^ HEAD -- supabase/functions)
+            # A change to shared code redeploys everything. A config.toml change
+            # alone doesn't: per-function settings ship with that function's
+            # next deploy (run manually with "all" to push config everywhere).
+            if echo "$changed" | grep -qE '^supabase/functions/_'; then
               list="$all"
             else
               list=$(echo "$changed" | cut -d/ -f3 | sort -u)
