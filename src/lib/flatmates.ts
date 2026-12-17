@@ -234,24 +234,6 @@ export function habitLabels(m: Pick<FlatmateMatch, "tidiness" | "schedule" | "vi
   return out;
 }
 
-/**
- * Soft warning for notes that look like they ask for money or move the chat
- * off the site, the usual pattern in room scams.
- */
-export function noteWarning(note: string): string | null {
-  const t = note.toLowerCase();
-  if (/\b[a-z]{2}\d{2}(?:\s?[a-z0-9]{4}){3,7}\b/i.test(note.replace(/-/g, " "))) {
-    return "Looks like a bank number. Don't share payment details here.";
-  }
-  if (/(\+|00)\d[\d\s().-]{7,}\d/.test(note) || /\b\d{9,}\b/.test(note.replace(/\s/g, ""))) {
-    return "Phone numbers are visible to everyone who sees your search. You can share yours in messages instead.";
-  }
-  if (/\b(deposit|dep[oó]sito|fianza|transfer|western union|bizum|paypal|wire)\b/.test(t)) {
-    return "Please don't mention deposits or transfers here. Scammers use them, so it puts people off. Talk about money after a viewing and a contract.";
-  }
-  return null;
-}
-
 /** The first draft, filled from the profile where we can. */
 export function defaultDraft(profile: {
   city?: string | null;

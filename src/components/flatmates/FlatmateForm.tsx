@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import * as SliderPrimitive from "@radix-ui/react-slider";
 import * as ToggleGroupPrimitive from "@radix-ui/react-toggle-group";
-import { CalendarCheck, CalendarX, Home, Users, AlertTriangle, Loader2 } from "lucide-react";
+import { CalendarCheck, CalendarX, Home, Users, Loader2 } from "lucide-react";
 import { parseISO, addDays } from "date-fns";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -15,7 +15,6 @@ import {
   HABIT_PAIRS,
   NOTE_MAX,
   euros,
-  noteWarning,
   roomPriceHint,
   validateDraft,
   type FlatmateDraft,
@@ -101,7 +100,6 @@ export const FlatmateForm = ({ city, initial, isNew, saving, onSave, onCancel }:
 
   const errors = useMemo(() => validateDraft(d), [d]);
   const hasErrors = Object.keys(errors).length > 0;
-  const warning = noteWarning(d.note);
   const hint = roomPriceHint(city);
   const moveInDate = d.move_in ? parseISO(d.move_in) : undefined;
   const genderChanged = !isNew && (d.gender !== initial.gender || d.live_with !== initial.live_with);
@@ -304,12 +302,6 @@ export const FlatmateForm = ({ city, initial, isNew, saving, onSave, onCancel }:
         <p className="text-right text-xs tabular-nums text-muted-foreground">
           {d.note.length}/{NOTE_MAX}
         </p>
-        {warning && (
-          <p className="flex items-start gap-1.5 text-sm font-medium text-amber-800 dark:text-amber-300" role="status">
-            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-            {warning}
-          </p>
-        )}
         {err("note")}
       </Section>
 

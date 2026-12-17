@@ -9,7 +9,6 @@ import {
   Pause,
   Pencil,
   Play,
-  ShieldCheck,
   Trash2,
   UserPlus,
   Home,
@@ -97,16 +96,6 @@ const RoomsLink = ({ city }: { city: string }) => {
     </a>
   );
 };
-
-const SafetyNote = () => (
-  <div className="flex items-start gap-2.5 rounded-xl bg-secondary/60 px-4 py-3 text-sm text-foreground">
-    <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-    <p>
-      Never pay a deposit or rent before you've seen the place (in person or on a live video call) and signed a
-      contract. Report anyone who asks you to.
-    </p>
-  </div>
-);
 
 const ListSkeleton = () => (
   <div className="grid gap-4 md:grid-cols-2" aria-busy="true" aria-label="Loading matches">
@@ -413,7 +402,6 @@ const Flatmates = () => {
                 </div>
               ) : (
               <>
-              <SafetyNote />
 
               {matchesQuery.isLoading ? (
                 <ListSkeleton />
