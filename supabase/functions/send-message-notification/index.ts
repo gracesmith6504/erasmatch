@@ -2,7 +2,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts"
 import { Resend } from "npm:resend@2.0.0"
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2"
-import { buildReplyUrl, DAILY_EMAIL_CAP, decideSend, PAIR_COOLDOWN_MINUTES } from "./rules.ts"
+import { buildReplyUrl, DAILY_EMAIL_CAP, decideSend, PAIR_COOLDOWN_MINUTES, safeTag } from "./rules.ts"
 
 const resend = new Resend(Deno.env.get("RESEND_API_KEY"))
 
@@ -234,7 +234,7 @@ serve(async (req) => {
       },
       tags: [
         { name: 'email_type', value: 'message_notification' },
-        { name: 'sender_city', value: senderCity || 'unknown' },
+        { name: 'sender_city', value: safeTag(senderCity) },
       ],
       html: `
 <!DOCTYPE html>
