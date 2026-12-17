@@ -1,0 +1,89 @@
+# Publishes Supabase edge functions when their code changes on main.
+#
+# Uses the SUPABASE_ACCESS_TOKEN repository secret: a scoped token limited to
+# Edge Functions (read and write) on this one project, expiring every 90 days.
+# When it expires, create a new one the same way and replace the secret.
+#
+# Per-function settings (e.g. verify_jwt = false for track-click) come from
+# supabase/config.toml, so a redeploy keeps them.
+
+name: Deploy edge functions
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "supabase/functions/**"
+      - "supabase/config.toml"
+  workflow_dispatch:
+    inputs:
+      functions:
+        description: "Space-separated function names to deploy, or 'all'"
+        required: true
+        default: "all"
+
+concurrency:
+  group: deploy-edge-functions
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      PROJECT_REF: ceoflcktscennfmmdrvp
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
+      - name: Run function tests
+        run: |
+          shopt -s globstar nullglob
+          tests=(supabase/functions/**/*_test.ts)
+          if [ ${#tests[@]} -gt 0 ]; then deno test --no-check "${tests[@]}"; else echo "no tests"; fi
+
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      - name: Work out which functions to deploy
+        id: pick
+        env:
+          REQUESTED: ${{ github.event.inputs.functions }}
+        run: |
+          all=$(find supabase/functions -mindepth 1 -maxdepth 1 -type d ! -name '_*' -printf '%f\n' | sort)
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            if [ "$REQUESTED" = "all" ]; then list="$all"; else list="$REQUESTED"; fi
+          else
+            changed=$(git diff --name-only HEAD^ HEAD -- supabase/functions supabase/config.toml)
+            # A change to shared code or config redeploys everything.
+            if echo "$changed" | grep -qE '^supabase/(functions/_|config\.toml)'; then
+              list="$all"
+            else
+              list=$(echo "$changed" | cut -d/ -f3 | sort -u)
+            fi
+          fi
+          # Only names that exist as function folders.
+          final=""
+          for f in $list; do
+            if [[ "$f" =~ ^[a-z0-9-]+$ ]] && [ -d "supabase/functions/$f" ]; then final="$final $f"; fi
+          done
+          echo "functions=$final" >> "$GITHUB_OUTPUT"
+          echo "Deploying:$final"
+
+      - name: Deploy
+        if: steps.pick.outputs.functions != ''
+        run: |
+          for f in ${{ steps.pick.outputs.functions }}; do
+            echo "::group::$f"
+            supabase functions deploy "$f" --project-ref "$PROJECT_REF"
+            echo "::endgroup::"
+          done
