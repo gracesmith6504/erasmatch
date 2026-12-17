@@ -19,6 +19,18 @@ const Index = () => {
   const refCode = searchParams.get("ref");
 
 
+  // Remember who invited this visitor as soon as they land, so it isn't lost
+  // when they press "Join for free" (which goes to /auth without ?ref=).
+  useEffect(() => {
+    if (refCode && /^[A-Za-z0-9_-]{1,32}$/.test(refCode)) {
+      try {
+        sessionStorage.setItem("pendingRefCode", refCode);
+      } catch {
+        // storage blocked: the ?ref= on the secondary links still works
+      }
+    }
+  }, [refCode]);
+
   useEffect(() => {
     const timer = setTimeout(() => {
       import("@/pages/Students");
