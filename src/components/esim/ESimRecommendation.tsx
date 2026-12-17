@@ -1,14 +1,7 @@
 import { useState } from "react";
 import { Wifi, X } from "lucide-react";
 import { useOutboundLink, type OutboundPlacement } from "@/lib/analytics";
-
-/**
- * Airalo affiliate tracking link (Impact.com).
- * The ad creative (2071037) already redirects to the Airalo homepage
- * with the NEWTOAIRALO15 promo code pre-applied.
- */
-const AIRALO_TRACKING_URL =
-  "https://airalo.pxf.io/c/7373558/2071037/15608";
+import { airaloLinkFor } from "@/lib/airalo";
 
 const PROMO_CODE = "NEWTOAIRALO15";
 
@@ -40,7 +33,7 @@ export const ESimRecommendation = ({
 
   const linkProps = useOutboundLink({
     partner: "airalo",
-    url: AIRALO_TRACKING_URL,
+    url: airaloLinkFor(country),
     placement,
     city,
     category: "esim",
