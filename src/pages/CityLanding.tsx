@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/accordion";
 import { GraduationCap, Users, ArrowRight, MapPin } from "lucide-react";
 import { SEO } from "@/components/SEO";
+import { cityDescription, cityJsonLd, cityPath, cityTitle } from "@/lib/citySeo";
 import { ESimRecommendation } from "@/components/esim/ESimRecommendation";
 
 const CityLanding = () => {
@@ -23,7 +24,7 @@ const CityLanding = () => {
   if (!cityInfo) return <Navigate to="/students" replace />;
 
   const otherCities = cityLandingData.filter((c) => c.slug !== citySlug);
-  const description = cityInfo.description.slice(0, 155);
+  const description = cityDescription(cityInfo);
   // Wait for auth to resolve before deciding the CTA destination —
   // isAuthenticated starts false and loads async, so during loading
   // we default to signup which is safe (auth page redirects logged-in users).
@@ -35,29 +36,11 @@ const CityLanding = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title={`Erasmus in ${cityInfo.name} ${new Date().getFullYear()} — Meet Students | ErasMatch`}
+        title={cityTitle(cityInfo)}
         description={description}
-        path={`/erasmus/${cityInfo.slug}`}
+        path={cityPath(cityInfo)}
         keywords={`erasmus ${cityInfo.name.toLowerCase()}, study abroad ${cityInfo.name.toLowerCase()}, erasmus students ${cityInfo.name.toLowerCase()}, erasmus ${cityInfo.country.toLowerCase()}, universities ${cityInfo.name.toLowerCase()}, exchange semester ${cityInfo.name.toLowerCase()}`}
-        jsonLd={[
-          {
-            "@context": "https://schema.org",
-            "@type": "CollectionPage",
-            name: `Erasmus students in ${cityInfo.name}`,
-            description,
-            url: `https://www.erasmatch.com/erasmus/${cityInfo.slug}`,
-            about: { "@type": "Place", name: cityInfo.name, address: { "@type": "PostalAddress", addressCountry: cityInfo.country } },
-          },
-          {
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            mainEntity: cityInfo.faqs.map((faq) => ({
-              "@type": "Question",
-              name: faq.question,
-              acceptedAnswer: { "@type": "Answer", text: faq.answer },
-            })),
-          },
-        ]}
+        jsonLd={cityJsonLd(cityInfo)}
       />
 
       {/* Hero — clean light design */}
