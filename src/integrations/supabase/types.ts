@@ -507,6 +507,10 @@ export type Database = {
       join_group_by_slug: { Args: never; Returns: undefined }
       mark_thread_read: { Args: { p_partner_id: string }; Returns: undefined }
       normalize_text: { Args: { t: string }; Returns: string }
+      report_user: {
+        Args: { p_reported_id: string; p_reason: string; p_details?: string | null }
+        Returns: undefined
+      }
       search_universities: {
         Args: { _city: string; _limit: number; _q: string }
         Returns: {
