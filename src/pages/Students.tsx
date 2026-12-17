@@ -11,6 +11,8 @@ import { Users, MapPin } from "lucide-react";
 import { useLocation, Link } from "react-router-dom";
 import { WelcomeBanner } from "@/components/WelcomeBanner";
 import { ESimRecommendation } from "@/components/esim/ESimRecommendation";
+import { HousingTip } from "@/components/housing/HousingTip";
+import { housingLinkFor, HOUSING_MIN_DAYS } from "@/lib/housing";
 import { daysUntil, ESIM_SOON_DAYS } from "@/lib/airalo";
 import { useOnboardingBanner } from "@/hooks/useOnboardingBanner";
 import PeopleToMeet from "@/components/student/PeopleToMeet";
@@ -210,6 +212,13 @@ const Students = ({ currentUserId }: StudentsProps) => {
     />
   ) : null;
 
+  // Room tip: while arrival is still weeks away (or unknown), a room search is
+  // the more useful nudge, so it takes the eSIM card's place below People to meet.
+  const housingCity = currentProfile?.city || "";
+  const showHousing =
+    !!housingLinkFor(housingCity) &&
+    (esimDays === null || esimDays >= HOUSING_MIN_DAYS);
+
   // Rendering skeleton loaders during loading state
   if (loading || profilesLoading) {
     return <StudentLoadingSkeleton />;
@@ -240,7 +249,7 @@ const Students = ({ currentUserId }: StudentsProps) => {
         />
       )}
 
-      {esimBanner && !esimSoon && esimBanner}
+      {showHousing ? <HousingTip city={housingCity} /> : esimBanner && !esimSoon && esimBanner}
       
       {!showFullRecommendations && (
         <>
