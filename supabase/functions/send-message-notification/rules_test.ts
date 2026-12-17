@@ -1,5 +1,5 @@
 import { deepStrictEqual as assertEquals } from "node:assert"
-import { buildReplyUrl, DAILY_EMAIL_CAP, decideSend } from "./rules.ts"
+import { buildReplyUrl, DAILY_EMAIL_CAP, decideSend, safeTag } from "./rules.ts"
 
 Deno.test("sends when nothing recent", () => {
   assertEquals(decideSend({ pairEmailedRecently: false, receiverEmailsLast24h: 0 }), { send: true })
@@ -31,4 +31,14 @@ Deno.test("reply url ignores anything that isn't a uuid", () => {
   const url = new URL(buildReplyUrl('x"><script>'))
   assertEquals(url.searchParams.get("user"), null)
   assertEquals(url.pathname, "/messages")
+})
+
+Deno.test("email tags are always valid for Resend", () => {
+  assertEquals(safeTag("Madrid"), "Madrid")
+  assertEquals(safeTag("San Sebastian"), "San_Sebastian")
+  assertEquals(safeTag("Kraków"), "Krakow")
+  assertEquals(safeTag("Orleans Cedex 2"), "Orleans_Cedex_2")
+  assertEquals(safeTag("  "), "unknown")
+  assertEquals(safeTag(null), "unknown")
+  assertEquals(/^[A-Za-z0-9_-]+$/.test(safeTag("東京 / Tōkyō!")), true)
 })

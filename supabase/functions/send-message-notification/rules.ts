@@ -34,3 +34,16 @@ export function buildReplyUrl(senderId: string): string {
   const utm = "utm_source=erasmatch&utm_medium=email&utm_campaign=message_notification&utm_content=reply_cta"
   return UUID_RE.test(senderId) ? `${base}?user=${senderId}&${utm}` : `${base}?${utm}`
 }
+
+/** Resend tag values may only contain ASCII letters, numbers, "_" and "-".
+ * Anything else (a space in "San Sebastian", an accent in "Kraków") makes
+ * Resend reject the WHOLE email, so clean the value instead. */
+export function safeTag(value: string | null | undefined): string {
+  const cleaned = (value ?? "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^A-Za-z0-9_-]+/g, "_")
+    .replace(/^_+|_+$/g, "")
+    .slice(0, 256)
+  return cleaned || "unknown"
+}

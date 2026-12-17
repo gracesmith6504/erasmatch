@@ -8,6 +8,19 @@ const corsHeaders = {
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 }
 
+/** Resend tag values may only contain ASCII letters, numbers, "_" and "-".
+ * Anything else (a space in "San Sebastian", an accent in "Kraków") makes
+ * Resend reject the WHOLE email, so clean the value instead. */
+function safeTag(value: string | null | undefined): string {
+  const cleaned = (value ?? "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^A-Za-z0-9_-]+/g, "_")
+    .replace(/^_+|_+$/g, "")
+    .slice(0, 256)
+  return cleaned || "unknown"
+}
+
 /** Escape HTML to prevent injection via user-supplied fields. */
 function esc(raw: string): string {
   return raw
@@ -188,7 +201,7 @@ serve(async (req) => {
       },
       tags: [
         { name: 'email_type', value: 'welcome' },
-        { name: 'city', value: rawCity || 'unknown' },
+        { name: 'city', value: safeTag(rawCity) },
       ],
       html: `
 <!DOCTYPE html>
@@ -330,7 +343,7 @@ serve(async (req) => {
   } catch (error) {
     console.error("Error sending welcome email:", error)
     return new Response(
-      JSON.stringify({ error: error.message }),
+      JSON.stringify({ error: error instanceof Error ? error.message : String(error) }),
       {
         status: 500,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
