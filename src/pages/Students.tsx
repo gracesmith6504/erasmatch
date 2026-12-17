@@ -11,6 +11,7 @@ import { Users, MapPin } from "lucide-react";
 import { useLocation, Link } from "react-router-dom";
 import { WelcomeBanner } from "@/components/WelcomeBanner";
 import { ESimRecommendation } from "@/components/esim/ESimRecommendation";
+import { daysUntil, ESIM_SOON_DAYS } from "@/lib/airalo";
 import { useOnboardingBanner } from "@/hooks/useOnboardingBanner";
 import PeopleToMeet from "@/components/student/PeopleToMeet";
 import { compareFiltered, compareDefault } from "@/lib/studentOrdering";
@@ -194,6 +195,21 @@ const Students = ({ currentUserId }: StudentsProps) => {
     });
   }, [filteredProfiles, isFilterActive, hasUrlTierSort, urlCity, urlUniversity, universityCountryMap]);
 
+  // eSIM tip: at the top when the trip is close (that's when people buy one),
+  // otherwise below the people to meet so it doesn't push them down.
+  const esimCountry = currentProfile?.university ? universityCountryMap[currentProfile.university] : undefined;
+  const esimDays = daysUntil(currentProfile?.arrival_date);
+  const esimSoon = esimDays !== null && esimDays >= 0 && esimDays <= ESIM_SOON_DAYS;
+  const esimBanner = esimCountry ? (
+    <ESimRecommendation
+      country={esimCountry}
+      city={currentProfile?.city || ""}
+      placement="students_page"
+      variant="compact"
+      arrivalDate={currentProfile?.arrival_date}
+    />
+  ) : null;
+
   // Rendering skeleton loaders during loading state
   if (loading || profilesLoading) {
     return <StudentLoadingSkeleton />;
@@ -211,14 +227,7 @@ const Students = ({ currentUserId }: StudentsProps) => {
         <WelcomeBanner cityName={cityName} hasAvatar={hasAvatar} />
       )}
 
-      {currentProfile?.university && universityCountryMap[currentProfile.university] && (
-        <ESimRecommendation
-          country={universityCountryMap[currentProfile.university]}
-          city={currentProfile.city || ""}
-          placement="students_page"
-          variant="compact"
-        />
-      )}
+      {esimBanner && esimSoon && esimBanner}
 
       {showPeopleToMeet && currentProfile && currentUserId && (
         <PeopleToMeet
@@ -230,6 +239,8 @@ const Students = ({ currentUserId }: StudentsProps) => {
           universityCountryMap={universityCountryMap}
         />
       )}
+
+      {esimBanner && !esimSoon && esimBanner}
       
       {!showFullRecommendations && (
         <>

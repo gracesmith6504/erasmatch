@@ -1,11 +1,20 @@
 import { useState } from "react";
-import { Wifi, X } from "lucide-react";
+import { ArrowRight, Check, Wifi, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { useOutboundLink, type OutboundPlacement } from "@/lib/analytics";
-import { airaloLinkFor } from "@/lib/airalo";
+import { airaloLinkFor, airaloOffer, daysUntil, ESIM_SOON_DAYS } from "@/lib/airalo";
 
-const PROMO_CODE = "NEWTOAIRALO15";
+// Dismissing the early banner doesn't hide the one shown close to arrival,
+// when people actually need an eSIM.
+const DISMISS_KEY = "esim-dismissed-v2";
 
-const DISMISS_KEY = "esim-recommendation-dismissed";
+const readDismissed = (): string | null => {
+  try {
+    return localStorage.getItem(DISMISS_KEY);
+  } catch {
+    return null;
+  }
+};
 
 interface ESimRecommendationProps {
   /** The destination country, e.g. "Spain". */
@@ -14,11 +23,10 @@ interface ESimRecommendationProps {
   city: string;
   /** Where the component is rendered. Defaults to "city_landing". */
   placement?: OutboundPlacement;
-  /**
-   * "full" renders the card section used on city landing pages.
-   * "compact" renders a slim dismissible banner for the students page.
-   */
+  /** "full" for city landing pages, "compact" for the students page. */
   variant?: "full" | "compact";
+  /** The viewer's arrival date (YYYY-MM-DD), to tailor the message. */
+  arrivalDate?: string | null;
 }
 
 export const ESimRecommendation = ({
@@ -26,94 +34,120 @@ export const ESimRecommendation = ({
   city,
   placement = "city_landing",
   variant = "full",
+  arrivalDate,
 }: ESimRecommendationProps) => {
+  const days = daysUntil(arrivalDate);
+  const soon = days !== null && days >= 0 && days <= ESIM_SOON_DAYS;
+  const mode = soon ? "soon" : "early";
   const [dismissed, setDismissed] = useState(
-    () => variant === "compact" && localStorage.getItem(DISMISS_KEY) === "true",
+    () => variant === "compact" && readDismissed() === mode,
   );
 
+  const offer = airaloOffer();
   const linkProps = useOutboundLink({
     partner: "airalo",
     url: airaloLinkFor(country),
     placement,
     city,
     category: "esim",
+    campaign: offer.yearEnd ? "year_end_50" : soon ? "arrival_soon" : undefined,
   });
 
   if (dismissed || !country) return null;
 
+  const title = soon
+    ? days === 0
+      ? `You land in ${country} today. Get online in minutes`
+      : `You land in ${days} day${days === 1 ? "" : "s"}. Sort your data now`
+    : `Land in ${country} already online`;
+  const body = soon
+    ? "An eSIM installs in a few minutes, so your phone works the moment you arrive. No roaming charges, no airport SIM queue."
+    : "No roaming charges, no airport SIM queue.";
+
+  const cta = (
+    <Button asChild size={variant === "compact" ? "sm" : "default"} className="rounded-full">
+      <a {...linkProps}>
+        See {country} eSIMs
+        <ArrowRight className="ml-1 h-4 w-4" aria-hidden="true" />
+      </a>
+    </Button>
+  );
+
+  const offerLine = (
+    <span className="inline-flex items-center gap-1 text-xs font-medium text-emerald-700 dark:text-emerald-400">
+      <Check className="h-3.5 w-3.5" aria-hidden="true" />
+      {offer.label}, applied at checkout
+    </span>
+  );
+
+  const disclosure = (
+    <p className="mt-3 text-[11px] leading-snug text-muted-foreground">
+      Airalo is an ErasMatch partner. We may earn a small commission, at no extra cost to you.
+    </p>
+  );
+
   if (variant === "compact") {
     return (
-      <div className="mb-4 relative rounded-lg border border-border bg-card px-4 py-3 pr-10">
-        <a
-          {...linkProps}
-          className="group flex flex-wrap items-center gap-x-3 gap-y-1"
-        >
-          <Wifi className="h-4 w-4 text-accent flex-shrink-0" />
-          <span className="text-sm font-medium text-foreground">
-            Stay connected in {country}
-          </span>
-          <span className="text-sm text-muted-foreground hidden sm:inline">
-            Get an eSIM data plan before you arrive
-          </span>
-          <span className="inline-flex items-center rounded-full bg-accent/10 px-2.5 py-0.5 text-xs font-medium text-accent">
-            {PROMO_CODE} - 15% off
-          </span>
-          <span
-            aria-hidden="true"
-            className="text-accent text-sm transition-transform group-hover:translate-x-0.5"
-          >
-            →
-          </span>
-        </a>
+      <section
+        aria-label="eSIM recommendation"
+        className="relative mb-6 rounded-xl border border-border bg-card p-4 pr-10 shadow-sm sm:p-5 sm:pr-12"
+      >
+        <div className="flex items-start gap-3">
+          <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-accent/10 sm:h-10 sm:w-10">
+            <Wifi className="h-4 w-4 text-accent sm:h-5 sm:w-5" aria-hidden="true" />
+          </div>
+          <div className="min-w-0 flex-1">
+            <h3 className="font-semibold leading-snug text-foreground">{title}</h3>
+            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{body}</p>
+            <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
+              {cta}
+              {offerLine}
+            </div>
+            {disclosure}
+          </div>
+        </div>
         <button
           type="button"
-          onClick={(e) => {
-            e.preventDefault();
+          onClick={() => {
             setDismissed(true);
-            localStorage.setItem(DISMISS_KEY, "true");
+            try {
+              localStorage.setItem(DISMISS_KEY, mode);
+            } catch {
+              // storage blocked: dismissed for this visit only
+            }
           }}
-          className="absolute top-3 right-3 text-muted-foreground hover:text-foreground transition-colors"
+          className="absolute right-3 top-3 rounded-full p-1 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          aria-label="Hide eSIM tip"
         >
           <X className="h-4 w-4" />
-          <span className="sr-only">Dismiss</span>
         </button>
-      </div>
+      </section>
     );
   }
 
   return (
     <section className="container mx-auto px-4 py-12 md:py-16">
-      <div className="max-w-3xl mx-auto">
-        <a
-          {...linkProps}
-          className="group block rounded-xl border border-border bg-card p-6 sm:p-8 transition-all hover:border-accent/40 hover:shadow-sm"
-        >
-          <div className="flex items-start gap-4 sm:gap-5">
-            <div className="flex-shrink-0 h-11 w-11 rounded-full bg-accent/10 flex items-center justify-center mt-0.5">
-              <Wifi className="h-5 w-5 text-accent" />
-            </div>
-
-            <div className="flex-1 min-w-0">
-              <h3 className="text-lg font-semibold text-foreground mb-1">
-                Stay connected in {country}
-              </h3>
-              <p className="text-muted-foreground text-sm leading-relaxed mb-3">
-                Skip roaming fees and get an eSIM data plan before you arrive.
-              </p>
-
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="inline-flex items-center gap-1.5 text-sm font-medium text-accent group-hover:underline underline-offset-4">
-                  Browse {country} eSIM plans
-                  <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
-                </span>
-
-                <span className="inline-flex items-center rounded-full bg-accent/10 px-3 py-1 text-xs font-medium text-accent">
-                  {PROMO_CODE} - 15% off your first eSIM
-                </span>
-              </div>
-            </div>
+      <div className="mx-auto max-w-3xl rounded-xl border border-border bg-card p-5 shadow-sm sm:p-8">
+        <div className="flex items-start gap-4 sm:gap-5">
+          <div className="mt-0.5 hidden h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-accent/10 sm:flex">
+            <Wifi className="h-5 w-5 text-accent" aria-hidden="true" />
           </div>
-        </a>
+          <div className="min-w-0 flex-1">
+            <h3 className="mb-1 flex items-center gap-2 text-lg font-semibold text-foreground">
+              <Wifi className="h-5 w-5 text-accent sm:hidden" aria-hidden="true" />
+              Stay connected in {country}
+            </h3>
+            <p className="mb-4 text-sm leading-relaxed text-muted-foreground">
+              Set up an eSIM before you fly and your phone works the moment you land in {city || country}. No roaming
+              charges, no airport SIM queue.
+            </p>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+              {cta}
+              {offerLine}
+            </div>
+            {disclosure}
+          </div>
+        </div>
       </div>
     </section>
   );
