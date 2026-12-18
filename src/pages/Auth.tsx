@@ -203,7 +203,7 @@ const Auth = ({ onLogin }: AuthProps) => {
         title="Sign in or sign up | ErasMatch"
         description="Join ErasMatch to meet other Erasmus students heading to your city. Free, takes a minute."
         path="/auth"
-        keywords="erasmatch sign up, erasmatch login, join erasmus community, erasmus student registration"
+        noIndex
       />
 
       {/* Navy side: what you get */}
@@ -224,7 +224,7 @@ const Auth = ({ onLogin }: AuthProps) => {
           </p>
           <ul className="mt-8 hidden space-y-3 text-base font-medium text-white/90 lg:block">
             {[
-              `${HOME_STATS.students} students from ${HOME_STATS.countries} countries have joined`,
+              `${HOME_STATS.students} students have joined`,
               "Filter by city, uni and when you arrive",
               "Message anyone, free",
             ].map((line) => (

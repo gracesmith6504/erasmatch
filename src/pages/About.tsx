@@ -3,23 +3,16 @@ import { Users, MessageSquare, BedDouble } from "lucide-react";
 import { HOME_STATS } from "@/lib/homeStats";
 import { Button } from "@/components/ui/button";
 import { SEO } from "@/components/SEO";
+import { ORGANIZATION } from "@/lib/siteSchema";
 
 const About = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEO
         title="About ErasMatch: meet the Erasmus students going to your city"
-        description="ErasMatch is a free site where Erasmus and exchange students find the people going to the same city, uni and dates before they arrive."
+        description="ErasMatch is a free site where Erasmus and international students meet people from every university in their city before they arrive."
         path="/about"
-        keywords="erasmatch about, erasmus student community, study abroad platform, erasmus mission, erasmus exchange support"
-        jsonLd={{
-          "@context": "https://schema.org",
-          "@type": "Organization",
-          name: "ErasMatch",
-          url: "https://www.erasmatch.com/",
-          logo: "https://www.erasmatch.com/erasmatch_favicon_64x64.png",
-          description: "A community that connects Erasmus students before they arrive in their host city.",
-        }}
+        jsonLd={ORGANIZATION}
       />
       {/* Hero */}
       <section className="relative overflow-hidden bg-[#19202C] text-white">
@@ -61,19 +54,10 @@ const About = () => {
       {/* Numbers */}
       <section className="mx-auto max-w-5xl px-5 py-14 sm:px-6">
         <h2 className="font-display text-3xl font-extrabold tracking-[-0.03em] text-foreground">So far</h2>
-        <dl className="mt-6 grid grid-cols-3 gap-3 sm:gap-4">
-          {[
-            { n: HOME_STATS.students, l: "students joined" },
-            { n: HOME_STATS.messages, l: "messages sent" },
-            { n: HOME_STATS.countries, l: "home countries" },
-          ].map(({ n, l }) => (
-            <div key={l} className="rounded-[24px] bg-card p-3 ring-1 ring-border/70 sm:p-6">
-              <dt className="sr-only">{l}</dt>
-              <dd className="font-display text-2xl font-extrabold tracking-[-0.03em] text-foreground sm:text-5xl">{n}</dd>
-              <dd className="mt-1 text-xs text-muted-foreground sm:text-base">{l}</dd>
-            </div>
-          ))}
-        </dl>
+        <p className="mt-6 inline-flex items-baseline gap-3 rounded-[24px] bg-card px-6 py-5 ring-1 ring-border/70">
+          <span className="font-display text-4xl font-extrabold tracking-[-0.03em] text-foreground sm:text-5xl">{HOME_STATS.students}</span>
+          <span className="text-base text-muted-foreground sm:text-lg">students have joined</span>
+        </p>
       </section>
 
       {/* Who's behind it */}

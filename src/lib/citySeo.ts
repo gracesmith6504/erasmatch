@@ -56,6 +56,9 @@ export function cityDescription(city: CityLandingInfo, lang: CityLang = "en"): s
   );
 }
 
+/** When the city guides were last reviewed. Bump this when their content changes. */
+export const CITY_UPDATED = "2026-12-18";
+
 export function cityJsonLd(city: CityLandingInfo, lang: CityLang = "en", year = intakeYear()): Record<string, unknown>[] {
   const url = `${SITE_URL}${cityPath(city, lang)}`;
   const l = local(city, lang);
@@ -68,6 +71,8 @@ export function cityJsonLd(city: CityLandingInfo, lang: CityLang = "en", year = 
       description: cityDescription(city, lang),
       url,
       inLanguage: lang,
+      dateModified: CITY_UPDATED,
+      isPartOf: { "@id": `${SITE_URL}/#website` },
       about: {
         "@type": "Place",
         name: city.name,

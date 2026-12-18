@@ -76,20 +76,180 @@
           "value": "application/manifest+json"
         }
       ]
+    },
+    {
+      "source": "/auth",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/reset-password",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/students(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/profile(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/u/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/onboarding(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/messages(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/admin/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/app",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/404",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/groups(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/flatmates(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ],
   "rewrites": [
     {
-      "source": "/sitemap.xml",
-      "destination": "/sitemap.xml"
+      "source": "/auth",
+      "destination": "/app"
     },
     {
-      "source": "/site.webmanifest",
-      "destination": "/site.webmanifest"
+      "source": "/reset-password",
+      "destination": "/app"
     },
     {
-      "source": "/((?!assets/).*)",
-      "destination": "/"
+      "source": "/students",
+      "destination": "/app"
+    },
+    {
+      "source": "/students/:path*",
+      "destination": "/app"
+    },
+    {
+      "source": "/profile",
+      "destination": "/app"
+    },
+    {
+      "source": "/profile/:path*",
+      "destination": "/app"
+    },
+    {
+      "source": "/u/:path*",
+      "destination": "/app"
+    },
+    {
+      "source": "/onboarding",
+      "destination": "/app"
+    },
+    {
+      "source": "/onboarding/:path*",
+      "destination": "/app"
+    },
+    {
+      "source": "/messages",
+      "destination": "/app"
+    },
+    {
+      "source": "/messages/:path*",
+      "destination": "/app"
+    },
+    {
+      "source": "/groups",
+      "destination": "/app"
+    },
+    {
+      "source": "/groups/:path*",
+      "destination": "/app"
+    },
+    {
+      "source": "/flatmates",
+      "destination": "/app"
+    },
+    {
+      "source": "/flatmates/:path*",
+      "destination": "/app"
+    },
+    {
+      "source": "/admin/:path*",
+      "destination": "/app"
     }
   ],
   "redirects": [

@@ -5,6 +5,7 @@ import { ReferralBanner } from "@/components/home/ReferralBanner";
 import { HomeAlumni, HomeCities, HomeFinal, HomeFlatmates, HomeDirectMessages, HomeHero } from "@/components/home/HomeSections";
 import { HomeFooter } from "@/components/home/HomeFooter";
 import { SEO } from "@/components/SEO";
+import { ORGANIZATION, WEBSITE, WEB_APPLICATION } from "@/lib/siteSchema";
 
 const Index = () => {
   const { isAuthenticated } = useAuth();
@@ -47,7 +48,7 @@ const Index = () => {
         title="ErasMatch: Meet the Erasmus Students Going to Your City"
         description="Free for Erasmus and exchange students: see who's going to your city, uni and dates, message them directly, and find a flatmate before you land."
         path="/"
-        keywords="erasmus students, study abroad, exchange semester, find erasmus friends, erasmus flatmate, erasmus community, erasmus buddy"
+        jsonLd={[ORGANIZATION, WEBSITE, WEB_APPLICATION]}
       />
       <ReferralBanner />
 

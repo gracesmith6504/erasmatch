@@ -472,18 +472,10 @@ export const HomeFinal = ({ isAuthenticated, primaryHref }: HomeSectionsProps) =
   <section className="relative overflow-hidden bg-[#2F5AE3] text-white">
     <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 -right-20 hidden h-72 w-72 rounded-full bg-[#F6C945] md:block" />
     <div className="relative mx-auto max-w-6xl px-5 py-16 sm:px-8 md:py-24">
-      <dl className="grid grid-cols-3 gap-4 border-b border-white/25 pb-10 sm:max-w-2xl">
-        {[
-          [HOME_STATS.students, "students"],
-          [HOME_STATS.messages, "messages sent"],
-          [HOME_STATS.countries, "home countries"],
-        ].map(([n, label]) => (
-          <div key={label} className="flex flex-col-reverse">
-            <dt className="mt-1 text-sm text-white/90 sm:text-base">{label}</dt>
-            <dd className="font-display text-3xl font-extrabold tracking-[-0.02em] sm:text-5xl">{n}</dd>
-          </div>
-        ))}
-      </dl>
+      <p className="flex items-baseline gap-3 border-b border-white/25 pb-10">
+        <span className="font-display text-4xl font-extrabold tracking-[-0.02em] sm:text-5xl">{HOME_STATS.students}</span>
+        <span className="text-base text-white/90 sm:text-lg">students have joined</span>
+      </p>
       <div className="mt-10 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
         <div>
           <h2 className="max-w-2xl font-display text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] [text-wrap:balance] sm:text-5xl">

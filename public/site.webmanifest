@@ -1,7 +1,7 @@
 {
   "name": "ErasMatch",
   "short_name": "ErasMatch",
-  "description": "Connect with fellow Erasmus students before you arrive.",
+  "description": "Meet the Erasmus and international students going to your city, from every uni, before you land.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
