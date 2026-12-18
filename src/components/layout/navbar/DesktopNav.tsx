@@ -1,16 +1,12 @@
 import { Link } from "react-router-dom";
-import { User, LogOut, ShieldCheck } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { NotificationBell } from "./NotificationBell";
 import { useNavigation } from "./useNavigation";
 import { NavigationLink } from "./NavigationLink";
 import { useIsAdmin } from "@/hooks/useIsAdmin";
 import { InviteButton } from "@/components/share/InviteButton";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { transformAvatarUrl } from "@/lib/avatar";
-import { fallbackColour } from "@/lib/avatarColour";
-import { useAuth } from "@/contexts/AuthContext";
+import { AccountMenu } from "./AccountMenu";
 
 interface DesktopNavProps {
   isAuthenticated: boolean;
@@ -23,13 +19,6 @@ interface DesktopNavProps {
 export const DesktopNav = ({ isAuthenticated, isActive, onLogoutSelect }: DesktopNavProps) => {
   const { navigationItems } = useNavigation();
   const isAdmin = useIsAdmin();
-  const { currentUserProfile } = useAuth();
-  const initials = (currentUserProfile?.name || "?")
-    .split(" ")
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((p) => p[0]?.toUpperCase())
-    .join("");
 
   if (!isAuthenticated) {
     return (
@@ -85,36 +74,7 @@ export const DesktopNav = ({ isAuthenticated, isActive, onLogoutSelect }: Deskto
         )}
         <InviteButton variant="icon" />
         <NotificationBell />
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <button
-              type="button"
-              aria-label="Your account"
-              className={`ml-1 rounded-full ring-2 ring-offset-2 ring-offset-background transition-colors focus:outline-none focus-visible:ring-[#2F5AE3] ${
-                isActive("/profile") ? "ring-[#2F5AE3]" : "ring-transparent hover:ring-border"
-              }`}
-            >
-              <Avatar className="h-9 w-9">
-                <AvatarImage src={transformAvatarUrl(currentUserProfile?.avatar_url, 72)} alt="" />
-                <AvatarFallback className={`text-sm font-bold ${fallbackColour(currentUserProfile?.name)}`}>
-                  {initials}
-                </AvatarFallback>
-              </Avatar>
-            </button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-52 rounded-2xl p-1.5">
-            <DropdownMenuItem asChild className="rounded-xl py-2.5">
-              <Link to="/profile">
-                <User className="mr-2 h-4 w-4" aria-hidden="true" />
-                Your profile
-              </Link>
-            </DropdownMenuItem>
-            <DropdownMenuItem onSelect={() => onLogoutSelect()} className="rounded-xl py-2.5 text-destructive focus:text-destructive">
-              <LogOut className="mr-2 h-4 w-4" aria-hidden="true" />
-              Log out
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
+        <AccountMenu active={isActive("/profile")} onLogout={onLogoutSelect} />
       </div>
     </>
   );

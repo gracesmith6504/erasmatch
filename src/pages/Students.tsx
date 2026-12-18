@@ -12,7 +12,7 @@ import { useLocation, Link } from "react-router-dom";
 import { WelcomeBanner } from "@/components/WelcomeBanner";
 import { ESimRecommendation } from "@/components/esim/ESimRecommendation";
 import { FlatmateHousingCard, flatmateCardDismissed } from "@/components/flatmates/FlatmateHousingCard";
-import { daysUntil, ESIM_SOON_DAYS } from "@/lib/airalo";
+import { daysUntil } from "@/lib/airalo";
 import { useOnboardingBanner } from "@/hooks/useOnboardingBanner";
 import PeopleToMeet from "@/components/student/PeopleToMeet";
 import { compareFiltered, compareDefault } from "@/lib/studentOrdering";
@@ -94,12 +94,8 @@ const Students = ({ currentUserId }: StudentsProps) => {
         sessionStorage.setItem("userCity", userProfile.city);
       }
     }
-    
-    // Scroll to top when the page loads
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
+    // No scroll here: ScrollToTop handles new pages, and scrolling on every URL
+    // change sent people back to the top whenever a filter or "See everyone" changed it.
   }, [location, profiles, currentUserId]);
 
   // Sync season filter to URL
@@ -196,11 +192,9 @@ const Students = ({ currentUserId }: StudentsProps) => {
     });
   }, [filteredProfiles, isFilterActive, hasUrlTierSort, urlCity, urlUniversity, universityCountryMap]);
 
-  // eSIM tip: at the top when the trip is close (that's when people buy one),
-  // otherwise below the people to meet so it doesn't push them down.
+  // eSIM tip: below the student list, so nothing sits between people and the list.
   const esimCountry = currentProfile?.university ? universityCountryMap[currentProfile.university] : undefined;
   const esimDays = daysUntil(currentProfile?.arrival_date);
-  const esimSoon = esimDays !== null && esimDays >= 0 && esimDays <= ESIM_SOON_DAYS;
   const esimBanner = esimCountry ? (
     <ESimRecommendation
       country={esimCountry}
@@ -248,10 +242,10 @@ const Students = ({ currentUserId }: StudentsProps) => {
         <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-24 hidden h-72 w-72 rounded-full bg-[#F6C945] sm:block" />
         <div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-1/4 h-64 w-64 rounded-full bg-white/10" />
         <div className="relative mx-auto max-w-7xl px-4 pb-5 pt-5 sm:px-6 sm:pb-10 sm:pt-10 lg:px-8">
-          <span className="inline-flex items-center gap-2 rounded-full bg-[#19202C] px-3.5 py-1.5 text-sm font-bold text-white">
+          <span className="hidden items-center gap-2 rounded-full bg-[#19202C] px-3.5 py-1.5 text-sm font-bold text-white sm:inline-flex">
             <Users className="h-4 w-4 text-[#F6C945]" aria-hidden="true" /> Students
           </span>
-          <h1 className="mt-3 max-w-3xl font-display text-[2rem] font-extrabold leading-[1.03] tracking-[-0.035em] [text-wrap:balance] sm:text-6xl">
+          <h1 className="max-w-3xl font-display text-[2rem] sm:mt-3 font-extrabold leading-[1.03] tracking-[-0.035em] [text-wrap:balance] sm:text-6xl">
             {myCity ? `Find your people in ${myCity}.` : "Find your Erasmus people."}
           </h1>
           <p className="mt-3 hidden max-w-2xl text-base font-medium text-white/90 sm:block sm:text-lg">
@@ -284,8 +278,6 @@ const Students = ({ currentUserId }: StudentsProps) => {
           <WelcomeBanner cityName={cityName} hasAvatar={hasAvatar} />
         )}
 
-        {esimBanner && esimSoon && esimBanner}
-
         {flatmateFirst && flatmateCard}
 
         {showPeopleToMeet && currentProfile && currentUserId && (
@@ -296,10 +288,18 @@ const Students = ({ currentUserId }: StudentsProps) => {
             fullPage={showFullRecommendations}
             onShowAll={handleShowAll}
             universityCountryMap={universityCountryMap}
+            onSeeEveryone={(city) => {
+              setActiveTab("list");
+              if (city) setCityFilter(city);
+              // Wait for the list to re-render, then bring it into view under the header.
+              window.setTimeout(() => {
+                document.getElementById("student-grid")?.scrollIntoView({ behavior: "smooth", block: "start" });
+              }, 60);
+            }}
           />
         )}
 
-        {showFlatmateCard ? (!flatmateFirst && flatmateCard) : esimBanner && !esimSoon && esimBanner}
+        {showFlatmateCard && !flatmateFirst && flatmateCard}
         
         {!showFullRecommendations && (
           <>
@@ -333,6 +333,7 @@ const Students = ({ currentUserId }: StudentsProps) => {
                   hasSeasonFilter={seasonFilter.length > 0}
                   inviteRefCode={currentProfile?.ref_code ?? null}
                 />
+                {esimBanner && <div className="mt-2">{esimBanner}</div>}
               </TabsContent>
               
               <TabsContent value="cities" className="mt-0 w-full">

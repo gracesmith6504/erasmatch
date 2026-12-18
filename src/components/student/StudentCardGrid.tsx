@@ -129,7 +129,7 @@ const StudentCardGrid = ({ filteredProfiles, resetFilters, featuredProfiles = []
   const displayedCount = Math.min(currentProfiles.length, ITEMS_PER_PAGE);
 
   return (
-    <div id="student-grid">
+    <div id="student-grid" className="scroll-mt-24">
       <div className="mb-4 text-sm text-muted-foreground md:mb-5">
         Showing <span className="font-bold text-foreground">{displayedCount}</span> of <span className="font-bold text-foreground">{totalProfileCount}</span> students
       </div>
