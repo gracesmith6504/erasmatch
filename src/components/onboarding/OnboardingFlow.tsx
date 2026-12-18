@@ -132,7 +132,7 @@ export const OnboardingFlow = () => {
       // Not a hard block — "I don't know yet" is intentional — but city/university
       // are key for matching, so surface the reminder.
       if (!currentUserProfile?.city?.trim()) {
-        toast("You can add your destination city later from your profile — it helps others find you!");
+        toast("You can add your destination city later from your profile. It helps others find you!");
       }
 
       window.posthog?.capture("onboarding_step_submitted", {
@@ -339,11 +339,12 @@ export const OnboardingFlow = () => {
         {showWelcomeBack && (
           <motion.div
             key="welcome-back"
-            initial={{ y: -60, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={{ y: -60, opacity: 0 }}
+            initial={{ x: "-50%", y: 60, opacity: 0 }}
+            animate={{ x: "-50%", y: 0, opacity: 1 }}
+            exit={{ x: "-50%", y: 60, opacity: 0 }}
             transition={{ duration: 0.4, ease: "easeOut" }}
-            className="fixed top-0 left-0 right-0 z-50 bg-primary text-primary-foreground text-center py-2.5 text-sm font-medium shadow-md"
+            role="status"
+            className="fixed bottom-6 left-1/2 z-50 w-max max-w-[90vw] rounded-full bg-[#F6C945] px-5 py-3 text-center text-sm font-bold text-[#19202C] shadow-lg"
           >
             Welcome back! Let's pick up where you left off 👋
           </motion.div>

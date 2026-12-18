@@ -81,7 +81,7 @@ const ProfileCard = ({
             {firstName}
           </p>
           {city && (
-            <p className={`flex items-center gap-1 text-[11px] truncate ${hasPhoto ? "text-muted-foreground" : "text-muted-foreground/50"}`}>
+            <p className={`flex items-center gap-1 text-[11px] truncate ${hasPhoto ? "text-muted-foreground" : "text-muted-foreground/80"}`}>
               <MapPin className="h-3 w-3 shrink-0" />
               {city}
             </p>
@@ -186,14 +186,14 @@ export const PhotoStep = ({ onNext, onBack, onUpdateProfile }: PhotoStepProps) =
       <div className="flex flex-col items-center text-center space-y-5">
         {/* Headline — benefit-led, personalized */}
         <div>
-          <div className="inline-flex items-center gap-1.5 text-primary text-xs font-semibold tracking-wide uppercase mb-2">
-            <Sparkles className="h-3.5 w-3.5" />
+          <div className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-[#F6C945] px-3 py-1 text-xs font-bold uppercase tracking-wide text-[#19202C]">
+            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
             Last step
           </div>
-          <h2 className="text-2xl font-bold text-foreground">
+          <h1 className="font-display text-[1.85rem] font-extrabold leading-[1.1] tracking-[-0.03em] text-foreground [text-wrap:balance] sm:text-[2.1rem]">
             {city ? `Stand out in ${city}` : "Make your profile stand out"}
-          </h2>
-          <p className="text-muted-foreground text-sm mt-1.5">
+          </h1>
+          <p className="mt-2 text-base text-muted-foreground">
             Profiles with a photo are <strong className="text-foreground">shown first</strong> to everyone
           </p>
         </div>
@@ -214,8 +214,8 @@ export const PhotoStep = ({ onNext, onBack, onUpdateProfile }: PhotoStepProps) =
             className={`relative group ${uploading ? "pointer-events-none" : "cursor-pointer"}`}
             onClick={() => !uploading && fileInputRef.current?.click()}
           >
-            <Avatar className="w-24 h-24 text-2xl font-bold border-4 border-card shadow-md ring-2 ring-primary/20">
-              <AvatarFallback className="bg-primary/5 text-primary text-2xl font-bold">
+            <Avatar className="w-24 h-24 text-2xl font-bold border-4 border-card shadow-md ring-4 ring-[#F6C945]">
+              <AvatarFallback className="bg-[#FFF4CF] text-[#19202C] text-2xl font-bold">
                 <Camera className="h-8 w-8" />
               </AvatarFallback>
             </Avatar>
@@ -272,7 +272,7 @@ export const PhotoStep = ({ onNext, onBack, onUpdateProfile }: PhotoStepProps) =
             onClick={() => fileInputRef.current?.click()}
             disabled={uploading}
             size="lg"
-            className="w-full max-w-xs"
+            className="h-14 w-full max-w-xs rounded-full bg-[#19202C] text-base font-bold text-white hover:bg-[#19202C]/90 dark:bg-[#F6C945] dark:text-[#19202C] dark:hover:bg-[#F6C945]/90"
           >
             {uploading ? (
               <span className="flex items-center gap-2">
@@ -298,11 +298,11 @@ export const PhotoStep = ({ onNext, onBack, onUpdateProfile }: PhotoStepProps) =
             onNext();
           }}
           disabled={!showSkip}
-          className={`text-[10px] text-muted-foreground/40 cursor-pointer select-none transition-opacity duration-700 bg-transparent border-none p-0 ${
+          className={`min-h-[40px] px-3 text-sm text-muted-foreground underline-offset-4 hover:underline cursor-pointer select-none transition-opacity duration-700 bg-transparent border-none p-0 ${
             showSkip ? "opacity-100" : "opacity-0 pointer-events-none"
           }`}
         >
-          skip
+          Skip for now
         </button>
       </div>
     </OnboardingLayout>

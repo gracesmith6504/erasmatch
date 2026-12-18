@@ -13,41 +13,52 @@ const TOP_CITIES = [
   { slug: "berlin", name: "Berlin", flag: "🇩🇪" },
 ];
 
+const LINK = "text-white/75 transition-colors hover:text-white";
+
+/** Site-wide footer (homepage and every page that uses Layout). */
 export const HomeFooter = () => {
   return (
-    <footer className="py-12 bg-background border-t border-border">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row justify-between items-start gap-8">
+    <footer className="relative w-full max-w-full overflow-hidden bg-[#19202C] text-white">
+      <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 -right-24 h-64 w-64 rounded-full bg-[#2F5AE3]" />
+      <div className="relative mx-auto max-w-7xl px-5 pb-28 pt-12 sm:px-6 md:pb-12 lg:px-8 lg:py-16">
+        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
-            <span className="text-lg font-bold text-foreground">
-              <span className="text-erasmatch-blue">Eras</span><span className="text-erasmatch-green">Match</span>
-            </span>
-            <p className="text-sm text-muted-foreground mt-1">
+            <Link to="/" className="inline-block font-display text-2xl font-extrabold tracking-[-0.02em]">
+              <span className="text-[#8AA6FF]">Eras</span>
+              <span className="text-emerald-400">Match</span>
+            </Link>
+            <p className="mt-3 max-w-xs font-display text-[1.7rem] font-extrabold leading-[1.1] tracking-[-0.03em] text-white">
               Meet the people going to your city.
             </p>
+            <p className="mt-3 text-sm text-white/70">Free for Erasmus and exchange students.</p>
           </div>
-          <div className="flex flex-col gap-4">
-            <div className="flex flex-wrap justify-center md:justify-end gap-4 text-sm">
-              <Link to="/about" className="text-muted-foreground hover:text-foreground transition-colors">About</Link>
-              <Link to="/students" className="text-muted-foreground hover:text-foreground transition-colors">Students</Link>
-              <Link to="/privacy-policy" className="text-muted-foreground hover:text-foreground transition-colors">Privacy</Link>
-              <Link to="/terms" className="text-muted-foreground hover:text-foreground transition-colors">Terms</Link>
-            </div>
-            <div className="flex flex-wrap justify-center md:justify-end gap-2">
+          <nav aria-label="Footer">
+            <h2 className="text-sm font-bold text-[#F6C945]">ErasMatch</h2>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              <li><Link to="/students" className={LINK}>Find students</Link></li>
+              <li><Link to="/flatmates" className={LINK}>Find a flatmate</Link></li>
+              <li><Link to="/groups" className={LINK}>Group chats</Link></li>
+              <li><Link to="/about" className={LINK}>About</Link></li>
+              <li><a href="mailto:erasmatchbusiness@gmail.com" className={LINK}>Contact</a></li>
+              <li><Link to="/privacy-policy" className={LINK}>Privacy</Link></li>
+              <li><Link to="/terms" className={LINK}>Terms</Link></li>
+            </ul>
+          </nav>
+          <div>
+            <h2 className="text-sm font-bold text-[#F6C945]">Erasmus cities</h2>
+            <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm">
               {TOP_CITIES.map((city) => (
-                <Link
-                  key={city.slug}
-                  to={`/erasmus/${city.slug}`}
-                  className="text-xs text-muted-foreground hover:text-accent transition-colors"
-                >
-                  {city.flag} Erasmus {city.name}
-                </Link>
+                <li key={city.slug}>
+                  <Link to={`/erasmus/${city.slug}`} className={LINK}>
+                    <span aria-hidden="true">{city.flag}</span> {city.name}
+                  </Link>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </div>
-        <div className="mt-8 pt-6 border-t border-border text-center">
-          <p className="text-xs text-muted-foreground">© {new Date().getFullYear()} ErasMatch. All rights reserved.</p>
+        <div className="mt-12 border-t border-white/15 pt-6 text-center">
+          <p className="text-xs text-white/60">© {new Date().getFullYear()} ErasMatch. All rights reserved.</p>
         </div>
       </div>
     </footer>

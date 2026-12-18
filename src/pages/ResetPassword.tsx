@@ -1,11 +1,31 @@
 import { useState, FormEvent, useEffect } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { Eye, EyeOff } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+
+const NAVY_BTN =
+  "h-12 w-full rounded-full bg-[#19202C] text-base font-bold text-white hover:bg-[#19202C]/90 dark:bg-[#F6C945] dark:text-[#19202C] dark:hover:bg-[#F6C945]/90";
+
+const ResetShell = ({ title, line, children }: { title: string; line: string; children: React.ReactNode }) => (
+  <div className="min-h-[calc(100vh-4rem)] bg-background">
+    <section className="relative overflow-hidden bg-[#19202C] px-5 pb-20 pt-8 text-white sm:px-8">
+      <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-[#2F5AE3]" />
+      <div className="relative mx-auto w-full max-w-md">
+        <h1 className="font-display text-[2.4rem] font-extrabold leading-[1.03] tracking-[-0.035em] [text-wrap:balance] sm:text-5xl">{title}</h1>
+        <p className="mt-3 text-base font-medium text-white/80 sm:text-lg">{line}</p>
+      </div>
+    </section>
+    <div className="relative -mt-12 px-4 pb-14">
+      <div className="mx-auto w-full max-w-md rounded-[28px] bg-card p-5 shadow-[0_30px_60px_-28px_rgba(25,32,44,0.35)] ring-1 ring-border/60 sm:p-8">
+        {children}
+      </div>
+    </div>
+  </div>
+);
 
 const ResetPassword = () => {
   const navigate = useNavigate();
@@ -60,49 +80,20 @@ const ResetPassword = () => {
 
   if (!isValidSession) {
     return (
-      <div className="flex min-h-[calc(100vh-4rem)] items-center justify-center bg-background px-4 py-12">
-        <div className="w-full max-w-md space-y-6 text-center">
-          <Link to="/" className="inline-block">
-            <h1 className="text-3xl font-display font-extrabold mb-2">
-              <span className="text-erasmatch-blue">Eras</span><span className="text-erasmatch-green">Match</span>
-            </h1>
-          </Link>
-          <div className="bg-card py-8 px-6 shadow-card rounded-2xl border border-border">
-            <h2 className="text-xl font-display font-bold text-foreground mb-4">Invalid or expired link</h2>
-            <p className="text-sm text-muted-foreground mb-6">
-              This password reset link is no longer valid. Please request a new one.
-            </p>
-            <Button
-              onClick={() => navigate("/auth?mode=login")}
-              className="w-full bg-foreground text-background hover:bg-foreground/90 rounded-full"
-            >
-              Back to Sign In
-            </Button>
-          </div>
-        </div>
-      </div>
+      <ResetShell title="This link has expired." line="Password reset links only work once and for a short time.">
+        <p className="mb-6 text-base text-muted-foreground">Request a new one from the sign in page.</p>
+        <Button onClick={() => navigate("/auth?mode=login")} className={NAVY_BTN}>
+          Back to sign in
+        </Button>
+      </ResetShell>
     );
   }
 
   return (
-    <div className="flex min-h-[calc(100vh-4rem)] items-center justify-center bg-background px-4 py-12">
-      <div className="w-full max-w-md space-y-8">
-        <div className="text-center">
-          <Link to="/" className="inline-block">
-            <h1 className="text-3xl font-display font-extrabold mb-2">
-              <span className="text-erasmatch-blue">Eras</span><span className="text-erasmatch-green">Match</span>
-            </h1>
-          </Link>
-          <h2 className="text-2xl font-display font-bold text-foreground mt-6">Set a new password</h2>
-          <p className="mt-2 text-sm text-muted-foreground">
-            Enter your new password below
-          </p>
-        </div>
-
-        <div className="bg-card py-8 px-6 shadow-card rounded-2xl border border-border">
+    <ResetShell title="Set a new password." line="Pick something you haven't used before.">
           <form className="space-y-6" onSubmit={handleSubmit}>
             <div>
-              <Label htmlFor="password" className="block text-sm font-medium text-foreground">
+              <Label htmlFor="password" className="block text-sm font-semibold text-foreground">
                 New password
               </Label>
               <div className="mt-1 relative">
@@ -113,13 +104,14 @@ const ResetPassword = () => {
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="At least 6 characters"
                   required
-                  className="mt-1 pr-10"
+                  className="h-12 rounded-xl pr-12 text-base"
                 />
                 <button
                   type="button"
-                  className="absolute inset-y-0 right-0 pr-3 flex items-center"
+                  className="absolute inset-y-0 right-0 flex w-12 items-center justify-center"
                   onClick={() => setShowPassword(!showPassword)}
-                  tabIndex={-1}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  aria-pressed={showPassword}
                 >
                   {showPassword ? (
                     <EyeOff className="h-4 w-4 text-muted-foreground" />
@@ -131,7 +123,7 @@ const ResetPassword = () => {
             </div>
 
             <div>
-              <Label htmlFor="confirm-password" className="block text-sm font-medium text-foreground">
+              <Label htmlFor="confirm-password" className="block text-sm font-semibold text-foreground">
                 Confirm new password
               </Label>
               <div className="mt-1">
@@ -142,22 +134,20 @@ const ResetPassword = () => {
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="Repeat your password"
                   required
-                  className="mt-1"
+                  className="h-12 rounded-xl text-base"
                 />
               </div>
             </div>
 
             <Button
               type="submit"
-              className="w-full bg-foreground text-background hover:bg-foreground/90 rounded-full"
+              className={NAVY_BTN}
               disabled={loading}
             >
-              {loading ? "Updating..." : "Update Password"}
+              {loading ? "Updating..." : "Update password"}
             </Button>
           </form>
-        </div>
-      </div>
-    </div>
+    </ResetShell>
   );
 };
 

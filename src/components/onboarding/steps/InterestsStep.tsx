@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { OnboardingLayout } from "../OnboardingLayout";
 import { Button } from "@/components/ui/button";
 import { PERSONALITY_TAG_GROUPS } from "@/components/profile/constants";
-import { Badge } from "@/components/ui/badge";
 import { ArrowRight, Check } from "lucide-react";
 import type { ProfileUpdate } from "../types";
 import { LOOKING_FOR_OPTIONS } from "@/components/profile/components/LookingForSection";
@@ -70,12 +69,12 @@ export const InterestsStep = ({
       <div className="w-full max-w-md space-y-5">
         <div className="text-center">
           <div className="flex justify-center mb-4">
-            <span className="text-5xl" role="img" aria-label="sparkles">✨</span>
+            <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#F6C945] text-[2rem]" role="img" aria-label="sparkles">✨</span>
           </div>
-          <h1 className="text-2xl font-display font-bold mb-2 text-foreground">
+          <h1 className="font-display text-[1.85rem] font-extrabold leading-[1.1] tracking-[-0.03em] mb-2 text-foreground [text-wrap:balance] sm:text-[2.1rem]">
             What are you into?
           </h1>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-base text-muted-foreground">
             Pick at least 3 to get better matches with like-minded students.
           </p>
         </div>
@@ -93,44 +92,45 @@ export const InterestsStep = ({
                     role="checkbox"
                     aria-checked={isSelected}
                     onClick={() => toggleLookingFor(option.value)}
-                    className={`flex items-center gap-2 rounded-xl border px-3 py-2.5 text-left text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                    className={`flex min-h-[48px] items-center gap-2 rounded-2xl border-2 px-3 py-2.5 text-left text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                       isSelected
-                        ? "border-accent bg-accent/10 text-foreground"
-                        : "border-border bg-card text-muted-foreground hover:border-accent/50 hover:text-foreground"
+                        ? "border-[#19202C] bg-[#FFF4CF] font-semibold text-[#19202C] dark:border-[#F6C945] dark:bg-[#F6C945]/15 dark:text-foreground"
+                        : "border-border bg-card text-foreground/80 hover:border-foreground/40 hover:text-foreground"
                     }`}
                   >
                     <span aria-hidden="true">{option.icon}</span>
                     <span className="flex-1">{option.label}</span>
-                    {isSelected && <Check className="h-4 w-4 text-accent" aria-hidden="true" />}
+                    {isSelected && <Check className="h-4 w-4 text-[#19202C] dark:text-[#F6C945]" aria-hidden="true" />}
                   </button>
                 );
               })}
             </div>
           </div>
 
-          <div className="bg-card rounded-xl shadow-sm border border-border p-4 space-y-4 max-h-[38vh] overflow-y-auto">
+          <div className="rounded-[24px] bg-card p-4 ring-1 ring-border/60 shadow-[0_20px_50px_-30px_rgba(25,32,44,0.35)] space-y-4 max-h-[38vh] overflow-y-auto">
             {PERSONALITY_TAG_GROUPS.map((group) => (
               <div key={group.name}>
-                <p className="text-xs font-medium text-muted-foreground/70 uppercase tracking-wider mb-2">
+                <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-2">
                   {group.name}
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {group.tags.map((tag) => {
                     const isSelected = selectedTags.includes(tag.value);
                     return (
-                      <Badge
+                      <button
+                        type="button"
                         key={tag.value}
-                        variant={isSelected ? "default" : "outline"}
-                        className={`cursor-pointer transition-all px-3 py-1.5 text-sm ${
+                        aria-pressed={isSelected}
+                        className={`inline-flex min-h-[38px] items-center rounded-full border px-3.5 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
                           isSelected
-                            ? "bg-accent text-accent-foreground border-accent shadow-sm"
-                            : "bg-card text-muted-foreground border-border hover:border-accent/50 hover:text-foreground"
+                            ? "border-[#19202C] bg-[#F6C945] font-semibold text-[#19202C] dark:border-[#F6C945]"
+                            : "border-border bg-card text-foreground/80 hover:border-foreground/40 hover:text-foreground"
                         }`}
                         onClick={() => toggleTag(tag.value)}
                       >
-                        {isSelected && <Check className="h-3 w-3 mr-1" />}
-                        {tag.icon} {tag.label}
-                      </Badge>
+                        {isSelected && <Check className="mr-1 h-3.5 w-3.5" aria-hidden="true" />}
+                        <span aria-hidden="true">{tag.icon}</span>&nbsp;{tag.label}
+                      </button>
                     );
                   })}
                 </div>
@@ -139,15 +139,15 @@ export const InterestsStep = ({
           </div>
 
           {selectedTags.length > 0 && (
-            <p className="text-xs text-center text-muted-foreground/70">
-              {selectedTags.length} selected{selectedTags.length < 3 ? ` — pick ${3 - selectedTags.length} more for best results` : ""}
+            <p className="text-sm text-center text-muted-foreground">
+              {selectedTags.length} selected{selectedTags.length < 3 ? `. Pick ${3 - selectedTags.length} more for better matches` : ""}
             </p>
           )}
 
           <div className="flex flex-col gap-3">
             <Button
               type="submit"
-              className="w-full py-6 bg-primary hover:bg-primary/90 text-primary-foreground"
+              className="w-full h-14 rounded-full bg-[#19202C] text-base font-bold text-white hover:bg-[#19202C]/90 dark:bg-[#F6C945] dark:text-[#19202C] dark:hover:bg-[#F6C945]/90"
               disabled={isSubmitting}
             >
               Next

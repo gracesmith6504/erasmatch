@@ -202,81 +202,83 @@ export const MatchReveal = ({ currentProfile, onComplete, onBrowseAll }: MatchRe
 
   const initialNote =
     reasons.length > 0
-      ? `Hey! Saw we're ${joinReasons(reasons)} — how's your prep going?`
-      : "Hey! Saw we're both doing Erasmus — how's your prep going?";
+      ? `Hey! Saw we're ${joinReasons(reasons)}! How's your prep going?`
+      : "Hey! Saw we're both doing Erasmus! How's your prep going?";
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-background">
+    <div className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-[#19202C] text-white">
+      <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#2F5AE3]" />
+      <div aria-hidden="true" className="pointer-events-none absolute -bottom-32 -left-20 h-96 w-96 rounded-full bg-white/[0.06]" />
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: "easeOut" }}
-        className="flex flex-col items-center gap-6 px-6 text-center max-w-md"
+        className="relative flex max-w-md flex-col items-center gap-6 px-6 text-center"
       >
         {match ? (
           <>
             <div aria-live="polite" className="flex flex-col items-center gap-6">
-            <h1 className="text-2xl sm:text-3xl font-display font-bold text-foreground">
+            <h1 className="font-display text-[2.1rem] font-extrabold leading-[1.08] tracking-[-0.03em] text-white [text-wrap:balance] sm:text-5xl">
               Say hi to {firstName} 👋
             </h1>
 
-            <Avatar className="h-24 w-24 border-4 border-background shadow-md">
+            <Avatar className="h-28 w-28 ring-4 ring-[#F6C945] ring-offset-4 ring-offset-[#19202C]">
               {match.avatar_url ? <AvatarImage src={transformAvatarUrl(match.avatar_url)} /> : null}
-              <AvatarFallback className="bg-secondary text-foreground text-xl">{initials}</AvatarFallback>
+              <AvatarFallback className="bg-[#2F5AE3] text-3xl font-bold text-white">{initials}</AvatarFallback>
             </Avatar>
 
             {reasons.length > 0 && (
-              <p className="text-muted-foreground text-sm sm:text-base max-w-sm">
+              <p className="max-w-sm text-base text-white/85 sm:text-lg">
                 You're {joinReasons(reasons)}.
               </p>
             )}
 
             {activeRecently && (
-              <p className="text-xs font-medium text-emerald-700 dark:text-emerald-400">
+              <p className="text-sm font-medium text-emerald-300">
                 <span aria-hidden="true">● </span>Active in the last {ACTIVE_RECENT_DAYS} days
               </p>
             )}
             </div>
 
-            <Button size="lg" onClick={() => setConnectOpen(true)} className="mt-2">
+            <Button size="lg" onClick={() => setConnectOpen(true)} className="mt-2 h-14 w-full rounded-full bg-[#F6C945] px-8 text-base font-bold text-[#19202C] hover:bg-[#F6C945]/90 sm:w-auto">
               <MessageCircle className="mr-1.5 h-4 w-4" /> Say hi to {firstName}
             </Button>
             {hasNext ? (
-              <Button variant="ghost" size="sm" onClick={handleNext} className="text-muted-foreground">
+              <Button variant="ghost" size="sm" onClick={handleNext} className="h-11 rounded-full text-white/80 hover:bg-white/10 hover:text-white">
                 Show me someone else
               </Button>
             ) : (
-              <Button variant="ghost" size="sm" onClick={handleBrowseAll} className="text-muted-foreground">
+              <Button variant="ghost" size="sm" onClick={handleBrowseAll} className="h-11 rounded-full text-white/80 hover:bg-white/10 hover:text-white">
                 See everyone going to {currentProfile.city || "your destination"}
               </Button>
             )}
           </>
         ) : othersInCity ? (
           <>
-            <h1 className="text-2xl sm:text-3xl font-display font-bold text-foreground">
+            <h1 className="font-display text-[2.1rem] font-extrabold leading-[1.08] tracking-[-0.03em] text-white [text-wrap:balance] sm:text-5xl">
               It's quiet in {currentProfile.city} right now
             </h1>
-            <p className="text-muted-foreground">
+            <p className="text-base text-white/80 sm:text-lg">
               Everyone who's signed up for {currentProfile.city} so far has finished their exchange.
               New people join all the time, and you'll be one of the first they see.
             </p>
-            <Button size="lg" onClick={onComplete} className="mt-2">
+            <Button size="lg" onClick={onComplete} className="mt-2 h-14 w-full rounded-full bg-[#F6C945] px-8 text-base font-bold text-[#19202C] hover:bg-[#F6C945]/90 sm:w-auto">
               Continue <ArrowRight className="ml-1 h-4 w-4" />
             </Button>
-            <Button variant="ghost" size="sm" onClick={handleBrowseAll} className="text-muted-foreground">
+            <Button variant="ghost" size="sm" onClick={handleBrowseAll} className="h-11 rounded-full text-white/80 hover:bg-white/10 hover:text-white">
               See everyone going to {currentProfile.city}
             </Button>
           </>
         ) : (
           <>
-            <h1 className="text-2xl sm:text-3xl font-display font-bold text-foreground">
+            <h1 className="font-display text-[2.1rem] font-extrabold leading-[1.08] tracking-[-0.03em] text-white [text-wrap:balance] sm:text-5xl">
               You're one of the first here 🚀
             </h1>
-            <p className="text-muted-foreground">
-              Nobody's signed up for {currentProfile.city || currentProfile.university || "your destination"} yet —
+            <p className="text-base text-white/80 sm:text-lg">
+              Nobody's signed up for {currentProfile.city || currentProfile.university || "your destination"} yet, so
               you'll be the first person they meet.
             </p>
-            <Button size="lg" onClick={onComplete} className="mt-2">
+            <Button size="lg" onClick={onComplete} className="mt-2 h-14 w-full rounded-full bg-[#F6C945] px-8 text-base font-bold text-[#19202C] hover:bg-[#F6C945]/90 sm:w-auto">
               Continue <ArrowRight className="ml-1 h-4 w-4" />
             </Button>
           </>

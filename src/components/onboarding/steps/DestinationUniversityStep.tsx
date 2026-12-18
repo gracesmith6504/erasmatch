@@ -159,26 +159,26 @@ export const DestinationUniversityStep = ({
       <div className="w-full max-w-md space-y-5">
         <div className="text-center">
           <div className="flex justify-center mb-4">
-            <div className="bg-secondary rounded-full w-14 h-14 flex items-center justify-center">
+            <div className="rounded-full w-16 h-16 flex items-center justify-center bg-[#F6C945]">
               {isInternship ? (
-                <Briefcase className="h-7 w-7 text-primary" />
+                <Briefcase className="h-8 w-8 text-[#19202C]" aria-hidden="true" />
               ) : (
-                <MapPin className="h-7 w-7 text-primary" />
+                <MapPin className="h-8 w-8 text-[#19202C]" aria-hidden="true" />
               )}
             </div>
           </div>
-          <h1 className="text-2xl font-display font-bold mb-2 text-foreground">
+          <h1 className="font-display text-[1.85rem] font-extrabold leading-[1.1] tracking-[-0.03em] mb-2 text-foreground [text-wrap:balance] sm:text-[2.1rem]">
             {isInternship ? "Where are you based?" : "Where are you headed?"}
           </h1>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-base text-muted-foreground">
             {isInternship
               ? "Tell us the city for your internship or placement."
-              : "Pick your destination city — we'll show universities there."}
+              : "Pick your destination city and we'll show universities there."}
           </p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="bg-card rounded-xl p-4 shadow-sm border border-border space-y-4">
+          <div className="rounded-[24px] bg-card p-5 ring-1 ring-border/60 shadow-[0_20px_50px_-30px_rgba(25,32,44,0.35)] space-y-4">
             {/* City — always first */}
             <div>
               <p className="text-xs font-medium text-muted-foreground mb-1.5 ml-0.5 flex items-center gap-1">
@@ -286,7 +286,7 @@ export const DestinationUniversityStep = ({
               <button
                 type="button"
                 onClick={switchToInternship}
-                className="text-xs text-muted-foreground/80 hover:text-foreground underline underline-offset-4 transition-colors"
+                className="text-sm text-muted-foreground hover:text-foreground underline underline-offset-4 transition-colors"
               >
                 Moving for an internship or work instead?
               </button>
@@ -294,7 +294,7 @@ export const DestinationUniversityStep = ({
               <button
                 type="button"
                 onClick={switchToStudy}
-                className="text-xs text-muted-foreground/80 hover:text-foreground underline underline-offset-4 transition-colors"
+                className="text-sm text-muted-foreground hover:text-foreground underline underline-offset-4 transition-colors"
               >
                 ← Back to study abroad
               </button>
@@ -304,21 +304,22 @@ export const DestinationUniversityStep = ({
           <Button
             type="submit"
             disabled={isSubmitting || !canSubmit}
-            className="w-full py-6 bg-primary hover:bg-primary/90 text-primary-foreground"
+            className="w-full h-14 rounded-full bg-[#19202C] text-base font-bold text-white hover:bg-[#19202C]/90 dark:bg-[#F6C945] dark:text-[#19202C] dark:hover:bg-[#F6C945]/90"
           >
             Next
             <ArrowRight className="ml-2 h-4 w-4" />
           </Button>
 
-          <span
+          <button
+            type="button"
             onClick={async () => {
               const success = await onUpdateProfile({ university: null, city: null });
               if (success) onNext();
             }}
-            className="block text-center text-[11px] text-muted-foreground/50 cursor-pointer select-none mt-2"
+            className="mx-auto mt-1 block min-h-[40px] px-3 text-center text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
           >
             I don't know yet
-          </span>
+          </button>
         </form>
       </div>
     </OnboardingLayout>
