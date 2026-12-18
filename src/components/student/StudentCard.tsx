@@ -5,7 +5,7 @@ import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Profile } from "@/types";
 import StudentAvatar from "./card/StudentAvatar";
 import StudentCardActions from "./card/StudentCardActions";
-import { Home, MapPin, CalendarClock, GraduationCap, BedDouble } from "lucide-react";
+import { Home, MapPin, CalendarClock, GraduationCap, BedDouble, Plane } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { getTagInfo } from "@/components/profile/constants";
 import { LOOKING_FOR_OPTIONS } from "@/components/profile/components/LookingForSection";
@@ -41,136 +41,132 @@ const StudentCard = ({ profile, isFeatured = false, universityCity = null, prior
     navigate(`/profile/${profile.id}`, { state: { fromProfile: true } });
   };
 
-  const handleCardKey = (e: React.KeyboardEvent) => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      handleCardOpen();
-    }
-  };
 
   return (
     <Card
-      role="button"
-      tabIndex={0}
-      onClick={handleCardOpen}
-      onKeyDown={handleCardKey}
       className={cn(
-        "overflow-hidden border-border hover:shadow-lg hover:-translate-y-1 transition-all duration-200 group min-h-[280px] flex flex-col relative cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary",
-        "border-l-4",
-        isAlumnus ? "border-l-amber-400" : "border-l-erasmatch-coral/70"
+        "group relative flex min-h-[280px] cursor-pointer flex-col overflow-hidden rounded-[24px] border-0 bg-card shadow-[0_18px_40px_-28px_rgba(25,32,44,0.45)] ring-1 ring-border/70 transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_26px_50px_-28px_rgba(25,32,44,0.55)] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#2F5AE3]",
       )}
     >
+      {/* Colour band; the avatar sits on its edge */}
+      <div
+        aria-hidden="true"
+        className={cn(
+          "relative h-12 overflow-hidden sm:h-[72px]",
+          isAlumnus ? "bg-[#FFF4CF] dark:bg-[#F6C945]/15" : "bg-[#E8EEFD] dark:bg-[#2F5AE3]/20",
+        )}
+      >
+        <div
+          className={cn(
+            "absolute -right-8 -top-10 h-28 w-28 rounded-full",
+            isAlumnus ? "bg-[#F6C945]/60 dark:bg-[#F6C945]/25" : "bg-[#2F5AE3]/15 dark:bg-[#2F5AE3]/30",
+          )}
+        />
+      </div>
       {isNew && !isAlumnus && (
-        <span className="absolute top-2 right-2 z-10 bg-green-500 text-white text-[12px] font-medium px-2 py-0.5 rounded-full">
-          Just joined ✨
+        <span className="pointer-events-none absolute right-3 top-3 z-10 rounded-full bg-[#F6C945] px-2.5 py-1 text-xs font-bold text-[#19202C]">
+          Just joined
         </span>
       )}
       {isAlumnus && (
-        <span className="absolute top-2 right-2 z-10 inline-flex items-center gap-1 bg-amber-100 text-amber-900 dark:bg-amber-500/15 dark:text-amber-300 text-[11px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded-full">
-          <GraduationCap className="h-3 w-3" />
-          Alumnus
+        <span className="pointer-events-none absolute right-3 top-3 z-10 inline-flex items-center gap-1 rounded-full bg-[#19202C] px-2.5 py-1 text-xs font-bold text-white">
+          <GraduationCap className="h-3.5 w-3.5" aria-hidden="true" />
+          Been there
         </span>
       )}
-      <CardContent className="pt-5 pb-3 flex-1 flex flex-col">
+      <CardContent className="-mt-8 flex flex-1 sm:-mt-9 flex-col px-5 pb-3 pt-0">
         {/* Avatar + Name */}
-        <div className="flex items-center gap-3 mb-4">
-          <StudentAvatar
-            avatarUrl={profile.avatar_url}
-            name={profile.name}
-            className="h-14 w-14"
-            lastActiveAt={profile.last_active_at}
-            priority={priority}
-          />
-          <div className="min-w-0">
-            <h3 className="text-xl font-bold text-foreground flex items-center gap-1.5 truncate">
-              {profile.name || "Anonymous Student"}
-            </h3>
-          </div>
-        </div>
+        <StudentAvatar
+          avatarUrl={profile.avatar_url}
+          name={profile.name}
+          className="h-16 w-16 sm:h-[72px] sm:w-[72px]"
+          lastActiveAt={profile.last_active_at}
+          priority={priority}
+        />
+        <h3 className="mt-3 truncate font-display text-xl font-extrabold tracking-[-0.02em] text-foreground">
+          {/* The whole card opens the profile via this button's stretched hit area */}
+          <button
+            type="button"
+            onClick={handleCardOpen}
+            className="text-left after:absolute after:inset-0 after:content-[''] focus:outline-none"
+          >
+            {profile.name || "Anonymous Student"}
+          </button>
+        </h3>
 
-        {/* Hero destination row */}
-        <div className="flex items-center gap-2 mb-2">
-          <MapPin className="h-4 w-4 shrink-0 text-erasmatch-coral fill-erasmatch-coral/20" />
-          <span className="font-display font-semibold text-base text-foreground truncate">
-            {displayCity}
-          </span>
+        {/* Destination */}
+        <div className="mt-1 flex items-center gap-1.5">
+          <MapPin className="h-4 w-4 shrink-0 text-[#2F5AE3] dark:text-[#8AA6FF]" aria-hidden="true" />
+          <span className="truncate text-base font-bold text-[#2F5AE3] dark:text-[#8AA6FF]">{displayCity}</span>
         </div>
 
         {/* Secondary info rows */}
-        <div className="space-y-2">
-          <div className="flex items-center text-sm text-muted-foreground">
-            <Home className="h-4 w-4 mr-2 shrink-0 text-primary/60" />
+        <div className="mt-3 space-y-1 text-sm text-muted-foreground">
+          <div className="flex items-center">
+            <Home className="mr-2 h-4 w-4 shrink-0" aria-hidden="true" />
             <span className="truncate">{profile.home_university || "Home university not specified"}</span>
           </div>
-          <div className="flex items-center text-sm text-muted-foreground">
+          <div className="flex items-center">
             {isAlumnus ? (
-              <GraduationCap className="h-4 w-4 mr-2 shrink-0 text-amber-500" />
+              <GraduationCap className="mr-2 h-4 w-4 shrink-0" aria-hidden="true" />
             ) : (
-              <CalendarClock className="h-4 w-4 mr-2 shrink-0 text-primary/60" />
+              <CalendarClock className="mr-2 h-4 w-4 shrink-0" aria-hidden="true" />
             )}
             <span className="truncate">{profile.semester || "Semester not specified"}</span>
           </div>
           {profile.arrival_date && !isAlumnus && (
-            <div className="flex items-center text-sm text-muted-foreground">
-              <span className="mr-2 shrink-0">✈️</span>
+            <div className="flex items-center">
+              <Plane className="mr-2 h-4 w-4 shrink-0" aria-hidden="true" />
               <span className="truncate">{arrivalLabel(profile.arrival_date)}</span>
             </div>
           )}
           {flatmateSearch && !isAlumnus && (
-            <div className="flex items-center text-sm font-medium text-emerald-700 dark:text-emerald-400">
-              <BedDouble className="h-4 w-4 mr-2 shrink-0" aria-hidden="true" />
+            <div className="flex items-center font-semibold text-[#A3301F] dark:text-[#FFB199]">
+              <BedDouble className="mr-2 h-4 w-4 shrink-0" aria-hidden="true" />
               <span className="truncate">Looking for a flatmate</span>
             </div>
           )}
           {isAlumnus && (
-            <div className="text-xs text-amber-700 dark:text-amber-300 font-medium">
-              Ask about life in {displayCity}
-            </div>
+            <div className="font-semibold text-foreground">Ask about life in {displayCity}</div>
           )}
         </div>
 
-        {/* Looking For Tags */}
-        {visibleLookingFor.length > 0 && (
-          <div className="flex flex-wrap gap-1.5 mt-3">
+        {/* Looking for + interests */}
+        {(visibleLookingFor.length > 0 || visibleTags.length > 0) && (
+          <div className="mt-4 flex flex-wrap gap-1.5">
             {visibleLookingFor.map((item) => {
               const info = LOOKING_FOR_OPTIONS.find((o) => o.value === item);
               return (
                 <Badge
                   key={item}
                   variant="outline"
-                  className="bg-primary/10 text-primary border-primary/20 text-sm px-3 py-1"
+                  className="rounded-full border-0 bg-[#E8EEFD] px-2.5 py-1 text-[13px] font-semibold text-[#1E3FB0] dark:bg-[#2F5AE3]/20 dark:text-[#B7C8FF]"
                 >
-                  🔍 {info?.label || item}
+                  {info?.label || item}
                 </Badge>
               );
             })}
-          </div>
-        )}
-
-        {/* Personality Tags */}
-        {visibleTags.length > 0 && (
-          <div className="flex flex-wrap gap-1.5 mt-2">
             {visibleTags.map((tag) => {
               const tagInfo = getTagInfo(tag);
               return (
                 <Badge
                   key={tag}
                   variant="outline"
-                  className="bg-muted text-muted-foreground border-border text-sm px-3 py-1"
+                  className="rounded-full border-border bg-card px-2.5 py-1 text-[13px] font-medium text-foreground/80"
                 >
-                  {tagInfo?.icon} {tagInfo?.label || tag}
+                  <span aria-hidden="true">{tagInfo?.icon}</span>&nbsp;{tagInfo?.label || tag}
                 </Badge>
               );
             })}
             {extraCount > 0 && (
-              <Badge variant="outline" className="bg-muted text-muted-foreground/60 border-border text-sm px-3 py-1">
-                +{extraCount} more
+              <Badge variant="outline" className="rounded-full border-border bg-card px-2.5 py-1 text-[13px] font-medium text-muted-foreground">
+                +{extraCount}
               </Badge>
             )}
           </div>
         )}
       </CardContent>
-      <CardFooter className="pt-1 flex justify-center space-x-2">
+      <CardFooter className="px-5 pb-5 pt-2">
         <StudentCardActions
           studentId={profile.id}
           studentName={profile.name || "Student"}

@@ -228,89 +228,120 @@ const Students = ({ currentUserId }: StudentsProps) => {
     return <StudentLoadingSkeleton />;
   }
 
+  const myCity = currentProfile?.city || null;
+
   return (
-    <div className="max-w-7xl mx-auto py-4 sm:py-6 md:py-8 px-4 sm:px-6 lg:px-8 animate-fade-in overflow-x-hidden w-full">
+    <Tabs
+      value={activeTab}
+      onValueChange={(value) => setActiveTab(value as "list" | "cities")}
+      className="w-full overflow-x-hidden"
+    >
       <SEO
         title="Find Erasmus Students by City & University | ErasMatch"
         description="Browse Erasmus students heading to your host city or university. Filter by destination, find your crew, and message before you arrive."
         path="/students"
         keywords="find erasmus students, erasmus by city, erasmus by university, erasmus profiles, erasmus flatmate search, erasmus exchange students"
       />
-      {showBanner && (
-        <WelcomeBanner cityName={cityName} hasAvatar={hasAvatar} />
-      )}
 
-      {esimBanner && esimSoon && esimBanner}
-
-      {flatmateFirst && flatmateCard}
-
-      {showPeopleToMeet && currentProfile && currentUserId && (
-        <PeopleToMeet
-          profiles={profiles}
-          currentUserId={currentUserId}
-          currentProfile={currentProfile}
-          fullPage={showFullRecommendations}
-          onShowAll={handleShowAll}
-          universityCountryMap={universityCountryMap}
-        />
-      )}
-
-      {showFlatmateCard ? (!flatmateFirst && flatmateCard) : esimBanner && !esimSoon && esimBanner}
-      
-      {!showFullRecommendations && (
-        <>
-          <h1 className="text-xl sm:text-2xl font-display font-bold text-foreground mb-4">Find Erasmus Students</h1>
-
-          <Tabs value={activeTab} onValueChange={(value) => setActiveTab(value as "list" | "cities")} className="mb-4 w-full overflow-hidden">
-            <TabsList className="w-full md:w-auto bg-muted/50 mb-4">
-              <TabsTrigger value="list" className="flex items-center space-x-1.5 px-3 sm:px-4 py-2 text-sm sm:text-base flex-1 md:flex-none">
-                <Users className="h-4 w-4 mr-1 sm:mr-1.5" />
-                <span>All Students</span>
+      {/* Blue header band */}
+      <header className="relative overflow-hidden bg-[#2F5AE3] text-white">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-24 hidden h-72 w-72 rounded-full bg-[#F6C945] sm:block" />
+        <div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-1/4 h-64 w-64 rounded-full bg-white/10" />
+        <div className="relative mx-auto max-w-7xl px-4 pb-5 pt-5 sm:px-6 sm:pb-10 sm:pt-10 lg:px-8">
+          <span className="inline-flex items-center gap-2 rounded-full bg-[#19202C] px-3.5 py-1.5 text-sm font-bold text-white">
+            <Users className="h-4 w-4 text-[#F6C945]" aria-hidden="true" /> Students
+          </span>
+          <h1 className="mt-3 max-w-3xl font-display text-[2rem] font-extrabold leading-[1.03] tracking-[-0.035em] [text-wrap:balance] sm:text-6xl">
+            {myCity ? `Find your people in ${myCity}.` : "Find your Erasmus people."}
+          </h1>
+          <p className="mt-3 hidden max-w-2xl text-base font-medium text-white/90 sm:block sm:text-lg">
+            Filter by city, uni and dates, then say hi.
+          </p>
+          {!showFullRecommendations && (
+            <TabsList className="mt-4 h-auto sm:mt-6 w-full rounded-full bg-[#19202C]/25 p-1 sm:w-auto">
+              <TabsTrigger
+                value="list"
+                className="h-10 flex-1 rounded-full px-5 text-[15px] font-bold text-white/90 data-[state=active]:bg-white data-[state=active]:text-[#19202C] sm:flex-none"
+              >
+                <Users className="mr-1.5 h-4 w-4" aria-hidden="true" />
+                All students
               </TabsTrigger>
-              <TabsTrigger value="cities" className="flex items-center space-x-1.5 px-3 sm:px-4 py-2 text-sm sm:text-base flex-1 md:flex-none">
-                <MapPin className="h-4 w-4 mr-1 sm:mr-1.5" />
-                <span>By City</span>
+              <TabsTrigger
+                value="cities"
+                className="h-10 flex-1 rounded-full px-5 text-[15px] font-bold text-white/90 data-[state=active]:bg-white data-[state=active]:text-[#19202C] sm:flex-none"
+              >
+                <MapPin className="mr-1.5 h-4 w-4" aria-hidden="true" />
+                By city
               </TabsTrigger>
             </TabsList>
-            
+          )}
+        </div>
+      </header>
+
+      <div className="mx-auto w-full max-w-7xl animate-fade-in px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+
+        {showBanner && (
+          <WelcomeBanner cityName={cityName} hasAvatar={hasAvatar} />
+        )}
+
+        {esimBanner && esimSoon && esimBanner}
+
+        {flatmateFirst && flatmateCard}
+
+        {showPeopleToMeet && currentProfile && currentUserId && (
+          <PeopleToMeet
+            profiles={profiles}
+            currentUserId={currentUserId}
+            currentProfile={currentProfile}
+            fullPage={showFullRecommendations}
+            onShowAll={handleShowAll}
+            universityCountryMap={universityCountryMap}
+          />
+        )}
+
+        {showFlatmateCard ? (!flatmateFirst && flatmateCard) : esimBanner && !esimSoon && esimBanner}
+        
+        {!showFullRecommendations && (
+          <>
             <TabsContent value="list" className="mt-0 w-full">
+              <h2 className="sr-only">All students</h2>
               <StudentFilters
-                universityFilter={universityFilter}
-                setUniversityFilter={setUniversityFilter}
-                cityFilter={cityFilter}
-                setCityFilter={setCityFilter}
-                personalityTagsFilter={personalityTagsFilter}
-                setPersonalityTagsFilter={setPersonalityTagsFilter}
-                seasonFilter={seasonFilter}
-                setSeasonFilter={setSeasonFilter}
-                overlapOnly={overlapOnly}
-                setOverlapOnly={setOverlapOnly}
-                myWindowLabel={myWindowLabel}
-                uniqueUniversities={uniqueUniversities}
-                uniqueCities={uniqueCities}
-                seasonOptions={seasonOptions}
+                  universityFilter={universityFilter}
+                  setUniversityFilter={setUniversityFilter}
+                  cityFilter={cityFilter}
+                  setCityFilter={setCityFilter}
+                  personalityTagsFilter={personalityTagsFilter}
+                  setPersonalityTagsFilter={setPersonalityTagsFilter}
+                  seasonFilter={seasonFilter}
+                  setSeasonFilter={setSeasonFilter}
+                  overlapOnly={overlapOnly}
+                  setOverlapOnly={setOverlapOnly}
+                  myWindowLabel={myWindowLabel}
+                  uniqueUniversities={uniqueUniversities}
+                  uniqueCities={uniqueCities}
+                  seasonOptions={seasonOptions}
 
-                resetFilters={resetFilters}
-              />
+                  resetFilters={resetFilters}
+                />
 
-              <StudentCardGrid
-                filteredProfiles={sortedProfiles}
-                resetFilters={resetFilters}
-                featuredProfiles={featuredProfiles}
-                universityCityMap={universityCityMap}
-                hasActiveFilters={Boolean(universityFilter) || Boolean(cityFilter) || personalityTagsFilter.length > 0 || seasonFilter.length > 0 || overlapOnly}
-                hasSeasonFilter={seasonFilter.length > 0}
-                inviteRefCode={currentProfile?.ref_code ?? null}
-              />
-            </TabsContent>
-            
-            <TabsContent value="cities" className="mt-0 w-full">
-              <CitiesView profiles={profiles} currentUserId={currentUserId} />
-            </TabsContent>
-          </Tabs>
-        </>
-      )}
-    </div>
+                <StudentCardGrid
+                  filteredProfiles={sortedProfiles}
+                  resetFilters={resetFilters}
+                  featuredProfiles={featuredProfiles}
+                  universityCityMap={universityCityMap}
+                  hasActiveFilters={Boolean(universityFilter) || Boolean(cityFilter) || personalityTagsFilter.length > 0 || seasonFilter.length > 0 || overlapOnly}
+                  hasSeasonFilter={seasonFilter.length > 0}
+                  inviteRefCode={currentProfile?.ref_code ?? null}
+                />
+              </TabsContent>
+              
+              <TabsContent value="cities" className="mt-0 w-full">
+                <CitiesView profiles={profiles} currentUserId={currentUserId} />
+              </TabsContent>
+          </>
+        )}
+      </div>
+    </Tabs>
   );
 };
 

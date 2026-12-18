@@ -22,22 +22,22 @@ export const WelcomeBanner = ({ cityName, variant = "default", hasAvatar = false
   if (dismissed || (hasAvatar && variant !== "groups")) return null;
 
   return (
-    <Alert className="mb-6 relative pr-10 bg-erasmatch-green/10 border-erasmatch-green/20">
-      <AlertTitle className="text-lg font-display font-semibold flex items-center text-foreground">
+    <Alert className="relative mb-6 rounded-[24px] border-0 bg-[#FFF4CF] p-5 pr-12 text-[#19202C] dark:bg-[#F6C945]/15 dark:text-foreground">
+      <AlertTitle className="flex items-center font-display text-xl font-extrabold tracking-[-0.02em]">
         <span className="truncate pr-1">Welcome to {cityName || "ErasMatch"}!</span>
       </AlertTitle>
-      <AlertDescription className="flex flex-col gap-2 text-muted-foreground">
+      <AlertDescription className="flex flex-col gap-2 text-[15px] opacity-85">
         {!hasAvatar && (
           <>
-            <p>Profiles with photos get more attention — want to add yours?</p>
+            <p>Profiles with a photo get more replies. Want to add yours?</p>
             <div className="mt-2 flex flex-wrap gap-2">
-              <Button asChild size="sm" className="bg-foreground text-background hover:bg-foreground/90 rounded-full">
+              <Button asChild size="sm" className="h-10 rounded-full bg-[#19202C] px-4 font-bold text-white hover:bg-[#19202C]/90 dark:bg-[#F6C945] dark:text-[#19202C]">
                 <Link to="/profile">
                   <Camera className="h-4 w-4 mr-2" />
                   Add a photo
                 </Link>
               </Button>
-              <Button asChild size="sm" variant="outline" className="rounded-full border-border">
+              <Button asChild size="sm" variant="outline" className="h-10 rounded-full border-2 border-[#19202C]/20 bg-transparent px-4 font-bold">
                 <Link to="/groups">
                   Browse groups
                 </Link>
@@ -47,9 +47,9 @@ export const WelcomeBanner = ({ cityName, variant = "default", hasAvatar = false
         )}
         {hasAvatar && (
           <>
-            <p>Thanks for completing your profile! Connect with your Erasmus peers:</p>
+            <p>Your profile is done. Next, say hi in your group chats:</p>
             <div className="mt-2 flex flex-wrap gap-2">
-              <Button asChild size="sm" variant="outline" className="rounded-full border-border">
+              <Button asChild size="sm" variant="outline" className="h-10 rounded-full border-2 border-[#19202C]/20 bg-transparent px-4 font-bold">
                 <Link to="/groups">
                   Browse groups
                 </Link>
@@ -59,8 +59,9 @@ export const WelcomeBanner = ({ cityName, variant = "default", hasAvatar = false
         )}
       </AlertDescription>
       <button
+        type="button"
         onClick={handleDismiss}
-        className="absolute top-3 right-3 text-muted-foreground hover:text-foreground transition-colors"
+        className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full transition-colors hover:bg-black/5 dark:hover:bg-white/10"
       >
         <X className="h-4 w-4" />
         <span className="sr-only">Dismiss</span>

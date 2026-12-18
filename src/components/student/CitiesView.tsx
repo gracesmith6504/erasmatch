@@ -62,19 +62,19 @@ const CitiesView = ({ profiles, currentUserId }: CitiesViewProps) => {
       {!selectedCity && (
         <>
           <div className="relative mb-6">
-            <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-gray-400">
-              <Search className="h-5 w-5" />
+            <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-muted-foreground">
+              <Search className="h-5 w-5" aria-hidden="true" />
             </div>
             <Input
               placeholder="Search cities..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="pl-10 border-gray-200 focus:border-erasmatch-blue"
+              className="h-12 rounded-full border-2 border-border bg-card pl-10 text-base focus:border-[#2F5AE3]"
             />
           </div>
           
-          <div className="mb-4 text-sm text-gray-600">
-            Showing <span className="font-medium text-gray-900">{filteredCities.length}</span> cities with students
+          <div className="mb-4 text-sm text-muted-foreground">
+            Showing <span className="font-bold text-foreground">{filteredCities.length}</span> {filteredCities.length === 1 ? "city" : "cities"} with students
           </div>
           
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -89,9 +89,9 @@ const CitiesView = ({ profiles, currentUserId }: CitiesViewProps) => {
             ))}
             
             {filteredCities.length === 0 && (
-              <div className="col-span-3 text-center py-8 bg-white rounded-xl shadow-sm border border-gray-100">
-                <h2 className="text-xl font-medium text-gray-900 mb-2">No cities found</h2>
-                <p className="text-gray-600">Try adjusting your search term</p>
+              <div className="col-span-full rounded-[24px] bg-[#E8EEFD] py-10 text-center dark:bg-[#2F5AE3]/15">
+                <h2 className="mb-2 font-display text-xl font-extrabold text-foreground">No cities found</h2>
+                <p className="text-foreground/75">Try adjusting your search term</p>
               </div>
             )}
           </div>

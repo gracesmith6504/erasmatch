@@ -1,6 +1,5 @@
 import React from "react";
-import { Card } from "@/components/ui/card";
-import { MapPin, Users } from "lucide-react";
+import { ArrowRight, MapPin } from "lucide-react";
 
 interface CityCardProps {
   city: string;
@@ -11,27 +10,25 @@ interface CityCardProps {
 
 const CityCard = ({ city, studentCount, isSelected, onClick }: CityCardProps) => {
   return (
-    <Card 
-      className={`p-4 cursor-pointer transition-all duration-200 hover:shadow-card
-      ${isSelected ? "border-2 border-erasmatch-green bg-erasmatch-green/5" : "border border-border"}`}
+    <button
+      type="button"
       onClick={onClick}
+      aria-pressed={isSelected}
+      className={`group flex w-full items-center gap-4 rounded-[22px] bg-card p-4 text-left shadow-[0_14px_34px_-28px_rgba(25,32,44,0.5)] ring-1 transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2F5AE3] ${
+        isSelected ? "ring-2 ring-[#2F5AE3]" : "ring-border/70"
+      }`}
     >
-      <div className="flex flex-col h-full">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center">
-            <MapPin className="h-5 w-5 text-erasmatch-green mr-2" />
-            <h3 className="font-display font-semibold text-lg text-foreground">{city}</h3>
-          </div>
-          <div className="bg-secondary rounded-full px-2 py-1 text-xs flex items-center text-muted-foreground">
-            <Users className="h-3 w-3 mr-1" />
-            {studentCount}
-          </div>
-        </div>
-        <p className="text-sm text-muted-foreground mt-2">
-          {studentCount === 1 ? "1 student" : `${studentCount} students`} in {city}
-        </p>
-      </div>
-    </Card>
+      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#E8EEFD] text-[#2F5AE3] dark:bg-[#2F5AE3]/20 dark:text-[#8AA6FF]">
+        <MapPin className="h-5 w-5" aria-hidden="true" />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block truncate font-display text-lg font-extrabold tracking-[-0.01em] text-foreground">{city}</span>
+        <span className="block text-sm text-muted-foreground">
+          {studentCount === 1 ? "1 student" : `${studentCount} students`}
+        </span>
+      </span>
+      <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+    </button>
   );
 };
 
