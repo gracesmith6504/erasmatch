@@ -191,7 +191,7 @@ function llmsTxt(cities, seo, site, stats) {
 
 ## Pages that need a free account
 
-Students, messages, group chats, flatmates and profiles are only visible after signing up at ${seo.SITE_URL}/auth?mode=signup.
+Students, messages, group chats, flatmates and student profiles are only visible after signing up at ${seo.SITE_URL}/auth?mode=signup.
 
 ## City guides
 

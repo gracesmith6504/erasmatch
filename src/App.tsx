@@ -11,7 +11,6 @@ import Layout from "./components/layout/Layout";
 import AppRoutes from "./components/routing/AppRoutes";
 import { AuthProvider } from "./contexts/auth";
 import { Analytics } from "@vercel/analytics/react";
-import { Helmet } from "react-helmet-async";
 import CookieConsent from "./components/CookieConsent";
 
 
@@ -36,11 +35,6 @@ const App = () => {
           <Sonner position="top-center" />
           <AuthProvider>
             <Layout>
-              {/* Default for pages without their own <SEO>: signed-in pages stay out of
-                  search. Public pages set "index, follow" in <SEO>, which wins. */}
-              <Helmet>
-                <meta name="robots" content="noindex, nofollow" />
-              </Helmet>
               <AppRoutes />
             </Layout>
             <CookieConsent />

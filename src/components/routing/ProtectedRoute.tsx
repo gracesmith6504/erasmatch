@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Navigate, useLocation } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -38,7 +39,15 @@ const ProtectedRoute = ({ children }: ProtectedRouteProps) => {
     return <Navigate to={`/auth?mode=login&returnTo=${returnTo}`} replace />;
   }
 
-  return children;
+  // Signed-in pages stay out of search (the server also sends X-Robots-Tag).
+  return (
+    <>
+      <Helmet>
+        <meta name="robots" content="noindex, nofollow" />
+      </Helmet>
+      {children}
+    </>
+  );
 };
 
 export default ProtectedRoute;

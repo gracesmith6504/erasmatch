@@ -150,7 +150,7 @@
       ]
     },
     {
-      "source": "/app.html",
+      "source": "/app",
       "headers": [
         {
           "key": "X-Robots-Tag",
@@ -159,7 +159,25 @@
       ]
     },
     {
-      "source": "/404.html",
+      "source": "/404",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/groups(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/flatmates(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",
@@ -171,67 +189,67 @@
   "rewrites": [
     {
       "source": "/auth",
-      "destination": "/app.html"
+      "destination": "/app"
     },
     {
       "source": "/reset-password",
-      "destination": "/app.html"
+      "destination": "/app"
     },
     {
       "source": "/students",
-      "destination": "/app.html"
+      "destination": "/app"
     },
     {
       "source": "/students/:path*",
-      "destination": "/app.html"
+      "destination": "/app"
     },
     {
       "source": "/profile",
-      "destination": "/app.html"
+      "destination": "/app"
     },
     {
       "source": "/profile/:path*",
-      "destination": "/app.html"
+      "destination": "/app"
     },
     {
       "source": "/u/:path*",
-      "destination": "/app.html"
+      "destination": "/app"
     },
     {
       "source": "/onboarding",
-      "destination": "/app.html"
+      "destination": "/app"
     },
     {
       "source": "/onboarding/:path*",
-      "destination": "/app.html"
+      "destination": "/app"
     },
     {
       "source": "/messages",
-      "destination": "/app.html"
+      "destination": "/app"
     },
     {
       "source": "/messages/:path*",
-      "destination": "/app.html"
+      "destination": "/app"
     },
     {
       "source": "/groups",
-      "destination": "/"
+      "destination": "/app"
     },
     {
       "source": "/groups/:path*",
-      "destination": "/"
+      "destination": "/app"
     },
     {
       "source": "/flatmates",
-      "destination": "/"
+      "destination": "/app"
     },
     {
       "source": "/flatmates/:path*",
-      "destination": "/"
+      "destination": "/app"
     },
     {
       "source": "/admin/:path*",
-      "destination": "/app.html"
+      "destination": "/app"
     }
   ],
   "redirects": [

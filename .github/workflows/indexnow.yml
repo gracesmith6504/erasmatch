@@ -1,25 +1,22 @@
 name: Ping IndexNow
 
-# After a deploy to main, tell Bing (and other IndexNow engines) which public
-# pages exist, so changes show up in Bing, ChatGPT search and Copilot faster.
-# The key is public by design: it's served at /66e46cda6c5f7079f33b9594565d36c5.txt.
+# After a successful production deploy on Vercel, tell Bing (and other IndexNow
+# engines) which public pages exist, so changes show up in Bing, ChatGPT search
+# and Copilot faster. The key is public by design: it's served at
+# /66e46cda6c5f7079f33b9594565d36c5.txt.
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "src/**"
-      - "scripts/prerender.mjs"
-      - "index.html"
-      - "public/**"
+  deployment_status:
   workflow_dispatch:
 
 jobs:
   ping:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+       github.event.deployment.environment == 'Production')
     runs-on: ubuntu-latest
     steps:
-      - name: Wait for the Vercel deploy
-        run: sleep 240
       - name: Send the sitemap URLs to IndexNow
         run: |
           set -euo pipefail
