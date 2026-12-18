@@ -56,6 +56,37 @@ function useCyclingCity() {
   return HERO_CITIES[i];
 }
 
+type CityPreview = { count: number; avatars: string[] };
+
+/** Real people per hero city: a count and up to 6 photos (no names), for the signed-out preview. */
+function useHeroCityPreviews(enabled: boolean) {
+  const [previews, setPreviews] = useState<Record<string, CityPreview>>({});
+  useEffect(() => {
+    if (!enabled) return;
+    let alive = true;
+    Promise.all(
+      HERO_CITIES.map(async (c) => {
+        const [stats, pics] = await Promise.all([
+          supabase.rpc("get_city_stats", { _city_name: c }),
+          supabase.rpc("get_city_preview_avatars", { _city_name: c }),
+        ]);
+        const count = Number(stats.data?.[0]?.student_count ?? 0);
+        const avatars = ((pics.data as { avatar_url: string | null }[] | null) ?? [])
+          .map((r) => r.avatar_url)
+          .filter((u): u is string => !!u)
+          .slice(0, 6);
+        return [c, { count, avatars }] as const;
+      }),
+    ).then((rows) => {
+      if (alive) setPreviews(Object.fromEntries(rows));
+    });
+    return () => {
+      alive = false;
+    };
+  }, [enabled]);
+  return previews;
+}
+
 const ExampleTag = ({ dark = false, light = false }: { dark?: boolean; light?: boolean }) => (
   <span
     className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
@@ -101,6 +132,13 @@ interface HomeSectionsProps {
 
 export const HomeHero = ({ isAuthenticated, primaryHref }: HomeSectionsProps) => {
   const city = useCyclingCity();
+  // Signed-out visitors see real photos for the hero city with the most of them.
+  // The card stays on that one city (the headline keeps cycling), so it never jumps.
+  const previews = useHeroCityPreviews(!isAuthenticated);
+  const previewCity = Object.entries(previews)
+    .filter(([, p]) => p.avatars.length >= 4)
+    .sort((a, b) => b[1].avatars.length - a[1].avatars.length || b[1].count - a[1].count)[0]?.[0];
+  const preview = previewCity ? previews[previewCity] : undefined;
   const [avatars, setAvatars] = useState<string[]>([]);
 
   useEffect(() => {
@@ -136,7 +174,7 @@ export const HomeHero = ({ isAuthenticated, primaryHref }: HomeSectionsProps) =>
             </span>
           </h1>
           <p className="mt-5 max-w-xl text-lg font-medium leading-relaxed text-white/85 sm:text-xl">
-            See who's heading to your city, your uni and your dates, and say hi before you land.
+            Don't spend your first week alone. See who's going to your city, uni and dates, and say hi before you land.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <Button
@@ -195,30 +233,58 @@ export const HomeHero = ({ isAuthenticated, primaryHref }: HomeSectionsProps) =>
           </ol>
         </div>
 
-        {/* Example card, following the headline's city */}
-        <div
-          className="relative rounded-[28px] bg-white p-5 text-[#19202C] shadow-[0_30px_70px_-24px_rgba(0,0,0,0.6)] sm:p-7"
-          aria-label="Example of what you see: students heading to the same city, with what you have in common"
-          role="img"
-        >
-          <div className="flex items-start justify-between gap-3">
-            <p className="min-h-[3.5rem] font-display text-lg font-extrabold text-[#19202C] sm:min-h-0">Students heading to {city}</p>
-            <ExampleTag light />
+        {/* Who's going: real photos (no names) when the city has enough people; otherwise a labelled example. */}
+        {preview && previewCity ? (
+          <div className="relative rounded-[28px] bg-white p-5 text-[#19202C] shadow-[0_30px_70px_-24px_rgba(0,0,0,0.6)] sm:p-7">
+            <p className="font-display text-lg font-extrabold">
+              {preview.count >= 10 ? `${preview.count} students have signed up for ${previewCity}` : `Students heading to ${previewCity}`}
+            </p>
+            <div className="mt-5 grid grid-cols-3 gap-3" role="img" aria-label={`Photos of students heading to ${previewCity}`}>
+              {preview.avatars.map((url) => (
+                <img
+                  key={url}
+                  src={transformAvatarUrl(url, 192)}
+                  alt=""
+                  loading="eager"
+                  decoding="async"
+                  className="aspect-square w-full rounded-2xl bg-[#F3EEE8] object-cover"
+                />
+              ))}
+            </div>
+            <p className="mt-4 text-sm font-medium text-[#19202C]/75">Names and profiles show once you join.</p>
+            <Link
+              to={primaryHref}
+              className="mt-4 inline-flex h-11 items-center gap-1.5 rounded-full bg-[#19202C] px-5 text-sm font-bold text-white hover:bg-[#19202C]/90"
+            >
+              See who's going to {previewCity}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </div>
-          <div className="mt-2" aria-hidden="true">
-            {[
-              ["L", "#F6C945", "From Germany · arrives 2 Sep", "Same uni"],
-              ["T", "#2F5AE3", "From Poland · arrives 8 Sep", "Arrives same week"],
-              ["C", "#F2564A", "From Italy · Sep to Feb", "Wants a flatmate"],
-            ].map(([l, c, line, label], i) => (
-              <div key={l} className={`flex items-center gap-3 py-3.5 text-[#19202C] ${i < 2 ? "border-b border-[#19202C]/10" : ""}`}>
-                <Initial letter={l} color={c} />
-                <p className="min-w-0 flex-1 text-[13px] font-medium leading-snug text-[#19202C]/80 sm:text-sm">{line}</p>
-                <Chip light>{label}</Chip>
-              </div>
-            ))}
+        ) : (
+          <div
+            className="relative rounded-[28px] bg-white p-5 text-[#19202C] shadow-[0_30px_70px_-24px_rgba(0,0,0,0.6)] sm:p-7"
+            aria-label="Example of what you see: students heading to the same city, with what you have in common"
+            role="img"
+          >
+            <div className="flex items-start justify-between gap-3">
+              <p className="min-h-[3.5rem] font-display text-lg font-extrabold text-[#19202C] sm:min-h-0">Students heading to {city}</p>
+              <ExampleTag light />
+            </div>
+            <div className="mt-2" aria-hidden="true">
+              {[
+                ["L", "#F6C945", "From Germany · arrives 2 Sep", "Same uni"],
+                ["T", "#2F5AE3", "From Poland · arrives 8 Sep", "Arrives same week"],
+                ["C", "#F2564A", "From Italy · Sep to Feb", "Wants a flatmate"],
+              ].map(([l, c, line, label], i) => (
+                <div key={l} className={`flex items-center gap-3 py-3.5 text-[#19202C] ${i < 2 ? "border-b border-[#19202C]/10" : ""}`}>
+                  <Initial letter={l} color={c} />
+                  <p className="min-w-0 flex-1 text-[13px] font-medium leading-snug text-[#19202C]/80 sm:text-sm">{line}</p>
+                  <Chip light>{label}</Chip>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </section>
   );

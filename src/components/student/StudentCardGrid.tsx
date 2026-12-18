@@ -1,5 +1,4 @@
-
-import React, { useState, useEffect, useMemo } from "react";
+import React, { Fragment, useState, useEffect, useMemo } from "react";
 import { Button } from "@/components/ui/button";
 import { Users, UserPlus, ChevronLeft, ChevronRight, RotateCcw } from "lucide-react";
 import { Profile } from "@/types";
@@ -16,6 +15,8 @@ import InviteFriendModal from "@/components/share/InviteFriendModal";
 import { useFlatmateFlags } from "@/hooks/useFlatmates";
 
 interface StudentCardGridProps {
+  /** Shown inside the list after the first three students (page 1 only), e.g. the eSIM tip. */
+  inFeed?: React.ReactNode;
   filteredProfiles: Profile[];
   resetFilters: () => void;
   featuredProfiles?: Profile[];
@@ -28,7 +29,7 @@ interface StudentCardGridProps {
 const ITEMS_PER_PAGE = 20; // Reduced from 40 to 20 for better performance
 const PAGINATION_STATE_KEY = "studentGridPaginationState";
 
-const StudentCardGrid = ({ filteredProfiles, resetFilters, featuredProfiles = [], universityCityMap = {}, hasActiveFilters = false, hasSeasonFilter = false, inviteRefCode = null }: StudentCardGridProps) => {
+const StudentCardGrid = ({ filteredProfiles, resetFilters, featuredProfiles = [], universityCityMap = {}, hasActiveFilters = false, hasSeasonFilter = false, inviteRefCode = null, inFeed }: StudentCardGridProps) => {
   const location = useLocation();
   const [currentPage, setCurrentPage] = useState(1);
   const [inviteOpen, setInviteOpen] = useState(false);
@@ -135,6 +136,7 @@ const StudentCardGrid = ({ filteredProfiles, resetFilters, featuredProfiles = []
       </div>
 
       {filteredProfiles.length === 0 ? (
+        <>
         <div className="rounded-[28px] bg-[#E8EEFD] px-4 py-12 text-center dark:bg-[#2F5AE3]/15 md:py-16">
           <div className="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-[#2F5AE3] text-white">
             {hasActiveFilters ? <Users className="h-8 w-8" /> : <UserPlus className="h-8 w-8" />}
@@ -168,18 +170,24 @@ const StudentCardGrid = ({ filteredProfiles, resetFilters, featuredProfiles = []
             )}
           </div>
         </div>
+        {inFeed && <div className="mt-5 empty:hidden">{inFeed}</div>}
+        </>
       ) : (
         <>
           <div className="mb-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {currentProfiles.map((profile, i) => (
-              <StudentCard
-                key={profile.id}
-                profile={profile}
-                isFeatured={currentPage === 1 && featuredProfiles.some(fp => fp.id === profile.id)}
-                universityCity={profile.university ? universityCityMap[profile.university] || null : null}
-                priority={i < 3}
-                flatmateSearch={flatmateFlags?.has(profile.id) ?? false}
-              />
+              <Fragment key={profile.id}>
+                <StudentCard
+                  profile={profile}
+                  isFeatured={currentPage === 1 && featuredProfiles.some(fp => fp.id === profile.id)}
+                  universityCity={profile.university ? universityCityMap[profile.university] || null : null}
+                  priority={i < 3}
+                  flatmateSearch={flatmateFlags?.has(profile.id) ?? false}
+                />
+                {inFeed && currentPage === 1 && i === Math.min(5, currentProfiles.length - 1) && (
+                  <div className="col-span-full empty:hidden">{inFeed}</div>
+                )}
+              </Fragment>
             ))}
           </div>
 

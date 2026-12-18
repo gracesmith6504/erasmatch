@@ -192,7 +192,8 @@ const Students = ({ currentUserId }: StudentsProps) => {
     });
   }, [filteredProfiles, isFilterActive, hasUrlTierSort, urlCity, urlUniversity, universityCountryMap]);
 
-  // eSIM tip: below the student list, so nothing sits between people and the list.
+  // eSIM tip: inside the student list after the first three people, where it is seen
+  // without pushing people down.
   const esimCountry = currentProfile?.university ? universityCountryMap[currentProfile.university] : undefined;
   const esimDays = daysUntil(currentProfile?.arrival_date);
   const esimBanner = esimCountry ? (
@@ -335,8 +336,8 @@ const Students = ({ currentUserId }: StudentsProps) => {
                   hasActiveFilters={Boolean(universityFilter) || Boolean(cityFilter) || personalityTagsFilter.length > 0 || seasonFilter.length > 0 || overlapOnly}
                   hasSeasonFilter={seasonFilter.length > 0}
                   inviteRefCode={currentProfile?.ref_code ?? null}
+                  inFeed={esimBanner}
                 />
-                {esimBanner && <div className="mt-2">{esimBanner}</div>}
               </TabsContent>
               
               <TabsContent value="cities" className="mt-0 w-full">
