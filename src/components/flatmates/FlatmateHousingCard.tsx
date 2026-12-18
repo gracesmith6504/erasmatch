@@ -70,24 +70,24 @@ export const FlatmateHousingCard = ({ city, onDismiss }: { city: string; onDismi
   return (
     <section
       aria-label="Flatmate search"
-      className="relative mb-6 overflow-hidden rounded-2xl border border-border bg-card p-4 pr-10 shadow-sm sm:p-5 sm:pr-12"
+      className="relative mb-6 overflow-hidden rounded-[24px] bg-[#FFE7E0] p-4 pr-10 text-[#19202C] dark:bg-[#FF6B57]/15 dark:text-foreground sm:p-5 sm:pr-12"
     >
       <div className="flex items-start gap-3">
-        <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-accent/10">
-          <BedDouble className="h-5 w-5 text-accent" aria-hidden="true" />
+        <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-[#FF6B57]">
+          <BedDouble className="h-5 w-5 text-[#19202C]" aria-hidden="true" />
         </div>
         <div className="min-w-0 flex-1">
-          <h3 className="font-semibold leading-snug text-foreground">{title}</h3>
-          <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{body}</p>
+          <h3 className="font-display text-lg font-bold leading-snug">{title}</h3>
+          <p className="mt-1 text-sm leading-relaxed opacity-80">{body}</p>
           <div className="mt-3 flex flex-wrap items-center gap-2">
-            <Button asChild size="sm" className="rounded-full">
+            <Button asChild size="sm" className="h-10 rounded-full bg-[#19202C] px-5 font-bold text-white hover:bg-[#19202C]/90 dark:bg-[#FF6B57] dark:text-[#19202C] dark:hover:bg-[#FF6B57]/90">
               <Link to="/flatmates" onClick={() => track("flatmate_card_clicked", { active })}>
                 {active ? "See matches" : "Find a flatmate"}
                 <ArrowRight className="ml-1 h-4 w-4" aria-hidden="true" />
               </Link>
             </Button>
             {roomsUrl && (
-              <Button asChild size="sm" variant="ghost" className="rounded-full text-muted-foreground hover:text-foreground">
+              <Button asChild size="sm" variant="ghost" className="h-10 rounded-full font-semibold hover:bg-white/50 dark:hover:bg-white/10">
                 <a {...linkProps}>Browse rooms</a>
               </Button>
             )}
@@ -105,7 +105,7 @@ export const FlatmateHousingCard = ({ city, onDismiss }: { city: string; onDismi
           }
           onDismiss?.();
         }}
-        className="absolute right-3 top-3 rounded-full p-1 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+        className="absolute right-3 top-3 rounded-full p-1.5 opacity-70 transition hover:bg-white/50 dark:hover:bg-white/10 hover:opacity-100"
         aria-label="Hide flatmate card"
       >
         <X className="h-4 w-4" />

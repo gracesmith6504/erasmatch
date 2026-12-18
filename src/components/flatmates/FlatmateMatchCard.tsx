@@ -44,8 +44,9 @@ export const FlatmateMatchCard = ({ match: m, onMessage, onReport, onBlock, hasC
   return (
     <article
       aria-label={`${name}, looking for a flatmate`}
-      className="flex min-w-0 flex-col rounded-2xl border border-border bg-card p-4 shadow-sm transition-shadow hover:shadow-md sm:p-5"
+      className="relative flex min-w-0 flex-col overflow-hidden rounded-[24px] bg-card p-4 pt-5 shadow-[0_18px_40px_-24px_rgba(25,32,44,0.35)] ring-1 ring-border/60 transition-shadow hover:shadow-[0_24px_50px_-24px_rgba(25,32,44,0.45)] sm:p-5 sm:pt-6"
     >
+      <span aria-hidden="true" className={`absolute inset-x-0 top-0 h-1.5 ${m.mode === "have_room" ? "bg-[#FF6B57]" : "bg-[#FFB199]"}`} />
       <div className="flex items-start gap-3">
         <button
           type="button"
@@ -94,7 +95,7 @@ export const FlatmateMatchCard = ({ match: m, onMessage, onReport, onBlock, hasC
             </DropdownMenu>
           </div>
           {m.mode === "have_room" && (
-            <span className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300">
+            <span className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-[#FFE7E0] px-2 py-0.5 text-xs font-bold text-[#A3301F] dark:bg-[#FF6B57]/15 dark:text-[#FFB199]">
               <Home className="h-3 w-3" aria-hidden="true" /> Has a room
             </span>
           )}
@@ -148,11 +149,11 @@ export const FlatmateMatchCard = ({ match: m, onMessage, onReport, onBlock, hasC
       {active && <p className="mt-3 text-xs text-muted-foreground">{active}</p>}
 
       <div className="mt-4 flex gap-2 pt-1">
-        <Button onClick={() => onMessage(m)} className={cn("h-10 flex-1 rounded-full font-semibold")}>
+        <Button onClick={() => onMessage(m)} className={cn("h-11 flex-1 rounded-full bg-[#FF6B57] font-bold text-[#19202C] hover:bg-[#FF6B57]/90")}>
           <MessageCircle className="mr-2 h-4 w-4" aria-hidden="true" />
           {hasConversation ? "Open chat" : `Message ${name}`}
         </Button>
-        <Button variant="outline" onClick={openProfile} className="h-10 rounded-full">
+        <Button variant="outline" onClick={openProfile} className="h-11 rounded-full">
           Profile
         </Button>
       </div>

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   ArrowRight,
+  BedDouble,
   CheckCircle2,
   Loader2,
   MapPin,
@@ -98,7 +99,7 @@ const RoomsLink = ({ city }: { city: string }) => {
 };
 
 const ListSkeleton = () => (
-  <div className="grid gap-4 md:grid-cols-2" aria-busy="true" aria-label="Loading matches">
+  <div className="grid gap-4 rounded-[24px] bg-card p-4 ring-1 ring-border/60 md:grid-cols-2" aria-busy="true" aria-label="Loading matches">
     {[0, 1].map((i) => (
       <div key={i} className="space-y-3 rounded-2xl border border-border p-5">
         <div className="flex items-center gap-3">
@@ -244,42 +245,59 @@ const Flatmates = () => {
   const listingCity = listing?.city_label || city;
 
   return (
-    <div ref={topRef} className="mx-auto w-full max-w-4xl scroll-mt-20 px-4 pb-28 pt-6 sm:px-6 sm:pt-8 md:pb-12">
+    <div ref={topRef} className="scroll-mt-20 pb-28 md:pb-12">
       <PageTitle title={`Flatmates in ${listingCity} | ErasMatch`} />
 
-      <header className="mb-6">
-        <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Flatmate search</p>
-        <h1 className="mt-1 font-display text-2xl font-bold text-foreground sm:text-3xl">
-          {showForm && !hasListing ? `Find a flatmate in ${city}` : `Flatmates in ${listingCity}`}
-        </h1>
-        {!hasListing && (
-          <p className="mt-2 max-w-2xl text-muted-foreground">
-            Add your dates, budget and habits. See other students looking in {city}, best fit first, and message them.
-            Free, and takes about a minute.
-          </p>
-        )}
-        {!hasListing && cityCount.data !== undefined && cityCount.data > 0 && (
-          <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-sm font-medium text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300">
-            <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
-            {cityCount.data === 1
-              ? `1 student in ${city} is already looking`
-              : `${cityCount.data} students in ${city} are already looking`}
-          </p>
-        )}
+      <header className="relative overflow-hidden bg-[#FF6B57] text-[#19202C]">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-[#FFB199]/45" />
+        <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 -left-16 h-80 w-80 rounded-full bg-[#FFB199]/35" />
+        <div className="relative mx-auto max-w-4xl px-4 pb-24 pt-8 sm:px-6 sm:pt-12">
+          <span className="inline-flex items-center gap-2 rounded-full bg-[#19202C] px-3.5 py-1.5 text-sm font-bold text-white">
+            <BedDouble className="h-4 w-4 text-[#F6C945]" aria-hidden="true" /> Flatmate search
+          </span>
+          <h1 className="mt-5 font-display text-[2.4rem] font-extrabold leading-[1.03] tracking-[-0.035em] break-words [hyphens:auto] [text-wrap:balance] sm:text-6xl">
+            {mine.isLoading ? "Flatmates" : hasListing && !editing ? `Flatmates in ${listingCity}` : `Find your flatmate in ${city}.`}
+          </h1>
+          {!hasListing && !mine.isLoading && (
+            <>
+              <p className="mt-4 max-w-2xl text-base font-medium sm:text-lg leading-relaxed text-[#19202C]/85">
+                Add your dates, budget and habits. See other students looking in {city}, best matches first, and message
+                them for free.
+              </p>
+              <ol className="mt-6 hidden flex-wrap gap-2 sm:flex">
+                {["Fill in one short form", "See who fits", "Message and team up"].map((step, i) => (
+                  <li key={step} className="inline-flex items-center gap-2 rounded-full bg-white/75 py-1.5 pl-1.5 pr-3.5 text-sm font-semibold">
+                    <span aria-hidden="true" className="flex h-6 w-6 items-center justify-center rounded-full bg-[#19202C] text-xs font-bold text-white">{i + 1}</span>
+                    {step}
+                  </li>
+                ))}
+              </ol>
+            </>
+          )}
+          {!hasListing && !mine.isLoading && cityCount.data !== undefined && cityCount.data > 0 && (
+            <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#19202C] px-3.5 py-1.5 text-sm font-semibold text-white">
+              <span className="h-2 w-2 rounded-full bg-[#F6C945]" aria-hidden="true" />
+              {cityCount.data === 1
+                ? `1 student in ${city} is already looking`
+                : `${cityCount.data} students in ${city} are already looking`}
+            </p>
+          )}
+        </div>
       </header>
 
+      <div className="relative mx-auto -mt-16 w-full max-w-4xl px-4 sm:px-6">
       {mine.isLoading ? (
         <ListSkeleton />
       ) : mine.isError ? (
-        <div className="rounded-2xl border border-border p-6 text-center">
+        <div className="rounded-[24px] bg-card p-6 text-center shadow-[0_30px_60px_-28px_rgba(25,32,44,0.35)] ring-1 ring-border/60">
           <p className="text-foreground">We couldn't load your flatmate search.</p>
           <Button variant="outline" className="mt-4 rounded-full" onClick={() => mine.refetch()}>
             Try again
           </Button>
         </div>
       ) : showForm ? (
-        <div className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-7">
-          {editing && <h2 className="mb-5 text-lg font-semibold text-foreground">Edit your search</h2>}
+        <div className="rounded-[28px] bg-card p-5 shadow-[0_30px_60px_-28px_rgba(25,32,44,0.35)] ring-1 ring-border/60 sm:p-8">
+          {editing && <h2 className="mb-5 font-display text-xl font-bold text-foreground">Edit your search</h2>}
           <FlatmateForm
             key={listing?.updated_at ?? "new"}
             city={city}
@@ -295,7 +313,7 @@ const Flatmates = () => {
           {/* My search */}
           <section
             aria-label="Your search"
-            className="flex items-center justify-between gap-3 rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5"
+            className="flex items-center justify-between gap-3 rounded-[24px] bg-card p-4 shadow-[0_30px_60px_-28px_rgba(25,32,44,0.35)] ring-1 ring-border/60 sm:p-6"
           >
             <div className="flex min-w-0 items-center gap-3">
               <span
@@ -406,7 +424,7 @@ const Flatmates = () => {
               {matchesQuery.isLoading ? (
                 <ListSkeleton />
               ) : matchesQuery.isError ? (
-                <div className="rounded-2xl border border-border p-6 text-center">
+                <div className="rounded-[24px] bg-card p-6 text-center shadow-[0_30px_60px_-28px_rgba(25,32,44,0.35)] ring-1 ring-border/60">
                   <p className="text-foreground">We couldn't load the list.</p>
                   <Button variant="outline" className="mt-4 rounded-full" onClick={() => matchesQuery.refetch()}>
                     Try again
@@ -415,7 +433,7 @@ const Flatmates = () => {
               ) : (
                 <>
                   <section aria-labelledby="close-heading">
-                    <h2 id="close-heading" className="mb-3 text-lg font-semibold text-foreground">
+                    <h2 id="close-heading" className="mb-4 mt-2 font-display text-2xl font-extrabold tracking-[-0.02em] text-foreground">
                       {close.length > 0
                         ? `Moving in around the same time (${close.length})`
                         : "Moving in around the same time"}
@@ -434,17 +452,20 @@ const Flatmates = () => {
                         ))}
                       </div>
                     ) : (
-                      <div className="rounded-2xl border border-dashed border-border p-6 text-center sm:p-8">
-                        <p className="font-semibold text-foreground">
+                      <div className="rounded-[24px] bg-[#FFE7E0] p-6 text-center dark:bg-[#FF6B57]/10 sm:p-10">
+                        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#FF6B57]">
+                          <BedDouble className="h-7 w-7 text-[#19202C]" aria-hidden="true" />
+                        </span>
+                        <p className="mt-4 font-display text-xl font-bold text-foreground">
                           {near.length > 0
                             ? `No one moving in close to ${shortDate(listing.move_in)} yet`
                             : `No one else in ${listingCity} matches your search yet`}
                         </p>
-                        <p className="mx-auto mt-1 max-w-md text-sm text-muted-foreground">
+                        <p className="mx-auto mt-2 max-w-md text-sm text-foreground/75">
                           When someone with similar dates starts looking, you'll get a notification here on ErasMatch.
                           Know someone going to {listingCity}? Invite them.
                         </p>
-                        <Button variant="outline" className="mt-4 rounded-full" onClick={() => setInviteOpen(true)}>
+                        <Button className="mt-5 h-11 rounded-full bg-[#19202C] px-6 font-bold text-white hover:bg-[#19202C]/90 dark:bg-[#FF6B57] dark:text-[#19202C] dark:hover:bg-[#FF6B57]/90" onClick={() => setInviteOpen(true)}>
                           <UserPlus className="mr-2 h-4 w-4" aria-hidden="true" /> Invite a friend
                         </Button>
                       </div>
@@ -453,7 +474,7 @@ const Flatmates = () => {
 
                   {near.length > 0 && (
                     <section aria-labelledby="near-heading">
-                      <h2 id="near-heading" className="text-lg font-semibold text-foreground">
+                      <h2 id="near-heading" className="font-display text-2xl font-extrabold tracking-[-0.02em] text-foreground">
                         Also looking in {listingCity} ({near.length})
                       </h2>
                       <p className="mb-3 text-sm text-muted-foreground">Different move-in dates, but worth a look.</p>
@@ -481,6 +502,8 @@ const Flatmates = () => {
           {status !== "found" && <RoomsLink city={city} />}
         </div>
       )}
+
+      </div>
 
       {connect && (
         <ConnectModal
