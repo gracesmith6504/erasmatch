@@ -11,6 +11,7 @@ import { SEO } from "@/components/SEO";
 import { cityAlternates, cityDescription, cityJsonLd, cityPath, cityTitle, hasSpanish, intakeYear } from "@/lib/citySeo";
 import { CITY_UI, cityFaqs, local, roomRange, roomSource, type CityLang } from "@/lib/cityCopy";
 import { ESimRecommendation } from "@/components/esim/ESimRecommendation";
+import { CityUniversities } from "@/components/city/CityUniversities";
 
 const AVATAR_COLORS = ["#F6C945", "#2F5AE3", "#F2564A", "#10B981", "#8B5CF6"];
 
@@ -56,7 +57,7 @@ const CityLanding = () => {
   const ctaLabel = authed ? t.ctaSee(l.name) : t.ctaJoin;
 
   return (
-    <div className="min-h-screen bg-background" lang={lang}>
+    <div className="-mb-10 min-h-screen bg-background md:-mb-8" lang={lang}>
       <SEO
         title={cityTitle(cityInfo, year, lang)}
         description={cityDescription(cityInfo, lang)}
@@ -93,15 +94,13 @@ const CityLanding = () => {
               <span className="block [overflow-wrap:anywhere]">{l.name}</span>
             </h1>
             <p className="mt-5 max-w-xl text-lg font-medium leading-relaxed text-white sm:text-xl">{t.sub(l.name)}</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <Button asChild size="lg" className="h-14 rounded-full bg-[#19202C] px-8 text-base font-bold text-white ring-1 ring-white/30 hover:bg-[#19202C]/90">
-                <Link to={ctaLink}>
-                  {ctaLabel}
-                  <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
-                </Link>
-              </Button>
-              <span className="text-sm font-semibold text-white sm:ml-2">{t.free}</span>
-            </div>
+            <Button asChild size="lg" className="mt-8 h-14 w-full rounded-full bg-[#19202C] px-8 text-base font-bold text-white ring-1 ring-white/30 hover:bg-[#19202C]/90 sm:w-auto">
+              <Link to={ctaLink}>
+                {ctaLabel}
+                <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+              </Link>
+            </Button>
+            <p className="mt-3 text-sm font-semibold text-white">{t.free}</p>
           </div>
 
           {/* Who's going: real members' photos when there are enough (no names, no count),
@@ -275,27 +274,6 @@ const CityLanding = () => {
         </dl>
       </section>
 
-      {/* Universities on ErasMatch */}
-      {universities.length > 0 && (
-        <section className="mx-auto max-w-6xl px-5 py-14 sm:px-8 md:py-16">
-          <h2 className="font-display text-2xl font-extrabold tracking-[-0.02em] text-foreground sm:text-3xl">{t.unisTitle(l.name)}</h2>
-          <p className="mt-2 text-muted-foreground">{t.unisSub}</p>
-          <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-            {universities.map((uni) => (
-              <li key={uni.name}>
-                <Link
-                  to={authed ? `/students?city=${encodeURIComponent(cityInfo.name)}&university=${encodeURIComponent(uni.name)}` : "/auth?mode=signup"}
-                  className="group flex items-center justify-between gap-3 rounded-2xl border-2 border-border/70 bg-card px-5 py-4 transition-colors hover:border-foreground/30"
-                >
-                  <span className="font-medium text-foreground">{uni.name}</span>
-                  <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
       {/* FAQ */}
       <section className="mx-auto max-w-3xl px-5 py-14 sm:px-8 md:py-20">
         <h2 className="font-display text-3xl font-extrabold tracking-[-0.02em] text-foreground [text-wrap:balance] sm:text-4xl">{t.faqTitle(l.name)}</h2>
@@ -331,8 +309,24 @@ const CityLanding = () => {
         </div>
       </section>
 
+      {/* Universities: the main ones first, the rest behind "Show all" */}
+      {universities.length > 0 && (
+        <CityUniversities
+          title={t.unisTitle(l.name)}
+          sub={t.unisSub}
+          allLabel={t.unisAll}
+          fewerLabel={t.unisFewer}
+          names={universities.map((u) => u.name)}
+          hrefFor={(name) =>
+            authed
+              ? `/students?city=${encodeURIComponent(cityInfo.name)}&university=${encodeURIComponent(name)}`
+              : "/auth?mode=signup"
+          }
+        />
+      )}
+
       {/* Final call to action */}
-      <section className="bg-[#19202C] text-white">
+      <section className="border-b border-white/10 bg-[#19202C] text-white">
         <div className="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-16 sm:px-8 md:flex-row md:items-end md:justify-between md:py-20">
           <div>
             <h2 className="max-w-2xl font-display text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] [text-wrap:balance] sm:text-5xl">
