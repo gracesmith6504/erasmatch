@@ -73,7 +73,7 @@ export const GroupChatMessage = ({
             className={`rounded-[20px] px-4 py-2.5 text-[15px] ${
               isCurrentUser
                 ? "bg-[#2F5AE3] text-white rounded-tr-md"
-                : "bg-card text-foreground rounded-tl-md ring-1 ring-border/70"
+                : "bg-card text-foreground rounded-tl-md ring-1 ring-border/70 dark:bg-secondary"
             }`}
           >
             <div>{content}</div>

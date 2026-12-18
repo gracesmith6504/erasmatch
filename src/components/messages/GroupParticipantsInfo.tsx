@@ -13,13 +13,15 @@ export const GroupParticipantsInfo = ({ count, participants = [] }: GroupPartici
 
   return (
     <>
-      <div
+      <button
+        type="button"
+        aria-haspopup="dialog"
         className="flex items-center text-sm font-semibold text-[#19202C]/80 underline decoration-dotted underline-offset-2 transition-colors hover:text-[#19202C]"
         onClick={() => setOpen(true)}
       >
-        <Users className="w-3 h-3 mr-1" />
-        {count} member{count !== 1 ? "s" : ""} in this group
-      </div>
+        <Users className="w-3 h-3 mr-1" aria-hidden="true" />
+        {count} student{count !== 1 ? "s" : ""} in this group
+      </button>
       <ParticipantsDialog
         open={open}
         onOpenChange={setOpen}

@@ -26,7 +26,7 @@ export function ShareButton({
       case "default":
         return "rounded-full bg-blue-100 hover:bg-blue-200 text-blue-700";
       case "ghost":
-        return "bg-transparent hover:bg-gray-100";
+        return "bg-transparent hover:bg-black/5";
       default:
         return "";
     }

@@ -1,6 +1,6 @@
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
 import { PageTitle } from "@/components/PageTitle";
-import { useLocation, Link } from "react-router-dom";
+import { useLocation, Link, useSearchParams } from "react-router-dom";
 import { WelcomeBanner } from "@/components/WelcomeBanner";
 import { useOnboardingBanner } from "@/hooks/useOnboardingBanner";
 import { useAuth } from "@/contexts/AuthContext";
@@ -21,8 +21,23 @@ const Groups = () => {
   const { profile: currentUserProfile } = useProfileContext();
   const isMobile = useIsMobile();
   
-  const [selectedGroupChat, setSelectedGroupChat] = useState<string | null>(null);
-  const [selectedCityChat, setSelectedCityChat] = useState<string | null>(null);
+  // The open chat lives in the URL (?chat=city|uni) so the phone back button closes it
+  // and Layout can hide the bottom nav and footer behind it.
+  const [searchParams, setSearchParams] = useSearchParams();
+  const chatParam = searchParams.get("chat");
+  const selectedCityChat = chatParam === "city" ? currentUserProfile?.city || null : null;
+  const selectedGroupChat = chatParam === "uni" ? currentUserProfile?.university || null : null;
+  const openChat = (which: "city" | "uni" | null) => {
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        if (which) next.set("chat", which);
+        else next.delete("chat");
+        return next;
+      },
+      { replace: false },
+    );
+  };
   
   useEffect(() => {
     const params = new URLSearchParams(location.search);
@@ -32,25 +47,14 @@ const Groups = () => {
     }
   }, [location]);
   
-  const handleSelectGroupChat = (universityName: string) => {
-    setSelectedGroupChat(universityName || null);
-    setSelectedCityChat(null);
-  };
-
-  const handleSelectCityChat = (cityName: string) => {
-    setSelectedCityChat(cityName || null);
-    setSelectedGroupChat(null);
-  };
-
-  const handleBack = () => {
-    setSelectedGroupChat(null);
-    setSelectedCityChat(null);
-  };
+  const handleSelectGroupChat = (universityName: string) => openChat(universityName ? "uni" : null);
+  const handleSelectCityChat = (cityName: string) => openChat(cityName ? "city" : null);
+  const handleBack = () => openChat(null);
 
   if (selectedGroupChat || selectedCityChat) {
     return (
-      // Fixed above the mobile bottom nav and the footer, so the input is never covered.
-      <div className="fixed inset-x-0 bottom-0 top-16 z-[60] flex flex-col bg-background">
+      // Fills the screen under the navbar; Layout hides the bottom nav and footer while ?chat= is set.
+      <div className="fixed inset-x-0 bottom-0 top-16 z-40 flex flex-col bg-background">
         <div className="flex-1 overflow-hidden">
           {selectedGroupChat ? (
             <GroupChatPanel 
@@ -149,7 +153,7 @@ const Groups = () => {
 
           {!currentUserProfile?.university && !currentUserProfile?.city && (
             <div className="rounded-[28px] bg-card p-6 text-center shadow-[0_30px_60px_-30px_rgba(25,32,44,0.45)] ring-1 ring-border/70 sm:col-span-2 sm:p-8">
-              <p className="font-display text-xl font-extrabold text-foreground">Add your city to join its chat</p>
+              <p className="font-display text-xl font-extrabold text-foreground">Add your city and university</p>
               <p className="mt-2 text-base text-muted-foreground">
                 Set your university and city in your profile to join group chats.
               </p>

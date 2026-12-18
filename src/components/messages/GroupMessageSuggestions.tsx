@@ -39,10 +39,10 @@ export const GroupMessageSuggestions = ({
     
     if (chatType === "city" && cityName) {
       suggestions.push(
-        `Any advice on which neighborhoods are good for erasmus housing in ${cityName}?`,
+        `Any advice on which neighborhoods are good for Erasmus housing in ${cityName}?`,
         `Are there any Erasmus meetups or events happening soon in ${cityName}?`,
         `Best cheap places to eat in ${cityName}?`,
-        `Anyone arriving in ${cityName} early and wants to meet up?`,
+        `Is anyone arriving in ${cityName} early and want to meet up?`,
         `Any advice on public transport in ${cityName}?`
       );
     } else if (chatType === "university" && universityName) {
@@ -61,7 +61,7 @@ export const GroupMessageSuggestions = ({
   });
 
   return (
-    <div className="mb-4 w-full max-w-full overflow-hidden rounded-[20px] bg-card p-4 ring-1 ring-border/70">
+    <div className="mb-3 w-full max-w-full overflow-hidden rounded-[20px] bg-card p-3 ring-1 ring-border/70">
       <div className="flex justify-between items-start mb-2">
         <h3 className="text-sm font-bold text-foreground">Start the conversation</h3>
         <button
@@ -81,7 +81,7 @@ export const GroupMessageSuggestions = ({
             {prompts.map((prompt, index) => (
               <button
                 key={index}
-                className="max-w-[85vw] flex-shrink-0 whitespace-normal rounded-full bg-[#E8EEFD] px-4 py-2 text-left text-sm font-medium text-[#1E3FB0] transition-colors hover:bg-[#D9E2FC] dark:bg-[#2F5AE3]/20 dark:text-[#B7C8FF]"
+                className="max-w-[85vw] flex-shrink-0 whitespace-normal rounded-2xl bg-[#E8EEFD] px-4 py-2 text-left text-sm font-medium text-[#1E3FB0] transition-colors hover:bg-[#D9E2FC] dark:bg-[#2F5AE3]/20 dark:text-[#B7C8FF]"
                 onClick={() => onSelectPrompt(prompt)}
               >
                 <span className="line-clamp-2">{prompt}</span>

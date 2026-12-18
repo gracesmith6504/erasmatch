@@ -83,7 +83,7 @@ const MessageBubble: React.FC<MessageBubbleProps> = ({
             "px-4 py-2.5",
             isCurrentUser
               ? "bg-[#2F5AE3] text-white"
-              : "bg-card text-foreground ring-1 ring-border/70 shadow-[0_6px_16px_-12px_rgba(25,32,44,0.4)]",
+              : "bg-card text-foreground ring-1 ring-border/70 shadow-[0_6px_16px_-12px_rgba(25,32,44,0.4)] dark:bg-secondary",
             radius,
           )}
         >

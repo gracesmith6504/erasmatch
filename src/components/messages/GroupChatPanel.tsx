@@ -163,33 +163,37 @@ export const GroupChatPanel = ({
             </Button>
           )}
           <div className="min-w-0">
-            <h2 className="truncate font-display text-lg font-extrabold tracking-[-0.02em] sm:text-xl">{canonicalName}</h2>
+            <h2 className="truncate font-display text-lg font-extrabold tracking-[-0.02em] sm:text-xl">{canonicalName} group chat</h2>
             <GroupParticipantsInfo count={participants.length} participants={participants} />
           </div>
         </div>
 
-        <ShareButton city={canonicalName}
+        <ShareButton variant="ghost" className="h-10 w-10 shrink-0 rounded-full p-0 text-[#19202C] hover:bg-[#19202C]/10 hover:text-[#19202C]" city={canonicalName}
                      link={`https://www.erasmatch.com`}/>
       </div>
       
-      <div className="flex-1 overflow-y-auto p-4 flex flex-col bg-background">
-        <GroupChatMessageList
-          messages={messages}
-          profiles={profiles}
-          currentUserId={currentUserId}
-          reactionsByMessage={summariesByMessage}
-          onToggleReaction={toggleReaction}
-        />
+      <div className="flex-1 overflow-y-auto overscroll-contain p-4 flex flex-col bg-background">
+        <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col">
+          <GroupChatMessageList
+            messages={messages}
+            profiles={profiles}
+            currentUserId={currentUserId}
+            reactionsByMessage={summariesByMessage}
+            onToggleReaction={toggleReaction}
+          />
+        </div>
       </div>
       
       <div className="sticky bottom-0 z-10 border-t border-border bg-card p-3 sm:p-4">
-        <GroupChatInput
-          onSendMessage={handleSendMessage}
-          isSending={isSending}
-          universityName={universityName}
-          showSuggestions={!hasSentMessage}
-          onSuggestionUsed={handleSuggestionUsed}
-        />
+        <div className="mx-auto w-full max-w-3xl">
+          <GroupChatInput
+            onSendMessage={handleSendMessage}
+            isSending={isSending}
+            universityName={universityName}
+            showSuggestions={!hasSentMessage}
+            onSuggestionUsed={handleSuggestionUsed}
+          />
+        </div>
       </div>
     </div>
   );
