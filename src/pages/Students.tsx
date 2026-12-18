@@ -289,12 +289,15 @@ const Students = ({ currentUserId }: StudentsProps) => {
             onShowAll={handleShowAll}
             universityCountryMap={universityCountryMap}
             onSeeEveryone={(city) => {
+              setShowFullRecommendations(false);
               setActiveTab("list");
               if (city) setCityFilter(city);
-              // Wait for the list to re-render, then bring it into view under the header.
-              window.setTimeout(() => {
-                document.getElementById("student-grid")?.scrollIntoView({ behavior: "smooth", block: "start" });
-              }, 60);
+              // Wait two frames for the list to render, then bring it into view under the header.
+              requestAnimationFrame(() =>
+                requestAnimationFrame(() =>
+                  document.getElementById("student-grid")?.scrollIntoView({ behavior: "smooth", block: "start" }),
+                ),
+              );
             }}
           />
         )}

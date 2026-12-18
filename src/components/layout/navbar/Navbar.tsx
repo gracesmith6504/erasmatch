@@ -26,15 +26,16 @@ const Navbar = ({ isAuthenticated, onLogout }: NavbarProps) => {
   return (
     <>
       <nav
+        aria-label="Top"
         className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
           scrolled ? "border-b border-border/70 bg-background/85 backdrop-blur-xl" : "border-b border-transparent bg-background"
         }`}
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex h-16 items-center justify-between">
-            <a href="/" aria-label="ErasMatch home" className="rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2F5AE3]">
+            <Link to="/" aria-label="ErasMatch home" className="rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2F5AE3]">
               <Logo />
-            </a>
+            </Link>
 
             {/* Desktop navigation */}
             <DesktopNav
@@ -47,7 +48,7 @@ const Navbar = ({ isAuthenticated, onLogout }: NavbarProps) => {
             <div className="flex items-center gap-1 md:hidden">
               {isAuthenticated ? (
                 <>
-                  <InviteButton variant="icon" />
+                  <InviteButton variant="icon" surface="navbar_mobile" />
                   <NotificationBell />
                   <AccountMenu active={isActive("/profile")} onLogout={onLogout} />
                 </>

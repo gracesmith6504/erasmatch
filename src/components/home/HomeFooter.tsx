@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { LogoMark } from "@/components/layout/navbar/AccountMenu";
 
 const TOP_CITIES = [
   { slug: "barcelona", name: "Barcelona", flag: "🇪🇸" },
@@ -20,12 +21,12 @@ export const HomeFooter = () => {
   return (
     <footer className="relative w-full max-w-full overflow-hidden bg-[#19202C] text-white">
       <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 -right-24 h-64 w-64 rounded-full bg-[#2F5AE3]" />
-      <div className="relative mx-auto max-w-7xl px-5 pb-28 pt-12 sm:px-6 md:pb-12 lg:px-8 lg:py-16">
+      <div className="relative mx-auto max-w-7xl px-5 pb-[calc(7.5rem+env(safe-area-inset-bottom))] pt-12 sm:px-6 md:pb-12 lg:px-8 lg:py-16">
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
-            <Link to="/" className="inline-block font-display text-2xl font-extrabold tracking-[-0.02em]">
-              <span className="text-[#8AA6FF]">Eras</span>
-              <span className="text-emerald-400">Match</span>
+            <Link to="/" className="inline-flex items-center gap-2 font-display text-2xl font-extrabold tracking-[-0.02em] text-white">
+              <LogoMark className="h-9 w-9" />
+              ErasMatch
             </Link>
             <p className="mt-3 max-w-xs font-display text-[1.7rem] font-extrabold leading-[1.1] tracking-[-0.03em] text-white">
               Meet the people going to your city.

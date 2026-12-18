@@ -32,7 +32,7 @@ const App = () => {
         <TooltipProvider>
           <Analytics />
           <Toaster />
-          <Sonner />
+          <Sonner position="top-center" />
           <AuthProvider>
             <Layout>
               <AppRoutes />
