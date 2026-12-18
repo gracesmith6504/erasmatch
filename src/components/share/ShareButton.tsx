@@ -39,9 +39,10 @@ export function ShareButton({
         variant="ghost"
         className={`${getButtonStyle()} ${className}`}
         onClick={() => setIsModalOpen(true)}
+        aria-label={showText ? undefined : "Invite a friend"}
         {...props}
       >
-        <Share2 className="h-4 w-4 mr-1" />
+        <Share2 className={`h-4 w-4 ${showText ? "mr-1" : ""}`} aria-hidden="true" />
         {showText && "Invite a friend"}
       </Button>
       

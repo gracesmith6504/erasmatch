@@ -95,7 +95,7 @@ export const GroupChatInput = ({
       <form onSubmit={handleSubmit} className="flex w-full space-x-2 items-end">
         <Textarea
           ref={textareaRef}
-          className="flex-1 min-h-[40px] max-h-[120px] resize-none py-2"
+          className="flex-1 min-h-[44px] max-h-[120px] resize-none rounded-3xl border-2 px-4 py-2.5 text-base focus-visible:border-[#2F5AE3] focus-visible:ring-0 focus-visible:ring-offset-0"
           placeholder="Type a message to the group..."
           value={newMessage}
           rows={1}
@@ -111,8 +111,10 @@ export const GroupChatInput = ({
           disabled={!newMessage.trim() || isSending}
           // Keep focus in the textarea so the phone keyboard stays open.
           onMouseDown={(e) => e.preventDefault()}
+          aria-label="Send message"
+          className="h-11 w-11 shrink-0 rounded-full bg-[#2F5AE3] p-0 text-white hover:bg-[#2F5AE3]/90"
         >
-          <Send className="h-4 w-4" />
+          <Send className="h-[18px] w-[18px]" aria-hidden="true" />
         </Button>
       </form>
       {remaining <= 100 && (

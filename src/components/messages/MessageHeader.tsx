@@ -1,4 +1,5 @@
 
+import { fallbackColour } from "@/lib/avatarColour";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -88,7 +89,7 @@ export const MessageHeader = ({ isMobile, onBack, profile, onUserBlocked }: Mess
               <Link to={`/profile/${profile.id}`} className="hover:opacity-80 transition-opacity">
                 <Avatar className="h-10 w-10 cursor-pointer hover:ring-2 hover:ring-primary/30 transition-all">
                   <AvatarImage src={transformAvatarUrl(profile.avatar_url)} alt={profile.name || "User"} decoding="async" />
-                  <AvatarFallback className="bg-muted text-muted-foreground">
+                  <AvatarFallback className={`font-bold ${fallbackColour(profile.name)}`}>
                     {getInitials(profile.name)}
                   </AvatarFallback>
                 </Avatar>

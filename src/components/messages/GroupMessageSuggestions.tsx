@@ -61,14 +61,16 @@ export const GroupMessageSuggestions = ({
   });
 
   return (
-    <div className="bg-white/80 backdrop-blur-sm rounded-lg p-4 mb-4 shadow-md border border-gray-100 w-full max-w-full overflow-hidden">
+    <div className="mb-4 w-full max-w-full overflow-hidden rounded-[20px] bg-card p-4 ring-1 ring-border/70">
       <div className="flex justify-between items-start mb-2">
-        <h3 className="font-medium text-sm text-gray-700">Start the conversation</h3>
-        <button 
+        <h3 className="text-sm font-bold text-foreground">Start the conversation</h3>
+        <button
+          type="button"
           onClick={onDismiss}
-          className="text-gray-400 hover:text-gray-600 transition-colors"
+          aria-label="Hide suggestions"
+          className="-mr-2 -mt-2 flex h-9 w-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
         >
-          <X className="h-4 w-4" />
+          <X className="h-4 w-4" aria-hidden="true" />
         </button>
       </div>
       
@@ -79,7 +81,7 @@ export const GroupMessageSuggestions = ({
             {prompts.map((prompt, index) => (
               <button
                 key={index}
-                className="text-left p-2 bg-gray-50 hover:bg-gray-100 rounded-md text-sm transition-colors whitespace-normal flex-shrink-0 border border-gray-200 max-w-[90vw]"
+                className="max-w-[85vw] flex-shrink-0 whitespace-normal rounded-full bg-[#E8EEFD] px-4 py-2 text-left text-sm font-medium text-[#1E3FB0] transition-colors hover:bg-[#D9E2FC] dark:bg-[#2F5AE3]/20 dark:text-[#B7C8FF]"
                 onClick={() => onSelectPrompt(prompt)}
               >
                 <span className="line-clamp-2">{prompt}</span>
@@ -93,7 +95,7 @@ export const GroupMessageSuggestions = ({
           {prompts.map((prompt, index) => (
             <button
               key={index}
-              className="w-full text-left p-2 bg-gray-50 hover:bg-gray-100 rounded-md text-sm transition-colors"
+              className="w-full rounded-2xl bg-[#E8EEFD] px-4 py-2 text-left text-sm font-medium text-[#1E3FB0] transition-colors hover:bg-[#D9E2FC] dark:bg-[#2F5AE3]/20 dark:text-[#B7C8FF]"
               onClick={() => onSelectPrompt(prompt)}
             >
               {prompt}

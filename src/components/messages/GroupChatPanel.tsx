@@ -149,21 +149,21 @@ export const GroupChatPanel = ({
   
   return (
     <div className="flex flex-col h-full">
-      <div className="p-4 border-b flex items-center justify-between bg-white">
-        <div className="flex items-center">
+      <div className="flex items-center justify-between gap-2 bg-[#F6C945] p-3 text-[#19202C] sm:p-4">
+        <div className="flex min-w-0 flex-1 items-center">
           {isFullScreen && onBack && (
             <Button 
               variant="ghost" 
               size="sm" 
               onClick={onBack} 
-              className="mr-2"
+              className="mr-2 h-10 flex-shrink-0 rounded-full px-3 text-[#19202C] hover:bg-[#19202C]/10 hover:text-[#19202C]"
             >
-              <ArrowLeft className="h-4 w-4 mr-1" />
-              Back
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              <span className="sr-only sm:not-sr-only sm:ml-1">Back</span>
             </Button>
           )}
-          <div>
-            <h2 className="font-medium text-lg">🎓 {canonicalName} Chat</h2>
+          <div className="min-w-0">
+            <h2 className="truncate font-display text-lg font-extrabold tracking-[-0.02em] sm:text-xl">{canonicalName}</h2>
             <GroupParticipantsInfo count={participants.length} participants={participants} />
           </div>
         </div>
@@ -172,7 +172,7 @@ export const GroupChatPanel = ({
                      link={`https://www.erasmatch.com`}/>
       </div>
       
-      <div className="flex-1 overflow-y-auto p-4 flex flex-col bg-gray-50">
+      <div className="flex-1 overflow-y-auto p-4 flex flex-col bg-background">
         <GroupChatMessageList
           messages={messages}
           profiles={profiles}
@@ -182,7 +182,7 @@ export const GroupChatPanel = ({
         />
       </div>
       
-      <div className="p-4 border-t bg-white sticky bottom-0 z-10">
+      <div className="sticky bottom-0 z-10 border-t border-border bg-card p-3 sm:p-4">
         <GroupChatInput
           onSendMessage={handleSendMessage}
           isSending={isSending}

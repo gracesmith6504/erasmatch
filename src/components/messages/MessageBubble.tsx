@@ -80,10 +80,10 @@ const MessageBubble: React.FC<MessageBubbleProps> = ({
       <div className={cn("max-w-[75%] flex flex-col", isCurrentUser ? "items-end" : "items-start")}>
         <div
           className={cn(
-            "px-3.5 py-2",
+            "px-4 py-2.5",
             isCurrentUser
-              ? "bg-erasmatch-blue text-white"
-              : "bg-muted text-foreground",
+              ? "bg-[#2F5AE3] text-white"
+              : "bg-card text-foreground ring-1 ring-border/70 shadow-[0_6px_16px_-12px_rgba(25,32,44,0.4)]",
             radius,
           )}
         >
@@ -91,7 +91,7 @@ const MessageBubble: React.FC<MessageBubbleProps> = ({
         </div>
         {showTimestamp && (
           <div className={cn("flex items-center gap-1 mt-1 px-1", isCurrentUser ? "justify-end" : "justify-start")}>
-            <span className="text-[10px] text-muted-foreground">{formatMessageTime(timestamp)}</span>
+            <span className="text-[11px] text-muted-foreground">{formatMessageTime(timestamp)}</span>
             {isCurrentUser && (
               isRead ? (
                 <CheckCheck className="h-3 w-3 text-erasmatch-blue" />

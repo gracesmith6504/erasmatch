@@ -88,7 +88,7 @@ export const MessageInput = ({
       )}
       <form onSubmit={handleSubmit} className="flex w-full items-end gap-2">
         {/* Pill-shaped input container */}
-        <div className="flex-1 flex items-end bg-muted/50 rounded-3xl border border-border/60 focus-within:border-primary/40 focus-within:bg-background transition-colors px-4 py-1">
+        <div className="flex-1 flex items-end bg-card rounded-3xl border-2 border-border focus-within:border-[#2F5AE3] focus-within:bg-background transition-colors px-4 py-1">
           <textarea
             ref={textareaRef}
             className="flex-1 bg-transparent border-none outline-none resize-none text-base leading-relaxed text-foreground placeholder:text-muted-foreground py-2 min-h-[36px] max-h-[120px]"
@@ -111,14 +111,14 @@ export const MessageInput = ({
           // Keep focus in the textarea so the phone keyboard stays open.
           onMouseDown={(e) => e.preventDefault()}
           className={cn(
-            "shrink-0 flex items-center justify-center rounded-full w-9 h-9 transition-all duration-200",
+            "shrink-0 flex items-center justify-center rounded-full w-11 h-11 transition-all duration-200",
             hasText
-              ? "bg-primary text-primary-foreground scale-100 opacity-100 active:scale-90"
+              ? "bg-[#2F5AE3] text-white scale-100 opacity-100 active:scale-90"
               : "bg-muted text-muted-foreground scale-75 opacity-40 pointer-events-none"
           )}
           aria-label="Send message"
         >
-          <Send className="h-4 w-4" />
+          <Send className="h-[18px] w-[18px]" aria-hidden="true" />
         </button>
       </form>
       {remaining <= 100 && (

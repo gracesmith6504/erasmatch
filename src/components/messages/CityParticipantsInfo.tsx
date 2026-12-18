@@ -14,7 +14,7 @@ export const CityParticipantsInfo = ({ count, participants = [] }: CityParticipa
   return (
     <>
       <div
-        className="text-sm text-muted-foreground flex items-center cursor-pointer underline decoration-dotted hover:text-foreground transition-colors"
+        className="flex items-center text-sm font-semibold text-[#19202C]/80 underline decoration-dotted underline-offset-2 transition-colors hover:text-[#19202C]"
         onClick={() => setOpen(true)}
       >
         <MapPin className="w-3 h-3 mr-1" />

@@ -43,7 +43,7 @@ export const CityListItem = ({
                 <span className="font-medium">{lastMessage.sender_name}: </span>
                 {lastMessage.content}
               </div>
-              <div className="text-xs text-gray-400 mt-1">
+              <div className="text-xs text-muted-foreground mt-1">
                 {format(new Date(lastMessage.created_at), "MMM d")}
               </div>
             </div>

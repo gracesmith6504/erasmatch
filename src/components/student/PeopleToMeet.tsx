@@ -10,7 +10,7 @@ import StudentCard from "@/components/student/StudentCard";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { recordProfileView } from "@/hooks/useProfileViewers";
 import { compareRecommendation, scoreRecommendation } from "@/lib/studentOrdering";
-import { fallbackColour } from "./card/StudentAvatar";
+import { fallbackColour } from "@/lib/avatarColour";
 
 const getInitials = (name?: string | null) =>
   (name || "?").split(" ").filter(Boolean).slice(0, 2).map((p) => p[0]?.toUpperCase()).join("") || "?";

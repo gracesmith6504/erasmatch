@@ -19,7 +19,7 @@ export const MobileMessagesView = ({
 }: MobileMessagesViewProps) => {
   return (
     <div className="w-full overflow-hidden px-4 pt-5 pb-4">
-      <h1 className="text-2xl font-display font-bold text-foreground mb-3 tracking-tight">Messages</h1>
+      <h1 className="mb-3 font-display text-3xl font-extrabold tracking-[-0.03em] text-foreground">Messages</h1>
       
       
       <div className="bg-card rounded-2xl shadow-soft border border-border overflow-hidden">

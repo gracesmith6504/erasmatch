@@ -1,4 +1,5 @@
 
+import { fallbackColour } from "@/lib/avatarColour";
 import { Profile } from "@/types";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { transformAvatarUrl } from "@/lib/avatar";
@@ -54,7 +55,7 @@ export const GroupChatMessage = ({
           <Link to={`/profile/${senderId}`}>
             <Avatar className="h-8 w-8 mr-2 hover:ring-2 hover:ring-primary/30 transition">
               <AvatarImage src={transformAvatarUrl(senderProfile?.avatar_url)} loading="lazy" decoding="async" />
-              <AvatarFallback className="bg-muted">
+              <AvatarFallback className={`text-xs font-bold ${fallbackColour(senderProfile?.name)}`}>
                 {getInitials(senderProfile?.name)}
               </AvatarFallback>
             </Avatar>
@@ -63,16 +64,16 @@ export const GroupChatMessage = ({
 
         <div className={`flex flex-col ${isCurrentUser ? "items-end" : "items-start"}`}>
           {!isCurrentUser && (
-            <div className="text-xs text-muted-foreground mb-1 ml-1">
+            <div className="mb-1 ml-1 text-xs font-semibold text-muted-foreground">
               {senderProfile?.name || "Unknown user"}
             </div>
           )}
 
           <div
-            className={`rounded-lg px-4 py-2 ${
+            className={`rounded-[20px] px-4 py-2.5 text-[15px] ${
               isCurrentUser
-                ? "bg-erasmatch-blue text-white rounded-tr-none"
-                : "bg-muted text-foreground rounded-tl-none"
+                ? "bg-[#2F5AE3] text-white rounded-tr-md"
+                : "bg-card text-foreground rounded-tl-md ring-1 ring-border/70"
             }`}
           >
             <div>{content}</div>
