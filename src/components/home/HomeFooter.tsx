@@ -23,7 +23,7 @@ export const HomeFooter = () => {
               <span className="text-erasmatch-blue">Eras</span><span className="text-erasmatch-green">Match</span>
             </span>
             <p className="text-sm text-muted-foreground mt-1">
-              Connecting Erasmus students worldwide.
+              Meet the people going to your city.
             </p>
           </div>
           <div className="flex flex-col gap-4">
