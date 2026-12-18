@@ -99,7 +99,7 @@ const RoomsLink = ({ city }: { city: string }) => {
 };
 
 const ListSkeleton = () => (
-  <div className="grid gap-4 md:grid-cols-2" aria-busy="true" aria-label="Loading matches">
+  <div className="grid gap-4 rounded-[24px] bg-card p-4 ring-1 ring-border/60 md:grid-cols-2" aria-busy="true" aria-label="Loading matches">
     {[0, 1].map((i) => (
       <div key={i} className="space-y-3 rounded-2xl border border-border p-5">
         <div className="flex items-center gap-3">
@@ -250,31 +250,31 @@ const Flatmates = () => {
 
       <header className="relative overflow-hidden bg-[#FF6B57] text-[#19202C]">
         <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-[#FFB199]/45" />
-        <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 -left-16 h-80 w-80 rounded-full bg-[#F6C945]/25" />
+        <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 -left-16 h-80 w-80 rounded-full bg-[#FFB199]/35" />
         <div className="relative mx-auto max-w-4xl px-4 pb-24 pt-8 sm:px-6 sm:pt-12">
           <span className="inline-flex items-center gap-2 rounded-full bg-[#19202C] px-3.5 py-1.5 text-sm font-bold text-white">
             <BedDouble className="h-4 w-4 text-[#F6C945]" aria-hidden="true" /> Flatmate search
           </span>
-          <h1 className="mt-5 font-display text-[2.4rem] font-extrabold leading-[1.03] tracking-[-0.035em] [text-wrap:balance] sm:text-6xl">
-            {hasListing && !editing ? `Flatmates in ${listingCity}` : `Find your flatmate in ${city}.`}
+          <h1 className="mt-5 font-display text-[2.4rem] font-extrabold leading-[1.03] tracking-[-0.035em] break-words [hyphens:auto] [text-wrap:balance] sm:text-6xl">
+            {mine.isLoading ? "Flatmates" : hasListing && !editing ? `Flatmates in ${listingCity}` : `Find your flatmate in ${city}.`}
           </h1>
-          {!hasListing && (
+          {!hasListing && !mine.isLoading && (
             <>
-              <p className="mt-4 max-w-2xl text-lg font-medium leading-relaxed text-[#19202C]/85">
+              <p className="mt-4 max-w-2xl text-base font-medium sm:text-lg leading-relaxed text-[#19202C]/85">
                 Add your dates, budget and habits. See other students looking in {city}, best matches first, and message
                 them for free.
               </p>
-              <ol className="mt-6 flex flex-wrap gap-2">
+              <ol className="mt-6 hidden flex-wrap gap-2 sm:flex">
                 {["Fill in one short form", "See who fits", "Message and team up"].map((step, i) => (
                   <li key={step} className="inline-flex items-center gap-2 rounded-full bg-white/75 py-1.5 pl-1.5 pr-3.5 text-sm font-semibold">
-                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#19202C] text-xs font-bold text-white">{i + 1}</span>
+                    <span aria-hidden="true" className="flex h-6 w-6 items-center justify-center rounded-full bg-[#19202C] text-xs font-bold text-white">{i + 1}</span>
                     {step}
                   </li>
                 ))}
               </ol>
             </>
           )}
-          {!hasListing && cityCount.data !== undefined && cityCount.data > 0 && (
+          {!hasListing && !mine.isLoading && cityCount.data !== undefined && cityCount.data > 0 && (
             <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#19202C] px-3.5 py-1.5 text-sm font-semibold text-white">
               <span className="h-2 w-2 rounded-full bg-[#F6C945]" aria-hidden="true" />
               {cityCount.data === 1
@@ -289,7 +289,7 @@ const Flatmates = () => {
       {mine.isLoading ? (
         <ListSkeleton />
       ) : mine.isError ? (
-        <div className="rounded-2xl border border-border p-6 text-center">
+        <div className="rounded-[24px] bg-card p-6 text-center shadow-[0_30px_60px_-28px_rgba(25,32,44,0.35)] ring-1 ring-border/60">
           <p className="text-foreground">We couldn't load your flatmate search.</p>
           <Button variant="outline" className="mt-4 rounded-full" onClick={() => mine.refetch()}>
             Try again
@@ -424,7 +424,7 @@ const Flatmates = () => {
               {matchesQuery.isLoading ? (
                 <ListSkeleton />
               ) : matchesQuery.isError ? (
-                <div className="rounded-2xl border border-border p-6 text-center">
+                <div className="rounded-[24px] bg-card p-6 text-center shadow-[0_30px_60px_-28px_rgba(25,32,44,0.35)] ring-1 ring-border/60">
                   <p className="text-foreground">We couldn't load the list.</p>
                   <Button variant="outline" className="mt-4 rounded-full" onClick={() => matchesQuery.refetch()}>
                     Try again
@@ -465,7 +465,7 @@ const Flatmates = () => {
                           When someone with similar dates starts looking, you'll get a notification here on ErasMatch.
                           Know someone going to {listingCity}? Invite them.
                         </p>
-                        <Button className="mt-5 h-11 rounded-full bg-[#19202C] px-6 font-bold text-white hover:bg-[#19202C]/90" onClick={() => setInviteOpen(true)}>
+                        <Button className="mt-5 h-11 rounded-full bg-[#19202C] px-6 font-bold text-white hover:bg-[#19202C]/90 dark:bg-[#FF6B57] dark:text-[#19202C] dark:hover:bg-[#FF6B57]/90" onClick={() => setInviteOpen(true)}>
                           <UserPlus className="mr-2 h-4 w-4" aria-hidden="true" /> Invite a friend
                         </Button>
                       </div>

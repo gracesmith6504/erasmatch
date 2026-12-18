@@ -55,10 +55,10 @@ function useCyclingCity() {
   return HERO_CITIES[i];
 }
 
-const ExampleTag = ({ dark = false }: { dark?: boolean }) => (
+const ExampleTag = ({ dark = false, light = false }: { dark?: boolean; light?: boolean }) => (
   <span
     className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
-      dark ? "bg-white/15 text-white/85" : "bg-secondary text-foreground/70"
+      dark ? "bg-white/15 text-white/85" : light ? "bg-[#F3EEE8] text-[#19202C]/70" : "bg-secondary text-foreground/70"
     }`}
   >
     Example
@@ -80,8 +80,12 @@ const Initial = ({ letter, color, size = "h-11 w-11 text-base" }: { letter: stri
   </span>
 );
 
-const Chip = ({ children }: { children: React.ReactNode }) => (
-  <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300">
+const Chip = ({ children, light = false }: { children: React.ReactNode; light?: boolean }) => (
+  <span
+    className={`inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-800 ${
+      light ? "" : "dark:bg-emerald-950/40 dark:text-emerald-300"
+    }`}
+  >
     {children}
   </span>
 );
@@ -276,7 +280,7 @@ const FlatmateExampleCard = ({
         <Initial letter={initial} color={color} size="h-12 w-12 text-lg" />
         <p className="min-w-0 flex-1 text-sm font-medium leading-snug text-[#19202C]/80">{line}</p>
       </div>
-      <ExampleTag />
+      <ExampleTag light />
     </div>
     {room && (
       <span className="mt-4 inline-flex rounded-full bg-[#FFE7E0] px-2.5 py-1 text-xs font-bold text-[#A3301F]">Has a room</span>
@@ -287,7 +291,7 @@ const FlatmateExampleCard = ({
     </div>
     <div className="mt-4 flex flex-wrap gap-2">
       {reasons.map((r) => (
-        <Chip key={r}>
+        <Chip key={r} light>
           <Check className="h-3 w-3" /> {r}
         </Chip>
       ))}
@@ -329,7 +333,7 @@ export const HomeFlatmates = ({ flatmatesHref }: HomeSectionsProps) => (
 
       <div className="relative mx-auto h-[25rem] w-full max-w-md sm:h-[27rem]" role="img" aria-label="Two example flatmate match cards">
         <FlatmateExampleCard
-          className="absolute left-0 right-8 top-0 -rotate-[4deg] opacity-95 sm:right-12"
+          className="absolute left-0 right-8 top-0 -rotate-[4deg] sm:right-12"
           initial="M"
           color="#8B5CF6"
           line="From Italy · Politecnico"

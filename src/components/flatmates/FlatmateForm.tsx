@@ -70,7 +70,7 @@ function Choice<T extends string | boolean>({
           value={enc(o.value)}
           className={cn(
             "min-h-[40px] rounded-full border px-4 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-            "data-[state=on]:border-foreground data-[state=on]:bg-foreground data-[state=on]:text-background",
+            "data-[state=on]:border-[#EB4F39] data-[state=on]:bg-[#FFE7E0] data-[state=on]:font-semibold data-[state=on]:text-[#19202C] dark:data-[state=on]:bg-[#FF6B57]/15 dark:data-[state=on]:text-foreground",
             "data-[state=off]:border-border data-[state=off]:bg-background data-[state=off]:text-foreground data-[state=off]:hover:border-foreground/40 data-[state=off]:hover:bg-secondary/60"
           )}
         >
@@ -86,7 +86,7 @@ function Section({ step, title, hint, children }: { step?: number; title: string
     <section className="space-y-3.5 py-6 first:pt-0">
       <div className="flex items-start gap-3">
         {step && (
-          <span aria-hidden="true" className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#FFE7E0] font-display text-sm font-extrabold text-[#A3301F]">
+          <span aria-hidden="true" className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#FFE7E0] font-display text-sm font-extrabold text-[#A3301F] dark:bg-[#FF6B57]/20 dark:text-[#FFB199]">
             {step}
           </span>
         )}
@@ -147,7 +147,7 @@ export const FlatmateForm = ({ city, initial, isNew, saving, onSave, onCancel }:
                 onClick={() => set("mode", o.value)}
                 className={cn(
                   "flex items-start gap-3 rounded-2xl border-2 p-4 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-                  selected ? "border-[#FF6B57] bg-[#FFE7E0] dark:bg-[#FF6B57]/15" : "border-border hover:border-foreground/30"
+                  selected ? "border-[#EB4F39] bg-[#FFE7E0] dark:bg-[#FF6B57]/15" : "border-border hover:border-foreground/30"
                 )}
               >
                 <span className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-full", selected ? "bg-[#FF6B57] text-[#19202C]" : "bg-secondary text-muted-foreground")}>
@@ -214,7 +214,7 @@ export const FlatmateForm = ({ city, initial, isNew, saving, onSave, onCancel }:
             <SliderPrimitive.Thumb
               aria-label={d.mode === "have_room" ? "Rent for the room" : "Most you'd pay"}
               aria-valuetext={`${euros(d.budget)} per month`}
-              className="block h-7 w-7 rounded-full border-[3px] border-[#FF6B57] bg-background shadow transition-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 active:scale-110"
+              className="block h-7 w-7 rounded-full border-[3px] border-[#EB4F39] bg-background shadow transition-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 active:scale-110"
             />
           </SliderPrimitive.Root>
           <output className="w-24 shrink-0 text-right font-display text-2xl font-extrabold tabular-nums text-foreground" aria-hidden="true">
