@@ -1,10 +1,12 @@
 import type { CityLandingInfo } from "@/data/cityLandingData";
+import { cityFaqs, local, roomRange, type CityLang } from "@/lib/cityCopy";
 
 /**
- * Head content for the /erasmus/:city pages. Shared by the React page and by
- * scripts/prerender.mjs, which writes the same tags into static HTML at build
- * time so crawlers that don't run JavaScript (AI bots, WhatsApp/iMessage link
- * previews) see the city page instead of the homepage.
+ * Head content for the /erasmus/:city pages (and the Spanish /es/erasmus/:city
+ * ones). Shared by the React page and by scripts/prerender.mjs, which writes
+ * the same tags into static HTML at build time so crawlers that don't run
+ * JavaScript (AI bots, WhatsApp/iMessage link previews) see the city page
+ * instead of the homepage.
  */
 
 export const SITE_URL = "https://www.erasmatch.com";
@@ -18,8 +20,13 @@ export function metaDescription(text: string, max = 155): string {
   return `${(lastSpace > 60 ? cut.slice(0, lastSpace) : cut).replace(/[\s,.;:–—-]+$/, "")}…`;
 }
 
-export function cityPath(city: CityLandingInfo): string {
-  return `/erasmus/${city.slug}`;
+export function cityPath(city: CityLandingInfo, lang: CityLang = "en"): string {
+  return lang === "es" ? `/es/erasmus/${city.slug}` : `/erasmus/${city.slug}`;
+}
+
+/** Spanish pages exist only for cities whose Spanish text is complete. */
+export function hasSpanish(city: CityLandingInfo): boolean {
+  return !!(city.es?.tagline && city.es?.description);
 }
 
 /** The intake year students are searching for: from September on, people are
@@ -28,23 +35,38 @@ export function intakeYear(now = new Date()): number {
   return now.getMonth() >= 8 ? now.getFullYear() + 1 : now.getFullYear();
 }
 
-export function cityTitle(city: CityLandingInfo, year = intakeYear()): string {
-  return `Erasmus in ${city.name} ${year}: Meet Students Going There | ErasMatch`;
+export function cityTitle(city: CityLandingInfo, year = intakeYear(), lang: CityLang = "en"): string {
+  const name = local(city, lang).name;
+  return lang === "es"
+    ? `Erasmus en ${name} ${year}: conoce a quién va | ErasMatch`
+    : `Erasmus in ${name} ${year}: Meet Students Going There | ErasMatch`;
 }
 
-export function cityDescription(city: CityLandingInfo): string {
-  return metaDescription(city.description);
+export function cityDescription(city: CityLandingInfo, lang: CityLang = "en"): string {
+  const name = local(city, lang).name;
+  const room = roomRange(city, lang);
+  if (lang === "es") {
+    return metaDescription(
+      `Conoce a los estudiantes Erasmus que van a ${name} antes de llegar: mira quién va a tu universidad y en tus fechas, y encuentra compañero de piso.${room ? ` Habitación: ${room} al mes.` : ""}`,
+    );
+  }
+  return metaDescription(
+    `Meet the Erasmus students going to ${name} before you arrive: see who's at your uni and on your dates, and find a flatmate.${room ? ` Rooms ${room} a month.` : ""}`,
+  );
 }
 
-export function cityJsonLd(city: CityLandingInfo): Record<string, unknown>[] {
-  const url = `${SITE_URL}${cityPath(city)}`;
+export function cityJsonLd(city: CityLandingInfo, lang: CityLang = "en", year = intakeYear()): Record<string, unknown>[] {
+  const url = `${SITE_URL}${cityPath(city, lang)}`;
+  const l = local(city, lang);
+  const faqs = [...cityFaqs(city, lang, year), ...(lang === "es" ? city.es?.faqs ?? [] : city.faqs)];
   return [
     {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
-      name: `Erasmus students in ${city.name}`,
-      description: cityDescription(city),
+      name: lang === "es" ? `Estudiantes Erasmus en ${l.name}` : `Erasmus students in ${l.name}`,
+      description: cityDescription(city, lang),
       url,
+      inLanguage: lang,
       about: {
         "@type": "Place",
         name: city.name,
@@ -54,7 +76,8 @@ export function cityJsonLd(city: CityLandingInfo): Record<string, unknown>[] {
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",
-      mainEntity: city.faqs.map((faq) => ({
+      inLanguage: lang,
+      mainEntity: faqs.map((faq) => ({
         "@type": "Question",
         name: faq.question,
         acceptedAnswer: { "@type": "Answer", text: faq.answer },
@@ -65,8 +88,21 @@ export function cityJsonLd(city: CityLandingInfo): Record<string, unknown>[] {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "ErasMatch", item: `${SITE_URL}/` },
-        { "@type": "ListItem", position: 2, name: `Erasmus in ${city.name}`, item: url },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: lang === "es" ? `Erasmus en ${l.name}` : `Erasmus in ${l.name}`,
+          item: url,
+        },
       ],
     },
   ];
+}
+
+/** hreflang links: every language version of this page, plus x-default. */
+export function cityAlternates(city: CityLandingInfo): { lang: string; href: string }[] {
+  const out = [{ lang: "en", href: `${SITE_URL}${cityPath(city, "en")}` }];
+  if (hasSpanish(city)) out.push({ lang: "es", href: `${SITE_URL}${cityPath(city, "es")}` });
+  out.push({ lang: "x-default", href: `${SITE_URL}${cityPath(city, "en")}` });
+  return out;
 }

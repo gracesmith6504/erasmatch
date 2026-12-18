@@ -9,6 +9,12 @@ type SEOProps = {
   keywords?: string;
   noIndex?: boolean;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  /** Language versions of this page, for hreflang. */
+  alternates?: { lang: string; href: string }[];
+  /** og:locale, e.g. "es_ES". */
+  locale?: string;
+  /** <html lang>, e.g. "es". */
+  htmlLang?: string;
 };
 
 const SITE_URL = "https://www.erasmatch.com";
@@ -28,6 +34,9 @@ export const SEO = ({
   keywords,
   noIndex = false,
   jsonLd,
+  alternates,
+  locale = "en_US",
+  htmlLang,
 }: SEOProps) => {
   const url = `${SITE_URL}${path}`;
   const ogImage = image || DEFAULT_IMAGE;
@@ -35,10 +44,14 @@ export const SEO = ({
 
   return (
     <Helmet>
+      {htmlLang && <html lang={htmlLang} />}
       <title>{title}</title>
       <meta name="description" content={description} />
       {keywords && <meta name="keywords" content={keywords} />}
       <link rel="canonical" href={url} />
+      {alternates?.map((a) => (
+        <link key={a.lang} rel="alternate" hrefLang={a.lang} href={a.href} />
+      ))}
       <meta
         name="robots"
         content={
@@ -51,7 +64,7 @@ export const SEO = ({
       <meta property="og:description" content={description} />
       <meta property="og:url" content={url} />
       <meta property="og:type" content={type} />
-      <meta property="og:locale" content="en_US" />
+      <meta property="og:locale" content={locale} />
       <meta property="og:site_name" content="ErasMatch" />
       <meta property="og:image" content={ogImage} />
       <meta name="twitter:card" content="summary_large_image" />
