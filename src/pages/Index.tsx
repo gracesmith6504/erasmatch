@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { ReferralBanner } from "@/components/home/ReferralBanner";
-import { HomeAlumni, HomeCities, HomeFinal, HomeFlatmates, HomeGroupChats, HomeHero } from "@/components/home/HomeSections";
+import { HomeAlumni, HomeCities, HomeFinal, HomeFlatmates, HomeDirectMessages, HomeHero } from "@/components/home/HomeSections";
 import { HomeFooter } from "@/components/home/HomeFooter";
 import { SEO } from "@/components/SEO";
 
@@ -53,7 +53,7 @@ const Index = () => {
 
       <>
         <HomeHero {...links} />
-        <HomeGroupChats {...links} />
+        <HomeDirectMessages {...links} />
         <HomeFlatmates {...links} />
         <HomeAlumni {...links} />
         <HomeCities />

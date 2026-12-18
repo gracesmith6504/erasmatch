@@ -57,6 +57,10 @@ const Navbar = ({ isAuthenticated, onLogout }: NavbarProps) => {
               isAuthenticated={isAuthenticated}
               isActive={isActive}
               onLogout={handleLogout}
+              onLogoutSelect={() => {
+                onLogout();
+                setIsOpen(false);
+              }}
             />
 
             {/* Mobile: bell + menu toggle */}

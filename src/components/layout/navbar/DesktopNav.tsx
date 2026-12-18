@@ -15,10 +15,12 @@ import { useAuth } from "@/contexts/AuthContext";
 interface DesktopNavProps {
   isAuthenticated: boolean;
   isActive: (path: string) => boolean;
-  onLogout: (e: React.MouseEvent) => void;
+  onLogout?: (e: React.MouseEvent) => void;
+  /** Logout from the account menu (no event to prevent). */
+  onLogoutSelect: () => void;
 }
 
-export const DesktopNav = ({ isAuthenticated, isActive, onLogout }: DesktopNavProps) => {
+export const DesktopNav = ({ isAuthenticated, isActive, onLogoutSelect }: DesktopNavProps) => {
   const { navigationItems } = useNavigation();
   const isAdmin = useIsAdmin();
   const { currentUserProfile } = useAuth();
@@ -107,7 +109,7 @@ export const DesktopNav = ({ isAuthenticated, isActive, onLogout }: DesktopNavPr
                 Your profile
               </Link>
             </DropdownMenuItem>
-            <DropdownMenuItem onClick={(e) => onLogout(e as unknown as React.MouseEvent)} className="rounded-xl py-2.5 text-destructive focus:text-destructive">
+            <DropdownMenuItem onSelect={() => onLogoutSelect()} className="rounded-xl py-2.5 text-destructive focus:text-destructive">
               <LogOut className="mr-2 h-4 w-4" aria-hidden="true" />
               Log out
             </DropdownMenuItem>

@@ -7,7 +7,7 @@
 - Name: ErasMatch
 - Website: https://www.erasmatch.com
 - What we do: Connect Erasmus and exchange students with each other before they arrive in their host city: message each other directly, find flatmates, and make friends.
-- Coverage / audience: University students doing Erasmus or study-abroad exchanges across Europe (50+ countries).
+- Coverage / audience: University students doing Erasmus or study-abroad exchanges across Europe (students from 49 home countries so far).
 - Contact: erasmatchbusiness@gmail.com
 
 ## Core Offerings
@@ -21,7 +21,7 @@
 
 ## Key Facts
 
-- 1,000+ students have joined from 50+ countries with 1,500+ messages sent.
+- 1,300+ students have joined from 49 home countries, and 1,800+ messages have been sent.
 - Free to use: no paid plans.
 - EU-hosted analytics (PostHog EU), GDPR-compliant, no third-party ad trackers.
 - Created by Grace Smith, a student and developer.

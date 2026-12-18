@@ -169,7 +169,7 @@ export const CITY_UI = {
     howTitle: "Cómo funciona",
     how: [
       ["Pon tu ciudad, universidad y fechas", "Un minuto. Tu perfil puede ser tan corto como quieras."],
-      ["Mira quién va", "Filtra por universidad y fecha de llegada, y mira quién busca compañero de piso."],
+      ["Mira quién va", "Filtra por universidad y fechas, y mira quién busca compañero de piso."],
       ["Saluda antes de llegar", "Escribe a quien quieras desde su perfil. También hay un chat de grupo de la ciudad."],
     ],
     flatTitle: (name: string) => `¿Buscas compañero de piso en ${name}?`,

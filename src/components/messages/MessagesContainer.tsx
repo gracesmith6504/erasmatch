@@ -1,3 +1,4 @@
+import { setMobileChatOpen } from "@/lib/chatOpenStore";
 import { MessagesSquare } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useIsMobile } from "@/hooks/use-mobile";
@@ -66,6 +67,12 @@ export const MessagesContainer = ({
     }
     prevSelectedRef.current = currentId;
   }, [selectedThread, isMobile, showMobileThreadList]);
+
+  // Tell the bottom tab bar when a conversation fills the phone screen.
+  useEffect(() => {
+    setMobileChatOpen(isMobile && !showMobileThreadList);
+    return () => setMobileChatOpen(false);
+  }, [isMobile, showMobileThreadList]);
 
   useInitialUserSelection({
     initialSelectedUserId: initialSelectedUser,

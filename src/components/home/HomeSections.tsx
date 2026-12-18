@@ -224,7 +224,7 @@ export const HomeHero = ({ isAuthenticated, primaryHref }: HomeSectionsProps) =>
   );
 };
 
-export const HomeGroupChats = ({ primaryHref }: HomeSectionsProps) => (
+export const HomeDirectMessages = ({ primaryHref }: HomeSectionsProps) => (
   <section className="relative overflow-hidden bg-[#F6C945] text-[#19202C]">
     <div aria-hidden="true" className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-white/20" />
     <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 sm:px-8 md:py-24 lg:grid-cols-2 lg:gap-16">
@@ -465,7 +465,7 @@ export const HomeCities = () => {
 
 export const HomeFinal = ({ isAuthenticated, primaryHref }: HomeSectionsProps) => (
   <section className="relative overflow-hidden bg-[#2F5AE3] text-white">
-    <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 -right-20 h-72 w-72 rounded-full bg-[#F6C945]" />
+    <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 -right-20 hidden h-72 w-72 rounded-full bg-[#F6C945] md:block" />
     <div className="relative mx-auto max-w-6xl px-5 py-16 sm:px-8 md:py-24">
       <dl className="grid grid-cols-3 gap-4 border-b border-white/25 pb-10 sm:max-w-2xl">
         {[

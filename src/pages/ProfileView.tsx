@@ -168,17 +168,8 @@ const ProfileView = ({ currentUserId }: ProfileViewProps) => {
                 size="sm"
                 className="h-12 flex-1 rounded-full bg-[#2F5AE3] text-base font-bold text-white hover:bg-[#2F5AE3]/90 sm:flex-none sm:px-7"
               >
-                {hasExistingConversation ? (
-                  <>
-                    <MessageSquare className="mr-2 h-4 w-4" />
-                    Message
-                  </>
-                ) : (
-                  <>
-                    <MessageSquare className="mr-2 h-4 w-4" aria-hidden="true" />
-                    Message
-                  </>
-                )}
+                <MessageSquare className="mr-2 h-4 w-4" aria-hidden="true" />
+                Message
               </Button>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>

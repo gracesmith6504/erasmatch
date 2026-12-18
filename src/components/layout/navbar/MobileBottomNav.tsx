@@ -1,6 +1,7 @@
 import { Link, useLocation } from "react-router-dom";
 import { User } from "lucide-react";
 import { useNavigation } from "./useNavigation";
+import { useMobileChatOpen } from "@/lib/chatOpenStore";
 
 interface MobileBottomNavProps {
   isActive: (path: string) => boolean;
@@ -10,9 +11,10 @@ interface MobileBottomNavProps {
 export const MobileBottomNav = ({ isActive }: MobileBottomNavProps) => {
   const { navigationItems } = useNavigation();
   const location = useLocation();
+  const chatOpen = useMobileChatOpen();
 
-  // Hide on the messages page: the conversation view needs the full screen.
-  if (location.pathname === "/messages") return null;
+  // Hide while a conversation is open full screen on /messages (the list keeps the bar).
+  if (location.pathname === "/messages" && chatOpen) return null;
   // Same for an open group chat on /groups (?chat=city|uni).
   if (location.pathname === "/groups" && new URLSearchParams(location.search).has("chat")) return null;
 
