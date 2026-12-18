@@ -8,7 +8,8 @@ import { flagPrefix } from "@/lib/flagEmoji";
 import { cityLandingData } from "@/data/cityLandingData";
 
 /** The site's real numbers (checked Dec 2026). Round down, never up. */
-export const HOME_STATS = { students: "1,300+", cities: "200+", countries: "49" };
+// Also used in index.html's <noscript> fallback: keep the two in step.
+export const HOME_STATS = { students: "1,300+", messages: "1,800+", countries: "49" };
 
 const HERO_CITIES = ["Budapest", "Lisbon", "Barcelona", "Madrid", "Granada", "Berlin", "Prague"];
 
@@ -20,26 +21,35 @@ const prefersReducedMotion = () => {
   }
 };
 
-/** Cycles through cities every 2.4s, unless the visitor prefers less motion. */
+/** Cycles through the cities twice, then stops. Paused while the tab is
+ * hidden; off entirely when the visitor prefers less motion. */
 function useCyclingCity() {
   const [i, setI] = useState(0);
   useEffect(() => {
     const mq = window.matchMedia?.("(prefers-reduced-motion: reduce)");
     let timer: number | undefined;
-    const start = () => {
-      if (timer || prefersReducedMotion()) return;
-      timer = window.setInterval(() => setI((n) => (n + 1) % HERO_CITIES.length), 2400);
-    };
+    let ticks = 0;
+    const max = HERO_CITIES.length * 2 - 1;
     const stop = () => {
       if (timer) window.clearInterval(timer);
       timer = undefined;
     };
-    const onChange = () => (prefersReducedMotion() ? stop() : start());
+    const start = () => {
+      if (timer || ticks >= max || prefersReducedMotion() || document.hidden) return;
+      timer = window.setInterval(() => {
+        ticks += 1;
+        setI((n) => (n + 1) % HERO_CITIES.length);
+        if (ticks >= max) stop();
+      }, 2400);
+    };
+    const onChange = () => (prefersReducedMotion() || document.hidden ? stop() : start());
     start();
     mq?.addEventListener?.("change", onChange);
+    document.addEventListener("visibilitychange", onChange);
     return () => {
       stop();
       mq?.removeEventListener?.("change", onChange);
+      document.removeEventListener("visibilitychange", onChange);
     };
   }, []);
   return HERO_CITIES[i];
@@ -55,11 +65,9 @@ const ExampleTag = ({ dark = false }: { dark?: boolean }) => (
   </span>
 );
 
-const Bars = ({ dark = false }: { dark?: boolean }) => (
-  <div className="flex min-w-0 flex-1 flex-col gap-1.5" aria-hidden="true">
-    <span className={`h-3 w-full max-w-24 rounded-full ${dark ? "bg-white/25" : "bg-foreground/15"}`} />
-    <span className={`h-2.5 w-full max-w-36 rounded-full ${dark ? "bg-white/15" : "bg-foreground/10"}`} />
-  </div>
+/** One example line instead of a name, e.g. "From Germany · arrives 2 Sep". */
+const Line = ({ children }: { children: React.ReactNode }) => (
+  <p className="min-w-0 flex-1 text-[13px] font-medium leading-snug text-foreground/80 sm:text-sm">{children}</p>
 );
 
 const Initial = ({ letter, color, size = "h-11 w-11 text-base" }: { letter: string; color: string; size?: string }) => (
@@ -105,10 +113,10 @@ export const HomeHero = ({ isAuthenticated, primaryHref }: HomeSectionsProps) =>
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-16 pt-10 sm:px-8 md:pb-24 md:pt-16 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
         <div>
           <span className="inline-flex items-center rounded-full bg-secondary px-3.5 py-1.5 text-sm font-semibold text-foreground">
-            Free · for Erasmus and exchange students
+            Free for Erasmus and exchange students
           </span>
           <h1 className="mt-6 font-display text-[2.7rem] font-extrabold leading-[1.02] tracking-[-0.035em] text-foreground sm:text-6xl lg:text-[4.6rem]">
-            Is anyone else going to <span className="sr-only">your city?</span>
+            Is anyone else going to <span className="sr-only">your city? </span>
             {/* The city changes every few seconds; screen readers get "your city" instead. */}
             <span aria-hidden="true" className="relative block whitespace-nowrap text-emerald-700 dark:text-emerald-400">
               <span key={city} className="inline-block motion-safe:animate-[fadeUp_0.35s_ease-out]">
@@ -133,7 +141,12 @@ export const HomeHero = ({ isAuthenticated, primaryHref }: HomeSectionsProps) =>
               </Button>
             )}
           </div>
-          <div className="mt-8 flex items-center gap-4">
+          <ol className="mt-6 flex flex-col gap-1.5 text-sm font-medium text-foreground/75 sm:flex-row sm:flex-wrap sm:gap-x-5">
+            <li><span className="font-bold text-foreground">1.</span> Add your city, uni and dates</li>
+            <li><span className="font-bold text-foreground">2.</span> Join your city chat</li>
+            <li><span className="font-bold text-foreground">3.</span> Message anyone going</li>
+          </ol>
+          <div className="mt-6 flex min-h-10 items-center gap-4">
             {avatars.length >= 3 && (
               <div className="flex shrink-0 items-center">
                 {avatars.map((url, i) => (
@@ -165,18 +178,18 @@ export const HomeHero = ({ isAuthenticated, primaryHref }: HomeSectionsProps) =>
           role="img"
         >
           <div className="flex items-start justify-between gap-3">
-            <p className="font-display text-lg font-bold text-foreground">Students heading to {city}</p>
+            <p className="min-h-[3.5rem] font-display text-lg font-bold text-foreground sm:min-h-0">Students heading to {city}</p>
             <ExampleTag />
           </div>
           <div className="mt-2" aria-hidden="true">
             {[
-              ["L", "#F6C945", "Same uni"],
-              ["T", "#2F5AE3", "Same week"],
-              ["C", "#F2564A", "Wants a flatmate"],
-            ].map(([l, c, label], i) => (
+              ["L", "#F6C945", "From Germany · arrives 2 Sep", "Same uni"],
+              ["T", "#2F5AE3", "From Poland · arrives 8 Sep", "Arrives same week"],
+              ["C", "#F2564A", "From Italy · Sep to Feb", "Wants a flatmate"],
+            ].map(([l, c, line, label], i) => (
               <div key={l} className={`flex items-center gap-3 py-3.5 ${i < 2 ? "border-b border-border/70" : ""}`}>
                 <Initial letter={l} color={c} />
-                <Bars />
+                <Line>{line}</Line>
                 <Chip>{label}</Chip>
               </div>
             ))}
@@ -195,10 +208,10 @@ export const HomeGroupChats = ({ groupsHref }: HomeSectionsProps) => (
           Arrive knowing <span className="text-[#F6C945]">someone.</span>
         </h2>
         <p className="mt-5 max-w-lg text-lg leading-relaxed text-white/75">
-          The moment you join, you're in the group chat for your city and your uni. Ask about housing, plan welcome
+          As soon as you sign up, you're in the group chat for your city and your uni. Ask about housing, plan welcome
           week, and find the people arriving the same week as you.
         </p>
-        <Button asChild size="lg" className="mt-8 h-12 rounded-full bg-[#F6C945] px-7 font-bold text-[#19202C] hover:bg-[#F6C945]/90">
+        <Button asChild size="lg" className="mt-8 h-12 w-full rounded-full sm:w-auto bg-[#F6C945] px-7 font-bold text-[#19202C] hover:bg-[#F6C945]/90">
           <Link to={groupsHref}>
             Find your group chat
             <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
@@ -246,10 +259,10 @@ export const HomeFlatmates = ({ flatmatesHref }: HomeSectionsProps) => (
           Find a flatmate who's on Erasmus too.
         </h2>
         <p className="mt-5 max-w-lg text-lg leading-relaxed text-foreground/75">
-          Add your dates, budget and how you live. See other students looking in your city, best fit first, and team
-          up to find a place together.
+          Add your dates, budget and habits. See other students looking in your city, best matches first, and team up
+          to find a place together.
         </p>
-        <Button asChild size="lg" className="mt-8 h-12 rounded-full px-7 font-semibold">
+        <Button asChild size="lg" className="mt-8 h-12 w-full rounded-full sm:w-auto px-7 font-semibold">
           <Link to={flatmatesHref}>
             Find a flatmate
             <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
@@ -264,7 +277,7 @@ export const HomeFlatmates = ({ flatmatesHref }: HomeSectionsProps) => (
         <div className="flex items-start justify-between gap-3">
           <div className="flex min-w-0 flex-1 items-center gap-3">
             <Initial letter="I" color="#2F5AE3" size="h-12 w-12 text-lg" />
-            <Bars />
+            <Line>From France · Sciences Po</Line>
           </div>
           <ExampleTag />
         </div>
@@ -279,7 +292,7 @@ export const HomeFlatmates = ({ flatmatesHref }: HomeSectionsProps) => (
             </Chip>
           ))}
         </div>
-        <div className="mt-5 rounded-full bg-foreground py-2.5 text-center text-sm font-semibold text-background" aria-hidden="true">
+        <div className="mt-5 rounded-full border-2 border-foreground/20 py-2 text-center text-sm font-semibold text-foreground/75" aria-hidden="true">
           Message
         </div>
       </div>
@@ -287,20 +300,20 @@ export const HomeFlatmates = ({ flatmatesHref }: HomeSectionsProps) => (
   </section>
 );
 
-export const HomeAlumni = ({ primaryHref }: HomeSectionsProps) => (
+export const HomeAlumni = ({ primaryHref, isAuthenticated }: HomeSectionsProps) => (
   <section className="bg-[#2F5AE3] text-white">
     <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 sm:px-8 md:py-24 lg:grid-cols-2 lg:gap-16">
       <div>
         <h2 className="font-display text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] [text-wrap:balance] sm:text-5xl">
-          Ask someone who <span className="text-[#F6C945]">lived there last year.</span>
+          Ask someone who&apos;s <span className="text-[#F6C945]">already been.</span>
         </h2>
-        <p className="mt-5 max-w-lg text-lg leading-relaxed text-white/85">
+        <p className="mt-5 max-w-lg text-lg leading-relaxed text-white">
           Find students who already did their exchange in your city and message them about neighbourhoods, rent and
           which courses are worth it.
         </p>
-        <Button asChild size="lg" className="mt-8 h-12 rounded-full bg-white px-7 font-bold text-[#19202C] hover:bg-white/90">
+        <Button asChild size="lg" className="mt-8 h-12 w-full rounded-full sm:w-auto bg-white px-7 font-bold text-[#19202C] hover:bg-white/90">
           <Link to={primaryHref}>
-            Find someone who's been
+            {isAuthenticated ? "Browse students" : "Find someone who's been"}
             <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
           </Link>
         </Button>
@@ -313,7 +326,7 @@ export const HomeAlumni = ({ primaryHref }: HomeSectionsProps) => (
               <p className="flex items-center gap-1.5 text-sm font-semibold">
                 <GraduationCap className="h-4 w-4 text-[#5A6270]" aria-hidden="true" /> Did Erasmus in Barcelona
               </p>
-              <span className="mt-1 block h-2.5 w-28 rounded-full bg-[#19202C]/10" aria-hidden="true" />
+              <p className="mt-0.5 text-sm text-[#5A6270]">From Belgium · spring semester</p>
             </div>
           </div>
           <ExampleTag />
@@ -343,8 +356,7 @@ export const HomeCities = () => {
   <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8 md:py-24">
     <h2 className="font-display text-4xl font-extrabold tracking-[-0.03em] text-foreground sm:text-5xl">Pick your city.</h2>
     <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
-      Who's going, room prices, when people arrive and the questions everyone asks, for {cityLandingData.length} Erasmus
-      cities.
+      Guides for {cityLandingData.length} Erasmus cities: who's going, room prices, arrival dates and common questions.
     </p>
     <ul className="mt-8 flex flex-wrap gap-2.5">
       {cityLandingData.map((c, i) => (
@@ -361,7 +373,7 @@ export const HomeCities = () => {
       ))}
     </ul>
     {!showAll && (
-      <Button variant="outline" className="mt-5 h-11 rounded-full px-6 font-semibold sm:hidden" onClick={() => setShowAll(true)}>
+      <Button variant="outline" className="mt-5 h-11 rounded-full px-6 font-semibold sm:hidden" onClick={() => setShowAll(true)} aria-expanded={showAll}>
         Show all {cityLandingData.length} cities
       </Button>
     )}
@@ -375,13 +387,12 @@ export const HomeFinal = ({ isAuthenticated, primaryHref }: HomeSectionsProps) =
       <dl className="grid grid-cols-3 gap-4 border-b border-white/15 pb-10 sm:max-w-2xl">
         {[
           [HOME_STATS.students, "students"],
-          [HOME_STATS.cities, "cities"],
-          [HOME_STATS.countries, "countries"],
+          [HOME_STATS.messages, "messages sent"],
+          [HOME_STATS.countries, "home countries"],
         ].map(([n, label]) => (
-          <div key={label}>
-            <dt className="sr-only">{label}</dt>
+          <div key={label} className="flex flex-col-reverse">
+            <dt className="mt-1 text-sm text-white/75 sm:text-base">{label}</dt>
             <dd className="font-display text-3xl font-extrabold tracking-[-0.02em] sm:text-5xl">{n}</dd>
-            <dd className="mt-1 text-sm text-white/70 sm:text-base">{label}</dd>
           </div>
         ))}
       </dl>

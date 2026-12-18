@@ -11,17 +11,19 @@ const Index = () => {
   const [searchParams] = useSearchParams();
   const refCode = searchParams.get("ref");
 
+  const safeRef = refCode && /^[A-Za-z0-9_-]{1,32}$/.test(refCode) ? refCode : null;
+
   // Remember who invited this visitor as soon as they land, so it isn't lost
-  // when they press "Join for free" (which goes to /auth without ?ref=).
+  // if they wander to a city page before signing up.
   useEffect(() => {
-    if (refCode && /^[A-Za-z0-9_-]{1,32}$/.test(refCode)) {
+    if (safeRef) {
       try {
-        sessionStorage.setItem("pendingRefCode", refCode);
+        sessionStorage.setItem("pendingRefCode", safeRef);
       } catch {
         // storage blocked: the ?ref= on the secondary links still works
       }
     }
-  }, [refCode]);
+  }, [safeRef]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -31,7 +33,6 @@ const Index = () => {
   }, []);
 
   // Keep the invite code on every signup link.
-  const safeRef = refCode && /^[A-Za-z0-9_-]{1,32}$/.test(refCode) ? refCode : null;
   const signup = `/auth?mode=signup${safeRef ? `&ref=${safeRef}` : ""}`;
   const links = {
     isAuthenticated,
@@ -50,14 +51,14 @@ const Index = () => {
       />
       <ReferralBanner />
 
-      <main>
+      <>
         <HomeHero {...links} />
         <HomeGroupChats {...links} />
         <HomeFlatmates {...links} />
         <HomeAlumni {...links} />
         <HomeCities />
         <HomeFinal {...links} />
-      </main>
+      </>
       <HomeFooter />
     </div>
   );
