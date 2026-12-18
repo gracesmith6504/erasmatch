@@ -114,44 +114,53 @@ export const HomeHero = ({ isAuthenticated, primaryHref }: HomeSectionsProps) =>
   }, []);
 
   return (
-    <section className="border-b border-border/60">
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-16 pt-10 sm:px-8 md:pb-24 md:pt-16 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
+    <section className="relative overflow-hidden bg-[#19202C] text-white">
+      <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full bg-[#2F5AE3] sm:h-[28rem] sm:w-[28rem]" />
+      <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 -left-24 h-80 w-80 rounded-full bg-white/[0.05]" />
+      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 pb-14 pt-8 sm:px-8 md:pb-24 md:pt-16 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
         <div>
-          <span className="inline-flex items-center rounded-full bg-secondary px-3.5 py-1.5 text-sm font-semibold text-foreground">
+          <span className="inline-flex items-center rounded-full bg-[#F6C945] px-3.5 py-1.5 text-sm font-bold text-[#19202C]">
             Free for Erasmus and exchange students
           </span>
-          <h1 className="mt-6 font-display text-[2.7rem] font-extrabold leading-[1.02] tracking-[-0.035em] text-foreground sm:text-6xl lg:text-[4.6rem]">
+          <h1 className="mt-6 font-display text-[2.6rem] font-extrabold leading-[1.05] tracking-[-0.035em] sm:text-6xl lg:text-[4.4rem]">
             Is anyone else going to <span className="sr-only">your city? </span>
             {/* The city changes every few seconds; screen readers get "your city" instead. */}
-            <span aria-hidden="true" className="relative block whitespace-nowrap text-emerald-700 dark:text-emerald-400">
-              <span key={city} className="inline-block motion-safe:animate-[fadeUp_0.35s_ease-out]">
+            <span
+              aria-hidden="true"
+              className="mt-2 flex w-fit items-baseline overflow-hidden whitespace-nowrap rounded-[18px] bg-[#F6C945] px-3 pb-1.5 pt-0.5 text-[#19202C] sm:rounded-3xl sm:px-4"
+            >
+              <span key={city} className="inline-block motion-safe:animate-[slideUp_0.3s_ease-out]">
                 {city}
               </span>
               ?
             </span>
           </h1>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
+          <p className="mt-5 max-w-xl text-lg font-medium leading-relaxed text-white/85 sm:text-xl">
             See who's heading to your city, your uni and your dates, and say hi before you land.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <Button asChild size="lg" className="h-14 rounded-full px-8 text-base font-semibold">
+            <Button
+              asChild
+              size="lg"
+              className="h-14 rounded-full bg-[#F6C945] px-8 text-base font-bold text-[#19202C] hover:bg-[#F6C945]/90"
+            >
               <Link to={primaryHref}>
                 {isAuthenticated ? "See who's going" : "Find your people"}
                 <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
               </Link>
             </Button>
             {!isAuthenticated && (
-              <Button asChild size="lg" variant="ghost" className="h-14 rounded-full px-6 text-base font-semibold">
+              <Button
+                asChild
+                size="lg"
+                variant="ghost"
+                className="h-14 rounded-full px-6 text-base font-bold text-white hover:bg-white/10 hover:text-white"
+              >
                 <Link to="/auth?mode=login">Log in</Link>
               </Button>
             )}
           </div>
-          <ol className="mt-6 flex flex-col gap-1.5 text-sm font-medium text-foreground/75 sm:flex-row sm:flex-wrap sm:gap-x-5">
-            <li><span className="font-bold text-foreground">1.</span> Add your city, uni and dates</li>
-            <li><span className="font-bold text-foreground">2.</span> Join your city chat</li>
-            <li><span className="font-bold text-foreground">3.</span> Message anyone going</li>
-          </ol>
-          <div className="mt-6 flex min-h-10 items-center gap-4">
+          <div className="mt-7 flex min-h-10 flex-wrap items-center gap-x-4 gap-y-2">
             {avatars.length >= 3 && (
               <div className="flex shrink-0 items-center">
                 {avatars.map((url, i) => (
@@ -163,28 +172,38 @@ export const HomeHero = ({ isAuthenticated, primaryHref }: HomeSectionsProps) =>
                     height={40}
                     loading="eager"
                     decoding="async"
-                    className="h-10 w-10 rounded-full border-2 border-background object-cover"
+                    className="h-10 w-10 rounded-full border-2 border-[#19202C] object-cover"
                     style={{ marginLeft: i === 0 ? 0 : -10 }}
                   />
                 ))}
               </div>
             )}
-            <p className="text-sm font-medium text-muted-foreground">
-              <span className="font-bold text-foreground">{HOME_STATS.students} students</span> from {HOME_STATS.countries}{" "}
+            <p className="text-sm font-medium text-white/80">
+              <span className="font-bold text-white">{HOME_STATS.students} students</span> from {HOME_STATS.countries}{" "}
               countries have joined
             </p>
           </div>
+          <ol className="mt-6 flex flex-wrap gap-2 text-sm font-semibold">
+            {["Add your city, uni and dates", "Join your city chat", "Message anyone going"].map((step, i) => (
+              <li key={step} className="inline-flex items-center gap-2 rounded-full bg-white/10 py-1.5 pl-1.5 pr-3.5 text-white/90">
+                <span aria-hidden="true" className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-xs font-bold text-[#19202C]">
+                  {i + 1}
+                </span>
+                {step}
+              </li>
+            ))}
+          </ol>
         </div>
 
         {/* Example card, following the headline's city */}
         <div
-          className="relative rounded-[28px] border-2 border-border/70 bg-card p-5 shadow-[0_24px_60px_-20px_rgba(25,32,44,0.18)] sm:p-7"
+          className="relative rounded-[28px] bg-white p-5 text-[#19202C] shadow-[0_30px_70px_-24px_rgba(0,0,0,0.6)] sm:p-7"
           aria-label="Example of what you see: students heading to the same city, with what you have in common"
           role="img"
         >
           <div className="flex items-start justify-between gap-3">
-            <p className="min-h-[3.5rem] font-display text-lg font-bold text-foreground sm:min-h-0">Students heading to {city}</p>
-            <ExampleTag />
+            <p className="min-h-[3.5rem] font-display text-lg font-extrabold text-[#19202C] sm:min-h-0">Students heading to {city}</p>
+            <ExampleTag light />
           </div>
           <div className="mt-2" aria-hidden="true">
             {[
@@ -192,10 +211,10 @@ export const HomeHero = ({ isAuthenticated, primaryHref }: HomeSectionsProps) =>
               ["T", "#2F5AE3", "From Poland · arrives 8 Sep", "Arrives same week"],
               ["C", "#F2564A", "From Italy · Sep to Feb", "Wants a flatmate"],
             ].map(([l, c, line, label], i) => (
-              <div key={l} className={`flex items-center gap-3 py-3.5 ${i < 2 ? "border-b border-border/70" : ""}`}>
+              <div key={l} className={`flex items-center gap-3 py-3.5 text-[#19202C] ${i < 2 ? "border-b border-[#19202C]/10" : ""}`}>
                 <Initial letter={l} color={c} />
-                <Line>{line}</Line>
-                <Chip>{label}</Chip>
+                <p className="min-w-0 flex-1 text-[13px] font-medium leading-snug text-[#19202C]/80 sm:text-sm">{line}</p>
+                <Chip light>{label}</Chip>
               </div>
             ))}
           </div>
@@ -206,24 +225,25 @@ export const HomeHero = ({ isAuthenticated, primaryHref }: HomeSectionsProps) =>
 };
 
 export const HomeGroupChats = ({ groupsHref }: HomeSectionsProps) => (
-  <section className="bg-[#19202C] text-white">
-    <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 sm:px-8 md:py-24 lg:grid-cols-2 lg:gap-16">
+  <section className="relative overflow-hidden bg-[#F6C945] text-[#19202C]">
+    <div aria-hidden="true" className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-white/20" />
+    <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 sm:px-8 md:py-24 lg:grid-cols-2 lg:gap-16">
       <div>
         <h2 className="font-display text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] [text-wrap:balance] sm:text-5xl">
-          Arrive knowing <span className="text-[#F6C945]">someone.</span>
+          Arrive knowing someone.
         </h2>
-        <p className="mt-5 max-w-lg text-lg leading-relaxed text-white/75">
+        <p className="mt-5 max-w-lg text-lg leading-relaxed text-[#19202C]/85">
           As soon as you sign up, you're in the group chat for your city and your uni. Ask about housing, plan welcome
           week, and find the people arriving the same week as you.
         </p>
-        <Button asChild size="lg" className="mt-8 h-12 w-full rounded-full sm:w-auto bg-[#F6C945] px-7 font-bold text-[#19202C] hover:bg-[#F6C945]/90">
+        <Button asChild size="lg" className="mt-8 h-12 w-full rounded-full sm:w-auto bg-[#19202C] px-7 font-bold text-white hover:bg-[#19202C]/90">
           <Link to={groupsHref}>
             Find your group chat
             <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
           </Link>
         </Button>
       </div>
-      <div className="rounded-[28px] bg-white/[0.06] p-5 ring-1 ring-white/10 sm:p-7" role="img" aria-label="Example of a city group chat">
+      <div className="rounded-[28px] bg-[#19202C] p-5 text-white shadow-[0_30px_60px_-30px_rgba(25,32,44,0.7)] sm:p-7" role="img" aria-label="Example of a city group chat">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <MessageCircle className="h-5 w-5 text-white/70" aria-hidden="true" />
