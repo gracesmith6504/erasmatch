@@ -130,6 +130,8 @@ serve(async (req) => {
       deleteWhereMatchesEither(adminClient, "profile_views", `viewer_id.eq.${user.id},viewed_id.eq.${user.id}`),
       deleteWhereMatchesEither(adminClient, "email_notification_log", `sender_id.eq.${user.id},receiver_id.eq.${user.id}`),
       deleteWhereEquals(adminClient, "user_roles", "user_id", user.id),
+      // Photo-resize log keeps old/new photo URLs and has no foreign key to cascade.
+      deleteWhereEquals(adminClient, "avatar_shrink_log", "user_id", user.id),
     ]);
 
     // Keep anonymous click stats but detach them from the user, so the

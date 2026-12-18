@@ -1,3 +1,4 @@
+import { openCookieSettings } from "@/components/CookieConsent";
 import { fallbackColour } from "@/lib/avatarColour";
 import { ProfileProvider } from "@/components/profile/context/ProfileProvider";
 import { PageTitle } from "@/components/PageTitle";
@@ -187,6 +188,14 @@ const Profile = () => {
                 </div>
 
                 <div>
+                  <h2 className="mb-1 font-display text-xl font-extrabold text-foreground">Cookies</h2>
+                  <p className="text-sm text-muted-foreground mb-4">Choose whether we can use analytics cookies. You can change this any time.</p>
+                  <Button type="button" variant="outline" className="h-11 rounded-full border-2 px-5 font-bold" onClick={openCookieSettings}>
+                    Cookie settings
+                  </Button>
+                </div>
+
+                <div>
                   <h2 className="mb-1 font-display text-xl font-extrabold text-foreground">Your data</h2>
                   <p className="text-sm text-muted-foreground mb-4">Download or delete your data at any time.</p>
                   <div className="space-y-3">
@@ -196,7 +205,8 @@ const Profile = () => {
                 </div>
 
                 <p className="text-sm text-muted-foreground pt-2">
-                  Your data is protected under GDPR. You can export your data or delete your account at any time.
+                  The download includes your profile, messages and flatmate search. For anything else we hold about you,
+                  email erasmatchbusiness@gmail.com. See the Privacy Policy for details.
                 </p>
               </div>
             </TabsContent>

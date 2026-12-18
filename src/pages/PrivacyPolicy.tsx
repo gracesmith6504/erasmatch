@@ -35,10 +35,11 @@ const PrivacyPolicy = () => {
             <li><strong>Profile:</strong> your name, photo, home university, host university and city, course, semester, arrival and leaving dates, a short bio, interests and what you're looking for. You choose what to add.</li>
             <li><strong>Flatmate search (if you use it):</strong> your move-in and leaving dates, rent budget, living habits, an optional note, and, only if you choose to give them, your gender and whether you'd like to live with women, men or anyone.</li>
             <li><strong>Messages:</strong> direct messages, group and city chat messages, and reactions.</li>
-            <li><strong>Activity:</strong> when you were last active, who viewed your profile (shown to you), notifications, people you've blocked or reported, and which emails we've sent you.</li>
+            <li><strong>Activity:</strong> when you were last active, who viewed your profile (shown to you), notifications, people you've blocked, and which emails we've sent you.</li>
+            <li><strong>Reports:</strong> if you report someone, we keep your report, the reason, and up to their last 10 messages to you as evidence.</li>
             <li><strong>Partner link clicks:</strong> when you click a partner link (for example an eSIM provider), we record the partner, where the link was on the page and the city it was about.</li>
             <li><strong>Analytics (only if you accept):</strong> pages you visit, buttons you use, errors, and masked session recordings (see Cookies and analytics below).</li>
-            <li><strong>Technical data:</strong> our hosting provider logs IP addresses and browser details to keep the site secure and working.</li>
+            <li><strong>Technical data:</strong> our hosting provider logs IP addresses and browser details to keep the site secure and working, and counts page visits without cookies (Vercel Web Analytics), which can't identify you.</li>
           </ul>
         </section>
 
@@ -66,7 +67,7 @@ const PrivacyPolicy = () => {
           <p className="text-base text-foreground/80 mb-4">These companies process data for us under data processing agreements and only on our instructions:</p>
           <ul className="list-disc pl-5 text-base text-foreground/80 space-y-2 mb-4">
             <li><strong>Supabase</strong>: database, sign-in and photo storage.</li>
-            <li><strong>Vercel</strong>: website hosting.</li>
+            <li><strong>Vercel</strong>: website hosting and cookieless page statistics.</li>
             <li><strong>Resend</strong>: sending emails.</li>
             <li><strong>PostHog</strong> (EU servers): analytics, only if you accept.</li>
             <li><strong>Google</strong>: only if you choose to sign in with Google.</li>
@@ -82,14 +83,14 @@ const PrivacyPolicy = () => {
 
         <section className="mb-8">
           <h2 className="font-display text-xl font-extrabold tracking-[-0.01em] text-foreground md:text-2xl mb-3">Cookies and analytics</h2>
-          <p className="text-base text-foreground/80 mb-4">We only use analytics if you click Accept in the cookie banner. If you click Reject, PostHog is never loaded. You can change your choice at any time with Cookie settings at the bottom of every page, and rejecting also removes what PostHog stored in your browser.</p>
-          <p className="text-base text-foreground/80 mb-4">With your consent, PostHog records pages you visit, buttons you use and errors, linked to your account ID (not your name or email). It can also make session recordings to help us fix problems. In these recordings all text and everything you type is hidden and photos are blocked, so your messages and profiles can't be read.</p>
+          <p className="text-base text-foreground/80 mb-4">We only use analytics if you click Accept in the cookie banner. If you click Reject, PostHog isn't loaded, and if you change your mind later, analytics stop and what PostHog stored in your browser is removed. You can change your choice at any time with Cookie settings at the bottom of the page or in your profile under Privacy and data.</p>
+          <p className="text-base text-foreground/80 mb-4">With your consent, PostHog records pages you visit, buttons you use and errors, linked to your account ID (not your name or email). The text on the page is not recorded. It can also make session recordings to help us fix problems. In these recordings all text and everything you type is hidden and photos are blocked, so your messages and profiles can't be read.</p>
           <p className="text-base text-foreground/80 mb-4">We also use your browser's local storage for things the site needs, such as keeping you signed in and remembering banners you've closed.</p>
         </section>
 
         <section className="mb-8">
           <h2 className="font-display text-xl font-extrabold tracking-[-0.01em] text-foreground md:text-2xl mb-3">Emails</h2>
-          <p className="text-base text-foreground/80 mb-4">We send: a welcome email when you join, an email when someone messages you (at most three a day), a reminder if you have unread messages, and a tips email about a week before your arrival date that shows who else is arriving and an eSIM partner offer. You can turn off emails at any time in your profile under Privacy and data, or by emailing us.</p>
+          <p className="text-base text-foreground/80 mb-4">We send: a welcome email when you join, an email when someone messages you (at most three a day), a reminder if you have unread messages, and a tips email about a week before your arrival date that shows who else is arriving in your city around the same time. That email includes the first names of up to three other students arriving then, and your first name may appear in theirs. We don't send partner offers by email. You can turn off emails at any time in your profile under Privacy and data, or by emailing us.</p>
         </section>
 
         <section className="mb-8">
@@ -99,6 +100,7 @@ const PrivacyPolicy = () => {
             <li>When you delete your account we delete your profile, photo, messages, chat messages, reactions, profile views, notifications, blocks and email logs straight away. Records of partner link clicks are kept without anything linking them to you.</li>
             <li>A flatmate search is deleted automatically 30 days after the leaving date you gave (or about six months after your move-in date if you didn't give one), and you can delete it yourself at any time.</li>
             <li>Analytics data in PostHog is linked to your account ID. To have it deleted, email us.</li>
+            <li>Reports you make or that are made about you are kept while they're open and deleted 12 months after they were made once they've been dealt with, so we can deal with repeat abuse.</li>
             <li>Backups and our providers' logs are deleted on their normal schedules.</li>
           </ul>
         </section>
@@ -106,10 +108,10 @@ const PrivacyPolicy = () => {
         <section className="mb-8">
           <h2 className="font-display text-xl font-extrabold tracking-[-0.01em] text-foreground md:text-2xl mb-3">Your rights</h2>
           <ul className="list-disc pl-5 text-base text-foreground/80 space-y-2 mb-4">
-            <li><strong>Access and portability:</strong> download your data with Download my data in your profile.</li>
+            <li><strong>Access and portability:</strong> download your profile, messages and flatmate search with Download my data in your profile, and email us for anything else we hold.</li>
             <li><strong>Correction:</strong> edit your profile at any time.</li>
             <li><strong>Erasure:</strong> delete your account in your profile under Privacy and data.</li>
-            <li><strong>Withdraw consent:</strong> Cookie settings at the bottom of every page, or remove optional flatmate details.</li>
+            <li><strong>Withdraw consent:</strong> Cookie settings (bottom of the page, or in your profile), or remove optional flatmate details.</li>
             <li><strong>Object or restrict:</strong> email us, for example to keep your photo off public pages or to stop tips emails.</li>
           </ul>
           <p className="text-base text-foreground/80 mb-4">Email <a href="mailto:erasmatchbusiness@gmail.com" className="font-semibold text-[#2F5AE3] underline underline-offset-2 dark:text-[#8AA6FF]">erasmatchbusiness@gmail.com</a> for anything else. We'll reply within one month. If you're unhappy with how we handle your data you can complain to the Irish Data Protection Commission (<a href="https://www.dataprotection.ie" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#2F5AE3] underline underline-offset-2 dark:text-[#8AA6FF]">dataprotection.ie</a>) or the data protection authority where you live.</p>

@@ -44,9 +44,13 @@ export const openCookieSettings = () => window.dispatchEvent(new Event(OPEN_COOK
 
 const CookieConsent = () => {
   const [visible, setVisible] = useState(false);
+  const [current, setCurrent] = useState<boolean | null>(null);
 
   useEffect(() => {
-    const open = () => setVisible(true);
+    const open = () => {
+      setCurrent(getStoredConsent()?.analytics ?? null);
+      setVisible(true);
+    };
     window.addEventListener(OPEN_COOKIE_SETTINGS, open);
     return () => window.removeEventListener(OPEN_COOKIE_SETTINGS, open);
   }, []);
@@ -78,14 +82,18 @@ const CookieConsent = () => {
     setStoredConsent(false);
     // Withdrawing consent: stop analytics now and remove what PostHog stored in this browser.
     try {
+      window.posthog?.stopSessionRecording?.();
       window.posthog?.opt_out_capturing?.();
       window.posthog?.reset?.();
-      Object.keys(localStorage)
-        .filter((k) => k.startsWith("ph_"))
-        .forEach((k) => localStorage.removeItem(k));
+      for (const store of [localStorage, sessionStorage]) {
+        Object.keys(store)
+          .filter((k) => k.startsWith("ph_"))
+          .forEach((k) => store.removeItem(k));
+      }
+      const domains = ["", `; domain=${location.hostname}`, `; domain=${location.hostname.replace(/^www\./, ".")}`];
       document.cookie.split(";").forEach((c) => {
         const name = c.split("=")[0].trim();
-        if (name.startsWith("ph_")) document.cookie = `${name}=; Max-Age=0; path=/; domain=${location.hostname.replace(/^www\./, ".")}`;
+        if (name.startsWith("ph_")) domains.forEach((d) => (document.cookie = `${name}=; Max-Age=0; path=/${d}`));
       });
     } catch {
       // analytics never loaded or storage blocked: nothing to remove
@@ -107,11 +115,17 @@ const CookieConsent = () => {
       <div className="mx-auto max-w-lg rounded-[22px] bg-card p-4 shadow-lg ring-1 ring-border sm:p-5">
         <p className="text-sm leading-relaxed text-foreground/85">
           Can we use analytics cookies (PostHog) to see how the site is used and fix problems? It's optional and you can
-          change your mind any time under Cookie settings at the bottom of the page.{" "}
+          change your mind any time with Cookie settings, at the bottom of the page or in your profile.{" "}
           <Link to="/privacy-policy" className="font-semibold text-foreground underline underline-offset-2">
             Privacy Policy
           </Link>
         </p>
+
+        {current !== null && (
+          <p className="mt-2 text-sm font-semibold text-foreground">
+            Your current choice: {current ? "accepted" : "rejected"}
+          </p>
+        )}
 
         {/* Both choices look the same: saying no is as easy as saying yes. */}
         <div className="mt-3 grid grid-cols-2 gap-2">

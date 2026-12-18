@@ -107,6 +107,11 @@ export const initPostHog = (): void => {
     // Report uncaught JavaScript errors so broken pages show up in PostHog
     // Error tracking instead of going unnoticed.
     capture_exceptions: true,
+    // Autocapture records clicks but not the text or attributes of what was
+    // clicked, which could include other students' names or messages.
+    mask_all_text: true,
+    mask_all_element_attributes: true,
+    enable_recording_console_log: false,
     // Session recordings never show what's on screen: all text and inputs are
     // masked and images (profile photos) are blocked, so messages and profiles
     // can't be read in a recording.
