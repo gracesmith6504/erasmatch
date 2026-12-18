@@ -1,274 +1,338 @@
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link, useLocation } from "react-router-dom";
 import NotFound from "@/pages/NotFound";
 import { flagPrefix } from "@/lib/flagEmoji";
 import { getCityBySlug, cityLandingData } from "@/data/cityLandingData";
 import { useCityLandingData } from "@/hooks/useCityLandingData";
 import { useAuth } from "@/contexts/AuthContext";
 import { Button } from "@/components/ui/button";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
-import { GraduationCap, Users, ArrowRight, MapPin } from "lucide-react";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { ArrowRight, BedDouble, CalendarDays, Check, GraduationCap, Home, Lightbulb, MessageCircle, Search, Users } from "lucide-react";
 import { SEO } from "@/components/SEO";
-import { cityDescription, cityJsonLd, cityPath, cityTitle } from "@/lib/citySeo";
+import { cityAlternates, cityDescription, cityJsonLd, cityPath, cityTitle, hasSpanish, intakeYear } from "@/lib/citySeo";
+import { CITY_UI, cityFaqs, local, roomRange, roomSource, type CityLang } from "@/lib/cityCopy";
 import { ESimRecommendation } from "@/components/esim/ESimRecommendation";
+
+const AVATAR_COLORS = ["#F6C945", "#2F5AE3", "#F2564A", "#10B981", "#8B5CF6"];
+
+/** One row of the example "who's going" card. */
+const PreviewRow = ({ color, initial, label, last }: { color: string; initial: string; label: string; last?: boolean }) => (
+  <div className={`flex items-center gap-3 py-3.5 ${last ? "" : "border-b border-border/70"}`}>
+    <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full font-display text-base font-extrabold text-white" style={{ background: color }}>
+      {initial}
+    </span>
+    <div className="flex min-w-0 flex-1 flex-col gap-1.5" aria-hidden="true">
+      <span className="h-3 w-full max-w-24 rounded-full bg-foreground/15" />
+      <span className="h-2.5 w-full max-w-36 rounded-full bg-foreground/10" />
+    </div>
+    <span className="shrink-0 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300">
+      {label}
+    </span>
+  </div>
+);
 
 const CityLanding = () => {
   const { citySlug } = useParams<{ citySlug: string }>();
+  const { pathname } = useLocation();
+  const lang: CityLang = pathname.startsWith("/es/") ? "es" : "en";
   const cityInfo = citySlug ? getCityBySlug(citySlug) : undefined;
   const { isAuthenticated, loading: authLoading } = useAuth();
-  const { studentCount, universityCount, universities, avatars, loading } =
-    useCityLandingData(cityInfo?.name ?? "");
+  const { studentCount, universities, avatars } = useCityLandingData(cityInfo?.name ?? "");
 
-  if (!cityInfo) return <NotFound />;
+  if (!cityInfo || (lang === "es" && !hasSpanish(cityInfo))) return <NotFound />;
 
-  const otherCities = cityLandingData.filter((c) => c.slug !== citySlug);
-  const description = cityDescription(cityInfo);
-  // Wait for auth to resolve before deciding the CTA destination —
-  // isAuthenticated starts false and loads async, so during loading
-  // we default to signup which is safe (auth page redirects logged-in users).
+  const t = CITY_UI[lang];
+  const l = local(cityInfo, lang);
+  const year = intakeYear();
+  const room = roomRange(cityInfo, lang);
+  const faqs = [...cityFaqs(cityInfo, lang, year), ...(lang === "es" ? cityInfo.es?.faqs ?? [] : cityInfo.faqs)];
+  const otherCities = cityLandingData.filter((c) => c.slug !== cityInfo.slug && (lang === "en" || hasSpanish(c)));
+  const budget = cityInfo.room?.kind === "budget";
+
+  // Wait for auth before choosing where the buttons go: signed-in people go
+  // straight to the city's students.
   const authed = !authLoading && isAuthenticated;
-  const ctaLink = authed
-    ? `/students?city=${encodeURIComponent(cityInfo.name)}`
-    : "/auth?mode=signup";
+  const ctaLink = authed ? `/students?city=${encodeURIComponent(cityInfo.name)}` : "/auth?mode=signup";
+  const flatLink = authed ? "/flatmates" : "/auth?mode=signup";
+  const ctaLabel = authed ? t.ctaSee(l.name) : t.ctaJoin;
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background" lang={lang}>
       <SEO
-        title={cityTitle(cityInfo)}
-        description={description}
-        path={cityPath(cityInfo)}
-        keywords={`erasmus ${cityInfo.name.toLowerCase()}, study abroad ${cityInfo.name.toLowerCase()}, erasmus students ${cityInfo.name.toLowerCase()}, erasmus ${cityInfo.country.toLowerCase()}, universities ${cityInfo.name.toLowerCase()}, exchange semester ${cityInfo.name.toLowerCase()}`}
-        jsonLd={cityJsonLd(cityInfo)}
+        title={cityTitle(cityInfo, year, lang)}
+        description={cityDescription(cityInfo, lang)}
+        path={cityPath(cityInfo, lang)}
+        jsonLd={cityJsonLd(cityInfo, lang, year)}
+        alternates={cityAlternates(cityInfo)}
+        locale={lang === "es" ? "es_ES" : "en_US"}
+        htmlLang={lang}
       />
 
-      {/* Hero — clean light design */}
-      <section className="relative overflow-hidden bg-card border-b">
-        <div
-          className="absolute inset-0 opacity-[0.03]"
-          style={{
-            backgroundImage: `radial-gradient(circle, hsl(var(--foreground)) 1px, transparent 1px)`,
-            backgroundSize: "24px 24px",
-          }}
-        />
-        <div className="container mx-auto px-4 py-16 md:py-24 relative z-10">
-          <div className="max-w-3xl mx-auto text-center">
-            <div className="inline-flex items-center gap-2 bg-secondary rounded-full px-4 py-1.5 text-sm text-muted-foreground mb-6">
-              <MapPin className="h-4 w-4" />
-              {flagPrefix(cityInfo.flag)}{cityInfo.country}
+      {/* Hero */}
+      <section className="border-b border-border/60">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 pb-14 pt-10 sm:px-8 md:pb-20 md:pt-16 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
+          <div>
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="inline-flex items-center rounded-full bg-secondary px-3.5 py-1.5 text-sm font-semibold text-foreground">
+                {flagPrefix(cityInfo.flag)}
+                {t.eyebrow(l.name, year)}
+              </span>
+              {hasSpanish(cityInfo) && (
+                <Link
+                  to={cityPath(cityInfo, lang === "es" ? "en" : "es")}
+                  hrefLang={lang === "es" ? "en" : "es"}
+                  className="text-sm font-medium text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+                >
+                  {t.langSwitch}
+                </Link>
+              )}
             </div>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold font-display mb-3 text-foreground">
-              Erasmus in{" "}
-              <span className="text-accent">{cityInfo.name}</span>
+            <h1 className="mt-6 font-display text-[2.6rem] font-extrabold leading-[1.03] tracking-[-0.035em] text-foreground [text-wrap:balance] sm:text-6xl lg:text-7xl">
+              {t.h1a} <span className="text-emerald-700 dark:text-emerald-400">{l.name}</span>?
             </h1>
-            <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-              {cityInfo.tagline}
-            </p>
-
-            {/* Student avatars for FOMO */}
-            {avatars.length > 0 && (
-              <div className="flex flex-col items-center mb-8">
-                <div className="flex items-center justify-center">
-                  {avatars.map((url, i) => (
-                    <img
-                      key={i}
-                      src={url}
-                      alt=""
-                      className="w-9 h-9 rounded-full border-2 border-background object-cover"
-                      style={{ marginLeft: i === 0 ? 0 : -8 }}
-                    />
-                  ))}
-                </div>
-                <p className="text-sm text-muted-foreground mt-2">
-                  {studentCount >= 5
-                    ? `${studentCount}+ students already joined for ${cityInfo.name}`
-                    : "Students are already signing up"}
-                </p>
-              </div>
-            )}
-
-            <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <Button
-                asChild
-                size="lg"
-                className="text-base px-8 py-6 bg-foreground text-primary-foreground hover:bg-foreground/90 rounded-full shadow-elevated"
-              >
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl">{t.sub(l.name)}</p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <Button asChild size="lg" className="h-14 rounded-full px-8 text-base font-semibold">
                 <Link to={ctaLink}>
-                  {authed ? `See students in ${cityInfo.name}` : `Join students in ${cityInfo.name}`}
-                  <ArrowRight className="ml-2 h-4 w-4" />
+                  {ctaLabel}
+                  <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
                 </Link>
               </Button>
-              <Button
-                asChild
-                size="lg"
-                variant="outline"
-                className="text-base px-8 py-6 rounded-full border-border"
-              >
-                <Link to={ctaLink}>See who's going</Link>
-              </Button>
+              <span className="text-sm font-medium text-muted-foreground sm:ml-2">{t.free}</span>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* Stats strip */}
-      <section className="border-b bg-background">
-        <div className="container mx-auto px-4 py-6">
-          <div className="flex flex-wrap justify-center gap-8 md:gap-16">
-            <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-full bg-accent/10 flex items-center justify-center">
-                <GraduationCap className="h-5 w-5 text-accent" />
-              </div>
-              <div>
-                <p className="text-2xl font-bold text-foreground">
-                  {loading ? "…" : universityCount}
-                </p>
-                <p className="text-sm text-muted-foreground">
-                  {universityCount === 1 ? "University" : "Universities"}
-                </p>
-              </div>
-            </div>
-            <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-full bg-accent/10 flex items-center justify-center">
-                <Users className="h-5 w-5 text-accent" />
-              </div>
-              <div>
-                <p className="text-2xl font-bold text-foreground">
-                  {loading
-                    ? "…"
-                    : studentCount >= 5
-                    ? `${studentCount}+`
-                    : "—"}
-                </p>
-                <p className="text-sm text-muted-foreground">
-                  {studentCount >= 5
-                    ? "Students heading here"
-                    : "Students joining soon"}
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* eSIM recommendation — Airalo affiliate */}
-      <ESimRecommendation country={cityInfo.country} city={cityInfo.name} />
-
-      {/* About */}
-      <section className="container mx-auto px-4 py-12 md:py-16">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-2xl md:text-3xl font-bold font-display mb-4 text-foreground">
-            Why {cityInfo.name} for Erasmus?
-          </h2>
-          <p className="text-muted-foreground text-lg leading-relaxed">
-            {cityInfo.description}
-          </p>
-        </div>
-      </section>
-
-      {/* Universities — links to signup, not /students */}
-      {universities.length > 0 && (
-        <section className="bg-muted/50 py-12 md:py-16">
-          <div className="container mx-auto px-4">
-            <div className="max-w-3xl mx-auto">
-              <h2 className="text-2xl md:text-3xl font-bold font-display mb-2 text-foreground">
-                Universities in {cityInfo.name}
-              </h2>
-              <p className="text-muted-foreground mb-6">
-                {isAuthenticated
-                  ? "Browse students at each university and join their group chats."
-                  : "Sign up to see students at each university and join their group chats."}
-              </p>
-              <div className="grid gap-3">
-                {universities.map((uni) => (
-                  <Link
-                    key={uni.name}
-                    to={authed
-                      ? `/students?city=${encodeURIComponent(cityInfo.name)}&university=${encodeURIComponent(uni.name)}`
-                      : "/auth?mode=signup"}
-                    className="flex items-center justify-between p-4 bg-card rounded-lg border hover:border-accent/50 transition-colors group"
-                  >
-                    <div className="flex items-center gap-3">
-                      <GraduationCap className="h-5 w-5 text-muted-foreground group-hover:text-accent transition-colors" />
-                      <span className="font-medium text-foreground">
-                        {uni.name}
-                      </span>
-                    </div>
-                    <span className="text-sm text-accent opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">
-                      Join <ArrowRight className="h-3 w-3" />
-                    </span>
-                  </Link>
+          {/* Who's going. With enough real members: their photos (names
+              hidden, no claims about them). Otherwise an example, labelled. */}
+          {avatars.length >= 3 ? (
+            <div className="rounded-[28px] border-2 border-border/70 bg-card p-6 shadow-[0_24px_60px_-20px_rgba(25,32,44,0.18)] sm:p-8">
+              <p className="font-display text-xl font-bold text-foreground">{t.heading(studentCount, l.name)}</p>
+              <div className="mt-6 flex items-center">
+                {avatars.slice(0, 6).map((url, i) => (
+                  <img
+                    key={url}
+                    src={url}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    className="h-14 w-14 rounded-full border-[3px] border-card object-cover"
+                    style={{ marginLeft: i === 0 ? 0 : -14 }}
+                  />
                 ))}
               </div>
+              <div aria-hidden="true" className="mt-6 space-y-3">
+                <span className="block h-3 w-3/4 rounded-full bg-foreground/10" />
+                <span className="block h-3 w-1/2 rounded-full bg-foreground/10" />
+              </div>
+              <p className="mt-6 text-sm font-medium text-muted-foreground">{t.hiddenNames}</p>
+            </div>
+          ) : (
+            <div className="relative rounded-[28px] border-2 border-border/70 bg-card p-5 shadow-[0_24px_60px_-20px_rgba(25,32,44,0.18)] sm:p-7">
+              <span className="absolute right-5 top-5 rounded-full bg-secondary px-2.5 py-1 text-xs font-semibold text-foreground/70">{t.example}</span>
+              <p className="pr-20 font-display text-lg font-bold text-foreground">{t.heading(0, l.name)}</p>
+              <div className="mt-2">
+                <PreviewRow color={AVATAR_COLORS[0]} initial="L" label={t.sameUni} />
+                <PreviewRow color={AVATAR_COLORS[1]} initial="T" label={t.sameWeek} />
+                <PreviewRow color={AVATAR_COLORS[2]} initial="C" label={t.flatmate} last />
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* How it works */}
+      <section className="mx-auto max-w-6xl px-5 py-14 sm:px-8 md:py-20">
+        <h2 className="font-display text-3xl font-extrabold tracking-[-0.02em] text-foreground sm:text-4xl">{t.howTitle}</h2>
+        <ol className="mt-8 grid gap-4 md:grid-cols-3">
+          {t.how.map(([title, body], i) => {
+            const Icon = [GraduationCap, Search, MessageCircle][i];
+            return (
+              <li key={title} className="rounded-3xl bg-secondary/70 p-6">
+                <div className="flex items-center gap-3">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-foreground font-display text-base font-extrabold text-background">
+                    {i + 1}
+                  </span>
+                  <Icon className="h-5 w-5 text-muted-foreground" aria-hidden="true" />
+                </div>
+                <h3 className="mt-5 font-display text-xl font-bold text-foreground">{title}</h3>
+                <p className="mt-2 leading-relaxed text-foreground/75">{body}</p>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+
+      {/* Flatmates */}
+      <section className="bg-[#EAE1D4] dark:bg-secondary">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 sm:px-8 md:py-20 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <span className="inline-flex items-center gap-2 rounded-full bg-background/70 px-3.5 py-1.5 text-sm font-semibold text-foreground">
+              <BedDouble className="h-4 w-4" aria-hidden="true" />
+              {lang === "es" ? "Nuevo" : "New"}
+            </span>
+            <h2 className="mt-5 font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.03em] text-foreground [text-wrap:balance] sm:text-5xl">
+              {t.flatTitle(l.name)}
+            </h2>
+            <p className="mt-4 max-w-lg text-lg leading-relaxed text-foreground/75">{t.flatBody(l.name)}</p>
+            {room && <p className="mt-3 max-w-lg font-semibold text-foreground">{t.flatRoom(room, budget)}</p>}
+            <Button asChild size="lg" className="mt-7 h-12 rounded-full px-7 font-semibold">
+              <Link to={flatLink}>
+                {t.flatCta}
+                <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+              </Link>
+            </Button>
+          </div>
+          <div className="relative mx-auto w-full max-w-md rounded-[28px] bg-card p-6 shadow-[0_24px_60px_-20px_rgba(25,32,44,0.25)] sm:p-7">
+            <span className="absolute right-5 top-5 rounded-full bg-secondary px-2.5 py-1 text-xs font-semibold text-foreground/70">{t.example}</span>
+            <div aria-hidden="true">
+            <div className="flex items-center gap-3">
+              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#2F5AE3] font-display text-lg font-extrabold text-white">I</span>
+              <div className="flex flex-col gap-1.5">
+                <span className="h-3 w-20 rounded-full bg-foreground/15" />
+                <span className="h-2.5 w-32 rounded-full bg-foreground/10" />
+              </div>
+            </div>
+            <div className="mt-5 space-y-1.5 text-[15px] text-foreground">
+              <p>{t.flatCardFrom}</p>
+              <p>{t.flatCardBudget}</p>
+            </div>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {t.flatReasons.map((r) => (
+                <span key={r} className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300">
+                  <Check className="h-3 w-3" /> {r}
+                </span>
+              ))}
+            </div>
+            <div className="mt-5 rounded-full bg-foreground py-2.5 text-center text-sm font-semibold text-background">{t.flatMessage}</div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Essentials */}
+      <section className="mx-auto max-w-6xl px-5 py-14 sm:px-8 md:py-20">
+        <h2 className="font-display text-3xl font-extrabold tracking-[-0.02em] text-foreground [text-wrap:balance] sm:text-4xl">{t.factsTitle(l.name)}</h2>
+        <p className="mt-4 max-w-3xl text-lg leading-relaxed text-muted-foreground">
+          <span className="font-semibold text-foreground">{l.tagline}.</span> {l.description}
+        </p>
+        <dl className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {room && cityInfo.room && (
+            <div className="rounded-3xl border-2 border-border/70 p-6">
+              <dt className="flex items-center gap-2 text-sm font-semibold text-muted-foreground">
+                <Home className="h-4 w-4" aria-hidden="true" /> {budget ? t.factBudget : t.factRoom}
+              </dt>
+              <dd className="mt-3">
+                <span className="font-display text-3xl font-extrabold tracking-[-0.02em] text-foreground">{room}</span>{" "}
+                <span className="text-muted-foreground">{t.factRoomPer}</span>
+                <a
+                  href={cityInfo.room.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2 block text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground"
+                >
+                  {t.source}: {roomSource(cityInfo, lang)}
+                </a>
+              </dd>
+            </div>
+          )}
+          {l.arrivals && (
+            <div className="rounded-3xl border-2 border-border/70 p-6">
+              <dt className="flex items-center gap-2 text-sm font-semibold text-muted-foreground">
+                <CalendarDays className="h-4 w-4" aria-hidden="true" /> {t.factArrivals}
+              </dt>
+              <dd className="mt-3 leading-relaxed text-foreground">{l.arrivals}</dd>
+            </div>
+          )}
+          {cityInfo.esn && cityInfo.esn.length > 0 && (
+            <div className="rounded-3xl border-2 border-border/70 p-6">
+              <dt className="flex items-center gap-2 text-sm font-semibold text-muted-foreground">
+                <Users className="h-4 w-4" aria-hidden="true" /> {t.factEsn}
+              </dt>
+              <dd className="mt-3 leading-relaxed text-foreground">{cityInfo.esn.join(" · ")}</dd>
+            </div>
+          )}
+          {l.tip && (
+            <div className="rounded-3xl bg-[#FFF6D9] p-6 dark:bg-yellow-950/30 sm:col-span-2 lg:col-span-1">
+              <dt className="flex items-center gap-2 text-sm font-semibold text-foreground/70">
+                <Lightbulb className="h-4 w-4" aria-hidden="true" /> {t.factTip}
+              </dt>
+              <dd className="mt-3 leading-relaxed text-foreground">{l.tip}</dd>
+            </div>
+          )}
+        </dl>
+      </section>
+
+      {/* eSIM recommendation (Airalo affiliate), English pages only */}
+      {lang === "en" && <ESimRecommendation country={cityInfo.country} city={cityInfo.name} />}
+
+      {/* Universities on ErasMatch */}
+      {universities.length > 0 && (
+        <section className="mx-auto max-w-6xl px-5 py-14 sm:px-8 md:py-16">
+          <h2 className="font-display text-2xl font-extrabold tracking-[-0.02em] text-foreground sm:text-3xl">{t.unisTitle(l.name)}</h2>
+          <p className="mt-2 text-muted-foreground">{t.unisSub}</p>
+          <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+            {universities.map((uni) => (
+              <li key={uni.name}>
+                <Link
+                  to={authed ? `/students?city=${encodeURIComponent(cityInfo.name)}&university=${encodeURIComponent(uni.name)}` : "/auth?mode=signup"}
+                  className="group flex items-center justify-between gap-3 rounded-2xl border-2 border-border/70 bg-card px-5 py-4 transition-colors hover:border-foreground/30"
+                >
+                  <span className="font-medium text-foreground">{uni.name}</span>
+                  <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
       )}
 
       {/* FAQ */}
-      <section className="container mx-auto px-4 py-12 md:py-16">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-2xl md:text-3xl font-bold font-display mb-6 text-foreground">
-            Frequently Asked Questions
-          </h2>
-          <Accordion type="single" collapsible className="w-full">
-            {cityInfo.faqs.map((faq, i) => (
-              <AccordionItem key={i} value={`faq-${i}`}>
-                <AccordionTrigger className="text-left text-foreground">
-                  {faq.question}
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground">
-                  {faq.answer}
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </div>
+      <section className="mx-auto max-w-3xl px-5 py-14 sm:px-8 md:py-20">
+        <h2 className="font-display text-3xl font-extrabold tracking-[-0.02em] text-foreground [text-wrap:balance] sm:text-4xl">{t.faqTitle(l.name)}</h2>
+        <Accordion type="single" collapsible className="mt-6 w-full">
+          {faqs.map((faq, i) => (
+            <AccordionItem key={i} value={`faq-${i}`}>
+              <AccordionTrigger className="text-left text-base font-semibold text-foreground">{faq.question}</AccordionTrigger>
+              <AccordionContent forceMount className="text-base leading-relaxed text-muted-foreground data-[state=closed]:hidden">
+                {faq.answer}
+              </AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
       </section>
 
-      {/* Other cities — internal linking */}
-      <section className="bg-muted/50 py-12 md:py-16">
-        <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto">
-            <h2 className="text-2xl md:text-3xl font-bold font-display mb-6 text-foreground">
-              Explore other Erasmus destinations
-            </h2>
-            <div className="flex flex-wrap gap-2">
-              {otherCities.map((city) => (
+      {/* Other cities */}
+      <section className="border-t border-border/60 bg-secondary/40">
+        <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
+          <h2 className="font-display text-2xl font-extrabold tracking-[-0.02em] text-foreground">{t.othersTitle}</h2>
+          <ul className="mt-5 flex flex-wrap gap-2">
+            {otherCities.map((city) => (
+              <li key={city.slug}>
                 <Link
-                  key={city.slug}
-                  to={`/erasmus/${city.slug}`}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-card border rounded-full text-sm font-medium text-foreground hover:border-accent/50 hover:text-accent transition-colors"
+                  to={cityPath(city, lang)}
+                  className="inline-flex items-center gap-1.5 rounded-full border-2 border-border/70 bg-card px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:border-foreground/30"
                 >
-                  {flagPrefix(city.flag)}{city.name}
+                  {flagPrefix(city.flag)}
+                  {local(city, lang).name}
                 </Link>
-              ))}
-            </div>
-          </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="bg-foreground text-primary-foreground py-16">
-        <div className="container mx-auto px-4 text-center">
-          <h2 className="text-2xl md:text-3xl font-bold font-display mb-4">
-            Ready for your Erasmus in {cityInfo.name}?
-          </h2>
-          <p className="text-lg opacity-80 mb-8 max-w-xl mx-auto">
-            Join ErasMatch to connect with other students heading to{" "}
-            {cityInfo.name}. It's free.
-          </p>
-          <Button
-            asChild
-            size="lg"
-            className="bg-accent text-accent-foreground hover:bg-accent/90 text-base px-8 py-6 rounded-full"
-          >
+      {/* Final call to action */}
+      <section className="bg-[#19202C] text-white">
+        <div className="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-16 sm:px-8 md:flex-row md:items-end md:justify-between md:py-20">
+          <div>
+            <h2 className="max-w-2xl font-display text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] [text-wrap:balance] sm:text-5xl">
+              {t.finalTitle(l.name)}
+            </h2>
+            <p className="mt-4 text-lg text-white/75">{t.finalSub}</p>
+          </div>
+          <Button asChild size="lg" className="h-14 shrink-0 rounded-full bg-[#F6C945] px-8 text-base font-bold text-[#19202C] hover:bg-[#F6C945]/90">
             <Link to={ctaLink}>
-              {authed ? `Browse students in ${cityInfo.name}` : "Join ErasMatch — it's free"}
-              <ArrowRight className="ml-2 h-5 w-5" />
+              {ctaLabel}
+              <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
             </Link>
           </Button>
         </div>

@@ -43,11 +43,14 @@ function replaceOnce(html, re, replacement, label) {
 const metaRe = (attr, key) =>
   new RegExp(`<meta\\s+${attr}="${key.replace(/[.:]/g, "\\$&")}"\\s+content="[^"]*"\\s*/?>`);
 
-function pageHtml(template, { title, description, url, jsonLd, body }) {
+function pageHtml(template, { title, description, url, jsonLd, body, lang = "en", alternates = [] }) {
   let html = template;
+  if (lang !== "en") html = replaceOnce(html, /<html lang="en">/, `<html lang="${esc(lang)}">`, "<html lang>");
   html = replaceOnce(html, /<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`, "<title>");
   html = replaceOnce(html, metaRe("name", "description"), `<meta name="description" content="${esc(description)}" />`, "description");
-  html = replaceOnce(html, /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/, `<link rel="canonical" href="${esc(url)}" />`, "canonical");
+  const alt = alternates.map((a) => `<link rel="alternate" hreflang="${esc(a.lang)}" href="${esc(a.href)}" />`).join("\n    ");
+  html = replaceOnce(html, /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/, `<link rel="canonical" href="${esc(url)}" />${alt ? `\n    ${alt}` : ""}`, "canonical");
+  if (lang === "es") html = html.replace(/<meta\s+property="og:locale"\s+content="[^"]*"\s*\/?>/, `<meta property="og:locale" content="es_ES" />`);
   html = replaceOnce(html, metaRe("property", "og:title"), `<meta property="og:title" content="${esc(title)}" />`, "og:title");
   html = replaceOnce(html, metaRe("property", "og:description"), `<meta property="og:description" content="${esc(description)}" />`, "og:description");
   html = replaceOnce(html, metaRe("property", "og:url"), `<meta property="og:url" content="${esc(url)}" />`, "og:url");
@@ -62,22 +65,39 @@ function pageHtml(template, { title, description, url, jsonLd, body }) {
   return html;
 }
 
-function cityBody(city, others) {
-  const faqs = city.faqs
-    .map((f) => `<h3 class="font-semibold mt-4">${esc(f.question)}</h3><p class="text-muted-foreground">${esc(f.answer)}</p>`)
+function cityBody(city, others, lang, copy, seo) {
+  const t = copy.CITY_UI[lang];
+  const l = copy.local(city, lang);
+  const year = seo.intakeYear();
+  const room = copy.roomRange(city, lang);
+  const faqs = [...copy.cityFaqs(city, lang, year), ...(lang === "es" ? city.es?.faqs ?? [] : city.faqs)]
+    .map((f) => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`)
     .join("");
+  const facts = [
+    room ? `<li><strong>${esc(city.room.kind === "budget" ? t.factBudget : t.factRoom)}:</strong> ${esc(room)} ${esc(t.factRoomPer)} (${esc(t.source)}: <a href="${esc(city.room.url)}">${esc(copy.roomSource(city, lang))}</a>)</li>` : "",
+    l.arrivals ? `<li><strong>${esc(t.factArrivals)}:</strong> ${esc(l.arrivals)}</li>` : "",
+    city.esn?.length ? `<li><strong>${esc(t.factEsn)}:</strong> ${esc(city.esn.join(", "))}</li>` : "",
+    l.tip ? `<li><strong>${esc(t.factTip)}:</strong> ${esc(l.tip)}</li>` : "",
+  ].join("");
+  const how = t.how.map(([a, b]) => `<li><strong>${esc(a)}.</strong> ${esc(b)}</li>`).join("");
   const links = others
-    .map((c) => `<li><a href="/erasmus/${esc(c.slug)}">Erasmus in ${esc(c.name)}</a></li>`)
+    .map((c) => `<li><a href="${esc(seo.cityPath(c, lang))}">${esc(t.breadcrumb(copy.local(c, lang).name))}</a></li>`)
     .join("");
+  const other = seo.hasSpanish(city)
+    ? `<p><a href="${esc(seo.cityPath(city, lang === "es" ? "en" : "es"))}" hreflang="${lang === "es" ? "en" : "es"}">${esc(t.langSwitch)}</a></p>`
+    : "";
   return (
     `<main class="container mx-auto px-4 py-12 max-w-3xl">` +
-    `<nav aria-label="Breadcrumb" class="text-sm text-muted-foreground"><a href="/">ErasMatch</a> › Erasmus in ${esc(city.name)}</nav>` +
-    `<h1 class="text-3xl font-bold mt-4">${esc(city.flag)} Erasmus in ${esc(city.name)}: meet students going there</h1>` +
-    `<p class="text-lg mt-2">${esc(city.tagline)}</p>` +
-    `<p class="mt-4">${esc(city.description)}</p>` +
-    `<p class="mt-6"><a href="/auth?mode=signup">Join ErasMatch for free</a> to see who else is heading to ${esc(city.name)}, join the ${esc(city.name)} group chat, and message students before you arrive.</p>` +
-    `<h2 class="text-2xl font-bold mt-10">Erasmus in ${esc(city.name)}: questions students ask</h2>${faqs}` +
-    `<h2 class="text-2xl font-bold mt-10">Other Erasmus cities</h2><ul>${links}</ul>` +
+    `<nav aria-label="Breadcrumb"><a href="/">ErasMatch</a> › ${esc(t.breadcrumb(l.name))}</nav>` +
+    other +
+    `<h1>${esc(t.h1a)} ${esc(l.name)}?</h1>` +
+    `<p>${esc(t.sub(l.name))}</p>` +
+    `<p><a href="/auth?mode=signup">${esc(t.ctaJoin)}</a></p>` +
+    `<h2>${esc(t.howTitle)}</h2><ol>${how}</ol>` +
+    `<h2>${esc(t.flatTitle(l.name))}</h2><p>${esc(t.flatBody(l.name))}${room ? ` ${esc(t.flatRoom(room, city.room.kind === "budget"))}` : ""}</p>` +
+    `<h2>${esc(t.factsTitle(l.name))}</h2><p><strong>${esc(l.tagline)}.</strong> ${esc(l.description)}</p><ul>${facts}</ul>` +
+    `<h2>${esc(t.faqTitle(l.name))}</h2>${faqs}` +
+    `<h2>${esc(t.othersTitle)}</h2><ul>${links}</ul>` +
     `</main>`
   );
 }
@@ -104,33 +124,44 @@ async function main() {
   try {
     const { cityLandingData } = await vite.ssrLoadModule("/src/data/cityLandingData.ts");
     const seo = await vite.ssrLoadModule("/src/lib/citySeo.ts");
+    const copy = await vite.ssrLoadModule("/src/lib/cityCopy.ts");
     const template = await readFile(path.join(dist, "index.html"), "utf8");
+    let written = 0;
 
-    for (const city of cityLandingData) {
-      const others = cityLandingData.filter((c) => c.slug !== city.slug);
-      const html = pageHtml(template, {
-        title: seo.cityTitle(city),
-        description: seo.cityDescription(city),
-        url: `${seo.SITE_URL}${seo.cityPath(city)}`,
-        jsonLd: seo.cityJsonLd(city),
-        body: cityBody(city, others),
-      });
-      // erasmus/<slug>.html, served at /erasmus/<slug> by Vercel's cleanUrls.
-      await mkdir(path.join(dist, "erasmus"), { recursive: true });
-      await writeFile(path.join(dist, "erasmus", `${city.slug}.html`), html);
+    for (const lang of ["en", "es"]) {
+      const cities = lang === "en" ? cityLandingData : cityLandingData.filter(seo.hasSpanish);
+      for (const city of cities) {
+        const others = cities.filter((c) => c.slug !== city.slug);
+        const html = pageHtml(template, {
+          title: seo.cityTitle(city, seo.intakeYear(), lang),
+          description: seo.cityDescription(city, lang),
+          url: `${seo.SITE_URL}${seo.cityPath(city, lang)}`,
+          jsonLd: seo.cityJsonLd(city, lang),
+          body: cityBody(city, others, lang, copy, seo),
+          lang,
+          alternates: seo.cityAlternates(city),
+        });
+        // erasmus/<slug>.html (or es/erasmus/<slug>.html), served without the
+        // .html by Vercel's cleanUrls.
+        const dir = lang === "en" ? path.join(dist, "erasmus") : path.join(dist, lang, "erasmus");
+        await mkdir(dir, { recursive: true });
+        await writeFile(path.join(dir, `${city.slug}.html`), html);
+        written++;
+      }
     }
 
     const urls = [
       { loc: `${seo.SITE_URL}/`, changefreq: "weekly", priority: "1.0" },
       { loc: `${seo.SITE_URL}/about`, changefreq: "monthly", priority: "0.7" },
       ...cityLandingData.map((c) => ({ loc: `${seo.SITE_URL}${seo.cityPath(c)}`, changefreq: "weekly", priority: "0.9" })),
+      ...cityLandingData.filter(seo.hasSpanish).map((c) => ({ loc: `${seo.SITE_URL}${seo.cityPath(c, "es")}`, changefreq: "weekly", priority: "0.8" })),
       { loc: `${seo.SITE_URL}/auth`, changefreq: "monthly", priority: "0.6" },
       { loc: `${seo.SITE_URL}/privacy-policy`, changefreq: "yearly", priority: "0.3" },
       { loc: `${seo.SITE_URL}/terms`, changefreq: "yearly", priority: "0.3" },
     ];
     await writeFile(path.join(dist, "sitemap.xml"), sitemap(urls));
 
-    console.log(`prerender: wrote ${cityLandingData.length} city pages and sitemap.xml (${urls.length} URLs)`);
+    console.log(`prerender: wrote ${written} city pages and sitemap.xml (${urls.length} URLs)`);
   } finally {
     await vite.close();
   }
