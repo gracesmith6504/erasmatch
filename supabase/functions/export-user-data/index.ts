@@ -100,6 +100,17 @@ serve(async (req) => {
       console.error('Error fetching group messages:', groupMessagesError)
     }
 
+    // Flatmate search (one row, owner-only RLS)
+    const { data: flatmateListing, error: flatmateError } = await supabaseClient
+      .from('flatmate_listings')
+      .select('status, mode, move_in, move_out, budget, tidiness, schedule, vibe, smoker, live_with, gender, note, city_label, created_at, updated_at')
+      .eq('user_id', userId)
+      .maybeSingle()
+
+    if (flatmateError) {
+      console.error('Error fetching flatmate listing:', flatmateError)
+    }
+
     // Compile all user data
     // Email is protected by column-level grants so it won't appear in the
     // profiles query result. Include it from the auth session instead so the
@@ -113,6 +124,7 @@ serve(async (req) => {
       directMessages: messages || [],
       cityMessages: cityMessages || [],
       groupMessages: groupMessages || [],
+      flatmateSearch: flatmateListing || null,
       summary: {
         totalDirectMessages: messages?.length || 0,
         totalCityMessages: cityMessages?.length || 0,
@@ -192,6 +204,15 @@ function convertToCSV(userData: any): string {
   userData.groupMessages.forEach((msg: any) => {
     lines.push(`${escapeCSVField(msg.created_at)},${escapeCSVField(msg.university_name)},${escapeCSVField(msg.content)}`)
   })
+
+  if (userData.flatmateSearch) {
+    lines.push('')
+    lines.push('FLATMATE SEARCH')
+    lines.push('Field,Value')
+    Object.keys(userData.flatmateSearch).forEach(key => {
+      lines.push(`${escapeCSVField(key)},${escapeCSVField(userData.flatmateSearch[key])}`)
+    })
+  }
 
   return lines.join('\n')
 }

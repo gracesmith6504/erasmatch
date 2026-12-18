@@ -27,6 +27,8 @@ function getNavigationPath(notification: Notification): string {
       return `/profile/${notification.actor_id}`;
     case "city_join":
       return "/messages";
+    case "flatmate_match":
+      return "/flatmates";
     default:
       return "/";
   }

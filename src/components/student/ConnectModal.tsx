@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import {
   Dialog,
   DialogContent,
+  DialogTitle,
 } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
@@ -138,15 +139,15 @@ const ConnectModal: React.FC<ConnectModalProps> = ({
 
   const pct = Math.min(100, (note.length / MAX_CHARS) * 100);
   const barColor =
-    note.length > 90
+    note.length > MAX_CHARS - 20
       ? "bg-erasmatch-coral"
-      : note.length > 75
+      : note.length > MAX_CHARS - 50
         ? "bg-erasmatch-orange"
         : "bg-primary";
   const counterColor =
-    note.length > 90
+    note.length > MAX_CHARS - 20
       ? "text-erasmatch-coral"
-      : note.length > 75
+      : note.length > MAX_CHARS - 50
         ? "text-erasmatch-orange"
         : "text-muted-foreground";
 
@@ -165,6 +166,7 @@ const ConnectModal: React.FC<ConnectModalProps> = ({
           onKeyDown={stop}
           className="sm:max-w-[420px] w-[calc(100vw-2rem)] p-0 gap-0 overflow-hidden rounded-2xl border-border/60"
         >
+          <DialogTitle className="sr-only">Say hi to {firstName}</DialogTitle>
           {/* Header */}
           <div className="relative pt-7 pb-4 px-5 sm:px-6 text-center bg-gradient-to-b from-secondary/40 to-transparent">
             <div className="flex justify-center mb-3">

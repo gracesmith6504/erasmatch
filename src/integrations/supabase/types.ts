@@ -109,6 +109,72 @@ export type Database = {
         }
         Relationships: []
       }
+      flatmate_listings: {
+        Row: {
+          adult_confirmed: boolean
+          budget: number
+          city_key: string
+          city_label: string
+          created_at: string
+          gender: string | null
+          live_with: string
+          mode: string
+          move_in: string
+          move_out: string | null
+          note: string | null
+          schedule: string | null
+          smoker: boolean | null
+          status: string
+          status_changed_at: string
+          tidiness: string | null
+          updated_at: string
+          user_id: string
+          vibe: string | null
+        }
+        Insert: {
+          adult_confirmed?: boolean
+          budget: number
+          city_key?: string
+          city_label?: string
+          created_at?: string
+          gender?: string | null
+          live_with?: string
+          mode?: string
+          move_in: string
+          move_out?: string | null
+          note?: string | null
+          schedule?: string | null
+          smoker?: boolean | null
+          status?: string
+          status_changed_at?: string
+          tidiness?: string | null
+          updated_at?: string
+          user_id: string
+          vibe?: string | null
+        }
+        Update: {
+          adult_confirmed?: boolean
+          budget?: number
+          city_key?: string
+          city_label?: string
+          created_at?: string
+          gender?: string | null
+          live_with?: string
+          mode?: string
+          move_in?: string
+          move_out?: string | null
+          note?: string | null
+          schedule?: string | null
+          smoker?: boolean | null
+          status?: string
+          status_changed_at?: string
+          tidiness?: string | null
+          updated_at?: string
+          user_id?: string
+          vibe?: string | null
+        }
+        Relationships: []
+      }
       group_messages: {
         Row: {
           content: string
@@ -480,6 +546,72 @@ export type Database = {
           country: string
           first_name: string
         }[]
+      }
+      flatmate_city_key: {
+        Args: { t: string }
+        Returns: string
+      }
+      get_flatmate_city_count: {
+        Args: never
+        Returns: number
+      }
+      get_flatmate_flags: {
+        Args: { p_ids: string[] }
+        Returns: string[]
+      }
+      get_flatmate_listing: {
+        Args: { p_user: string }
+        Returns: {
+          avatar_url: string | null
+          budget: number
+          city_label: string
+          first_name: string
+          home_university: string | null
+          is_near: boolean
+          last_active_at: string | null
+          mismatch: string | null
+          mode: string
+          move_in: string
+          move_out: string | null
+          note: string | null
+          reasons: string[]
+          schedule: string | null
+          score: number
+          smoker: boolean | null
+          tidiness: string | null
+          university: string | null
+          user_id: string
+          vibe: string | null
+        }[]
+      }
+      get_flatmate_matches: {
+        Args: never
+        Returns: {
+          avatar_url: string | null
+          budget: number
+          city_label: string
+          first_name: string
+          home_university: string | null
+          is_near: boolean
+          last_active_at: string | null
+          mismatch: string | null
+          mode: string
+          move_in: string
+          move_out: string | null
+          note: string | null
+          reasons: string[]
+          schedule: string | null
+          score: number
+          smoker: boolean | null
+          tidiness: string | null
+          university: string | null
+          user_id: string
+          vibe: string | null
+        }[]
+      }
+      move_flatmate_search: {
+        Args: never
+        Returns: string
       }
       get_landing_page_profiles: {
         Args: never

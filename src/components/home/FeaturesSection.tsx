@@ -5,7 +5,7 @@ const reasons = [
     number: "01",
     title: "Find your future flatmate",
     description:
-      "See who's heading to your city the same semester. Most students find their flatmate or travel buddy within a day of signing up.",
+      "See who's heading to your city the same semester, compare dates, budgets and habits, and message the ones who fit before you sign a lease.",
   },
   {
     number: "02",

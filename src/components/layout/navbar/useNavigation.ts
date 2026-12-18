@@ -1,6 +1,6 @@
 
 import { useLocation } from "react-router-dom";
-import { Home, MessageSquare, Users, UsersRound } from "lucide-react";
+import { BedDouble, Home, MessageSquare, Users, UsersRound } from "lucide-react";
 import { useUnreadMessageCount } from "@/hooks/useUnreadMessageCount";
 import { useAuth } from "@/contexts/AuthContext";
 
@@ -24,6 +24,12 @@ export const useNavigation = () => {
       name: "Students",
       path: "/students",
       icon: Users,
+      badge: 0,
+    },
+    {
+      name: "Flatmates",
+      path: "/flatmates",
+      icon: BedDouble,
       badge: 0,
     },
     {

@@ -13,6 +13,7 @@ import { cn } from "@/lib/utils";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useLocation } from "react-router-dom";
 import InviteFriendModal from "@/components/share/InviteFriendModal";
+import { useFlatmateFlags } from "@/hooks/useFlatmates";
 
 interface StudentCardGridProps {
   filteredProfiles: Profile[];
@@ -96,6 +97,9 @@ const StudentCardGrid = ({ filteredProfiles, resetFilters, featuredProfiles = []
     return processedProfiles.slice(adjustedStart, adjustedStart + ITEMS_PER_PAGE);
   }, [currentPage, processedProfiles, featuredProfiles, filteredProfiles]);
 
+  // Which people on this page have a flatmate search the viewer can see.
+  const { data: flatmateFlags } = useFlatmateFlags(currentProfiles.map((p) => p.id));
+
   const scrollToGrid = () => {
     const grid = document.getElementById("student-grid");
     if (grid) {
@@ -174,6 +178,7 @@ const StudentCardGrid = ({ filteredProfiles, resetFilters, featuredProfiles = []
                 isFeatured={currentPage === 1 && featuredProfiles.some(fp => fp.id === profile.id)}
                 universityCity={profile.university ? universityCityMap[profile.university] || null : null}
                 priority={i < 3}
+                flatmateSearch={flatmateFlags?.has(profile.id) ?? false}
               />
             ))}
           </div>

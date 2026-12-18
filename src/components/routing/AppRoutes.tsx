@@ -38,6 +38,7 @@ const PublicProfile = lazy(() => import("@/pages/PublicProfile"));
 const Students = lazy(() => import("@/pages/Students"));
 const Messages = lazy(() => import("@/pages/Messages"));
 const Groups = lazy(() => import("@/pages/Groups"));
+const Flatmates = lazy(() => import("@/pages/Flatmates"));
 const About = lazy(() => import("@/pages/About"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
 const Onboarding = lazy(() => import("@/pages/Onboarding"));
@@ -143,6 +144,14 @@ const AppRoutes = () => {
               </ProfileProvider>
             </ProtectedRoute>
           } 
+        />
+        <Route
+          path="/flatmates"
+          element={
+            <ProtectedRoute>
+              <Flatmates />
+            </ProtectedRoute>
+          }
         />
         <Route 
           path="/admin/universities" 
