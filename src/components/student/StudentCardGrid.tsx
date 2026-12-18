@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 
 import React, { useState, useEffect, useMemo } from "react";
 import { Button } from "@/components/ui/button";
@@ -16,6 +17,8 @@ import InviteFriendModal from "@/components/share/InviteFriendModal";
 import { useFlatmateFlags } from "@/hooks/useFlatmates";
 
 interface StudentCardGridProps {
+  /** Shown inside the list after the first three students (page 1 only), e.g. the eSIM tip. */
+  inFeed?: React.ReactNode;
   filteredProfiles: Profile[];
   resetFilters: () => void;
   featuredProfiles?: Profile[];
@@ -28,7 +31,7 @@ interface StudentCardGridProps {
 const ITEMS_PER_PAGE = 20; // Reduced from 40 to 20 for better performance
 const PAGINATION_STATE_KEY = "studentGridPaginationState";
 
-const StudentCardGrid = ({ filteredProfiles, resetFilters, featuredProfiles = [], universityCityMap = {}, hasActiveFilters = false, hasSeasonFilter = false, inviteRefCode = null }: StudentCardGridProps) => {
+const StudentCardGrid = ({ filteredProfiles, resetFilters, featuredProfiles = [], universityCityMap = {}, hasActiveFilters = false, hasSeasonFilter = false, inviteRefCode = null, inFeed }: StudentCardGridProps) => {
   const location = useLocation();
   const [currentPage, setCurrentPage] = useState(1);
   const [inviteOpen, setInviteOpen] = useState(false);
@@ -172,14 +175,18 @@ const StudentCardGrid = ({ filteredProfiles, resetFilters, featuredProfiles = []
         <>
           <div className="mb-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {currentProfiles.map((profile, i) => (
-              <StudentCard
-                key={profile.id}
-                profile={profile}
-                isFeatured={currentPage === 1 && featuredProfiles.some(fp => fp.id === profile.id)}
-                universityCity={profile.university ? universityCityMap[profile.university] || null : null}
-                priority={i < 3}
-                flatmateSearch={flatmateFlags?.has(profile.id) ?? false}
-              />
+              <Fragment key={profile.id}>
+                <StudentCard
+                  profile={profile}
+                  isFeatured={currentPage === 1 && featuredProfiles.some(fp => fp.id === profile.id)}
+                  universityCity={profile.university ? universityCityMap[profile.university] || null : null}
+                  priority={i < 3}
+                  flatmateSearch={flatmateFlags?.has(profile.id) ?? false}
+                />
+                {inFeed && currentPage === 1 && i === Math.min(2, currentProfiles.length - 1) && (
+                  <div className="col-span-full">{inFeed}</div>
+                )}
+              </Fragment>
             ))}
           </div>
 

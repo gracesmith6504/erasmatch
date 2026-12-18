@@ -1,3 +1,5 @@
+import { fallbackColour } from "@/lib/avatarColour";
+import { buildOpeners, type OpenerProfile } from "@/lib/openers";
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -62,26 +64,33 @@ const ConnectModal: React.FC<ConnectModalProps> = ({
   const sendMessage = useSendMessage();
   const { currentUserId, currentUserProfile } = useAuth();
 
-  const placeholder = sharedCity
-    ? `Also heading to ${sharedCity} soon! 👋`
-    : sharedUniversity
-      ? `We're both going to ${sharedUniversity}! 👋`
-      : "Hey! Saw we're both doing Erasmus — let's connect 👋";
+  // Their profile, to suggest openers from what you share (fetched when the box opens).
+  const [them, setThem] = useState<OpenerProfile | null>(null);
+  useEffect(() => {
+    if (!open || !studentId) return;
+    let alive = true;
+    supabase
+      .from("profiles")
+      .select("name, city, university, home_university, arrival_date, semester, looking_for")
+      .eq("id", studentId)
+      .maybeSingle()
+      .then(({ data }) => {
+        if (alive) setThem((data as OpenerProfile | null) ?? { city: studentCity, semester: studentSemester });
+      });
+    return () => {
+      alive = false;
+    };
+  }, [open, studentId, studentCity, studentSemester]);
 
-  const quickReplies = (() => {
-    const chips: string[] = [];
-    if (sharedCity) chips.push(`Also heading to ${sharedCity} soon! 👋`);
-    if (sharedUniversity) chips.push(`We're both going to ${sharedUniversity}! 👋`);
-    chips.push("Hey! Saw we're both doing Erasmus — let's connect 👋");
-    return chips.slice(0, 3);
-  })();
+  const openers = buildOpeners(currentUserProfile, them ?? { city: sharedCity || studentCity, university: sharedUniversity, semester: studentSemester });
+  const placeholder = `Write your own, or tap one above`;
 
   const handleSend = async () => {
     if (!note.trim() || sending) return;
     setSending(true);
     try {
       await sendMessage(studentId, note.trim());
-      window.posthog?.capture("say_hi_sent");
+      window.posthog?.capture("say_hi_sent", { used_opener: openers.find((o) => o.text === note.trim())?.kind ?? null });
       onSent?.();
       toast({ title: "Message sent!", description: `Your note is on its way to ${studentName.split(" ")[0]}.` });
       setNote("");
@@ -164,7 +173,7 @@ const ConnectModal: React.FC<ConnectModalProps> = ({
           onMouseDown={stop}
           onPointerDown={stop}
           onKeyDown={stop}
-          className="sm:max-w-[420px] w-[calc(100vw-2rem)] p-0 gap-0 overflow-hidden rounded-2xl border-border/60"
+          className="sm:max-w-[440px] w-[calc(100vw-2rem)] p-0 gap-0 overflow-hidden rounded-[28px] border-0"
         >
           <DialogTitle className="sr-only">Say hi to {firstName}</DialogTitle>
           {/* Header */}
@@ -176,9 +185,9 @@ const ConnectModal: React.FC<ConnectModalProps> = ({
                 aria-label={`View ${firstName}'s profile`}
                 className="relative rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-transform hover:scale-[1.03] active:scale-100 cursor-pointer"
               >
-                <Avatar className="h-20 w-20 ring-4 ring-background shadow-card">
+                <Avatar className="h-24 w-24 ring-4 ring-[#E8EEFD] dark:ring-[#2F5AE3]/30">
                   {avatarSrc && <AvatarImage src={avatarSrc} alt={studentName} />}
-                  <AvatarFallback className="bg-secondary text-foreground font-semibold text-xl">
+                  <AvatarFallback className={`text-3xl font-bold ${fallbackColour(studentName)}`}>
                     {initials}
                   </AvatarFallback>
                 </Avatar>
@@ -193,7 +202,7 @@ const ConnectModal: React.FC<ConnectModalProps> = ({
             <button
               type="button"
               onClick={goToProfile}
-              className="font-display text-xl font-semibold text-foreground leading-tight hover:underline underline-offset-4 decoration-2 decoration-primary/40"
+              className="font-display text-2xl font-extrabold tracking-[-0.02em] text-foreground leading-tight hover:underline underline-offset-4 decoration-2 decoration-[#2F5AE3]/40"
             >
               Say hi to {firstName}
             </button>
@@ -211,17 +220,23 @@ const ConnectModal: React.FC<ConnectModalProps> = ({
           {/* Composer */}
           <div className="px-5 sm:px-6 pb-4 pt-1">
             {!note.trim() && (
-              <div className="flex flex-wrap gap-1.5 mb-2.5">
-                {quickReplies.map((chip) => (
-                  <button
-                    key={chip}
-                    type="button"
-                    onClick={() => setNote(chip)}
-                    className="text-xs px-3 py-1.5 rounded-full border border-border bg-secondary/50 text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors"
-                  >
-                    {chip}
-                  </button>
-                ))}
+              <div className="mb-3">
+                <p className="mb-2 text-sm font-semibold text-foreground">Not sure what to say? Tap one:</p>
+                <div className="flex flex-col gap-2">
+                  {openers.map((o) => (
+                    <button
+                      key={o.text}
+                      type="button"
+                      onClick={() => {
+                        setNote(o.text);
+                        window.posthog?.capture("opener_tapped", { kind: o.kind });
+                      }}
+                      className="rounded-2xl bg-[#E8EEFD] px-4 py-2.5 text-left text-sm font-medium text-[#1E3FB0] transition-colors hover:bg-[#D9E2FC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2F5AE3] dark:bg-[#2F5AE3]/20 dark:text-[#B7C8FF]"
+                    >
+                      {o.text}
+                    </button>
+                  ))}
+                </div>
               </div>
             )}
             <label className="sr-only" htmlFor="connect-note">
@@ -258,16 +273,16 @@ const ConnectModal: React.FC<ConnectModalProps> = ({
             <Button
               variant="ghost"
               onClick={() => onOpenChange(false)}
-              className="text-muted-foreground hover:text-foreground"
+              className="h-11 rounded-full font-semibold text-foreground/75 hover:text-foreground"
             >
               Cancel
             </Button>
             <Button
               onClick={handleSend}
               disabled={!note.trim() || sending}
-              className="rounded-full px-6 gap-2 shadow-button"
+              className="h-11 gap-2 rounded-full bg-[#2F5AE3] px-6 font-bold text-white hover:bg-[#2F5AE3]/90"
             >
-              <Send className="h-4 w-4" />
+              <Send className="h-4 w-4" aria-hidden="true" />
               {sending ? "Sending…" : "Send"}
             </Button>
           </div>

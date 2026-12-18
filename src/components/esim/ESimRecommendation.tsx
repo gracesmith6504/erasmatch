@@ -61,93 +61,86 @@ export const ESimRecommendation = ({
       : `You land in ${days} day${days === 1 ? "" : "s"}. Sort your data now`
     : `Land in ${country} already online`;
   const body = soon
-    ? "An eSIM installs in a few minutes, so your phone works the moment you arrive. No roaming charges, no airport SIM queue."
-    : "No roaming charges, no airport SIM queue.";
+    ? "An eSIM installs in a few minutes, so your phone has data the moment you land. No airport SIM queue."
+    : "Data from the moment you land, no airport SIM queue. Worth it if you're from outside the EU, or staying long enough for roaming limits to kick in.";
 
   const cta = (
-    <Button asChild size={variant === "compact" ? "sm" : "default"} className="rounded-full">
+    <Button
+      asChild
+      size="lg"
+      className="h-12 rounded-full bg-[#F6C945] px-6 text-base font-bold text-[#19202C] hover:bg-[#F6C945]/90"
+    >
       <a {...linkProps}>
         See {country} eSIMs
-        <ArrowRight className="ml-1 h-4 w-4" aria-hidden="true" />
+        <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />
       </a>
     </Button>
   );
 
-  const offerLine = (
-    <span className="inline-flex items-center gap-1 text-xs font-medium text-emerald-700 dark:text-emerald-400">
-      <Check className="h-3.5 w-3.5" aria-hidden="true" />
-      {offer.label}, applied at checkout
+  const offerChip = (
+    <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-sm font-semibold text-white">
+      <Check className="h-4 w-4 text-[#F6C945]" aria-hidden="true" />
+      {offer.label}
     </span>
   );
 
   const disclosure = (
-    <p className="mt-3 text-[11px] leading-snug text-muted-foreground">
-      Airalo is an ErasMatch partner. We may earn a small commission, at no extra cost to you.
+    <p className="mt-4 text-xs leading-snug text-white/70">
+      Airalo is an ErasMatch partner. We may earn a small commission, at no extra cost to you. The discount is applied at checkout.
     </p>
   );
 
-  if (variant === "compact") {
-    return (
-      <section
-        aria-label="eSIM recommendation"
-        className="relative mb-6 rounded-xl border border-border bg-card p-4 pr-10 shadow-sm sm:p-5 sm:pr-12"
-      >
-        <div className="flex items-start gap-3">
-          <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-accent/10 sm:h-10 sm:w-10">
-            <Wifi className="h-4 w-4 text-accent sm:h-5 sm:w-5" aria-hidden="true" />
+  const card = (heading: string, text: string, onDismiss?: () => void) => (
+    <section
+      aria-label="eSIM recommendation"
+      className="relative overflow-hidden rounded-[24px] bg-[#19202C] p-5 text-white shadow-[0_24px_50px_-30px_rgba(25,32,44,0.7)] sm:p-7"
+    >
+      <div aria-hidden="true" className="pointer-events-none absolute -right-14 -top-14 h-40 w-40 rounded-full bg-[#2F5AE3]" />
+      <div className="relative flex items-start gap-4">
+        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#F6C945]">
+          <Wifi className="h-6 w-6 text-[#19202C]" aria-hidden="true" />
+        </span>
+        <div className="min-w-0 flex-1 pr-6">
+          <h3 className="font-display text-xl font-extrabold leading-tight tracking-[-0.02em] sm:text-2xl">{heading}</h3>
+          <p className="mt-2 text-[15px] leading-relaxed text-white/85">{text}</p>
+          <div className="mt-4 flex flex-wrap items-center gap-3">
+            {cta}
+            {offerChip}
           </div>
-          <div className="min-w-0 flex-1">
-            <h3 className="font-semibold leading-snug text-foreground">{title}</h3>
-            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{body}</p>
-            <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
-              {cta}
-              {offerLine}
-            </div>
-            {disclosure}
-          </div>
+          {disclosure}
         </div>
+      </div>
+      {onDismiss && (
         <button
           type="button"
-          onClick={() => {
-            setDismissed(true);
-            try {
-              localStorage.setItem(DISMISS_KEY, mode);
-            } catch {
-              // storage blocked: dismissed for this visit only
-            }
-          }}
-          className="absolute right-3 top-3 rounded-full p-1 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          onClick={onDismiss}
+          className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full text-white/80 transition-colors hover:bg-white/10 hover:text-white"
           aria-label="Hide eSIM tip"
         >
-          <X className="h-4 w-4" />
+          <X className="h-4 w-4" aria-hidden="true" />
         </button>
-      </section>
-    );
+      )}
+    </section>
+  );
+
+  if (variant === "compact") {
+    return card(title, body, () => {
+      setDismissed(true);
+      try {
+        localStorage.setItem(DISMISS_KEY, mode);
+      } catch {
+        // storage blocked: dismissed for this visit only
+      }
+    });
   }
 
   return (
     <section className="container mx-auto px-4 py-12 md:py-16">
-      <div className="mx-auto max-w-3xl rounded-xl border border-border bg-card p-5 shadow-sm sm:p-8">
-        <div className="flex items-start gap-4 sm:gap-5">
-          <div className="mt-0.5 hidden h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-accent/10 sm:flex">
-            <Wifi className="h-5 w-5 text-accent" aria-hidden="true" />
-          </div>
-          <div className="min-w-0 flex-1">
-            <h3 className="mb-1 flex items-center gap-2 text-lg font-semibold text-foreground">
-              <Wifi className="h-5 w-5 text-accent sm:hidden" aria-hidden="true" />
-              Stay connected in {country}
-            </h3>
-            <p className="mb-4 text-sm leading-relaxed text-muted-foreground">
-              Set up an eSIM before you fly and your phone works the moment you land in {city || country}. No roaming
-              charges, no airport SIM queue.
-            </p>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-              {cta}
-              {offerLine}
-            </div>
-            {disclosure}
-          </div>
-        </div>
+      <div className="mx-auto max-w-3xl">
+        {card(
+          `Stay connected in ${country}`,
+          `Set up an eSIM before you fly and your phone has data the moment you land in ${city || country}. No airport SIM queue. Worth it if you're from outside the EU, or staying long enough for roaming limits to kick in.`,
+        )}
       </div>
     </section>
   );
