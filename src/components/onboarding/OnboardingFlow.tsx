@@ -1,4 +1,3 @@
-import { readPendingCity } from "@/lib/pendingCity";
 import { useState, useEffect, useCallback, useRef } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
@@ -285,7 +284,7 @@ export const OnboardingFlow = () => {
         return (
           <DestinationUniversityStep
             initialValue={currentUserProfile?.university || ""}
-            initialCity={currentUserProfile?.city || readPendingCity()}
+            initialCity={currentUserProfile?.city || ""}
             onNext={goToNextStep}
             onUpdateProfile={handleUpdateProfile}
             onBack={goToPreviousStep}

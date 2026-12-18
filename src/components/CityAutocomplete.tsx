@@ -3,6 +3,7 @@ import { MapPin, ChevronsUpDown, Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { supabase } from "@/integrations/supabase/client";
 import { fetchAll } from "@/lib/fetchAll";
+import { canonicalCity, cityKey, distinctCities } from "@/lib/cityName";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Button } from "@/components/ui/button";
 import {
@@ -17,14 +18,7 @@ import {
 // Module-level cache
 let citiesCache: string[] | null = null;
 
-function toSortedDistinct(cities: (string | null | undefined)[]): string[] {
-  const citySet = new Set<string>();
-  for (const c of cities) {
-    const trimmed = c?.trim();
-    if (trimmed) citySet.add(trimmed);
-  }
-  return Array.from(citySet).sort((a, b) => a.localeCompare(b));
-}
+const toSortedDistinct = distinctCities;
 
 async function fetchDistinctCities(): Promise<string[]> {
   if (citiesCache) return citiesCache;
@@ -98,15 +92,14 @@ export function CityAutocomplete({
   }, []);
 
   const normalizedSearch = search.trim().toLowerCase();
+  const searchKey = cityKey(search);
 
   const filtered = normalizedSearch
-    ? cities.filter((c) => c.toLowerCase().includes(normalizedSearch))
+    ? cities.filter((c) => cityKey(c).includes(searchKey) || c.toLowerCase().includes(normalizedSearch))
     : cities;
 
-  // Show "Add custom" option if typed value doesn't exactly match any city
-  const exactMatch = cities.some(
-    (c) => c.toLowerCase() === normalizedSearch
-  );
+  // Show "Add custom" option if typed value doesn't match any city (Dublin 2 counts as Dublin)
+  const exactMatch = cities.some((c) => cityKey(c) === searchKey);
   const showCustomOption =
     normalizedSearch.length > 0 && !exactMatch;
 
@@ -170,11 +163,11 @@ export function CityAutocomplete({
               {showCustomOption && (
                 <CommandItem
                   value={`custom-${search}`}
-                  onSelect={() => handleSelect(search.trim())}
+                  onSelect={() => handleSelect(canonicalCity(search))}
                   className="text-primary"
                 >
                   <MapPin className="mr-2 h-4 w-4" />
-                  Add "{search.trim()}"
+                  Add "{canonicalCity(search)}"
                 </CommandItem>
               )}
             </CommandGroup>

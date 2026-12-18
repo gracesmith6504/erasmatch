@@ -1,3 +1,4 @@
+import { canonicalCity } from "@/lib/cityName";
 import { useState, useEffect, useRef } from "react";
 import { OnboardingLayout } from "../OnboardingLayout";
 import { Button } from "@/components/ui/button";
@@ -97,7 +98,7 @@ export const HomeUniversityStep = ({
 
   const handleSelectUniversity = (uni: UniRow) => {
     setHomeUniversity(uni.name);
-    if (uni.city && !trimmedCity) setCity(uni.city);
+    if (uni.city && !trimmedCity) setCity(canonicalCity(uni.city));
     setUniOpen(false);
     setUniSearch("");
   };

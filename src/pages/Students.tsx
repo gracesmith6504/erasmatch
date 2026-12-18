@@ -267,8 +267,15 @@ const Students = ({ currentUserId }: StudentsProps) => {
   return (
     <Tabs
       value={activeTab}
-      onValueChange={(value) => setActiveTab(value as "list" | "cities")}
-      className="w-full overflow-x-hidden"
+      onValueChange={(value) => {
+        setActiveTab(value as "list" | "cities");
+        // Keep the switch (and the new results) in view instead of leaving people scrolled down the old list.
+        requestAnimationFrame(() => {
+          const bar = document.getElementById("students-switch");
+          if (bar && bar.getBoundingClientRect().top < 64) bar.scrollIntoView({ block: "start" });
+        });
+      }}
+      className="w-full overflow-x-clip"
     >
       <SEO
         title="Find Erasmus Students by City & University | ErasMatch"
@@ -291,24 +298,6 @@ const Students = ({ currentUserId }: StudentsProps) => {
           <p className="mt-3 hidden max-w-2xl text-base font-medium text-white/90 sm:block sm:text-lg">
             Filter by city, uni and dates, then say hi.
           </p>
-          {!showFullRecommendations && (
-            <TabsList className="mt-4 h-auto sm:mt-6 w-full rounded-full bg-[#19202C]/25 p-1 sm:w-auto">
-              <TabsTrigger
-                value="list"
-                className="h-10 flex-1 rounded-full px-5 text-[15px] font-bold text-white/90 data-[state=active]:bg-white data-[state=active]:text-[#19202C] sm:flex-none"
-              >
-                <Users className="mr-1.5 h-4 w-4" aria-hidden="true" />
-                All students
-              </TabsTrigger>
-              <TabsTrigger
-                value="cities"
-                className="h-10 flex-1 rounded-full px-5 text-[15px] font-bold text-white/90 data-[state=active]:bg-white data-[state=active]:text-[#19202C] sm:flex-none"
-              >
-                <MapPin className="mr-1.5 h-4 w-4" aria-hidden="true" />
-                By city
-              </TabsTrigger>
-            </TabsList>
-          )}
         </div>
       </header>
 
@@ -343,7 +332,31 @@ const Students = ({ currentUserId }: StudentsProps) => {
         )}
 
         {showFlatmateCard && !flatmateFirst && flatmateCard}
-        
+
+        {!showFullRecommendations && (
+          <div
+            id="students-switch"
+            className="sticky top-16 z-20 -mx-4 mb-4 scroll-mt-16 bg-background/95 px-4 py-3 backdrop-blur supports-[backdrop-filter]:bg-background/80 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8"
+          >
+            <TabsList className="h-auto w-full rounded-full bg-secondary p-1 sm:w-auto">
+              <TabsTrigger
+                value="list"
+                className="h-10 flex-1 rounded-full px-5 text-[15px] font-bold text-foreground/75 data-[state=active]:bg-[#19202C] data-[state=active]:text-white data-[state=active]:shadow-none dark:data-[state=active]:bg-white dark:data-[state=active]:text-[#19202C] sm:flex-none"
+              >
+                <Users className="mr-1.5 h-4 w-4" aria-hidden="true" />
+                All students
+              </TabsTrigger>
+              <TabsTrigger
+                value="cities"
+                className="h-10 flex-1 rounded-full px-5 text-[15px] font-bold text-foreground/75 data-[state=active]:bg-[#19202C] data-[state=active]:text-white data-[state=active]:shadow-none dark:data-[state=active]:bg-white dark:data-[state=active]:text-[#19202C] sm:flex-none"
+              >
+                <MapPin className="mr-1.5 h-4 w-4" aria-hidden="true" />
+                By city
+              </TabsTrigger>
+            </TabsList>
+          </div>
+        )}
+
         {!showFullRecommendations && (
           <>
             <TabsContent value="list" className="mt-0 w-full">

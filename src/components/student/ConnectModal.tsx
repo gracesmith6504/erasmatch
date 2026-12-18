@@ -147,19 +147,8 @@ const ConnectModal: React.FC<ConnectModalProps> = ({
     navigate(`/profile/${studentId}`);
   };
 
-  const pct = Math.min(100, (note.length / MAX_CHARS) * 100);
-  const barColor =
-    note.length > MAX_CHARS - 20
-      ? "bg-erasmatch-coral"
-      : note.length > MAX_CHARS - 50
-        ? "bg-erasmatch-orange"
-        : "bg-primary";
   const counterColor =
-    note.length > MAX_CHARS - 20
-      ? "text-erasmatch-coral"
-      : note.length > MAX_CHARS - 50
-        ? "text-erasmatch-orange"
-        : "text-muted-foreground";
+    note.length > MAX_CHARS - 20 ? "text-[#A3301F] dark:text-[#FF6B57]" : "text-muted-foreground";
 
   // Stop click/keypress from bubbling out of the modal (Radix portals to body
   // but React events still bubble through the React tree to parent handlers
@@ -178,7 +167,7 @@ const ConnectModal: React.FC<ConnectModalProps> = ({
         >
           <DialogTitle className="sr-only">Say hi to {firstName}</DialogTitle>
           {/* Header */}
-          <div className="relative pt-7 pb-4 px-5 sm:px-6 text-center bg-gradient-to-b from-secondary/40 to-transparent">
+          <div className="relative px-5 pb-4 pt-7 text-center sm:px-6">
             <div className="flex justify-center mb-3">
               <button
                 type="button"
@@ -211,8 +200,8 @@ const ConnectModal: React.FC<ConnectModalProps> = ({
               <p className="text-sm text-muted-foreground mt-1 px-2 break-words">{subtitle}</p>
             )}
             {sharedCity && (
-              <div className="inline-flex items-center gap-1.5 mt-3 px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-medium max-w-full">
-                <span>🎉</span>
+              <div className="mt-3 inline-flex max-w-full items-center gap-1.5 rounded-full bg-[#FFF4D1] px-3 py-1 text-xs font-bold text-[#6B4E00] dark:bg-[#F6C945]/15 dark:text-[#F6C945]">
+                <span aria-hidden="true">🎉</span>
                 <span className="truncate">You're both heading to {sharedCity}</span>
               </div>
             )}
@@ -252,25 +241,19 @@ const ConnectModal: React.FC<ConnectModalProps> = ({
               maxLength={MAX_CHARS}
               rows={4}
               autoFocus={!isMobile}
-              className="resize-none rounded-2xl bg-secondary/40 border-border/60 focus-visible:bg-background focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary/40 text-base leading-relaxed px-4 py-3 min-h-[110px] transition-colors"
+              className="min-h-[120px] resize-none rounded-2xl border-0 bg-[#F3F0EA] px-4 py-3.5 text-base leading-relaxed shadow-none transition-shadow placeholder:text-foreground/45 focus-visible:ring-2 focus-visible:ring-[#2F5AE3] focus-visible:ring-offset-0 dark:bg-secondary"
             />
 
-            {/* Counter + progress */}
-            <div className="mt-2.5 flex items-center gap-3">
-              <div className="flex-1 h-1 rounded-full bg-muted overflow-hidden">
-                <div
-                  className={cn("h-full rounded-full transition-all duration-200", barColor)}
-                  style={{ width: `${pct}%` }}
-                />
-              </div>
-              <span className={cn("text-xs font-medium tabular-nums", counterColor)}>
-                {note.length}/{MAX_CHARS}
-              </span>
-            </div>
+            {/* Only show the count when it starts to matter */}
+            {note.length > MAX_CHARS - 60 && (
+              <p className={cn("mt-2 text-right text-xs font-medium tabular-nums", counterColor)} aria-live="polite">
+                {MAX_CHARS - note.length} characters left
+              </p>
+            )}
           </div>
 
           {/* Footer */}
-          <div className="flex items-center justify-between gap-3 px-5 sm:px-6 py-3 border-t border-border/60 bg-secondary/20">
+          <div className="flex items-center justify-between gap-3 px-5 pb-5 pt-1 sm:px-6">
             <Button
               variant="ghost"
               onClick={() => onOpenChange(false)}
