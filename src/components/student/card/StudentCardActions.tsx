@@ -6,9 +6,9 @@ import { useAuth } from "@/contexts/AuthContext";
 import { isPastSemester } from "@/lib/semesterParsing";
 
 function buildAlumniNote(city?: string | null, university?: string | null) {
-  if (city) return `Hey! Saw you went to ${city} — any tips?`;
-  if (university) return `Hey! Saw you studied at ${university} — any tips?`;
-  return `Hey! Saw you've already done your Erasmus — any tips?`;
+  if (city) return `Hey! Saw you went to ${city}. Any tips?`;
+  if (university) return `Hey! Saw you studied at ${university}. Any tips?`;
+  return `Hey! Saw you've already done your Erasmus. Any tips?`;
 }
 
 interface StudentCardActionsProps {
@@ -59,10 +59,10 @@ const StudentCardActions: React.FC<StudentCardActionsProps> = ({
       <Button
         variant="outline"
         size="sm"
-        className="w-full rounded-full border-border/70 font-medium hover:bg-secondary transition-colors"
+        className="h-11 w-full rounded-full border-0 bg-[#2F5AE3] text-[15px] font-bold text-white transition-colors hover:bg-[#2F5AE3]/90 hover:text-white"
         onClick={handleConnectClick}
       >
-        <UserPlus className="mr-1.5 h-4 w-4" /> Connect
+        <UserPlus className="mr-1.5 h-4 w-4" aria-hidden="true" /> Connect
       </Button>
 
       <ConnectModal

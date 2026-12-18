@@ -130,23 +130,23 @@ const StudentCardGrid = ({ filteredProfiles, resetFilters, featuredProfiles = []
 
   return (
     <div id="student-grid">
-      <div className="mb-4 md:mb-6 text-sm text-gray-600">
-        Showing <span className="font-medium text-gray-900">{displayedCount}</span> of <span className="font-medium text-gray-900">{totalProfileCount}</span> students
+      <div className="mb-4 text-sm text-muted-foreground md:mb-5">
+        Showing <span className="font-bold text-foreground">{displayedCount}</span> of <span className="font-bold text-foreground">{totalProfileCount}</span> students
       </div>
 
       {filteredProfiles.length === 0 ? (
-        <div className="text-center py-12 md:py-16 bg-card rounded-2xl shadow-soft border border-border/60">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-secondary text-foreground mb-4">
+        <div className="rounded-[28px] bg-[#E8EEFD] px-4 py-12 text-center dark:bg-[#2F5AE3]/15 md:py-16">
+          <div className="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-[#2F5AE3] text-white">
             {hasActiveFilters ? <Users className="h-8 w-8" /> : <UserPlus className="h-8 w-8" />}
           </div>
-          <h2 className="text-xl font-display font-semibold text-foreground mb-2">
+          <h2 className="mb-2 font-display text-2xl font-extrabold tracking-[-0.02em] text-foreground">
             {hasSeasonFilter
               ? "No students match your selected semesters yet"
               : hasActiveFilters
                 ? "No students match your current filters"
                 : "No students here yet"}
           </h2>
-          <p className="text-muted-foreground mb-6 px-4 max-w-md mx-auto text-sm sm:text-base">
+          <p className="mx-auto mb-6 max-w-md px-4 text-base text-foreground/75">
             {hasSeasonFilter
               ? "Try removing an Upcoming Squad or Ask an Alumnus filter, or invite a friend to fill the gap."
               : hasActiveFilters
@@ -155,13 +155,13 @@ const StudentCardGrid = ({ filteredProfiles, resetFilters, featuredProfiles = []
           </p>
           <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 justify-center items-stretch sm:items-center px-4">
             {hasActiveFilters && (
-              <Button variant="outline" onClick={resetFilters} className="gap-1.5">
+              <Button variant="outline" onClick={resetFilters} className="h-11 gap-1.5 rounded-full border-2 bg-card font-bold">
                 <RotateCcw className="h-4 w-4" />
                 Reset filters
               </Button>
             )}
             {inviteRefCode && (
-              <Button onClick={() => setInviteOpen(true)} className="gap-1.5">
+              <Button onClick={() => setInviteOpen(true)} className="h-11 gap-1.5 rounded-full bg-[#19202C] font-bold text-white hover:bg-[#19202C]/90 dark:bg-[#F6C945] dark:text-[#19202C]">
                 <UserPlus className="h-4 w-4" />
                 Invite a friend
               </Button>
@@ -170,7 +170,7 @@ const StudentCardGrid = ({ filteredProfiles, resetFilters, featuredProfiles = []
         </div>
       ) : (
         <>
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 mb-8">
+          <div className="mb-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {currentProfiles.map((profile, i) => (
               <StudentCard
                 key={profile.id}
@@ -198,7 +198,7 @@ const StudentCardGrid = ({ filteredProfiles, resetFilters, featuredProfiles = []
                 </Button>
               </PaginationItem>
               <PaginationItem>
-                <span className="px-4 py-2 text-sm text-gray-700">
+                <span className="px-4 py-2 text-sm text-muted-foreground">
                   Page {currentPage} of {totalPages}
                 </span>
               </PaginationItem>

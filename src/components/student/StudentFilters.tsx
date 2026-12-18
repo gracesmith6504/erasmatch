@@ -1,5 +1,4 @@
 import React, { useState, useRef, useEffect } from "react";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
@@ -149,20 +148,6 @@ const StudentFilters = ({
     }
   };
 
-  const getTagColor = (tag: string) => {
-    const colors = [
-      "bg-erasmatch-blue/10 text-erasmatch-blue",
-      "bg-erasmatch-green/10 text-erasmatch-green",
-      "bg-erasmatch-purple/10 text-erasmatch-purple",
-      "bg-erasmatch-yellow/10 text-erasmatch-yellow",
-      "bg-erasmatch-coral/10 text-erasmatch-coral",
-      "bg-erasmatch-blue/10 text-erasmatch-blue",
-      "bg-erasmatch-orange/10 text-erasmatch-orange",
-      "bg-erasmatch-green/10 text-erasmatch-green",
-    ];
-    const index = tag.length % colors.length;
-    return colors[index];
-  };
 
   // Personality tags rendered as a single group inside the Advanced Filters dropdown.
 
@@ -175,7 +160,7 @@ const StudentFilters = ({
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
             <Input
               autoFocus={false}
-              className="h-12 pl-9 pr-9 border-border focus:border-erasmatch-green"
+              className="h-12 pl-9 pr-9 border-border focus:border-[#2F5AE3]"
               placeholder="Search university..."
               value={universityFilter && !uniDropdownOpen ? universityFilter : uniSearch}
               onChange={(e) => {
@@ -190,6 +175,8 @@ const StudentFilters = ({
             />
             {universityFilter && (
               <button
+                type="button"
+                aria-label="Clear university"
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
                 onClick={() => {
                   setUniversityFilter("");
@@ -239,7 +226,7 @@ const StudentFilters = ({
             <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
             <Input
               autoFocus={false}
-              className="h-12 pl-9 pr-9 border-border focus:border-erasmatch-green"
+              className="h-12 pl-9 pr-9 border-border focus:border-[#2F5AE3]"
               placeholder="Search city..."
               value={cityFilter && !cityDropdownOpen ? cityFilter : citySearch}
               onChange={(e) => {
@@ -254,6 +241,8 @@ const StudentFilters = ({
             />
             {cityFilter && (
               <button
+                type="button"
+                aria-label="Clear city"
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
                 onClick={() => {
                   setCityFilter("");
@@ -311,7 +300,7 @@ const StudentFilters = ({
             <SlidersHorizontal className="h-4 w-4 text-muted-foreground" />
             Advanced filters
             {(personalityTagsFilter.length > 0 || seasonFilter.length > 0 || overlapOnly) && (
-              <span className="inline-flex items-center justify-center text-[11px] font-semibold bg-erasmatch-blue/10 text-erasmatch-blue rounded-full px-2 py-0.5">
+              <span className="inline-flex items-center justify-center rounded-full bg-[#2F5AE3] px-2 py-0.5 text-[11px] font-bold text-white">
                 {personalityTagsFilter.length + seasonFilter.length + (overlapOnly ? 1 : 0)} selected
               </span>
             )}
@@ -339,7 +328,7 @@ const StudentFilters = ({
                     <div className="text-xs text-muted-foreground truncate">Your dates: {myWindowLabel}</div>
                   </div>
                 </div>
-                <Switch checked={overlapOnly} onCheckedChange={setOverlapOnly} />
+                <Switch checked={overlapOnly} onCheckedChange={setOverlapOnly} aria-label="Only show people whose dates overlap with mine" />
               </div>
             )}
 
@@ -351,19 +340,20 @@ const StudentFilters = ({
                 const isSelected = seasonFilter.includes(season);
                 const selectedClass =
                   variant === "alumni"
-                    ? "bg-amber-100 text-amber-900 border-amber-200 dark:bg-amber-500/15 dark:text-amber-300"
-                    : "bg-erasmatch-coral/10 text-erasmatch-coral border-erasmatch-coral/30";
+                    ? "border-[#19202C] bg-[#F6C945] font-semibold text-[#19202C]"
+                    : "border-[#2F5AE3] bg-[#2F5AE3] font-semibold text-white";
                 return (
-                  <Badge
+                  <button
+                    type="button"
                     key={season}
-                    variant={isSelected ? "default" : "outline"}
-                    className={`cursor-pointer transition-all ${isSelected ? selectedClass : "hover:bg-secondary"}`}
+                    aria-pressed={isSelected}
+                    className={`inline-flex min-h-[36px] items-center rounded-full border px-3.5 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ring ${isSelected ? selectedClass : "border-border bg-card text-foreground/80 hover:border-foreground/40 hover:text-foreground"}`}
                     onClick={() => handleSeasonToggle(season)}
                   >
-                    {variant === "alumni" && <GraduationCap className="h-3 w-3 mr-1" />}
+                    {variant === "alumni" && <GraduationCap className="mr-1 h-3.5 w-3.5" aria-hidden="true" />}
                     {season}
-                    {isSelected && <X className="h-3 w-3 ml-1" />}
-                  </Badge>
+                    {isSelected && <X className="ml-1 h-3.5 w-3.5" aria-hidden="true" />}
+                  </button>
                 );
               };
               return (
@@ -371,7 +361,7 @@ const StudentFilters = ({
                   {upcoming.length > 0 && (
                     <div>
                       <div className="flex items-center text-sm font-medium mb-2 text-foreground">
-                        <Users className="mr-2 h-4 w-4 text-erasmatch-coral" />
+                        <Users className="mr-2 h-4 w-4 text-[#2F5AE3]" aria-hidden="true" />
                         <span>Going soon</span>
                       </div>
                       <div className="flex flex-wrap gap-2">
@@ -397,23 +387,24 @@ const StudentFilters = ({
             {/* Personality Tags */}
             <div className="flex items-center text-sm font-medium mb-3 text-foreground">
               <User className="mr-2 h-4 w-4 text-muted-foreground" />
-              <span>Personality Tags</span>
+              <span>Interests</span>
             </div>
             <div className="flex flex-wrap gap-2">
               {PERSONALITY_TAGS.map((tag) => {
                 const isSelected = personalityTagsFilter.includes(tag.value);
                 return (
-                  <Badge
+                  <button
+                    type="button"
                     key={tag.value}
-                    variant={isSelected ? "default" : "outline"}
-                    className={`cursor-pointer transition-all ${
-                      isSelected ? getTagColor(tag.value) : "hover:bg-secondary"
+                    aria-pressed={isSelected}
+                    className={`inline-flex min-h-[36px] items-center rounded-full border px-3.5 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                      isSelected ? "border-[#2F5AE3] bg-[#2F5AE3] font-semibold text-white" : "border-border bg-card text-foreground/80 hover:border-foreground/40 hover:text-foreground"
                     }`}
                     onClick={() => handleTagToggle(tag.value)}
                   >
-                    {tag.icon} {tag.label}
-                    {isSelected && <X className="h-3 w-3 ml-1" />}
-                  </Badge>
+                    <span aria-hidden="true">{tag.icon}</span>&nbsp;{tag.label}
+                    {isSelected && <X className="ml-1 h-3.5 w-3.5" aria-hidden="true" />}
+                  </button>
                 );
               })}
             </div>
@@ -425,43 +416,43 @@ const StudentFilters = ({
         <div className="flex flex-wrap gap-2 mt-4 pt-3 border-t border-border">
           <div className="text-sm text-muted-foreground mr-1">Active filters:</div>
           {universityFilter && universityFilter !== "all-universities" && (
-            <div className="inline-flex items-center text-xs bg-erasmatch-purple/10 text-erasmatch-purple py-1 px-2 rounded-full">
+            <div className="inline-flex items-center rounded-full bg-[#E8EEFD] py-1 pl-3 pr-1 text-sm font-semibold text-[#1E3FB0] dark:bg-[#2F5AE3]/20 dark:text-[#B7C8FF]">
               University: {universityFilter}
-              <button className="ml-1" onClick={() => setUniversityFilter("")}>
-                <X className="h-3 w-3" />
+              <button type="button" aria-label="Remove filter" className="ml-1 flex h-7 w-7 items-center justify-center rounded-full hover:bg-[#2F5AE3]/15" onClick={() => setUniversityFilter("")}>
+                <X className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
             </div>
           )}
           {cityFilter && cityFilter !== "all-cities" && (
-            <div className="inline-flex items-center text-xs bg-erasmatch-green/10 text-erasmatch-green py-1 px-2 rounded-full">
+            <div className="inline-flex items-center rounded-full bg-[#E8EEFD] py-1 pl-3 pr-1 text-sm font-semibold text-[#1E3FB0] dark:bg-[#2F5AE3]/20 dark:text-[#B7C8FF]">
               City: {cityFilter}
-              <button className="ml-1" onClick={() => setCityFilter("")}>
-                <X className="h-3 w-3" />
+              <button type="button" aria-label="Remove filter" className="ml-1 flex h-7 w-7 items-center justify-center rounded-full hover:bg-[#2F5AE3]/15" onClick={() => setCityFilter("")}>
+                <X className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
             </div>
           )}
           {overlapOnly && (
-            <div className="inline-flex items-center text-xs bg-erasmatch-coral/10 text-erasmatch-coral py-1 px-2 rounded-full">
+            <div className="inline-flex items-center rounded-full bg-[#E8EEFD] py-1 pl-3 pr-1 text-sm font-semibold text-[#1E3FB0] dark:bg-[#2F5AE3]/20 dark:text-[#B7C8FF]">
               Overlapping my stay
-              <button className="ml-1" onClick={() => setOverlapOnly(false)}>
-                <X className="h-3 w-3" />
+              <button type="button" aria-label="Remove filter" className="ml-1 flex h-7 w-7 items-center justify-center rounded-full hover:bg-[#2F5AE3]/15" onClick={() => setOverlapOnly(false)}>
+                <X className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
             </div>
           )}
           {seasonFilter.length > 0 && (
-            <div className="inline-flex items-center text-xs bg-erasmatch-coral/10 text-erasmatch-coral py-1 px-2 rounded-full">
+            <div className="inline-flex items-center rounded-full bg-[#E8EEFD] py-1 pl-3 pr-1 text-sm font-semibold text-[#1E3FB0] dark:bg-[#2F5AE3]/20 dark:text-[#B7C8FF]">
               {seasonFilter.length} season{seasonFilter.length > 1 ? 's' : ''}
-              <button className="ml-1" onClick={() => setSeasonFilter([])}>
-                <X className="h-3 w-3" />
+              <button type="button" aria-label="Remove filter" className="ml-1 flex h-7 w-7 items-center justify-center rounded-full hover:bg-[#2F5AE3]/15" onClick={() => setSeasonFilter([])}>
+                <X className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
             </div>
           )}
 
           {personalityTagsFilter.length > 0 && (
-            <div className="inline-flex items-center text-xs bg-erasmatch-blue/10 text-erasmatch-blue py-1 px-2 rounded-full">
+            <div className="inline-flex items-center rounded-full bg-[#E8EEFD] py-1 pl-3 pr-1 text-sm font-semibold text-[#1E3FB0] dark:bg-[#2F5AE3]/20 dark:text-[#B7C8FF]">
               {personalityTagsFilter.length} personality tag{personalityTagsFilter.length > 1 ? 's' : ''}
-              <button className="ml-1" onClick={() => setPersonalityTagsFilter([])}>
-                <X className="h-3 w-3" />
+              <button type="button" aria-label="Remove filter" className="ml-1 flex h-7 w-7 items-center justify-center rounded-full hover:bg-[#2F5AE3]/15" onClick={() => setPersonalityTagsFilter([])}>
+                <X className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
             </div>
           )}
@@ -506,7 +497,7 @@ const StudentFilters = ({
           <SheetTrigger asChild>
             <Button
               variant="outline"
-              className="w-full justify-between rounded-full border-border/70 h-11 font-medium"
+              className="h-12 w-full justify-between rounded-full border-2 border-border bg-card px-5 text-[15px] font-bold"
             >
               <span className="flex items-center gap-2">
                 <SlidersHorizontal className="h-4 w-4" />
@@ -534,7 +525,7 @@ const StudentFilters = ({
 
   // Desktop: show filters inline as before
   return (
-    <div className="bg-card/80 backdrop-blur shadow-soft rounded-2xl p-4 sm:p-5 mb-8 border border-border/70">
+    <div className="mb-8 rounded-[24px] bg-card p-4 shadow-[0_18px_40px_-30px_rgba(25,32,44,0.45)] ring-1 ring-border/70 sm:p-5">
       {filterContent}
     </div>
   );

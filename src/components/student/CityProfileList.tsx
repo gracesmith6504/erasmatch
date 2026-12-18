@@ -14,13 +14,13 @@ interface CityProfileListProps {
 const CityProfileList = ({ city, profiles, onResetCity }: CityProfileListProps) => {
   if (profiles.length === 0) {
     return (
-      <div className="text-center py-8 bg-white rounded-xl shadow-sm border border-gray-100">
-        <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gray-100 text-gray-500 mb-4">
-          <Search className="h-8 w-8" />
+      <div className="rounded-[24px] bg-[#E8EEFD] px-4 py-10 text-center dark:bg-[#2F5AE3]/15">
+        <div className="inline-flex items-center justify-center mb-4 h-16 w-16 rounded-full bg-[#2F5AE3] text-white">
+          <Search className="h-8 w-8" aria-hidden="true" />
         </div>
-        <h2 className="text-xl font-medium text-gray-900 mb-2">No students found in {city}</h2>
-        <p className="text-gray-600 mb-6">Try selecting a different city</p>
-        <Button onClick={onResetCity} className="button-hover">
+        <h2 className="mb-2 font-display text-xl font-extrabold text-foreground">No students found in {city}</h2>
+        <p className="mb-6 text-foreground/75">Try selecting a different city</p>
+        <Button onClick={onResetCity} className="h-11 rounded-full bg-[#19202C] px-5 font-bold text-white hover:bg-[#19202C]/90 dark:bg-[#F6C945] dark:text-[#19202C]">
           View All Cities
         </Button>
       </div>
@@ -30,13 +30,13 @@ const CityProfileList = ({ city, profiles, onResetCity }: CityProfileListProps) 
   return (
     <div>
       <div className="flex justify-between items-center mb-4">
-        <h2 className="text-xl font-semibold">Students in {city}</h2>
-        <Button variant="outline" onClick={onResetCity} size="sm" className="button-hover">
+        <h2 className="font-display text-2xl font-extrabold tracking-[-0.02em] text-foreground">Students in {city}</h2>
+        <Button variant="outline" onClick={onResetCity} size="sm" className="h-10 rounded-full border-2 px-4 font-bold">
           Back to All Cities
         </Button>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {profiles.map((profile) => (
           <StudentCard key={profile.id} profile={profile} />
         ))}

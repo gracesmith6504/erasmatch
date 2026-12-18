@@ -145,24 +145,24 @@ const PeopleToMeet: React.FC<PeopleToMeetProps> = ({
 
   return (
     <>
-      <section className={`mb-8 relative ${effectiveFullPage ? "" : "pt-1"}`}>
+      <section className={`relative mb-8 ${effectiveFullPage ? "" : "rounded-[24px] bg-card p-5 shadow-[0_18px_40px_-30px_rgba(25,32,44,0.45)] ring-1 ring-border/70"}`}>
         {!effectiveFullPage && (
           <button
             onClick={handleDismiss}
             aria-label="Dismiss"
-            className="absolute top-0 right-0 text-muted-foreground/60 hover:text-foreground transition-colors p-1 -mr-1"
+            className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
           >
-            <X className="h-4 w-4" />
+            <X className="h-4 w-4" aria-hidden="true" />
           </button>
         )}
 
         <div className={effectiveFullPage ? "text-center mb-6" : "mb-4 pr-8"}>
-          <div className="text-[11px] uppercase tracking-wider font-medium text-muted-foreground mb-1">
+          <span className="mb-2 inline-flex rounded-full bg-[#F6C945] px-2.5 py-0.5 text-xs font-bold text-[#19202C]">
             For you
-          </div>
+          </span>
           <h2
-            className={`font-display font-semibold text-foreground ${
-              effectiveFullPage ? "text-xl sm:text-2xl" : "text-base sm:text-lg"
+            className={`font-display font-extrabold tracking-[-0.02em] text-foreground ${
+              effectiveFullPage ? "text-2xl sm:text-3xl" : "text-xl sm:text-2xl"
             }`}
           >
             People going to {destinationName}
@@ -192,11 +192,11 @@ const PeopleToMeet: React.FC<PeopleToMeetProps> = ({
                 className="flex flex-col items-center text-center gap-1.5 flex-shrink-0 w-[88px] snap-start group"
               >
                 <RecommendationAvatar profile={p} index={i} />
-                <span className="font-medium text-foreground text-xs truncate max-w-full leading-tight">
+                <span className="max-w-full truncate text-sm font-bold leading-tight text-foreground">
                   {p.name?.split(" ")[0] ?? "Student"}
                 </span>
                 {p.city && (
-                  <span className="text-[11px] text-muted-foreground truncate max-w-full leading-tight">
+                  <span className="max-w-full truncate text-xs leading-tight text-muted-foreground">
                     {p.city}
                   </span>
                 )}
@@ -207,7 +207,7 @@ const PeopleToMeet: React.FC<PeopleToMeetProps> = ({
 
         {effectiveFullPage && onShowAll && (
           <div className="text-center mt-6">
-            <Button variant="outline" onClick={onShowAll} className="px-6">
+            <Button variant="outline" onClick={onShowAll} className="h-11 rounded-full border-2 px-6 font-bold">
               {viewAllLabel}
               <ArrowRight className="ml-1.5 h-4 w-4" />
             </Button>
@@ -219,7 +219,7 @@ const PeopleToMeet: React.FC<PeopleToMeetProps> = ({
             <Button
               variant="ghost"
               size="sm"
-              className="h-9 px-3 text-sm font-medium text-foreground hover:bg-secondary"
+              className="h-10 rounded-full px-4 text-sm font-bold text-[#2F5AE3] hover:bg-[#E8EEFD] hover:text-[#2F5AE3] dark:text-[#8AA6FF] dark:hover:bg-[#2F5AE3]/15"
               onClick={() => {
                 if (destinationKind === "city") {
                   setSearchParams((prev) => {
