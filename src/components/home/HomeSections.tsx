@@ -250,51 +250,103 @@ export const HomeGroupChats = ({ groupsHref }: HomeSectionsProps) => (
   </section>
 );
 
+/** Example match card used in the flatmates section. */
+const FlatmateExampleCard = ({
+  initial,
+  color,
+  line,
+  dates,
+  budget,
+  reasons,
+  room,
+  className = "",
+}: {
+  initial: string;
+  color: string;
+  line: string;
+  dates: string;
+  budget: string;
+  reasons: string[];
+  room?: boolean;
+  className?: string;
+}) => (
+  <div className={`rounded-[26px] bg-white p-5 text-[#19202C] shadow-[0_30px_60px_-24px_rgba(25,32,44,0.45)] sm:p-6 ${className}`}>
+    <div className="flex items-start justify-between gap-3">
+      <div className="flex min-w-0 flex-1 items-center gap-3">
+        <Initial letter={initial} color={color} size="h-12 w-12 text-lg" />
+        <p className="min-w-0 flex-1 text-sm font-medium leading-snug text-[#19202C]/80">{line}</p>
+      </div>
+      <ExampleTag />
+    </div>
+    {room && (
+      <span className="mt-4 inline-flex rounded-full bg-[#FFE7E0] px-2.5 py-1 text-xs font-bold text-[#A3301F]">Has a room</span>
+    )}
+    <div className="mt-4 space-y-1 text-[15px]">
+      <p>{dates}</p>
+      <p className="font-semibold">{budget}</p>
+    </div>
+    <div className="mt-4 flex flex-wrap gap-2">
+      {reasons.map((r) => (
+        <Chip key={r}>
+          <Check className="h-3 w-3" /> {r}
+        </Chip>
+      ))}
+    </div>
+  </div>
+);
+
 export const HomeFlatmates = ({ flatmatesHref }: HomeSectionsProps) => (
-  <section className="bg-[#EAE1D4] dark:bg-secondary">
-    <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 sm:px-8 md:py-24 lg:grid-cols-2 lg:gap-16">
-      <div className="lg:order-2">
-        <span className="inline-flex rounded-full bg-background/70 px-3.5 py-1.5 text-sm font-semibold text-foreground">New</span>
-        <h2 className="mt-5 font-display text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] text-foreground [text-wrap:balance] sm:text-5xl">
+  <section className="relative overflow-hidden bg-[#FF6B57] text-[#19202C]">
+    {/* Soft shapes for depth; decorative only */}
+    <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#FFB199]/40" />
+    <div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-1/3 h-96 w-96 rounded-full bg-[#F6C945]/25" />
+    <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 py-16 sm:px-8 md:py-24 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
+      <div>
+        <span className="inline-flex items-center gap-2 rounded-full bg-[#19202C] px-3.5 py-1.5 text-sm font-bold text-white">
+          <span className="h-2 w-2 rounded-full bg-[#F6C945]" aria-hidden="true" /> New: flatmate search
+        </span>
+        <h2 className="mt-6 font-display text-[2.6rem] font-extrabold leading-[1.02] tracking-[-0.035em] [text-wrap:balance] sm:text-6xl">
           Find a flatmate who's on Erasmus too.
         </h2>
-        <p className="mt-5 max-w-lg text-lg leading-relaxed text-foreground/75">
+        <p className="mt-5 max-w-lg text-lg font-medium leading-relaxed text-[#19202C]/85">
           Add your dates, budget and habits. See other students looking in your city, best matches first, and team up
           to find a place together.
         </p>
-        <Button asChild size="lg" className="mt-8 h-12 w-full rounded-full sm:w-auto px-7 font-semibold">
+        <ul className="mt-6 flex flex-wrap gap-2">
+          {["Takes a minute", "Matched on dates, budget and habits", "Free to message"].map((t) => (
+            <li key={t} className="inline-flex items-center gap-1.5 rounded-full bg-white/70 px-3.5 py-1.5 text-sm font-semibold">
+              <Check className="h-4 w-4 text-[#A3301F]" aria-hidden="true" /> {t}
+            </li>
+          ))}
+        </ul>
+        <Button asChild size="lg" className="mt-8 h-14 w-full rounded-full bg-[#19202C] px-8 text-base font-bold text-white hover:bg-[#19202C]/90 sm:w-auto">
           <Link to={flatmatesHref}>
-            Find a flatmate
+            Start my flatmate search
             <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
           </Link>
         </Button>
       </div>
-      <div
-        className="relative mx-auto w-full max-w-md rounded-[28px] bg-card p-6 shadow-[0_24px_60px_-20px_rgba(25,32,44,0.25)] sm:p-7 lg:order-1"
-        role="img"
-        aria-label="Example of a flatmate match card"
-      >
-        <div className="flex items-start justify-between gap-3">
-          <div className="flex min-w-0 flex-1 items-center gap-3">
-            <Initial letter="I" color="#2F5AE3" size="h-12 w-12 text-lg" />
-            <Line>From France · Sciences Po</Line>
-          </div>
-          <ExampleTag />
-        </div>
-        <div className="mt-5 space-y-1.5 text-[15px] text-foreground" aria-hidden="true">
-          <p>From 2 Feb · 5 months</p>
-          <p>Up to €650/month</p>
-        </div>
-        <div className="mt-4 flex flex-wrap gap-2" aria-hidden="true">
-          {["Same move-in week", "Similar budget", "Both night owls"].map((r) => (
-            <Chip key={r}>
-              <Check className="h-3 w-3" /> {r}
-            </Chip>
-          ))}
-        </div>
-        <div className="mt-5 rounded-full border-2 border-foreground/20 py-2 text-center text-sm font-semibold text-foreground/75" aria-hidden="true">
-          Message
-        </div>
+
+      <div className="relative mx-auto h-[25rem] w-full max-w-md sm:h-[27rem]" role="img" aria-label="Two example flatmate match cards">
+        <FlatmateExampleCard
+          className="absolute left-0 right-8 top-0 -rotate-[4deg] opacity-95 sm:right-12"
+          initial="M"
+          color="#8B5CF6"
+          line="From Italy · Politecnico"
+          dates="From 1 Sep · 10 months"
+          budget="Room is €620/month"
+          reasons={["Both very tidy"]}
+          room
+        />
+        <FlatmateExampleCard
+          className="absolute bottom-0 left-6 right-0 rotate-[2deg] sm:left-12"
+          initial="I"
+          color="#2F5AE3"
+          line="From France · Sciences Po"
+          dates="From 2 Feb · 5 months"
+          budget="Up to €650/month"
+          reasons={["Same move-in week", "Similar budget", "Both night owls"]}
+        />
       </div>
     </div>
   </section>
