@@ -140,7 +140,7 @@ const ProfileView = ({ currentUserId }: ProfileViewProps) => {
 
   return (
     <div className="max-w-3xl mx-auto py-8 px-4 sm:px-6">
-      <PageTitle title={`${profile?.name ?? "Profile"} | ErasMatch`} />
+      <PageTitle title="Student profile | ErasMatch" />
       <div className="mb-4">
         <Button
           variant="ghost"

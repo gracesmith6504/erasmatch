@@ -1,3 +1,4 @@
+import { openCookieSettings } from "@/components/CookieConsent";
 import { fallbackColour } from "@/lib/avatarColour";
 import { ProfileProvider } from "@/components/profile/context/ProfileProvider";
 import { PageTitle } from "@/components/PageTitle";
@@ -172,10 +173,10 @@ const Profile = () => {
                   <div className="flex items-center justify-between rounded-[20px] bg-secondary/60 p-4">
                     <div className="space-y-0.5">
                       <Label htmlFor="email-notifications" className="text-sm font-medium text-foreground">
-                        Email notifications
+                        Emails from ErasMatch
                       </Label>
                       <p className="text-sm text-muted-foreground">
-                        Receive an email when someone messages you
+                        New messages, unread reminders and a tips email before you arrive
                       </p>
                     </div>
                     <Switch
@@ -184,6 +185,14 @@ const Profile = () => {
                       onCheckedChange={handleToggleEmailNotifications}
                     />
                   </div>
+                </div>
+
+                <div>
+                  <h2 className="mb-1 font-display text-xl font-extrabold text-foreground">Cookies</h2>
+                  <p className="text-sm text-muted-foreground mb-4">Choose whether we can use analytics cookies. You can change this any time.</p>
+                  <Button type="button" variant="outline" className="h-11 rounded-full border-2 px-5 font-bold" onClick={openCookieSettings}>
+                    Cookie settings
+                  </Button>
                 </div>
 
                 <div>
@@ -196,7 +205,8 @@ const Profile = () => {
                 </div>
 
                 <p className="text-sm text-muted-foreground pt-2">
-                  Your data is protected under GDPR. You can export your data or delete your account at any time.
+                  The download includes your profile, messages and flatmate search. For anything else we hold about you,
+                  email erasmatchbusiness@gmail.com. See the Privacy Policy for details.
                 </p>
               </div>
             </TabsContent>

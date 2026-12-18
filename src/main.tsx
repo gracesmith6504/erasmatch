@@ -1,3 +1,6 @@
+import "@fontsource-variable/plus-jakarta-sans";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/inter/wght-italic.css";
 /**
  * Application entry point.
  * PostHog is initialised via the script tag in index.html.

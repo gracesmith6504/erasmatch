@@ -31,6 +31,18 @@ const PublicProfile = () => {
       if (!refCode) return;
       try {
         setLoading(true);
+        // Signed-out visitors can't read profiles (and shouldn't see more than the
+        // basics), so they get the inviter's first name and photo only.
+        if (!isAuthenticated) {
+          const { data: ref } = await supabase.rpc("get_referrer_profile", { _ref_code: refCode });
+          const row = ref?.[0];
+          if (!row) {
+            setError('User not found');
+          } else {
+            setProfile({ id: "", name: row.first_name, avatar_url: row.avatar_url } as Profile);
+          }
+          return;
+        }
         const { data, error } = await supabase
           .from('profiles')
           .select('id, name, avatar_url, bio, city, university, home_university, course, semester, personality_tags, created_at, ref_code, featured')
@@ -49,7 +61,7 @@ const PublicProfile = () => {
       }
     };
     fetchProfileByRefCode();
-  }, [refCode]);
+  }, [refCode, isAuthenticated]);
 
   const handleConnectClick = () => {
     if (!isAuthenticated && refCode) {
@@ -126,6 +138,9 @@ const PublicProfile = () => {
           <h1 className="font-display text-[2rem] font-extrabold leading-tight tracking-[-0.03em] text-foreground [overflow-wrap:anywhere]">
             {profile.name || "Erasmus student"}
           </h1>
+          {!isAuthenticated && (
+            <p className="mt-1 text-lg font-semibold text-foreground/80">invited you to ErasMatch</p>
+          )}
           {place && (
             <p className="mt-1 inline-flex items-center gap-1.5 text-lg font-bold text-[#2F5AE3] dark:text-[#8AA6FF]">
               <MapPin className="h-5 w-5" aria-hidden="true" /> {place}

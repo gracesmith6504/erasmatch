@@ -55,8 +55,14 @@ Deno.test("names and city are escaped in the HTML", () => {
   ok(!html.includes("<img>"))
 })
 
-Deno.test("email mentions arrival, people, eSIM and disclosure", () => {
+Deno.test("no partner offer unless asked for (no marketing opt-in yet)", () => {
   const { html, text } = buildEmail(base, "2027-01-10")
+  ok(!html.includes("esim"))
+  ok(!text.includes("eSIM"))
+})
+
+Deno.test("email mentions arrival, people, eSIM and disclosure", () => {
+  const { html, text } = buildEmail(base, "2027-01-10", true)
   ok(html.includes("Sunday 24 January"))
   ok(html.includes("Dan, Ben, Cat and 2 others"))
   ok(html.includes("spain-esim"))

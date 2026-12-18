@@ -143,8 +143,14 @@ export const HomeHero = ({ isAuthenticated, primaryHref }: HomeSectionsProps) =>
 
   useEffect(() => {
     let alive = true;
-    supabase.rpc("get_featured_activity_profiles").then(({ data }) => {
+    // Photos only: signed-out visitors don't get names or countries.
+    const show = (data: { avatar_url: string | null }[] | null) => {
       if (alive && data) setAvatars(data.filter((p) => p.avatar_url).map((p) => p.avatar_url!).slice(0, 6));
+    };
+    supabase.rpc("get_featured_avatars").then(({ data, error }) => {
+      // Until the database update is applied, fall back to the older function.
+      if (error) supabase.rpc("get_featured_activity_profiles").then(({ data: old }) => show(old));
+      else show(data);
     });
     return () => {
       alive = false;

@@ -150,17 +150,20 @@ const TermsOfService = () => {
             <li>Any indirect, incidental, special, or consequential damages arising from your use of the platform</li>
             <li>Any interactions, disputes, or issues between users</li>
             <li>Any loss or damage resulting from your use of third-party services linked from ErasMatch</li>
-            <li>Any unauthorized access to or alteration of your data</li>
+            <li>Any unauthorized access to or alteration of your data, unless it was caused by our failure to take reasonable security measures</li>
           </ul>
           <p className="text-base text-foreground/80 mt-2">
             ErasMatch is provided as a free service. Our total liability for any claim related to the service shall not exceed the amount you have paid to us.
+          </p>
+          <p className="text-base text-foreground/80 mt-2">
+            Nothing in these terms limits or excludes liability that cannot be limited by law, such as liability for death or personal injury caused by negligence, or for fraud, and nothing affects your rights as a consumer under the law of the country where you live.
           </p>
         </section>
 
         <section className="mb-8">
           <h2 className="font-display text-xl font-extrabold tracking-[-0.01em] text-foreground md:text-2xl mb-3">Termination</h2>
           <ul className="list-disc pl-5 text-base text-foreground/80 space-y-2">
-            <li>We may suspend or terminate your account at any time if you violate these terms, engage in harmful behavior, or for any reason at our discretion, with or without notice.</li>
+            <li>We may suspend or close your account if you break these terms or put other users at risk. Where we can, we'll tell you why. We may also close ErasMatch or an account for another good reason, such as a legal requirement, and will give you reasonable notice where possible so you can download your data.</li>
             <li>You may delete your account at any time through your profile settings. Upon deletion, your data will be handled in accordance with our <Link to="/privacy-policy" className="font-semibold text-[#2F5AE3] underline underline-offset-2 dark:text-[#8AA6FF]">Privacy Policy</Link>.</li>
             <li>Sections of these terms that by their nature should survive termination (such as intellectual property, limitation of liability, and governing law) will continue to apply after your account is terminated.</li>
           </ul>
@@ -189,7 +192,7 @@ const TermsOfService = () => {
         </section>
 
         <div className="text-center mt-10 text-sm text-muted-foreground">
-          <p>Last updated: August 18, 2026</p>
+          <p>Last updated: December 18, 2026</p>
         </div>
       </div>
     </div>

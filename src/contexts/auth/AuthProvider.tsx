@@ -6,16 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Profile } from "@/types";
 import { AuthContext } from "./AuthContext";
 import { fetchUserProfile, createUserProfile, updateUserProfile } from "./authUtils";
-// Use window.posthog (initialised via HTML snippet) for reliable production tracking
-declare global {
-  interface Window {
-    posthog?: {
-      identify: (id: string, properties?: Record<string, any>) => void;
-      reset: () => void;
-      capture: (event: string, properties?: Record<string, any>) => void;
-    };
-  }
-}
+// window.posthog is typed in src/types/posthog.d.ts
 
 type AuthProviderProps = {
   children: ReactNode;
@@ -73,9 +64,8 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
 
         setCurrentUserProfile(profileData);
 
+        // Account ID only: no email or name goes to analytics (data minimisation).
         window.posthog?.identify(profileData.id, {
-          email: session.user.email,
-          name: profileData.name,
           city: profileData.city,
           university: profileData.university,
           semester: profileData.semester,

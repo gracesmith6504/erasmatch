@@ -98,7 +98,16 @@ export function othersLine(r: Recipient): string {
 const utm = (content: string) =>
   `utm_source=erasmatch&utm_medium=email&utm_campaign=predeparture&utm_content=${content}`
 
-export function buildEmail(r: Recipient, today: string): { subject: string; html: string; text: string } {
+/**
+ * partnerOffer: include the Airalo eSIM offer. Third-party offers by email need
+ * the person's opt-in (Irish ePrivacy rules, S.I. 336/2011 reg 13), and there is
+ * no opt-in yet, so callers leave this off.
+ */
+export function buildEmail(
+  r: Recipient,
+  today: string,
+  partnerOffer = false,
+): { subject: string; html: string; text: string } {
   const first = esc(oneLine(r.first_name) || "there")
   const city = esc(oneLine(r.city))
   const country = r.country ? esc(oneLine(r.country)) : null
@@ -109,6 +118,21 @@ export function buildEmail(r: Recipient, today: string): { subject: string; html
   const prefsUrl = `${SITE}/profile?${utm("email_prefs")}`
   const esim = airaloLink(r.country, today)
   const esimLabel = country ? `See ${country} eSIMs` : "See eSIM plans"
+
+  const forCountry = country ? ` for ${country}` : ""
+  const esimBlock = partnerOffer
+    ? `        <tr><td style="padding:16px 36px 0 36px;">
+          <table cellpadding="0" cellspacing="0" width="100%" style="background-color:#f8fafc;border-radius:12px;border:1px solid #e2e8f0;">
+            <tr><td style="padding:20px;">
+              <p style="margin:0 0 6px 0;font-size:16px;font-weight:700;color:#111827;">📶 Land with data that works</p>
+              <p style="margin:0 0 16px 0;font-size:14px;line-height:1.5;color:#4B5563;">Skip the airport SIM queue. Install an eSIM${forCountry} at home and you're online the moment you land. <strong>${esim.discount}, applied automatically at checkout.</strong></p>
+              <a href="${esc(esim.url)}" rel="sponsored" style="display:inline-block;background-color:#1e293b;color:#ffffff;padding:12px 28px;border-radius:50px;text-decoration:none;font-weight:700;font-size:15px;">${esimLabel} &rarr;</a>
+              <p style="margin:10px 0 0 0;font-size:11px;color:#9CA3AF;">Airalo is an ErasMatch partner. If you buy through this link we may earn a small commission, at no extra cost to you.</p>
+            </td></tr>
+          </table>
+        </td></tr>
+`
+    : ""
 
   const peopleBlock = others
     ? `<p style="margin:0 0 6px 0;font-size:16px;font-weight:700;color:#111827;">👋 ${esc(others)} ${Number(r.others_count) === 1 ? "is" : "are"} landing in ${city} around the same time</p>
@@ -121,7 +145,7 @@ export function buildEmail(r: Recipient, today: string): { subject: string; html
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <span style="display:none;font-size:1px;color:#f4f5f7;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;">${others ? `${esc(others)} land in ${city} around the same time as you.` : `Your ${city} checklist before you fly.`}</span>
+  <span style="display:none;font-size:1px;color:#f4f5f7;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;">${others ? `${esc(others)} land in ${city} around the same time as you.` : `See who's heading to ${city} before you fly.`}</span>
 </head>
 <body style="margin:0;padding:0;background-color:#f4f5f7;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;">
   <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#f4f5f7;padding:40px 16px;">
@@ -133,7 +157,7 @@ export function buildEmail(r: Recipient, today: string): { subject: string; html
 
         <tr><td style="padding:28px 36px 0 36px;">
           <p style="margin:0 0 8px 0;font-size:16px;line-height:1.5;color:#374151;">Hey ${first} 👋</p>
-          <p style="margin:0;font-size:16px;line-height:1.6;color:#374151;">You land in <strong>${city}</strong> on <strong>${when}</strong>. Here's a quick checklist so you arrive ready.</p>
+          <p style="margin:0;font-size:16px;line-height:1.6;color:#374151;">You land in <strong>${city}</strong> on <strong>${when}</strong>. Here's who you can meet before you land.</p>
         </td></tr>
 
         <tr><td style="padding:20px 36px 0 36px;">
@@ -145,17 +169,7 @@ export function buildEmail(r: Recipient, today: string): { subject: string; html
           </table>
         </td></tr>
 
-        <tr><td style="padding:16px 36px 0 36px;">
-          <table cellpadding="0" cellspacing="0" width="100%" style="background-color:#f8fafc;border-radius:12px;border:1px solid #e2e8f0;">
-            <tr><td style="padding:20px;">
-              <p style="margin:0 0 6px 0;font-size:16px;font-weight:700;color:#111827;">📶 Land with data that works</p>
-              <p style="margin:0 0 16px 0;font-size:14px;line-height:1.5;color:#4B5563;">Skip roaming charges and the airport SIM queue. Install an eSIM${country ? ` for ${country}` : ""} at home and you're online the moment you land. <strong>${esim.discount}, applied automatically at checkout.</strong></p>
-              <a href="${esc(esim.url)}" rel="sponsored" style="display:inline-block;background-color:#1e293b;color:#ffffff;padding:12px 28px;border-radius:50px;text-decoration:none;font-weight:700;font-size:15px;">${esimLabel} &rarr;</a>
-              <p style="margin:10px 0 0 0;font-size:11px;color:#9CA3AF;">Airalo is an ErasMatch partner. If you buy through this link we may earn a small commission, at no extra cost to you.</p>
-            </td></tr>
-          </table>
-        </td></tr>
-
+${esimBlock}
         <tr><td style="padding:16px 36px 28px 36px;">
           <p style="margin:0;font-size:14px;line-height:1.6;color:#4B5563;">💬 Your ${city} group chat is the easiest place to plan a first-week meetup. <a href="${groupsUrl}" style="color:#22C55E;font-weight:600;">Open the group chat</a></p>
         </td></tr>
@@ -173,15 +187,19 @@ export function buildEmail(r: Recipient, today: string): { subject: string; html
   const text = [
     `Hey ${oneLine(r.first_name) || "there"},`,
     ``,
-    `You land in ${oneLine(r.city)} on ${formatArrival(r.arrival_date)}. Here's a quick checklist so you arrive ready.`,
+    `You land in ${oneLine(r.city)} on ${formatArrival(r.arrival_date)}. Here's who you can meet before you land.`,
     ``,
     others
       ? `${others} ${Number(r.others_count) === 1 ? "is" : "are"} landing in ${oneLine(r.city)} around the same time. Say hi before you land: ${studentsUrl}`
       : `Meet people going to ${oneLine(r.city)}: ${studentsUrl}`,
     ``,
-    `Land with data that works: install an eSIM${r.country ? ` for ${oneLine(r.country)}` : ""} before you fly. ${esim.discount}, applied automatically at checkout: ${esim.url}`,
-    `(Airalo is an ErasMatch partner. If you buy through this link we may earn a small commission, at no extra cost to you.)`,
-    ``,
+    ...(partnerOffer
+      ? [
+          `Land with data that works: install an eSIM${r.country ? ` for ${oneLine(r.country)}` : ""} before you fly. ${esim.discount}, applied automatically at checkout: ${esim.url}`,
+          `(Airalo is an ErasMatch partner. If you buy through this link we may earn a small commission, at no extra cost to you.)`,
+          ``,
+        ]
+      : []),
     `Your ${oneLine(r.city)} group chat: ${groupsUrl}`,
     ``,
     `Email preferences: ${prefsUrl}`,
