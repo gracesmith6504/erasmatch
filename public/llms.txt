@@ -13,7 +13,7 @@
 ## Core Offerings
 
 - Student matching: browse and message students heading to the same destination city, university, or semester.
-- Direct messages: message any student directly from their profile. This is how almost all conversations on ErasMatch happen.
+- Direct messages: message any student directly from their profile.
 - City and university group chats: a group chat per destination city and university, joined automatically on sign-up.
 - City landing pages: Erasmus guides for 20+ destinations with FAQs, university lists, and student counts.
 - Personality matching: tag your interests and get matched with students who share them.
