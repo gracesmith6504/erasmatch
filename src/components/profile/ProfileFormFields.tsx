@@ -54,7 +54,7 @@ export function ProfileFormFields() {
 
       {/* University & Academic Details */}
       <section className="space-y-2">
-        <h3 className="font-display text-lg font-extrabold text-foreground">🎓 Academic Details</h3>
+        <h3 className="font-display text-lg font-extrabold text-foreground">Academic details</h3>
         <p className="text-sm text-muted-foreground mb-4">Where you're studying and where you're headed.</p>
         <UniversityDetails
           form={form}

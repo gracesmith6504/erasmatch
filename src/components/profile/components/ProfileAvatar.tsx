@@ -1,4 +1,5 @@
 
+import { fallbackColour } from "@/lib/avatarColour";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Input } from "@/components/ui/input";
 import { Camera, Loader2 } from "lucide-react";
@@ -49,7 +50,7 @@ export const ProfileAvatar = ({
               loading="lazy"
               decoding="async"
             />
-            <AvatarFallback className="flex items-center justify-center bg-[hsl(var(--erasmatch-blue)/0.12)] text-[hsl(var(--erasmatch-blue))] text-2xl font-bold">
+            <AvatarFallback className={`flex items-center justify-center text-2xl font-bold ${fallbackColour(name)}`}>
               {getInitials(name)}
             </AvatarFallback>
           </Avatar>

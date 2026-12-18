@@ -9,7 +9,7 @@ export const ProfilePersonalityTags = ({ tags }: ProfilePersonalityTagsProps) =>
 
   return (
     <section className="rounded-[24px] bg-card p-5 ring-1 ring-border/70">
-      <h2 className="font-display text-lg font-extrabold tracking-[-0.01em] text-foreground">Into</h2>
+      <h2 className="font-display text-lg font-extrabold tracking-[-0.01em] text-foreground">Interests</h2>
       <ul className="mt-3 flex flex-wrap gap-2">
         {tags.map((tag) => {
           const tagInfo = getTagInfo(tag);

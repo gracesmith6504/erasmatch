@@ -74,18 +74,18 @@ const Profile = () => {
               </Button>
             )}
           </div>
-          <p className="mt-2 max-w-lg text-base text-white/80">Keep it up to date so people going to your city can find you.</p>
+          <p className="mt-2 max-w-lg text-base text-white/90">Keep it up to date so people going to your city can find you.</p>
           <TabsList className="mt-5 h-auto w-full rounded-full bg-white/10 p-1 sm:w-auto">
             <TabsTrigger
               value="edit"
-              className="h-10 flex-1 gap-2 rounded-full px-5 text-[15px] font-bold text-white/85 data-[state=active]:bg-white data-[state=active]:text-[#19202C] sm:flex-none"
+              className="h-10 flex-1 gap-2 rounded-full px-5 text-[15px] font-bold text-white data-[state=active]:bg-white data-[state=active]:text-[#19202C] sm:flex-none"
             >
               <UserCog className="h-4 w-4" aria-hidden="true" />
               Edit profile
             </TabsTrigger>
             <TabsTrigger
               value="privacy"
-              className="h-10 flex-1 gap-2 rounded-full px-5 text-[15px] font-bold text-white/85 data-[state=active]:bg-white data-[state=active]:text-[#19202C] sm:flex-none"
+              className="h-10 flex-1 gap-2 rounded-full px-5 text-[15px] font-bold text-white data-[state=active]:bg-white data-[state=active]:text-[#19202C] sm:flex-none"
             >
               <ShieldCheck className="h-4 w-4" aria-hidden="true" />
               Privacy and data
@@ -105,7 +105,7 @@ const Profile = () => {
                     <h2 className="truncate text-[15px] font-bold text-foreground">
                       Who viewed your profile
                       {!isLoadingViewers && viewers.length > 0 && (
-                        <span className="ml-2 text-xs text-muted-foreground font-normal">({viewers.length})</span>
+                        <span className="ml-2 text-xs font-normal text-foreground/70">({viewers.length})</span>
                       )}
                     </h2>
                   </div>
@@ -117,7 +117,7 @@ const Profile = () => {
                       <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
                     </div>
                   ) : viewers.length === 0 ? (
-                    <p className="text-sm text-muted-foreground py-3">No profile views yet.</p>
+                    <p className="py-3 text-sm text-foreground/70">No profile views yet.</p>
                   ) : (
                     <div className="space-y-3">
                       {viewers.map(({ profile: viewer, viewedAt }) => (

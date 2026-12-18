@@ -62,13 +62,6 @@ const PublicProfile = () => {
     return name.split(" ").map((n) => n[0]).join("").toUpperCase().substring(0, 2);
   };
 
-  const getSecondaryInfo = (profile: Profile) => {
-    if (profile.city) return profile.city;
-    if (profile.university) return profile.university;
-    if (profile.home_university) return profile.home_university;
-    if (profile.course) return profile.course;
-    return "Erasmus Student";
-  };
 
   if (loading) {
     return (
@@ -105,7 +98,7 @@ const PublicProfile = () => {
     );
   }
 
-  const firstName = (profile.name || "").split(" ")[0] || "them";
+  const firstName = profile.name?.split(" ")[0] || "";
   const place = profile.city;
   const facts = [
     { icon: School, label: "Studying at", value: profile.university },
@@ -133,12 +126,10 @@ const PublicProfile = () => {
           <h1 className="font-display text-[2rem] font-extrabold leading-tight tracking-[-0.03em] text-foreground [overflow-wrap:anywhere]">
             {profile.name || "Erasmus student"}
           </h1>
-          {place ? (
+          {place && (
             <p className="mt-1 inline-flex items-center gap-1.5 text-lg font-bold text-[#2F5AE3] dark:text-[#8AA6FF]">
               <MapPin className="h-5 w-5" aria-hidden="true" /> {place}
             </p>
-          ) : (
-            <p className="mt-1 text-sm text-muted-foreground">{getSecondaryInfo(profile)}</p>
           )}
         </div>
 
@@ -162,14 +153,14 @@ const PublicProfile = () => {
           {profile.bio && (
             <div className="mt-5">
               <h2 className="font-display text-lg font-extrabold text-foreground">About</h2>
-              <p className="mt-1 text-foreground/85">{profile.bio}</p>
+              <p className="mt-1 whitespace-pre-line text-foreground/85">{profile.bio}</p>
             </div>
           )}
 
           <div className="mt-6">
             {isAuthenticated ? (
               <Button asChild className="h-12 w-full rounded-full bg-[#2F5AE3] text-base font-bold text-white hover:bg-[#2F5AE3]/90">
-                <Link to={`/profile/${profile.id}`}>See {firstName}'s profile</Link>
+                <Link to={`/profile/${profile.id}`}>{firstName ? `See ${firstName}'s profile` : "See full profile"}</Link>
               </Button>
             ) : (
               <>
@@ -178,10 +169,10 @@ const PublicProfile = () => {
                   className="flex h-12 w-full items-center justify-center rounded-full bg-[#2F5AE3] text-base font-bold text-white hover:bg-[#2F5AE3]/90"
                 >
                   <LogIn className="mr-2 h-5 w-5" aria-hidden="true" />
-                  Join free to say hi to {firstName}
+                  {firstName ? `Join free to say hi to ${firstName}` : "Join free to say hi"}
                 </Button>
                 <p className="mt-3 text-center text-sm text-muted-foreground">
-                  ErasMatch is free for Erasmus and exchange students. It takes a minute.
+                  ErasMatch is free for Erasmus and exchange students.
                 </p>
               </>
             )}

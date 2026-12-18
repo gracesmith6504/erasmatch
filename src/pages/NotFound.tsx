@@ -23,7 +23,7 @@ const NotFound = () => {
         <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 -left-16 h-56 w-56 rounded-full bg-white/30" />
         <div className="relative mx-auto max-w-xl">
           <p className="font-display text-7xl font-extrabold tracking-[-0.04em]">404</p>
-          <h1 className="mt-2 font-display text-3xl font-extrabold tracking-[-0.03em] sm:text-4xl">This page got lost on the way.</h1>
+          <h1 className="mt-2 font-display text-3xl font-extrabold tracking-[-0.03em] [text-wrap:balance] sm:text-4xl">This page got lost on the way.</h1>
           <p className="mt-3 text-lg text-[#19202C]/85">The link may be old or typed wrong.</p>
           <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
             <Button asChild className="h-12 rounded-full bg-[#19202C] px-6 text-base font-bold text-white hover:bg-[#19202C]/90">
