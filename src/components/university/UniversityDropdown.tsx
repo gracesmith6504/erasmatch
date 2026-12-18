@@ -115,6 +115,7 @@ export function UniversityDropdown({
           variant="outline"
           role="combobox"
           aria-expanded={open}
+          aria-label={value ? `University: ${displayValue}` : "Choose a university"}
           className={`w-full justify-between truncate ${required && !value ? 'border-destructive' : ''}`}
           aria-required={required}
           ref={buttonRef}

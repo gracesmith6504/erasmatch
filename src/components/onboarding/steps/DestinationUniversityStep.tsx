@@ -206,6 +206,7 @@ export const DestinationUniversityStep = ({
                       variant="outline"
                       role="combobox"
                       aria-expanded={uniOpen}
+                      aria-label={university ? `Host university: ${university}` : "Choose your host university"}
                       className={cn(
                         "w-full justify-between",
                         !university && "text-muted-foreground"

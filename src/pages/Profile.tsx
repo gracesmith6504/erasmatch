@@ -1,3 +1,4 @@
+import { fallbackColour } from "@/lib/avatarColour";
 import { ProfileProvider } from "@/components/profile/context/ProfileProvider";
 import { PageTitle } from "@/components/PageTitle";
 import { ProfileForm } from "@/components/profile/ProfileForm";
@@ -53,45 +54,55 @@ const Profile = () => {
   return (
     <>
       <PageTitle title={"Your profile | ErasMatch"} />
-    <div className="min-h-screen bg-background py-8">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-card rounded-2xl shadow-card border border-border p-6 md:p-8">
-          <div className="flex items-center justify-between mb-8">
-            <h1 className="text-2xl md:text-3xl font-display font-bold text-foreground">
-              Your Profile
+    <Tabs defaultValue="edit" className="min-h-screen w-full bg-background">
+      {/* Navy header band */}
+      <header className="relative overflow-hidden bg-[#19202C] text-white">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-24 h-64 w-64 rounded-full bg-[#2F5AE3]" />
+        <div className="relative mx-auto max-w-3xl px-4 pb-20 pt-6 sm:px-6 sm:pt-10 lg:px-8">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <h1 className="font-display text-[2.2rem] font-extrabold leading-[1.03] tracking-[-0.035em] sm:text-5xl">
+              Your profile
             </h1>
             {refCode && (
               <Button
-                variant="outline"
                 size="sm"
-                className="gap-1.5 rounded-full"
+                className="h-10 gap-1.5 rounded-full bg-[#F6C945] px-4 font-bold text-[#19202C] hover:bg-[#F6C945]/90"
                 onClick={() => setShowShareModal(true)}
               >
-                <Share2 className="h-4 w-4" />
+                <Share2 className="h-4 w-4" aria-hidden="true" />
                 Invite friends
               </Button>
             )}
           </div>
+          <p className="mt-2 max-w-lg text-base text-white/80">Keep it up to date so people going to your city can find you.</p>
+          <TabsList className="mt-5 h-auto w-full rounded-full bg-white/10 p-1 sm:w-auto">
+            <TabsTrigger
+              value="edit"
+              className="h-10 flex-1 gap-2 rounded-full px-5 text-[15px] font-bold text-white/85 data-[state=active]:bg-white data-[state=active]:text-[#19202C] sm:flex-none"
+            >
+              <UserCog className="h-4 w-4" aria-hidden="true" />
+              Edit profile
+            </TabsTrigger>
+            <TabsTrigger
+              value="privacy"
+              className="h-10 flex-1 gap-2 rounded-full px-5 text-[15px] font-bold text-white/85 data-[state=active]:bg-white data-[state=active]:text-[#19202C] sm:flex-none"
+            >
+              <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+              Privacy and data
+            </TabsTrigger>
+          </TabsList>
+        </div>
+      </header>
 
-          <Tabs defaultValue="edit" className="w-full">
-            <TabsList className="grid w-full grid-cols-2 mb-8">
-              <TabsTrigger value="edit" className="gap-2">
-                <UserCog className="h-4 w-4" />
-                Edit Profile
-              </TabsTrigger>
-              <TabsTrigger value="privacy" className="gap-2">
-                <ShieldCheck className="h-4 w-4" />
-                Privacy & Data
-              </TabsTrigger>
-            </TabsList>
-
+      <div className="relative mx-auto -mt-14 max-w-3xl px-4 pb-10 sm:px-6 lg:px-8">
+        <div className="rounded-[28px] bg-card p-5 shadow-[0_30px_60px_-34px_rgba(25,32,44,0.45)] ring-1 ring-border/70 sm:p-8">
             <TabsContent value="edit">
               {/* Who viewed your profile */}
-              <Collapsible className="mb-8 rounded-xl border border-border bg-secondary/30">
+              <Collapsible className="mb-8 rounded-[20px] bg-[#E8EEFD] dark:bg-[#2F5AE3]/15">
                 <CollapsibleTrigger className="group flex w-full items-center justify-between gap-2 p-4 text-left">
                   <div className="flex items-center gap-2 min-w-0">
-                    <Eye className="h-4 w-4 text-primary shrink-0" />
-                    <h2 className="text-sm font-medium text-foreground truncate">
+                    <Eye className="h-4 w-4 shrink-0 text-[#2F5AE3] dark:text-[#8AA6FF]" aria-hidden="true" />
+                    <h2 className="truncate text-[15px] font-bold text-foreground">
                       Who viewed your profile
                       {!isLoadingViewers && viewers.length > 0 && (
                         <span className="ml-2 text-xs text-muted-foreground font-normal">({viewers.length})</span>
@@ -106,32 +117,33 @@ const Profile = () => {
                       <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
                     </div>
                   ) : viewers.length === 0 ? (
-                    <p className="text-sm text-muted-foreground py-3">No profile views yet. Share your profile to get noticed!</p>
+                    <p className="text-sm text-muted-foreground py-3">No profile views yet.</p>
                   ) : (
                     <div className="space-y-3">
                       {viewers.map(({ profile: viewer, viewedAt }) => (
-                        <div key={viewer.id} className="flex items-center justify-between gap-3 rounded-lg border border-border bg-card p-3">
-                          <div
-                            className="flex items-center gap-3 min-w-0 cursor-pointer"
+                        <div key={viewer.id} className="flex items-center justify-between gap-3 rounded-2xl bg-card p-3 ring-1 ring-border/70">
+                          <button
+                            type="button"
+                            className="flex min-w-0 items-center gap-3 text-left"
                             onClick={() => navigate(`/profile/${viewer.id}`)}
                           >
                             <Avatar className="h-10 w-10 shrink-0">
                               <AvatarImage src={transformAvatarUrl(viewer.avatar_url, 40)} alt={viewer.name || "User"} loading="lazy" decoding="async" />
-                              <AvatarFallback className="bg-primary/10 text-primary text-sm font-medium">
+                              <AvatarFallback className={`text-sm font-bold ${fallbackColour(viewer.name)}`}>
                                 {viewer.name ? viewer.name.split(" ").map(n => n[0]).join("").toUpperCase().substring(0, 2) : "?"}
                               </AvatarFallback>
                             </Avatar>
-                            <div className="min-w-0">
-                              <p className="text-sm font-medium text-foreground truncate">{viewer.name || "Anonymous"}</p>
+                            <span className="min-w-0">
+                              <span className="block truncate text-sm font-bold text-foreground">{viewer.name || "Anonymous"}</span>
                               {viewer.home_university && (
-                                <p className="text-xs text-muted-foreground truncate">{viewer.home_university}</p>
+                                <span className="block truncate text-xs text-muted-foreground">{viewer.home_university}</span>
                               )}
-                            </div>
-                          </div>
+                            </span>
+                          </button>
                           <Button
                             variant="outline"
                             size="sm"
-                            className="shrink-0 gap-1.5 rounded-full"
+                            className="h-9 shrink-0 gap-1.5 rounded-full border-0 bg-[#2F5AE3] font-bold text-white hover:bg-[#2F5AE3]/90 hover:text-white"
                             onClick={() => navigate(`/messages?user=${viewer.id}`)}
                           >
                             <MessageSquare className="h-3.5 w-3.5" />
@@ -155,9 +167,9 @@ const Profile = () => {
             <TabsContent value="privacy">
               <div className="space-y-6">
                 <div>
-                  <h2 className="text-lg font-display font-semibold text-foreground mb-1">Notifications</h2>
+                  <h2 className="mb-1 font-display text-xl font-extrabold text-foreground">Notifications</h2>
                   <p className="text-sm text-muted-foreground mb-4">Manage how you receive updates.</p>
-                  <div className="flex items-center justify-between rounded-xl border border-border p-4 bg-secondary/40">
+                  <div className="flex items-center justify-between rounded-[20px] bg-secondary/60 p-4">
                     <div className="space-y-0.5">
                       <Label htmlFor="email-notifications" className="text-sm font-medium text-foreground">
                         Email notifications
@@ -175,7 +187,7 @@ const Profile = () => {
                 </div>
 
                 <div>
-                  <h2 className="text-lg font-display font-semibold text-foreground mb-1">Your Data</h2>
+                  <h2 className="mb-1 font-display text-xl font-extrabold text-foreground">Your data</h2>
                   <p className="text-sm text-muted-foreground mb-4">Download or delete your data at any time.</p>
                   <div className="space-y-3">
                     <DataExportDialog userId={currentUserId} />
@@ -188,10 +200,9 @@ const Profile = () => {
                 </p>
               </div>
             </TabsContent>
-          </Tabs>
         </div>
       </div>
-    </div>
+    </Tabs>
 
     <ShareModal
       isOpen={showShareModal}

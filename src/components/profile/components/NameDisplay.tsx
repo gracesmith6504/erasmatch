@@ -50,23 +50,24 @@ export const NameDisplay = ({ name, handleChange }: NameDisplayProps) => {
         </div>
       ) : (
         <div className="flex items-center justify-center">
-          <h2 className="text-center text-lg font-semibold">
+          <h2 className="text-center font-display text-xl font-extrabold text-foreground">
             {name || "Your full name"}
           </h2>
           <Button 
             type="button"
             variant="ghost" 
             size="sm" 
-            className="ml-2 text-gray-500 hover:text-gray-700"
+            className="ml-2 h-9 w-9 rounded-full p-0 text-muted-foreground hover:text-foreground"
             onClick={toggleEdit}
+            aria-label="Edit name"
           >
-            <Edit2 className="h-4 w-4" />
+            <Edit2 className="h-4 w-4" aria-hidden="true" />
           </Button>
         </div>
       )}
       
       {/* Only show email on user's own profile — sourced from auth session, not the DB */}
-      <div className="text-sm text-center text-gray-500">
+      <div className="text-sm text-center text-muted-foreground">
         {currentUserEmail}
       </div>
     </div>
