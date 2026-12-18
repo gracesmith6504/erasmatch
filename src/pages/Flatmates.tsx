@@ -91,7 +91,6 @@ const RoomsLink = ({ city }: { city: string }) => {
         <span className="block text-sm text-muted-foreground">
           Rooms you can book online on HousingAnywhere. Your first month's rent is held until you move in.
         </span>
-        <span className="mt-1 block text-xs text-muted-foreground">Partner link</span>
       </span>
       <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
     </a>
@@ -299,7 +298,8 @@ const Flatmates = () => {
         <div className="rounded-[28px] bg-card p-5 shadow-[0_30px_60px_-28px_rgba(25,32,44,0.35)] ring-1 ring-border/60 sm:p-8">
           {editing && <h2 className="mb-5 font-display text-xl font-bold text-foreground">Edit your search</h2>}
           <FlatmateForm
-            key={listing?.updated_at ?? "new"}
+            // Remount once the profile loads so its dates fill in.
+            key={listing?.updated_at ?? `new-${currentUserProfile?.arrival_date ?? ""}-${currentUserProfile?.departure_date ?? ""}`}
             city={city}
             initial={initialDraft}
             isNew={!hasListing}

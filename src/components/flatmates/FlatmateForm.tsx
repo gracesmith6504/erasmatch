@@ -163,7 +163,7 @@ export const FlatmateForm = ({ city, initial, isNew, saving, onSave, onCancel }:
         </div>
       </Section>
 
-      <Section step={2} title="Dates" hint={isNew ? "We filled these in from your profile. Change them if your rental dates differ." : undefined}>
+      <Section step={2} title="Dates" hint={isNew && initial.move_in ? "We filled these in from your profile. Change them if your rental dates differ." : undefined}>
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="space-y-1.5">
             <span className="text-sm text-muted-foreground">Moving in</span>
@@ -254,7 +254,7 @@ export const FlatmateForm = ({ city, initial, isNew, saving, onSave, onCancel }:
       <Section
         step={5}
         title="Who you'd like to live with"
-        hint="Not shown on your search or profile. It decides who sees you and who you see."
+        hint="Private. Only used to decide who you see and who sees you."
       >
         <Choice<LiveWith>
           label="Who you'd like to live with"
@@ -279,17 +279,6 @@ export const FlatmateForm = ({ city, initial, isNew, saving, onSave, onCancel }:
             ]}
             onChange={(v) => set("gender", v)}
           />
-          <p className="text-xs text-muted-foreground">
-            {d.gender
-              ? "Not shown either. Gender isn't checked, so meet people before agreeing to anything."
-              : "Optional. If you skip it, people who only want to live with women or men won't see you."}
-          </p>
-          {(d.live_with !== "anyone" || d.gender) && (
-            <p className="text-xs text-muted-foreground">
-              Good to know: because these decide who sees you, someone who only looks for women or men can tell
-              from whether you show up.
-            </p>
-          )}
           {genderChanged && (
             <p className="text-xs font-medium text-foreground">You can change these two once a day.</p>
           )}
