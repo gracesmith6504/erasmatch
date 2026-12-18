@@ -135,7 +135,7 @@
 
 /* Homepage hero: the city name slides in when it changes. */
 @keyframes slideUp {
-  from { opacity: 0.4; transform: translateY(0.25em); }
+  from { opacity: 0.4; transform: translateY(0.15em); }
   to { opacity: 1; transform: none; }
 }
 

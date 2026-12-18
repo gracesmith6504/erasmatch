@@ -127,7 +127,7 @@ export const HomeHero = ({ isAuthenticated, primaryHref }: HomeSectionsProps) =>
             {/* The city changes every few seconds; screen readers get "your city" instead. */}
             <span
               aria-hidden="true"
-              className="mt-2 inline-flex items-baseline whitespace-nowrap rounded-[18px] bg-[#F6C945] px-3 pb-1 text-[#19202C] sm:rounded-3xl sm:px-4"
+              className="mt-2 flex w-fit items-baseline overflow-hidden whitespace-nowrap rounded-[18px] bg-[#F6C945] px-3 pb-1.5 pt-0.5 text-[#19202C] sm:rounded-3xl sm:px-4"
             >
               <span key={city} className="inline-block motion-safe:animate-[slideUp_0.3s_ease-out]">
                 {city}
@@ -226,7 +226,7 @@ export const HomeHero = ({ isAuthenticated, primaryHref }: HomeSectionsProps) =>
 
 export const HomeGroupChats = ({ groupsHref }: HomeSectionsProps) => (
   <section className="relative overflow-hidden bg-[#F6C945] text-[#19202C]">
-    <div aria-hidden="true" className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-white/30" />
+    <div aria-hidden="true" className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-white/20" />
     <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 sm:px-8 md:py-24 lg:grid-cols-2 lg:gap-16">
       <div>
         <h2 className="font-display text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] [text-wrap:balance] sm:text-5xl">
