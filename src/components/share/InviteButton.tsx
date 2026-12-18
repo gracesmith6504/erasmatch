@@ -6,9 +6,11 @@ import { InviteCrewSheet } from "./InviteCrewSheet";
 
 interface InviteButtonProps {
   variant?: "icon" | "menu";
+  /** Where the button sits, for analytics. */
+  surface?: string;
 }
 
-export const InviteButton = ({ variant = "icon" }: InviteButtonProps) => {
+export const InviteButton = ({ variant = "icon", surface }: InviteButtonProps) => {
   const { currentUserProfile } = useAuth();
   const [open, setOpen] = useState(false);
 
@@ -48,7 +50,7 @@ export const InviteButton = ({ variant = "icon" }: InviteButtonProps) => {
         homeUniversity={currentUserProfile.home_university ?? null}
         city={currentUserProfile.city ?? null}
         refCode={currentUserProfile.ref_code ?? null}
-        surface={variant === "icon" ? "navbar_desktop" : "navbar_mobile"}
+        surface={surface ?? (variant === "icon" ? "navbar_desktop" : "navbar_mobile")}
       />
     </>
   );

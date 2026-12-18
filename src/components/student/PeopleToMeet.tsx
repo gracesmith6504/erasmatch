@@ -23,6 +23,8 @@ interface PeopleToMeetProps {
   onShowAll?: () => void;
   /** Pre-built map from useStudentsData — avoids a second 12k-row university fetch. */
   universityCountryMap?: Record<string, string>;
+  /** "See everyone going to X": the page filters its list to the city and scrolls to it. */
+  onSeeEveryone?: (city: string | null) => void;
 }
 
 const STORAGE_KEY = "peopleToMeetDismissed";
@@ -53,6 +55,7 @@ const PeopleToMeet: React.FC<PeopleToMeetProps> = ({
   fullPage = false,
   onShowAll,
   universityCountryMap,
+  onSeeEveryone,
 }) => {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -224,6 +227,10 @@ const PeopleToMeet: React.FC<PeopleToMeetProps> = ({
               size="sm"
               className="h-10 rounded-full px-4 text-sm font-bold text-[#2F5AE3] hover:bg-[#E8EEFD] hover:text-[#2F5AE3] dark:text-[#8AA6FF] dark:hover:bg-[#2F5AE3]/15"
               onClick={() => {
+                if (onSeeEveryone) {
+                  onSeeEveryone(destinationKind === "city" ? destinationName : null);
+                  return;
+                }
                 if (destinationKind === "city") {
                   setSearchParams((prev) => {
                     prev.set("city", destinationName);

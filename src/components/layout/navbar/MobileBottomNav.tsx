@@ -7,7 +7,11 @@ interface MobileBottomNavProps {
   isActive: (path: string) => boolean;
 }
 
-/** Docked tab bar for phones: icon + label, so each tab is obvious. Group chats live in the menu and on Messages. */
+/**
+ * Floating tab bar for phones: a solid pill with icon + label, sitting above the
+ * browser's own bottom bar (iOS Safari floats its address bar too), so nothing
+ * scrolls visibly behind or under it.
+ */
 export const MobileBottomNav = ({ isActive }: MobileBottomNavProps) => {
   const { navigationItems } = useNavigation();
   const location = useLocation();
@@ -26,10 +30,10 @@ export const MobileBottomNav = ({ isActive }: MobileBottomNavProps) => {
   return (
     <nav
       aria-label="Main"
-      className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-card/95 backdrop-blur-xl md:hidden"
-      style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
+      className="fixed inset-x-3 z-50 md:hidden"
+      style={{ bottom: "calc(0.75rem + env(safe-area-inset-bottom, 0px))" }}
     >
-      <ul className="mx-auto flex max-w-md items-stretch justify-between px-2">
+      <ul className="mx-auto flex max-w-md items-stretch justify-between rounded-[26px] bg-card px-1.5 py-1.5 shadow-[0_12px_32px_-8px_rgba(25,32,44,0.35)] ring-1 ring-border">
         {tabs.map((item) => {
           const active = isActive(item.path);
           return (
@@ -37,20 +41,16 @@ export const MobileBottomNav = ({ isActive }: MobileBottomNavProps) => {
               <Link
                 to={item.path}
                 aria-current={active ? "page" : undefined}
-                className={`relative flex h-16 flex-col items-center justify-center gap-1 text-[11px] font-semibold transition-colors ${
-                  active ? "text-[#2F5AE3] dark:text-[#8AA6FF]" : "text-muted-foreground hover:text-foreground"
+                className={`relative flex h-14 flex-col items-center justify-center gap-0.5 rounded-[20px] text-[11px] font-bold transition-colors ${
+                  active
+                    ? "bg-[#19202C] text-white dark:bg-white dark:text-[#19202C]"
+                    : "text-foreground/65 hover:text-foreground"
                 }`}
               >
-                <span
-                  className={`flex h-8 w-12 items-center justify-center rounded-full transition-colors ${
-                    active ? "bg-[#E8EEFD] dark:bg-[#2F5AE3]/20" : ""
-                  }`}
-                >
-                  <item.icon className="h-5 w-5" strokeWidth={active ? 2.4 : 2} aria-hidden="true" />
-                </span>
+                <item.icon className="h-5 w-5" strokeWidth={active ? 2.4 : 2} aria-hidden="true" />
                 {item.name}
                 {item.badge > 0 && (
-                  <span className="absolute right-[calc(50%-22px)] top-2 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#FF6B57] px-1 text-[10px] font-bold text-[#19202C]">
+                  <span className="absolute right-[calc(50%-20px)] top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#FF6B57] px-1 text-[10px] font-bold text-[#19202C] ring-2 ring-card">
                     {item.badge > 99 ? "99+" : item.badge}
                     <span className="sr-only"> unread</span>
                   </span>
