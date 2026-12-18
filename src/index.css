@@ -96,8 +96,21 @@
   * {
     @apply border-border;
   }
+  /* iOS Safari only stops sideways scrolling when html and body both clip it.
+     clip (not hidden) keeps position: sticky working. */
+  html,
   body {
-    @apply bg-background text-foreground overflow-x-hidden;
+    overflow-x: hidden;
+    overscroll-behavior-x: none;
+  }
+  @supports (overflow: clip) {
+    html,
+    body {
+      overflow-x: clip;
+    }
+  }
+  body {
+    @apply bg-background text-foreground;
     font-feature-settings: "rlig" 1, "calt" 1;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
