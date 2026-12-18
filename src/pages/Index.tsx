@@ -1,23 +1,15 @@
 import { useEffect } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
-import { HeroSection } from "@/components/home/HeroSection";
 import { ReferralBanner } from "@/components/home/ReferralBanner";
-import { FeaturesSection } from "@/components/home/FeaturesSection";
-import { HowItWorksSection } from "@/components/home/HowItWorksSection";
-import { AlumniAdviceSection } from "@/components/home/AlumniAdviceSection";
-import { StudentStoriesSection } from "@/components/home/StudentStoriesSection";
-import { GroupChatSection } from "@/components/home/GroupChatSection";
-import { CommunitySection } from "@/components/home/CommunitySection";
+import { HomeAlumni, HomeCities, HomeFinal, HomeFlatmates, HomeGroupChats, HomeHero } from "@/components/home/HomeSections";
 import { HomeFooter } from "@/components/home/HomeFooter";
 import { SEO } from "@/components/SEO";
 
 const Index = () => {
   const { isAuthenticated } = useAuth();
-  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const refCode = searchParams.get("ref");
-
 
   // Remember who invited this visitor as soon as they land, so it isn't lost
   // when they press "Join for free" (which goes to /auth without ?ref=).
@@ -38,41 +30,34 @@ const Index = () => {
     return () => clearTimeout(timer);
   }, []);
 
-  const refParam = refCode ? `&ref=${refCode}` : "";
-
-  const handleFindStudents = () => {
-    navigate(isAuthenticated ? "/students" : `/auth?mode=signup${refParam}`);
-  };
-
-  const handleJoinChats = () => {
-    navigate(isAuthenticated ? "/groups" : `/auth?mode=signup${refParam}`);
-  };
-
-  const handlePlanning = () => {
-    navigate(isAuthenticated ? "/students" : `/auth?mode=signup${refParam}`);
+  // Keep the invite code on every signup link.
+  const safeRef = refCode && /^[A-Za-z0-9_-]{1,32}$/.test(refCode) ? refCode : null;
+  const signup = `/auth?mode=signup${safeRef ? `&ref=${safeRef}` : ""}`;
+  const links = {
+    isAuthenticated,
+    primaryHref: isAuthenticated ? "/students" : signup,
+    flatmatesHref: isAuthenticated ? "/flatmates" : signup,
+    groupsHref: isAuthenticated ? "/groups" : signup,
   };
 
   return (
     <div className="min-h-screen">
       <SEO
-        title="ErasMatch — Connect with Erasmus Students Before You Arrive"
-        description="Meet your future Erasmus crew before you fly. Find study buddies, join city group chats, and make friends for your exchange experience."
+        title="ErasMatch: Meet the Erasmus Students Going to Your City"
+        description="Free for Erasmus and exchange students: see who's going to your city, uni and dates, join your city group chat, and find a flatmate before you land."
         path="/"
         keywords="erasmus students, study abroad, exchange semester, find erasmus friends, erasmus group chat, erasmus flatmate, erasmus community, erasmus buddy"
       />
       <ReferralBanner />
 
-      <HeroSection 
-        handleFindStudents={handleFindStudents}
-        handleJoinChats={handleJoinChats}
-        handlePlanning={handlePlanning}
-      />
-      <FeaturesSection />
-      <HowItWorksSection />
-      <GroupChatSection handleFindStudents={handleFindStudents} />
-      <AlumniAdviceSection handleFindStudents={handleFindStudents} />
-      <StudentStoriesSection />
-      <CommunitySection handleFindStudents={handleFindStudents} />
+      <main>
+        <HomeHero {...links} />
+        <HomeGroupChats {...links} />
+        <HomeFlatmates {...links} />
+        <HomeAlumni {...links} />
+        <HomeCities />
+        <HomeFinal {...links} />
+      </main>
       <HomeFooter />
     </div>
   );
