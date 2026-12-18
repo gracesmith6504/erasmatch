@@ -112,6 +112,11 @@ export const initPostHog = (): void => {
     mask_all_text: true,
     mask_all_element_attributes: true,
     enable_recording_console_log: false,
+    // Page titles can contain another student's name (profile pages), so don't send them.
+    before_send: (event) => {
+      if (event?.properties) delete event.properties.title;
+      return event;
+    },
     // Session recordings never show what's on screen: all text and inputs are
     // masked and images (profile photos) are blocked, so messages and profiles
     // can't be read in a recording.

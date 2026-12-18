@@ -36,10 +36,10 @@ const PrivacyPolicy = () => {
             <li><strong>Flatmate search (if you use it):</strong> your move-in and leaving dates, rent budget, living habits, an optional note, and, only if you choose to give them, your gender and whether you'd like to live with women, men or anyone.</li>
             <li><strong>Messages:</strong> direct messages, group and city chat messages, and reactions.</li>
             <li><strong>Activity:</strong> when you were last active, who viewed your profile (shown to you), notifications, people you've blocked, and which emails we've sent you.</li>
-            <li><strong>Reports:</strong> if you report someone, we keep your report, the reason, and up to their last 10 messages to you as evidence.</li>
+            <li><strong>Reports:</strong> if you report someone, we keep your report, the reason, any details you add, their name and email, and up to their last 10 messages to you as evidence.</li>
             <li><strong>Partner link clicks:</strong> when you click a partner link (for example an eSIM provider), we record the partner, where the link was on the page and the city it was about.</li>
             <li><strong>Analytics (only if you accept):</strong> pages you visit, buttons you use, errors, and masked session recordings (see Cookies and analytics below).</li>
-            <li><strong>Technical data:</strong> our hosting provider logs IP addresses and browser details to keep the site secure and working, and counts page visits without cookies (Vercel Web Analytics), which can't identify you.</li>
+            <li><strong>Technical data:</strong> our hosting provider logs IP addresses and browser details to keep the site secure and working, and counts page visits without cookies (Vercel Web Analytics), which doesn't identify you by name.</li>
           </ul>
         </section>
 
@@ -84,7 +84,7 @@ const PrivacyPolicy = () => {
         <section className="mb-8">
           <h2 className="font-display text-xl font-extrabold tracking-[-0.01em] text-foreground md:text-2xl mb-3">Cookies and analytics</h2>
           <p className="text-base text-foreground/80 mb-4">We only use analytics if you click Accept in the cookie banner. If you click Reject, PostHog isn't loaded, and if you change your mind later, analytics stop and what PostHog stored in your browser is removed. You can change your choice at any time with Cookie settings at the bottom of the page or in your profile under Privacy and data.</p>
-          <p className="text-base text-foreground/80 mb-4">With your consent, PostHog records pages you visit, buttons you use and errors, linked to your account ID (not your name or email). The text on the page is not recorded. It can also make session recordings to help us fix problems. In these recordings all text and everything you type is hidden and photos are blocked, so your messages and profiles can't be read.</p>
+          <p className="text-base text-foreground/80 mb-4">With your consent, PostHog records pages you visit, buttons you use and errors, linked to your account ID and your city, universities and semester (not your name or email). The text on the page and page titles are not recorded. It can also make session recordings to help us fix problems. In these recordings all text and everything you type is hidden and photos are blocked, so your messages and profiles can't be read.</p>
           <p className="text-base text-foreground/80 mb-4">We also use your browser's local storage for things the site needs, such as keeping you signed in and remembering banners you've closed.</p>
         </section>
 

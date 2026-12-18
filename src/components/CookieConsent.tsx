@@ -1,3 +1,4 @@
+import { X } from "lucide-react";
 /**
  * GDPR-compliant cookie consent banner.
  *
@@ -84,6 +85,8 @@ const CookieConsent = () => {
     try {
       window.posthog?.stopSessionRecording?.();
       window.posthog?.opt_out_capturing?.();
+      // Stop PostHog writing its storage again after we clear it below.
+      window.posthog?.set_config?.({ disable_persistence: true });
       window.posthog?.reset?.();
       for (const store of [localStorage, sessionStorage]) {
         Object.keys(store)
@@ -112,8 +115,18 @@ const CookieConsent = () => {
         "animate-in slide-in-from-bottom duration-500 fill-mode-both"
       }
     >
-      <div className="mx-auto max-w-lg rounded-[22px] bg-card p-4 shadow-lg ring-1 ring-border sm:p-5">
-        <p className="text-sm leading-relaxed text-foreground/85">
+      <div className="relative mx-auto max-w-lg rounded-[22px] bg-card p-4 shadow-lg ring-1 ring-border sm:p-5">
+        {current !== null && (
+          <button
+            type="button"
+            aria-label="Close without changing"
+            onClick={() => setVisible(false)}
+            className="absolute right-2 top-2 flex h-10 w-10 items-center justify-center rounded-full text-foreground/70 hover:bg-muted"
+          >
+            <X className="h-5 w-5" aria-hidden="true" />
+          </button>
+        )}
+        <p className={"text-sm leading-relaxed text-foreground/85" + (current !== null ? " pr-8" : "")}>
           Can we use analytics cookies (PostHog) to see how the site is used and fix problems? It's optional and you can
           change your mind any time with Cookie settings, at the bottom of the page or in your profile.{" "}
           <Link to="/privacy-policy" className="font-semibold text-foreground underline underline-offset-2">
