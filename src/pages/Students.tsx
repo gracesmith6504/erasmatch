@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useRef } from "react";
 import { Profile } from "@/types";
 import { useStudentsData } from "@/hooks/useStudentsData";
 import { useProfiles } from "@/hooks/useProfiles";
@@ -7,7 +7,8 @@ import StudentFilters from "@/components/student/StudentFilters";
 import StudentCardGrid from "@/components/student/StudentCardGrid";
 import CitiesView from "@/components/student/CitiesView";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { Users, MapPin } from "lucide-react";
+import { Users, MapPin, GraduationCap } from "lucide-react";
+import { isPastSeasonLabel } from "@/lib/semesterParsing";
 import { useLocation, Link } from "react-router-dom";
 import { WelcomeBanner } from "@/components/WelcomeBanner";
 import { ESimRecommendation } from "@/components/esim/ESimRecommendation";
@@ -97,6 +98,16 @@ const Students = ({ currentUserId }: StudentsProps) => {
     // No scroll here: ScrollToTop handles new pages, and scrolling on every URL
     // change sent people back to the top whenever a filter or "See everyone" changed it.
   }, [location, profiles, currentUserId]);
+
+  // /students?view=been (from the homepage "already been" section): start on people who've done it.
+  const viewApplied = useRef(false);
+  useEffect(() => {
+    if (viewApplied.current || urlParams.get("view") !== "been") return;
+    const past = seasonOptions.filter((x) => isPastSeasonLabel(x));
+    if (past.length === 0) return;
+    viewApplied.current = true;
+    setSeasonFilter(past);
+  }, [urlParams, seasonOptions, setSeasonFilter]);
 
   // Sync season filter to URL
   useEffect(() => {
@@ -223,6 +234,19 @@ const Students = ({ currentUserId }: StudentsProps) => {
     return <StudentLoadingSkeleton />;
   }
 
+  // Quick views: everyone, people still to go, or people who've already done it (to ask for tips).
+  const pastSeasons = seasonOptions.filter((x) => isPastSeasonLabel(x));
+  const upcomingSeasons = seasonOptions.filter((x) => !isPastSeasonLabel(x));
+  const sameSet = (a: string[], b: string[]) => a.length === b.length && a.every((x) => b.includes(x));
+  const quickView =
+    seasonFilter.length === 0
+      ? "all"
+      : sameSet(seasonFilter, pastSeasons)
+        ? "been"
+        : sameSet(seasonFilter, upcomingSeasons)
+          ? "soon"
+          : null;
+
   const myCity = currentProfile?.city || null;
 
   return (
@@ -309,6 +333,43 @@ const Students = ({ currentUserId }: StudentsProps) => {
           <>
             <TabsContent value="list" className="mt-0 w-full">
               <h2 className="sr-only">All students</h2>
+              {(pastSeasons.length > 0 || upcomingSeasons.length > 0) && (
+                <div role="group" aria-label="Show" className="mb-4 flex flex-wrap gap-2">
+                  {[
+                    { key: "all", label: "Everyone", seasons: [] as string[] },
+                    { key: "soon", label: "Going soon", seasons: upcomingSeasons },
+                    { key: "been", label: "Already been", seasons: pastSeasons },
+                  ]
+                    .filter((v) => v.key === "all" || v.seasons.length > 0)
+                    .map((v) => {
+                      const active = quickView === v.key;
+                      return (
+                        <button
+                          key={v.key}
+                          type="button"
+                          aria-pressed={active}
+                          onClick={() => {
+                            setSeasonFilter(v.seasons);
+                            window.posthog?.capture("students_quick_view", { view: v.key });
+                          }}
+                          className={`inline-flex h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border-2 px-3.5 text-sm font-bold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2F5AE3] ${
+                            active
+                              ? "border-[#19202C] bg-[#19202C] text-white dark:border-white dark:bg-white dark:text-[#19202C]"
+                              : "border-border bg-card text-foreground hover:border-foreground/40"
+                          }`}
+                        >
+                          {v.key === "been" && <GraduationCap className="h-4 w-4" aria-hidden="true" />}
+                          {v.label}
+                        </button>
+                      );
+                    })}
+                </div>
+              )}
+              {quickView === "been" && (
+                <p className="-mt-1 mb-4 rounded-2xl bg-[#FFF4CF] px-4 py-3 text-sm font-medium text-[#19202C] dark:bg-[#F6C945]/15 dark:text-foreground">
+                  These students have already done their exchange. Ask them about neighbourhoods, rent and which courses are worth it.
+                </p>
+              )}
               <StudentFilters
                   universityFilter={universityFilter}
                   setUniversityFilter={setUniversityFilter}

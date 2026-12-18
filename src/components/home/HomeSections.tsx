@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Check, GraduationCap, MessageCircle } from "lucide-react";
+import { ArrowRight, Check, GraduationCap, MessageCircle, BedDouble } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { transformAvatarUrl } from "@/lib/avatar";
@@ -221,16 +221,20 @@ export const HomeHero = ({ isAuthenticated, primaryHref }: HomeSectionsProps) =>
               countries have joined
             </p>
           </div>
-          <ol className="mt-6 flex flex-wrap gap-2 text-sm font-semibold">
-            {["Add your city, uni and dates", "See who's going", "Message them directly"].map((step, i) => (
-              <li key={step} className="inline-flex items-center gap-2 rounded-full bg-white/10 py-1.5 pl-1.5 pr-3.5 text-white/90">
-                <span aria-hidden="true" className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-xs font-bold text-[#19202C]">
-                  {i + 1}
+          <ul className="mt-6 flex flex-col gap-2 text-[15px] font-semibold sm:flex-row sm:flex-wrap">
+            {[
+              { icon: MessageCircle, text: "Meet people before you land" },
+              { icon: BedDouble, text: "Find someone to flat-hunt with" },
+              { icon: GraduationCap, text: "Ask students who've already been" },
+            ].map(({ icon: Icon, text }) => (
+              <li key={text} className="inline-flex w-fit items-center gap-2 rounded-full bg-white/10 py-1.5 pl-1.5 pr-4 text-white">
+                <span aria-hidden="true" className="flex h-7 w-7 items-center justify-center rounded-full bg-[#F6C945] text-[#19202C]">
+                  <Icon className="h-4 w-4" />
                 </span>
-                {step}
+                {text}
               </li>
             ))}
-          </ol>
+          </ul>
         </div>
 
         {/* Who's going: real photos (no names) when the city has enough people; otherwise a labelled example. */}
@@ -459,8 +463,8 @@ export const HomeAlumni = ({ primaryHref, isAuthenticated }: HomeSectionsProps) 
           which courses are worth it.
         </p>
         <Button asChild size="lg" className="mt-8 h-12 w-full rounded-full sm:w-auto bg-white px-7 font-bold text-[#19202C] hover:bg-white/90">
-          <Link to={primaryHref}>
-            {isAuthenticated ? "Browse students" : "Find someone who's been"}
+          <Link to={isAuthenticated ? "/students?view=been" : primaryHref}>
+            {isAuthenticated ? "See who's already been" : "Find someone who's been"}
             <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
           </Link>
         </Button>
