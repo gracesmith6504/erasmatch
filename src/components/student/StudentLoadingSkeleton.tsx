@@ -3,7 +3,7 @@ import React from "react";
 const StudentLoadingSkeleton = () => {
   return (
     <div className="animate-fade-in" aria-busy="true" aria-label="Loading students">
-      <div className="h-[260px] w-full bg-[#2F5AE3] sm:h-[300px]" />
+      <div className="h-[196px] w-full bg-[#2F5AE3] sm:h-[300px]" />
       <div className="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
 
       <div className="mb-8 p-6 rounded-[24px] bg-card ring-1 ring-border/70">

@@ -10,7 +10,10 @@ import StudentCard from "@/components/student/StudentCard";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { recordProfileView } from "@/hooks/useProfileViewers";
 import { compareRecommendation, scoreRecommendation } from "@/lib/studentOrdering";
-import GradientAvatar from "@/components/ui/GradientAvatar";
+import { fallbackColour } from "./card/StudentAvatar";
+
+const getInitials = (name?: string | null) =>
+  (name || "?").split(" ").filter(Boolean).slice(0, 2).map((p) => p[0]?.toUpperCase()).join("") || "?";
 
 interface PeopleToMeetProps {
   profiles: Profile[];
@@ -36,8 +39,8 @@ const RecommendationAvatar = ({ profile, index }: { profile: Profile; index: num
         fetchPriority={priority ? "high" : "auto"}
         decoding="async"
       />
-      <AvatarFallback className="p-0 bg-transparent">
-        <GradientAvatar id={profile.id} name={profile.name} size={64} className="ring-0 shadow-none" />
+      <AvatarFallback className="bg-transparent p-0">
+        <span className={`flex h-full w-full items-center justify-center text-xl font-bold ${fallbackColour(profile.name)}`}>{getInitials(profile.name)}</span>
       </AvatarFallback>
     </Avatar>
   );

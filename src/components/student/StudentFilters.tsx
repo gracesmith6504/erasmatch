@@ -418,7 +418,7 @@ const StudentFilters = ({
           {universityFilter && universityFilter !== "all-universities" && (
             <div className="inline-flex items-center rounded-full bg-[#E8EEFD] py-1 pl-3 pr-1 text-sm font-semibold text-[#1E3FB0] dark:bg-[#2F5AE3]/20 dark:text-[#B7C8FF]">
               University: {universityFilter}
-              <button type="button" aria-label="Remove filter" className="ml-1 flex h-7 w-7 items-center justify-center rounded-full hover:bg-[#2F5AE3]/15" onClick={() => setUniversityFilter("")}>
+              <button type="button" aria-label="Remove university filter" className="ml-1 flex h-7 w-7 items-center justify-center rounded-full hover:bg-[#2F5AE3]/15" onClick={() => setUniversityFilter("")}>
                 <X className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
             </div>
@@ -426,7 +426,7 @@ const StudentFilters = ({
           {cityFilter && cityFilter !== "all-cities" && (
             <div className="inline-flex items-center rounded-full bg-[#E8EEFD] py-1 pl-3 pr-1 text-sm font-semibold text-[#1E3FB0] dark:bg-[#2F5AE3]/20 dark:text-[#B7C8FF]">
               City: {cityFilter}
-              <button type="button" aria-label="Remove filter" className="ml-1 flex h-7 w-7 items-center justify-center rounded-full hover:bg-[#2F5AE3]/15" onClick={() => setCityFilter("")}>
+              <button type="button" aria-label="Remove city filter" className="ml-1 flex h-7 w-7 items-center justify-center rounded-full hover:bg-[#2F5AE3]/15" onClick={() => setCityFilter("")}>
                 <X className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
             </div>
@@ -434,7 +434,7 @@ const StudentFilters = ({
           {overlapOnly && (
             <div className="inline-flex items-center rounded-full bg-[#E8EEFD] py-1 pl-3 pr-1 text-sm font-semibold text-[#1E3FB0] dark:bg-[#2F5AE3]/20 dark:text-[#B7C8FF]">
               Overlapping my stay
-              <button type="button" aria-label="Remove filter" className="ml-1 flex h-7 w-7 items-center justify-center rounded-full hover:bg-[#2F5AE3]/15" onClick={() => setOverlapOnly(false)}>
+              <button type="button" aria-label="Remove dates filter" className="ml-1 flex h-7 w-7 items-center justify-center rounded-full hover:bg-[#2F5AE3]/15" onClick={() => setOverlapOnly(false)}>
                 <X className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
             </div>
@@ -442,7 +442,7 @@ const StudentFilters = ({
           {seasonFilter.length > 0 && (
             <div className="inline-flex items-center rounded-full bg-[#E8EEFD] py-1 pl-3 pr-1 text-sm font-semibold text-[#1E3FB0] dark:bg-[#2F5AE3]/20 dark:text-[#B7C8FF]">
               {seasonFilter.length} season{seasonFilter.length > 1 ? 's' : ''}
-              <button type="button" aria-label="Remove filter" className="ml-1 flex h-7 w-7 items-center justify-center rounded-full hover:bg-[#2F5AE3]/15" onClick={() => setSeasonFilter([])}>
+              <button type="button" aria-label="Remove semester filter" className="ml-1 flex h-7 w-7 items-center justify-center rounded-full hover:bg-[#2F5AE3]/15" onClick={() => setSeasonFilter([])}>
                 <X className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
             </div>
@@ -450,8 +450,8 @@ const StudentFilters = ({
 
           {personalityTagsFilter.length > 0 && (
             <div className="inline-flex items-center rounded-full bg-[#E8EEFD] py-1 pl-3 pr-1 text-sm font-semibold text-[#1E3FB0] dark:bg-[#2F5AE3]/20 dark:text-[#B7C8FF]">
-              {personalityTagsFilter.length} personality tag{personalityTagsFilter.length > 1 ? 's' : ''}
-              <button type="button" aria-label="Remove filter" className="ml-1 flex h-7 w-7 items-center justify-center rounded-full hover:bg-[#2F5AE3]/15" onClick={() => setPersonalityTagsFilter([])}>
+              {personalityTagsFilter.length} interest{personalityTagsFilter.length > 1 ? 's' : ''}
+              <button type="button" aria-label="Remove interests filter" className="ml-1 flex h-7 w-7 items-center justify-center rounded-full hover:bg-[#2F5AE3]/15" onClick={() => setPersonalityTagsFilter([])}>
                 <X className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
             </div>

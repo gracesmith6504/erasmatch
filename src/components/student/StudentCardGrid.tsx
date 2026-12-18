@@ -148,7 +148,7 @@ const StudentCardGrid = ({ filteredProfiles, resetFilters, featuredProfiles = []
           </h2>
           <p className="mx-auto mb-6 max-w-md px-4 text-base text-foreground/75">
             {hasSeasonFilter
-              ? "Try removing an Upcoming Squad or Ask an Alumnus filter, or invite a friend to fill the gap."
+              ? "Try removing a semester filter, or invite a friend to fill the gap."
               : hasActiveFilters
                 ? "Try clearing a filter or two, or invite a friend who fits the bill."
                 : "Be the first to invite your crew and start the conversation."}

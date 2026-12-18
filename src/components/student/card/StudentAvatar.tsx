@@ -20,7 +20,7 @@ const FALLBACKS = [
   "bg-[#047857] text-white",
   "bg-[#7C3AED] text-white",
 ];
-const fallbackColour = (name?: string | null) => {
+export const fallbackColour = (name?: string | null) => {
   const key = name || "?";
   let h = 0;
   for (let i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) >>> 0;

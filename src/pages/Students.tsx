@@ -234,7 +234,7 @@ const Students = ({ currentUserId }: StudentsProps) => {
     <Tabs
       value={activeTab}
       onValueChange={(value) => setActiveTab(value as "list" | "cities")}
-      className="w-full overflow-x-hidden animate-fade-in"
+      className="w-full overflow-x-hidden"
     >
       <SEO
         title="Find Erasmus Students by City & University | ErasMatch"
@@ -247,18 +247,18 @@ const Students = ({ currentUserId }: StudentsProps) => {
       <header className="relative overflow-hidden bg-[#2F5AE3] text-white">
         <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-24 hidden h-72 w-72 rounded-full bg-[#F6C945] sm:block" />
         <div aria-hidden="true" className="pointer-events-none absolute -bottom-32 left-1/4 h-64 w-64 rounded-full bg-white/10" />
-        <div className="relative mx-auto max-w-7xl px-4 pb-8 pt-7 sm:px-6 sm:pb-10 sm:pt-10 lg:px-8">
+        <div className="relative mx-auto max-w-7xl px-4 pb-5 pt-5 sm:px-6 sm:pb-10 sm:pt-10 lg:px-8">
           <span className="inline-flex items-center gap-2 rounded-full bg-[#19202C] px-3.5 py-1.5 text-sm font-bold text-white">
             <Users className="h-4 w-4 text-[#F6C945]" aria-hidden="true" /> Students
           </span>
-          <h1 className="mt-4 max-w-3xl font-display text-[2.3rem] font-extrabold leading-[1.03] tracking-[-0.035em] [text-wrap:balance] sm:text-6xl">
+          <h1 className="mt-3 max-w-3xl font-display text-[2rem] font-extrabold leading-[1.03] tracking-[-0.035em] [text-wrap:balance] sm:text-6xl">
             {myCity ? `Find your people in ${myCity}.` : "Find your Erasmus people."}
           </h1>
-          <p className="mt-3 max-w-2xl text-base font-medium text-white/90 sm:text-lg">
-            Filter by city, uni and dates, then say hi. It's free.
+          <p className="mt-3 hidden max-w-2xl text-base font-medium text-white/90 sm:block sm:text-lg">
+            Filter by city, uni and dates, then say hi.
           </p>
           {!showFullRecommendations && (
-            <TabsList className="mt-6 h-auto w-full rounded-full bg-[#19202C]/25 p-1 sm:w-auto">
+            <TabsList className="mt-4 h-auto sm:mt-6 w-full rounded-full bg-[#19202C]/25 p-1 sm:w-auto">
               <TabsTrigger
                 value="list"
                 className="h-10 flex-1 rounded-full px-5 text-[15px] font-bold text-white/90 data-[state=active]:bg-white data-[state=active]:text-[#19202C] sm:flex-none"
@@ -278,7 +278,7 @@ const Students = ({ currentUserId }: StudentsProps) => {
         </div>
       </header>
 
-      <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+      <div className="mx-auto w-full max-w-7xl animate-fade-in px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
 
         {showBanner && (
           <WelcomeBanner cityName={cityName} hasAvatar={hasAvatar} />
@@ -304,6 +304,7 @@ const Students = ({ currentUserId }: StudentsProps) => {
         {!showFullRecommendations && (
           <>
             <TabsContent value="list" className="mt-0 w-full">
+              <h2 className="sr-only">All students</h2>
               <StudentFilters
                   universityFilter={universityFilter}
                   setUniversityFilter={setUniversityFilter}

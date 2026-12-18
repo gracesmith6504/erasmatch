@@ -59,7 +59,7 @@ const StudentCardActions: React.FC<StudentCardActionsProps> = ({
       <Button
         variant="outline"
         size="sm"
-        className="h-11 w-full rounded-full border-0 bg-[#2F5AE3] text-[15px] font-bold text-white transition-colors hover:bg-[#2F5AE3]/90 hover:text-white"
+        className="relative z-10 h-11 w-full rounded-full border-0 bg-[#2F5AE3] text-[15px] font-bold text-white transition-colors hover:bg-[#2F5AE3]/90 hover:text-white"
         onClick={handleConnectClick}
       >
         <UserPlus className="mr-1.5 h-4 w-4" aria-hidden="true" /> Connect
