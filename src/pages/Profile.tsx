@@ -172,10 +172,10 @@ const Profile = () => {
                   <div className="flex items-center justify-between rounded-[20px] bg-secondary/60 p-4">
                     <div className="space-y-0.5">
                       <Label htmlFor="email-notifications" className="text-sm font-medium text-foreground">
-                        Email notifications
+                        Emails from ErasMatch
                       </Label>
                       <p className="text-sm text-muted-foreground">
-                        Receive an email when someone messages you
+                        New messages, unread reminders and a tips email before you arrive
                       </p>
                     </div>
                     <Switch

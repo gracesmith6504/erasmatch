@@ -124,7 +124,7 @@ const Auth = ({ onLogin }: AuthProps) => {
     }
 
     if (isSignUp && !privacyConsent) {
-      toast.error("Please agree to the Privacy Policy to continue");
+      toast.error("Please confirm you're 16 or older and agree to the Privacy Policy and Terms");
       setLoading(false);
       return;
     }
@@ -301,6 +301,14 @@ const Auth = ({ onLogin }: AuthProps) => {
               </svg>
               {googleLoading ? "Connecting..." : "Continue with Google"}
             </Button>
+            {isSignup && (
+              <p className="mt-2 text-center text-xs leading-relaxed text-muted-foreground">
+                By continuing with Google you confirm you're 16 or older and agree to the{" "}
+                <Link to="/privacy-policy" className="font-semibold text-foreground underline underline-offset-2">Privacy Policy</Link>{" "}
+                and{" "}
+                <Link to="/terms" className="font-semibold text-foreground underline underline-offset-2">Terms</Link>.
+              </p>
+            )}
 
             {/* Divider */}
             <div className="relative my-6">
@@ -397,7 +405,7 @@ const Auth = ({ onLogin }: AuthProps) => {
                     className="mt-0.5 h-5 w-5"
                   />
                   <Label htmlFor="privacy-consent" className="text-sm font-normal leading-relaxed text-muted-foreground">
-                    I agree to the{" "}
+                    I'm 16 or older and agree to the{" "}
                     <Link to="/privacy-policy" className="font-semibold text-foreground underline underline-offset-2" target="_blank" rel="noopener noreferrer">
                       Privacy Policy
                     </Link>{" "}

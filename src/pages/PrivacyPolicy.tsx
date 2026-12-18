@@ -11,7 +11,7 @@ const PrivacyPolicy = () => {
     <div className="bg-background px-4 py-10 md:px-8 md:py-14">
       <SEO
         title="Privacy Policy | ErasMatch"
-        description="How ErasMatch collects, uses, and protects your data. GDPR-compliant, EU-hosted analytics, and full data export & deletion controls."
+        description="How ErasMatch collects, uses and protects your data, who can see it, and how to download or delete it."
         path="/privacy-policy"
       />
       <div className="mx-auto max-w-3xl rounded-[28px] bg-card p-6 ring-1 ring-border/70 md:p-10">
@@ -20,177 +20,114 @@ const PrivacyPolicy = () => {
 
         <section className="mb-8">
           <h2 className="font-display text-xl font-extrabold tracking-[-0.01em] text-foreground md:text-2xl mb-3">Summary</h2>
-          <p className="text-base text-foreground/80 mb-4">
-            We collect basic info (like your name, email, and university) to help you connect with other Erasmus students. We never sell your data, and we follow GDPR. You're always in control of your info and can export or delete it anytime.
-          </p>
+          <p className="text-base text-foreground/80 mb-4">ErasMatch helps Erasmus and exchange students find each other before they arrive. We use your profile to show you to other students and to suggest people to meet. We don't sell your data and we don't show ads based on it. Analytics only run if you say yes. You can download or delete your data at any time from your profile.</p>
         </section>
 
         <section className="mb-8">
-          <h2 className="font-display text-xl font-extrabold tracking-[-0.01em] text-foreground md:text-2xl mb-3">Introduction</h2>
-          <p className="text-base text-foreground/80 mb-4">
-            This Privacy Policy explains how ErasMatch ("we", "us", or "our") collects, uses, and shares your information when you use our website and services. By using ErasMatch, you agree to the collection and use of information in accordance with this policy.
-          </p>
+          <h2 className="font-display text-xl font-extrabold tracking-[-0.01em] text-foreground md:text-2xl mb-3">Who runs ErasMatch</h2>
+          <p className="text-base text-foreground/80 mb-4">ErasMatch is run by Grace Smith, a student based in Ireland, who is the data controller for your personal data. You can contact us about anything in this policy at <a href="mailto:erasmatchbusiness@gmail.com" className="font-semibold text-[#2F5AE3] underline underline-offset-2 dark:text-[#8AA6FF]">erasmatchbusiness@gmail.com</a>.</p>
         </section>
 
         <section className="mb-8">
-          <h2 className="font-display text-xl font-extrabold tracking-[-0.01em] text-foreground md:text-2xl mb-3">Who We Are</h2>
-          <p className="text-base text-foreground/80 mb-4">
-            ErasMatch is a platform designed to connect Erasmus students worldwide for better exchange experiences. Our mission is to facilitate connections between students participating in exchange programs to enhance their educational journey.
-          </p>
-        </section>
-
-        <section className="mb-8">
-          <h2 className="font-display text-xl font-extrabold tracking-[-0.01em] text-foreground md:text-2xl mb-3">What We Collect</h2>
-          <ul className="list-disc pl-5 text-base text-foreground/80 space-y-2">
-            <li>Name and email address</li>
-            <li>University and course details</li>
-            <li>Profile information (bio, interests, destination preferences)</li>
-            <li>
-              If you use flatmate search: your move-in and leaving dates, rent budget, living habits, an optional note,
-              and, only if you choose to give them, your gender and whether you'd like to live with women, men or anyone
-            </li>
-            <li>Message content (stored securely and associated with your profile)</li>
-            <li>Activity data (e.g. last active time)</li>
-            <li>Consent records (when and how you agreed to this policy)</li>
-            <li>Anonymized usage analytics (see Cookies & Analytics section below)</li>
+          <h2 className="font-display text-xl font-extrabold tracking-[-0.01em] text-foreground md:text-2xl mb-3">What we collect</h2>
+          <ul className="list-disc pl-5 text-base text-foreground/80 space-y-2 mb-4">
+            <li><strong>Account:</strong> your email address and a password (or your Google account if you sign in with Google), and when you agreed to this policy.</li>
+            <li><strong>Profile:</strong> your name, photo, home university, host university and city, course, semester, arrival and leaving dates, a short bio, interests and what you're looking for. You choose what to add.</li>
+            <li><strong>Flatmate search (if you use it):</strong> your move-in and leaving dates, rent budget, living habits, an optional note, and, only if you choose to give them, your gender and whether you'd like to live with women, men or anyone.</li>
+            <li><strong>Messages:</strong> direct messages, group and city chat messages, and reactions.</li>
+            <li><strong>Activity:</strong> when you were last active, who viewed your profile (shown to you), notifications, people you've blocked or reported, and which emails we've sent you.</li>
+            <li><strong>Partner link clicks:</strong> when you click a partner link (for example an eSIM provider), we record the partner, where the link was on the page and the city it was about.</li>
+            <li><strong>Analytics (only if you accept):</strong> pages you visit, buttons you use, errors, and masked session recordings (see Cookies and analytics below).</li>
+            <li><strong>Technical data:</strong> our hosting provider logs IP addresses and browser details to keep the site secure and working.</li>
           </ul>
         </section>
 
         <section className="mb-8">
-          <h2 className="font-display text-xl font-extrabold tracking-[-0.01em] text-foreground md:text-2xl mb-3">How We Use Your Data</h2>
-          <ul className="list-disc pl-5 text-base text-foreground/80 space-y-2">
-            <li>Provide, operate, and maintain our services</li>
-            <li>Connect you with other Erasmus students</li>
-            <li>
-              Show your flatmate search to other students heading to the same city and suggest good matches. Your
-              gender and who you'd like to live with are never shown to anyone: they're only used to decide who sees
-              your search
-            </li>
-            <li>Improve and personalize your experience</li>
-            <li>Communicate with you about updates and service-related matters</li>
-            <li>Ensure the reliability and safety of the platform</li>
-            <li>Moderate content and respond to reports of abuse or policy violations</li>
-            <li>Prevent misuse, fraud, or security breaches</li>
-            <li>Comply with legal obligations</li>
+          <h2 className="font-display text-xl font-extrabold tracking-[-0.01em] text-foreground md:text-2xl mb-3">Why we use it, and our legal basis</h2>
+          <ul className="list-disc pl-5 text-base text-foreground/80 space-y-2 mb-4">
+            <li><strong>To run ErasMatch for you (contract):</strong> your account, your profile, showing you to other students and them to you, messages, the flatmate search, and emails about your account and new messages.</li>
+            <li><strong>With your consent:</strong> analytics cookies and session recordings, and your gender and who you'd like to live with in the flatmate search (which are never shown to anyone; they only decide who sees your search). You can withdraw consent at any time.</li>
+            <li><strong>Our legitimate interests:</strong> keeping ErasMatch safe (moderation, blocking and reports, preventing misuse), securing the service, a reminder if you have unread messages, a tips email about a week before your arrival date, measuring partner link clicks, and showing photos (without names) of members on public pages so visitors can see real students use ErasMatch. You can object to any of these (see Your rights).</li>
           </ul>
         </section>
 
         <section className="mb-8">
-          <h2 className="font-display text-xl font-extrabold tracking-[-0.01em] text-foreground md:text-2xl mb-3">Legal Basis for Processing</h2>
-          <p className="text-base text-foreground/80 mb-4">
-            We process your personal data based on your consent (e.g. when you create an account or complete your profile) and legitimate interests (e.g. improving the platform or preventing abuse). You may withdraw your consent at any time by deleting your account.
-          </p>
-        </section>
-
-        <section className="mb-8">
-          <h2 className="font-display text-xl font-extrabold tracking-[-0.01em] text-foreground md:text-2xl mb-3">Who We Share It With</h2>
-          <ul className="list-disc pl-5 text-base text-foreground/80 space-y-2">
-            <li>Supabase (for authentication, profile, and message storage) - GDPR compliant</li>
-            <li>Resend (for sending email notifications) - GDPR compliant</li>
-            <li>Vercel (for hosting and infrastructure) - GDPR compliant</li>
-            <li>PostHog (for product analytics, consent-gated) - EU-hosted, GDPR compliant</li>
-            <li>Impact.com (for affiliate link attribution) - GDPR compliant with Standard Contractual Clauses</li>
-            <li>Legal authorities when required by law</li>
-          </ul>
-          <p className="text-base text-foreground/80 mt-2">
-            If ErasMatch is sold or merged with another company, your data may be transferred to the new owner so the
-            service can continue. They will have to keep to this policy, and we'll tell you before it happens so you
-            can delete your account if you prefer.
-          </p>
-          <p className="text-base text-foreground/80 mt-2">
-            Our providers act as data processors and are bound by Data Processing Agreements that ensure GDPR compliance. All data is processed within the EU/EEA or with adequate safeguards in place.
-          </p>
-        </section>
-
-        <section className="mb-8">
-          <h2 className="font-display text-xl font-extrabold tracking-[-0.01em] text-foreground md:text-2xl mb-3">International Data Transfers</h2>
-          <p className="text-base text-foreground/80 mb-4">
-            Some of our service providers may process data outside the European Economic Area (EEA). When this occurs, we ensure adequate safeguards are in place, such as Standard Contractual Clauses approved by the European Commission or adequacy decisions.
-          </p>
-        </section>
-
-        <section className="mb-8">
-          <h2 className="font-display text-xl font-extrabold tracking-[-0.01em] text-foreground md:text-2xl mb-3">Cookies & Analytics</h2>
-          <p className="text-base text-foreground/80 mb-4">
-            ErasMatch uses PostHog for product analytics to understand how students use the platform and improve the experience. All analytics data is processed and stored on EU servers (eu.posthog.com) in compliance with GDPR.
-          </p>
-          <p className="text-base text-foreground/80 mb-4">
-            Analytics cookies are only set after you give consent via the cookie banner shown on your first visit. If you decline, no analytics cookies are placed and PostHog is not loaded. You can change your preference at any time by clearing your browser's local storage for this site or contacting us.
-          </p>
-        </section>
-
-        <section className="mb-8">
-          <h2 className="font-display text-xl font-extrabold tracking-[-0.01em] text-foreground md:text-2xl mb-3">Third-Party Links & Affiliate Partners</h2>
-          <p className="text-base text-foreground/80 mb-4">
-            ErasMatch may display links to third-party services that we believe are useful for Erasmus students, such as eSIM providers, travel insurance, or banking tools. Some of these links are affiliate links, which means ErasMatch may earn a commission if you make a purchase through them, at no extra cost to you.
-          </p>
-          <p className="text-base text-foreground/80 mb-4">
-            When you click an affiliate or partner link, we record the click (partner name, placement location, and your destination city if applicable) via our analytics platform to measure engagement. The destination URL may include tracking parameters (such as UTM tags) so the partner can attribute the visit to ErasMatch.
-          </p>
-          <p className="text-base text-foreground/80 mb-4">
-            Third-party services have their own privacy policies and terms of service. We encourage you to review them before making a purchase. ErasMatch is not responsible for the privacy practices or content of third-party sites.
-          </p>
-          <ul className="list-disc pl-5 text-base text-foreground/80 space-y-2">
-            <li>Affiliate tracking is managed through Impact.com: <a href="https://impact.com/privacy-policy/" className="font-semibold text-[#2F5AE3] underline underline-offset-2 dark:text-[#8AA6FF]" target="_blank" rel="noopener noreferrer">Impact.com Privacy Policy</a></li>
+          <h2 className="font-display text-xl font-extrabold tracking-[-0.01em] text-foreground md:text-2xl mb-3">Who can see your information</h2>
+          <ul className="list-disc pl-5 text-base text-foreground/80 space-y-2 mb-4">
+            <li><strong>Signed-in students</strong> can see your profile (not your email address) and message you. Direct messages are only visible to you and the other person. Group and city chats are visible to all members of that group or city.</li>
+            <li><strong>Anyone on the internet</strong> can see: profile photos without names on our homepage and city pages, and the first name and photo of the person who shared an invite link with them. Full profiles are never public.</li>
+            <li><strong>Administrators</strong> may look at messages and profiles only when there is a reason, such as a report, a safety concern or a suspected breach of our Terms.</li>
+            <li>If you don't want your photo to appear on our public pages, email us and we'll remove it.</li>
           </ul>
         </section>
 
         <section className="mb-8">
-          <h2 className="font-display text-xl font-extrabold tracking-[-0.01em] text-foreground md:text-2xl mb-3">Your Rights (GDPR)</h2>
-          <ul className="list-disc pl-5 text-base text-foreground/80 space-y-2">
-            <li><strong>Access:</strong> Request a copy of your personal data (use "Download My Data" in your profile)</li>
-            <li><strong>Rectification:</strong> Correct inaccurate or incomplete data</li>
-            <li><strong>Erasure:</strong> Request deletion of your data ("right to be forgotten")</li>
-            <li><strong>Restriction:</strong> Limit how we process your data</li>
-            <li><strong>Portability:</strong> Receive your data in a portable format</li>
-            <li><strong>Objection:</strong> Object to processing based on legitimate interests</li>
-            <li><strong>Withdraw consent:</strong> Withdraw your consent at any time</li>
+          <h2 className="font-display text-xl font-extrabold tracking-[-0.01em] text-foreground md:text-2xl mb-3">Service providers we use</h2>
+          <p className="text-base text-foreground/80 mb-4">These companies process data for us under data processing agreements and only on our instructions:</p>
+          <ul className="list-disc pl-5 text-base text-foreground/80 space-y-2 mb-4">
+            <li><strong>Supabase</strong>: database, sign-in and photo storage.</li>
+            <li><strong>Vercel</strong>: website hosting.</li>
+            <li><strong>Resend</strong>: sending emails.</li>
+            <li><strong>PostHog</strong> (EU servers): analytics, only if you accept.</li>
+            <li><strong>Google</strong>: only if you choose to sign in with Google.</li>
           </ul>
-          <p className="text-base text-foreground/80 mt-2">
-            To exercise any of these rights, use the tools in your profile or email us at <a href="mailto:erasmatchbusiness@gmail.com" className="font-semibold text-[#2F5AE3] underline underline-offset-2 dark:text-[#8AA6FF]">erasmatchbusiness@gmail.com</a>. We will respond within 30 days.
-          </p>
+          <p className="text-base text-foreground/80 mb-4">Partner sites such as our eSIM partner Airalo (through Impact.com) only receive information if you click a partner link and visit them, under their own privacy policies (see <a href="https://impact.com/privacy-policy/" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#2F5AE3] underline underline-offset-2 dark:text-[#8AA6FF]">Impact.com's privacy policy</a>). We earn a small commission on some of these links, at no extra cost to you.</p>
+          <p className="text-base text-foreground/80 mb-4">We may also share information if the law requires it. If ErasMatch is sold or merged with another company, your data may be transferred to the new owner so the service can continue. They will have to keep to this policy, and we'll tell you before it happens so you can delete your account if you prefer.</p>
         </section>
 
         <section className="mb-8">
-          <h2 className="font-display text-xl font-extrabold tracking-[-0.01em] text-foreground md:text-2xl mb-3">Data Retention</h2>
-          <p className="text-base text-foreground/80 mb-4">
-            We retain your data only as long as needed to provide the service and fulfill the purposes outlined in this policy. When you delete your account, your data is immediately marked for deletion and removed from our systems. A flatmate search is deleted automatically 30 days after the leaving date you gave (or about six months after your move-in date if you didn't give one), and you can delete it yourself at any time. Some data may be retained for legal compliance (e.g. financial records) for the minimum period required by law.
-          </p>
+          <h2 className="font-display text-xl font-extrabold tracking-[-0.01em] text-foreground md:text-2xl mb-3">Transfers outside the EU</h2>
+          <p className="text-base text-foreground/80 mb-4">Some of our providers are based in the United States or may process data there. Where that happens, transfers are protected by the EU-US Data Privacy Framework or the European Commission's Standard Contractual Clauses.</p>
         </section>
 
         <section className="mb-8">
-          <h2 className="font-display text-xl font-extrabold tracking-[-0.01em] text-foreground md:text-2xl mb-3">Messages & Content</h2>
-          <ul className="list-disc pl-5 text-base text-foreground/80 space-y-2">
-            <li><strong>Direct messages</strong> are private and only visible to the sender and receiver.</li>
-            <li><strong>Group and city chats</strong> are visible to all registered users in that group or city.</li>
-            <li>Platform administrators may access message content and user-generated content for the purposes of safety, moderation, and responding to reports of abuse or policy violations.</li>
-            <li>Content is only reviewed when there is a legitimate reason, such as a user report, safety concern, or investigation of a policy violation.</li>
+          <h2 className="font-display text-xl font-extrabold tracking-[-0.01em] text-foreground md:text-2xl mb-3">Cookies and analytics</h2>
+          <p className="text-base text-foreground/80 mb-4">We only use analytics if you click Accept in the cookie banner. If you click Reject, PostHog is never loaded. You can change your choice at any time with Cookie settings at the bottom of every page, and rejecting also removes what PostHog stored in your browser.</p>
+          <p className="text-base text-foreground/80 mb-4">With your consent, PostHog records pages you visit, buttons you use and errors, linked to your account ID (not your name or email). It can also make session recordings to help us fix problems. In these recordings all text and everything you type is hidden and photos are blocked, so your messages and profiles can't be read.</p>
+          <p className="text-base text-foreground/80 mb-4">We also use your browser's local storage for things the site needs, such as keeping you signed in and remembering banners you've closed.</p>
+        </section>
+
+        <section className="mb-8">
+          <h2 className="font-display text-xl font-extrabold tracking-[-0.01em] text-foreground md:text-2xl mb-3">Emails</h2>
+          <p className="text-base text-foreground/80 mb-4">We send: a welcome email when you join, an email when someone messages you (at most three a day), a reminder if you have unread messages, and a tips email about a week before your arrival date that shows who else is arriving and an eSIM partner offer. You can turn off emails at any time in your profile under Privacy and data, or by emailing us.</p>
+        </section>
+
+        <section className="mb-8">
+          <h2 className="font-display text-xl font-extrabold tracking-[-0.01em] text-foreground md:text-2xl mb-3">How long we keep it</h2>
+          <ul className="list-disc pl-5 text-base text-foreground/80 space-y-2 mb-4">
+            <li>Your account, profile and messages: until you delete your account.</li>
+            <li>When you delete your account we delete your profile, photo, messages, chat messages, reactions, profile views, notifications, blocks and email logs straight away. Records of partner link clicks are kept without anything linking them to you.</li>
+            <li>A flatmate search is deleted automatically 30 days after the leaving date you gave (or about six months after your move-in date if you didn't give one), and you can delete it yourself at any time.</li>
+            <li>Analytics data in PostHog is linked to your account ID. To have it deleted, email us.</li>
+            <li>Backups and our providers' logs are deleted on their normal schedules.</li>
           </ul>
         </section>
 
         <section className="mb-8">
-          <h2 className="font-display text-xl font-extrabold tracking-[-0.01em] text-foreground md:text-2xl mb-3">Data Security</h2>
-          <p className="text-base text-foreground/80 mb-4">
-            We implement appropriate technical and organizational measures to protect your personal data against unauthorized access, alteration, disclosure, or destruction. This includes encryption in transit and at rest, database-level access controls that restrict data visibility to authorized users, and regular security assessments.
-          </p>
+          <h2 className="font-display text-xl font-extrabold tracking-[-0.01em] text-foreground md:text-2xl mb-3">Your rights</h2>
+          <ul className="list-disc pl-5 text-base text-foreground/80 space-y-2 mb-4">
+            <li><strong>Access and portability:</strong> download your data with Download my data in your profile.</li>
+            <li><strong>Correction:</strong> edit your profile at any time.</li>
+            <li><strong>Erasure:</strong> delete your account in your profile under Privacy and data.</li>
+            <li><strong>Withdraw consent:</strong> Cookie settings at the bottom of every page, or remove optional flatmate details.</li>
+            <li><strong>Object or restrict:</strong> email us, for example to keep your photo off public pages or to stop tips emails.</li>
+          </ul>
+          <p className="text-base text-foreground/80 mb-4">Email <a href="mailto:erasmatchbusiness@gmail.com" className="font-semibold text-[#2F5AE3] underline underline-offset-2 dark:text-[#8AA6FF]">erasmatchbusiness@gmail.com</a> for anything else. We'll reply within one month. If you're unhappy with how we handle your data you can complain to the Irish Data Protection Commission (<a href="https://www.dataprotection.ie" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#2F5AE3] underline underline-offset-2 dark:text-[#8AA6FF]">dataprotection.ie</a>) or the data protection authority where you live.</p>
         </section>
 
         <section className="mb-8">
-          <h2 className="font-display text-xl font-extrabold tracking-[-0.01em] text-foreground md:text-2xl mb-3">Changes to This Policy</h2>
-          <p className="text-base text-foreground/80 mb-4">
-            We may update this Privacy Policy from time to time. Updates will be posted on this page, and we may notify you via email if the changes are significant. We encourage you to review the policy periodically.
-          </p>
+          <h2 className="font-display text-xl font-extrabold tracking-[-0.01em] text-foreground md:text-2xl mb-3">Age</h2>
+          <p className="text-base text-foreground/80 mb-4">ErasMatch is for people aged 16 and over. If we learn that someone under 16 has an account, we'll delete it.</p>
         </section>
 
-        <section className="mb-4">
-          <h2 className="font-display text-xl font-extrabold tracking-[-0.01em] text-foreground md:text-2xl mb-3">Contact & Data Protection Officer</h2>
-          <p className="text-base text-foreground/80">
-            If you have any questions about this Privacy Policy or wish to exercise your rights, please contact us at:
-            <a href="mailto:erasmatchbusiness@gmail.com" className="font-semibold text-[#2F5AE3] underline underline-offset-2 dark:text-[#8AA6FF] ml-1">erasmatchbusiness@gmail.com</a>
-          </p>
-          <p className="text-base text-foreground/80 mt-2">
-            You also have the right to lodge a complaint with your local data protection authority if you believe we have not handled your personal data properly.
-          </p>
+        <section className="mb-8">
+          <h2 className="font-display text-xl font-extrabold tracking-[-0.01em] text-foreground md:text-2xl mb-3">Security</h2>
+          <p className="text-base text-foreground/80 mb-4">Data is encrypted in transit and at rest, and database rules limit who can see what. No system is perfectly secure. If a breach affects your data and puts you at risk, we'll tell you and the Data Protection Commission as the law requires.</p>
+        </section>
+
+        <section className="mb-8">
+          <h2 className="font-display text-xl font-extrabold tracking-[-0.01em] text-foreground md:text-2xl mb-3">Changes to this policy</h2>
+          <p className="text-base text-foreground/80 mb-4">We'll post any changes here and update the date below. If a change is significant we'll tell you by email or on the site before it takes effect.</p>
         </section>
 
         <div className="text-center mt-10 text-sm text-muted-foreground">

@@ -107,5 +107,13 @@ export const initPostHog = (): void => {
     // Report uncaught JavaScript errors so broken pages show up in PostHog
     // Error tracking instead of going unnoticed.
     capture_exceptions: true,
+    // Session recordings never show what's on screen: all text and inputs are
+    // masked and images (profile photos) are blocked, so messages and profiles
+    // can't be read in a recording.
+    session_recording: {
+      maskAllInputs: true,
+      maskTextSelector: "*",
+      blockSelector: "img, video, [data-private]",
+    },
   });
 };

@@ -38,8 +38,18 @@ const setStoredConsent = (analytics: boolean): void => {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(value));
 };
 
+/** Event any page can fire to reopen the banner ("Cookie settings" in the footer). */
+export const OPEN_COOKIE_SETTINGS = "erasmatch:open-cookie-settings";
+export const openCookieSettings = () => window.dispatchEvent(new Event(OPEN_COOKIE_SETTINGS));
+
 const CookieConsent = () => {
   const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const open = () => setVisible(true);
+    window.addEventListener(OPEN_COOKIE_SETTINGS, open);
+    return () => window.removeEventListener(OPEN_COOKIE_SETTINGS, open);
+  }, []);
 
   useEffect(() => {
     const consent = getStoredConsent();
@@ -60,11 +70,26 @@ const CookieConsent = () => {
   const accept = () => {
     setStoredConsent(true);
     initPostHog();
+    window.posthog?.opt_in_capturing?.();
     setVisible(false);
   };
 
   const decline = () => {
     setStoredConsent(false);
+    // Withdrawing consent: stop analytics now and remove what PostHog stored in this browser.
+    try {
+      window.posthog?.opt_out_capturing?.();
+      window.posthog?.reset?.();
+      Object.keys(localStorage)
+        .filter((k) => k.startsWith("ph_"))
+        .forEach((k) => localStorage.removeItem(k));
+      document.cookie.split(";").forEach((c) => {
+        const name = c.split("=")[0].trim();
+        if (name.startsWith("ph_")) document.cookie = `${name}=; Max-Age=0; path=/; domain=${location.hostname.replace(/^www\./, ".")}`;
+      });
+    } catch {
+      // analytics never loaded or storage blocked: nothing to remove
+    }
     setVisible(false);
   };
 
@@ -72,33 +97,29 @@ const CookieConsent = () => {
 
   return (
     <div
+      role="dialog"
+      aria-label="Cookie choices"
       className={
         "fixed inset-x-0 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-50 p-4 sm:p-6 md:bottom-0 " +
         "animate-in slide-in-from-bottom duration-500 fill-mode-both"
       }
     >
-      <div
-        className={
-          "mx-auto max-w-lg rounded-xl border border-border bg-card p-4 sm:p-5 " +
-          "shadow-lg"
-        }
-      >
-        <p className="text-sm leading-relaxed text-muted-foreground">
-          We use analytics cookies to improve your experience.{" "}
-          <Link
-            to="/privacy-policy"
-            className="underline underline-offset-2 text-foreground hover:text-primary"
-          >
+      <div className="mx-auto max-w-lg rounded-[22px] bg-card p-4 shadow-lg ring-1 ring-border sm:p-5">
+        <p className="text-sm leading-relaxed text-foreground/85">
+          Can we use analytics cookies (PostHog) to see how the site is used and fix problems? It's optional and you can
+          change your mind any time under Cookie settings at the bottom of the page.{" "}
+          <Link to="/privacy-policy" className="font-semibold text-foreground underline underline-offset-2">
             Privacy Policy
           </Link>
         </p>
 
-        <div className="mt-3 flex items-center gap-3">
-          <Button size="sm" onClick={accept}>
-            Accept All
+        {/* Both choices look the same: saying no is as easy as saying yes. */}
+        <div className="mt-3 grid grid-cols-2 gap-2">
+          <Button size="sm" variant="outline" className="h-11 rounded-full border-2 font-bold" onClick={decline}>
+            Reject
           </Button>
-          <Button size="sm" variant="outline" onClick={decline}>
-            Necessary Only
+          <Button size="sm" variant="outline" className="h-11 rounded-full border-2 font-bold" onClick={accept}>
+            Accept
           </Button>
         </div>
       </div>

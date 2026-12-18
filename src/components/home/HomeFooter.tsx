@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { openCookieSettings } from "@/components/CookieConsent";
 import { LogoMark } from "@/components/layout/navbar/AccountMenu";
 
 const TOP_CITIES = [
@@ -43,6 +44,11 @@ export const HomeFooter = () => {
               <li><a href="mailto:erasmatchbusiness@gmail.com" className={LINK}>Contact</a></li>
               <li><Link to="/privacy-policy" className={LINK}>Privacy</Link></li>
               <li><Link to="/terms" className={LINK}>Terms</Link></li>
+              <li>
+                <button type="button" onClick={openCookieSettings} className={LINK}>
+                  Cookie settings
+                </button>
+              </li>
             </ul>
           </nav>
           <div>
