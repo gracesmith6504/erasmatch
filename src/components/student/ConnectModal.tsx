@@ -68,6 +68,7 @@ const ConnectModal: React.FC<ConnectModalProps> = ({
   const [them, setThem] = useState<OpenerProfile | null>(null);
   useEffect(() => {
     if (!open || !studentId) return;
+    setThem(null);
     let alive = true;
     supabase
       .from("profiles")

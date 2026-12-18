@@ -1,6 +1,4 @@
-import { Fragment } from "react";
-
-import React, { useState, useEffect, useMemo } from "react";
+import React, { Fragment, useState, useEffect, useMemo } from "react";
 import { Button } from "@/components/ui/button";
 import { Users, UserPlus, ChevronLeft, ChevronRight, RotateCcw } from "lucide-react";
 import { Profile } from "@/types";
@@ -138,6 +136,7 @@ const StudentCardGrid = ({ filteredProfiles, resetFilters, featuredProfiles = []
       </div>
 
       {filteredProfiles.length === 0 ? (
+        <>
         <div className="rounded-[28px] bg-[#E8EEFD] px-4 py-12 text-center dark:bg-[#2F5AE3]/15 md:py-16">
           <div className="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-[#2F5AE3] text-white">
             {hasActiveFilters ? <Users className="h-8 w-8" /> : <UserPlus className="h-8 w-8" />}
@@ -171,6 +170,8 @@ const StudentCardGrid = ({ filteredProfiles, resetFilters, featuredProfiles = []
             )}
           </div>
         </div>
+        {inFeed && <div className="mt-5 empty:hidden">{inFeed}</div>}
+        </>
       ) : (
         <>
           <div className="mb-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -183,8 +184,8 @@ const StudentCardGrid = ({ filteredProfiles, resetFilters, featuredProfiles = []
                   priority={i < 3}
                   flatmateSearch={flatmateFlags?.has(profile.id) ?? false}
                 />
-                {inFeed && currentPage === 1 && i === Math.min(2, currentProfiles.length - 1) && (
-                  <div className="col-span-full">{inFeed}</div>
+                {inFeed && currentPage === 1 && i === Math.min(5, currentProfiles.length - 1) && (
+                  <div className="col-span-full empty:hidden">{inFeed}</div>
                 )}
               </Fragment>
             ))}

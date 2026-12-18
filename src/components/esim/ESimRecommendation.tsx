@@ -8,6 +8,13 @@ import { airaloLinkFor, airaloOffer, daysUntil, ESIM_SOON_DAYS } from "@/lib/air
 // when people actually need an eSIM.
 const DISMISS_KEY = "esim-dismissed-v2";
 
+const EU_EEA = new Set([
+  "austria", "belgium", "bulgaria", "croatia", "cyprus", "czech republic", "czechia", "denmark", "estonia",
+  "finland", "france", "germany", "greece", "hungary", "ireland", "italy", "latvia", "lithuania", "luxembourg",
+  "malta", "netherlands", "the netherlands", "poland", "portugal", "romania", "slovakia", "slovenia", "spain",
+  "sweden", "norway", "iceland", "liechtenstein",
+]);
+
 const readDismissed = (): string | null => {
   try {
     return localStorage.getItem(DISMISS_KEY);
@@ -55,6 +62,12 @@ export const ESimRecommendation = ({
 
   if (dismissed || !country) return null;
 
+  // EU roaming rules (roam like at home) cover the EU plus Norway, Iceland and Liechtenstein.
+  const euRoaming = EU_EEA.has(country.trim().toLowerCase());
+  const roamingLine = euRoaming
+    ? "Worth it if you're from outside the EU, or staying long enough for roaming limits to kick in."
+    : `EU roaming deals don't cover ${country}, so a local-rate eSIM saves you roaming charges.`;
+
   const title = soon
     ? days === 0
       ? `You land in ${country} today. Get online in minutes`
@@ -62,7 +75,7 @@ export const ESimRecommendation = ({
     : `Land in ${country} already online`;
   const body = soon
     ? "An eSIM installs in a few minutes, so your phone has data the moment you land. No airport SIM queue."
-    : "Data from the moment you land, no airport SIM queue. Worth it if you're from outside the EU, or staying long enough for roaming limits to kick in.";
+    : `Data from the moment you land, no airport SIM queue. ${roamingLine}`;
 
   const cta = (
     <Button
@@ -139,7 +152,7 @@ export const ESimRecommendation = ({
       <div className="mx-auto max-w-3xl">
         {card(
           `Stay connected in ${country}`,
-          `Set up an eSIM before you fly and your phone has data the moment you land in ${city || country}. No airport SIM queue. Worth it if you're from outside the EU, or staying long enough for roaming limits to kick in.`,
+          `Set up an eSIM before you fly and your phone has data the moment you land in ${city || country}. No airport SIM queue. ${roamingLine}`,
         )}
       </div>
     </section>

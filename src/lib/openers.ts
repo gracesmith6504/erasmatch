@@ -31,11 +31,8 @@ export function buildOpeners(me: OpenerProfile | null | undefined, them: OpenerP
   const city = them.city?.trim();
   const alumni = isPastSemester(them.semester ?? null);
 
-  if (alumni) {
-    out.push({
-      kind: "alumni",
-      text: city ? `Hi! I'm heading to ${city} soon. Any tips before I arrive?` : "Hi! I'm about to start my Erasmus. Any tips?",
-    });
+  if (alumni && city && sameText(me?.city, them.city)) {
+    out.push({ kind: "alumni", text: `Hi! I'm heading to ${city} soon. Any tips before I arrive?` });
   }
   if (alumni && city) {
     out.push({ kind: "alumni_wish", text: `Hi! What do you wish you'd known before moving to ${city}?` });
@@ -58,7 +55,9 @@ export function buildOpeners(me: OpenerProfile | null | undefined, them: OpenerP
   }
 
   if (sameText(me?.home_university, them.home_university)) {
-    out.push({ kind: "same_home", text: `Hey! We're both from ${them.home_university}. Small world! Where are you going?` });
+    out.push({ kind: "same_home", text: city
+        ? `Hey! We're both from ${them.home_university}. Small world! How's prep for ${city} going?`
+        : `Hey! We're both from ${them.home_university}. Small world! Where are you going?` });
   }
 
   if (out.length < max && !alumni) {

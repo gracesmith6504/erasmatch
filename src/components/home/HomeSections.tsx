@@ -59,9 +59,10 @@ function useCyclingCity() {
 type CityPreview = { count: number; avatars: string[] };
 
 /** Real people per hero city: a count and up to 6 photos (no names), for the signed-out preview. */
-function useHeroCityPreviews() {
+function useHeroCityPreviews(enabled: boolean) {
   const [previews, setPreviews] = useState<Record<string, CityPreview>>({});
   useEffect(() => {
+    if (!enabled) return;
     let alive = true;
     Promise.all(
       HERO_CITIES.map(async (c) => {
@@ -82,7 +83,7 @@ function useHeroCityPreviews() {
     return () => {
       alive = false;
     };
-  }, []);
+  }, [enabled]);
   return previews;
 }
 
@@ -131,8 +132,13 @@ interface HomeSectionsProps {
 
 export const HomeHero = ({ isAuthenticated, primaryHref }: HomeSectionsProps) => {
   const city = useCyclingCity();
-  const previews = useHeroCityPreviews();
-  const preview = previews[city];
+  // Signed-out visitors see real photos for the hero city with the most of them.
+  // The card stays on that one city (the headline keeps cycling), so it never jumps.
+  const previews = useHeroCityPreviews(!isAuthenticated);
+  const previewCity = Object.entries(previews)
+    .filter(([, p]) => p.avatars.length >= 4)
+    .sort((a, b) => b[1].avatars.length - a[1].avatars.length || b[1].count - a[1].count)[0]?.[0];
+  const preview = previewCity ? previews[previewCity] : undefined;
   const [avatars, setAvatars] = useState<string[]>([]);
 
   useEffect(() => {
@@ -228,20 +234,20 @@ export const HomeHero = ({ isAuthenticated, primaryHref }: HomeSectionsProps) =>
         </div>
 
         {/* Who's going: real photos (no names) when the city has enough people; otherwise a labelled example. */}
-        {preview && preview.avatars.length >= 4 ? (
+        {preview && previewCity ? (
           <div className="relative rounded-[28px] bg-white p-5 text-[#19202C] shadow-[0_30px_70px_-24px_rgba(0,0,0,0.6)] sm:p-7">
             <p className="font-display text-lg font-extrabold">
-              {preview.count >= 10 ? `${preview.count} students have joined for ${city}` : `Students heading to ${city}`}
+              {preview.count >= 10 ? `${preview.count} students have signed up for ${previewCity}` : `Students heading to ${previewCity}`}
             </p>
-            <div className="mt-5 grid grid-cols-3 gap-3">
+            <div className="mt-5 grid grid-cols-3 gap-3" role="img" aria-label={`Photos of students heading to ${previewCity}`}>
               {preview.avatars.map((url) => (
                 <img
                   key={url}
                   src={transformAvatarUrl(url, 192)}
                   alt=""
-                  loading="lazy"
+                  loading="eager"
                   decoding="async"
-                  className="aspect-square w-full rounded-2xl object-cover"
+                  className="aspect-square w-full rounded-2xl bg-[#F3EEE8] object-cover"
                 />
               ))}
             </div>
@@ -250,7 +256,7 @@ export const HomeHero = ({ isAuthenticated, primaryHref }: HomeSectionsProps) =>
               to={primaryHref}
               className="mt-4 inline-flex h-11 items-center gap-1.5 rounded-full bg-[#19202C] px-5 text-sm font-bold text-white hover:bg-[#19202C]/90"
             >
-              See who's going to {city}
+              See who's going to {previewCity}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
