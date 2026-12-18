@@ -39,8 +39,7 @@ export function roomRange(city: CityLandingInfo, lang: CityLang = "en"): string 
 export function roomSource(city: CityLandingInfo, lang: CityLang = "en"): string | null {
   const r = city.room;
   if (!r) return null;
-  const src = lang === "es" ? r.source.replace(/ and /g, " y ").replace(/Lund University/, "Universidad de Lund").replace(/University of /g, "Universidad de ").replace(/Aarhus University/, "Universidad de Aarhus").replace(/ listings/, " (anuncios)").replace(/KU Leuven guide prices/, "precios de referencia de la KU Leuven").replace(/student housing/, "residencias") : r.source;
-  return `${src}, ${r.date}`;
+  return lang === "es" ? `${r.sourceEs ?? r.source}, ${r.dateEs ?? r.date}` : `${r.source}, ${r.date}`;
 }
 
 export function cityFaqs(city: CityLandingInfo, lang: CityLang, year: number): CityFaq[] {
@@ -56,12 +55,14 @@ export function cityFaqs(city: CityLandingInfo, lang: CityLang, year: number): C
     });
     faqs.push({
       question: `¿Hay un grupo de WhatsApp de Erasmus ${l.name} ${year}?`,
-      answer: `Las secciones de ESN suelen abrir grupos de chat cada semestre, pero suelen ser enormes y es difícil encontrar a quien va a tu universidad o llega las mismas fechas. En ErasMatch hay un chat de grupo de ${l.name} y puedes filtrar por universidad y fecha de llegada.`,
+      answer: `Las secciones de ESN abren grupos cada semestre, pero acaban siendo enormes y cuesta encontrar a quien va a tu universidad o llega en tus mismas fechas. En ErasMatch hay un chat de grupo de ${l.name} y puedes filtrar por universidad y fecha de llegada.`,
     });
     if (room) {
       faqs.push({
         question: `¿Cuánto cuesta una habitación en ${l.name}?`,
-        answer: `Una habitación en piso compartido cuesta normalmente ${room} al mes (${roomSource(city, lang)}). Nunca pagues una fianza antes de ver el piso (en persona o por videollamada en directo) y firmar un contrato.`,
+        answer: city.room!.kind === "budget"
+          ? `${roomSource(city, lang)} calcula ${room} al mes para el alojamiento de estudiantes. Nunca pagues una fianza antes de ver el piso (en persona o por videollamada en directo) y firmar un contrato.`
+          : `Una habitación en piso compartido cuesta de media ${room} al mes (${roomSource(city, lang)}). Nunca pagues una fianza antes de ver el piso (en persona o por videollamada en directo) y firmar un contrato.`,
       });
     }
     if (l.arrivals) {
@@ -85,7 +86,9 @@ export function cityFaqs(city: CityLandingInfo, lang: CityLang, year: number): C
   if (room) {
     faqs.push({
       question: `How much is a room in ${l.name}?`,
-      answer: `A room in a shared flat is usually ${room} a month (${roomSource(city, lang)}). Never pay a deposit before you've seen the place, in person or on a live video call, and signed a contract.`,
+      answer: city.room!.kind === "budget"
+        ? `${roomSource(city, lang)} estimates ${room} a month for student housing. Never pay a deposit before you've seen the place, in person or on a live video call, and signed a contract.`
+        : `A room in a shared flat averages ${room} a month (${roomSource(city, lang)}). Never pay a deposit before you've seen the place, in person or on a live video call, and signed a contract.`,
     });
   }
   if (l.arrivals) {
@@ -104,12 +107,13 @@ export const CITY_UI = {
     eyebrow: (name: string, year: number) => `Erasmus in ${name} · ${year}`,
     h1a: "Is anyone else going to",
     sub: (name: string) =>
-      `Yes. See the Erasmus students heading to ${name}, who's at your uni and on your dates, and say hi before you land.`,
+      `See the Erasmus students heading to ${name}, who's at your uni and on your dates, and say hi before you land.`,
     ctaJoin: "Find your people",
     ctaSee: (name: string) => `See students in ${name}`,
     free: "Free · made by an Erasmus student",
     heading: (n: number, name: string) =>
-      n >= 5 ? `${n} students heading to ${name}` : `Students heading to ${name}`,
+      n >= 5 ? `${n} students have joined for ${name}` : `Students heading to ${name}`,
+    example: "Example",
     sameUni: "Same uni",
     sameWeek: "Same week",
     flatmate: "Wants a flatmate",
@@ -123,21 +127,21 @@ export const CITY_UI = {
     flatTitle: (name: string) => `Looking for a flatmate in ${name}?`,
     flatBody: (name: string) =>
       `Add your dates, budget and how you live, and see other students looking in ${name}, best fit first. Team up and look for a place together.`,
-    flatRoom: (range: string) => `A room in a shared flat usually costs ${range} a month.`,
+    flatRoom: (range: string, budget: boolean) =>
+      budget ? `Student housing costs ${range} a month, by the university's estimate.` : `Rooms in shared flats average ${range} a month.`,
     flatCta: "Find a flatmate",
     flatCardFrom: "From 2 Feb · 5 months",
     flatCardBudget: "Up to €650/month",
     flatReasons: ["Same move-in week", "Similar budget", "Both night owls"],
     flatMessage: "Message",
     factsTitle: (name: string) => `Erasmus in ${name}: the essentials`,
-    factRoom: "Room in a shared flat",
+    factRoom: "Average room in a shared flat",
+    factBudget: "Student housing (university's estimate)",
     factRoomPer: "per month",
     factArrivals: "When students arrive",
-    factUnis: "Main universities",
     factEsn: "ESN section",
     factTip: "Good to know",
     source: "Source",
-    whyTitle: (name: string) => `Why ${name}?`,
     faqTitle: (name: string) => `Erasmus in ${name}: questions students ask`,
     unisTitle: (name: string) => `Universities in ${name} on ErasMatch`,
     unisSub: "See the students at each one.",
@@ -151,16 +155,17 @@ export const CITY_UI = {
     eyebrow: (name: string, year: number) => `Erasmus en ${name} · ${year}`,
     h1a: "¿Alguien más va a",
     sub: (name: string) =>
-      `Sí. Mira qué estudiantes Erasmus van a ${name}, quién va a tu universidad y llega en tus fechas, y salúdales antes de llegar.`,
+      `Mira qué estudiantes Erasmus van a ${name}, quién va a tu uni y llega en tus fechas, y escríbeles antes de ir.`,
     ctaJoin: "Encuentra a tu gente",
     ctaSee: (name: string) => `Ver estudiantes en ${name}`,
     free: "Gratis · hecho por una estudiante Erasmus",
     heading: (n: number, name: string) =>
-      n >= 5 ? `${n} estudiantes van a ${name}` : `Estudiantes que van a ${name}`,
+      n >= 5 ? `${n} estudiantes se han unido para ${name}` : `Estudiantes que van a ${name}`,
+    example: "Ejemplo",
     sameUni: "Misma uni",
     sameWeek: "Misma semana",
-    flatmate: "Busca piso",
-    hiddenNames: "Verás los nombres al unirte",
+    flatmate: "Busca compi de piso",
+    hiddenNames: "Los nombres se ven al registrarte",
     howTitle: "Cómo funciona",
     how: [
       ["Pon tu ciudad, universidad y fechas", "Un minuto. Tu perfil puede ser tan corto como quieras."],
@@ -170,24 +175,24 @@ export const CITY_UI = {
     flatTitle: (name: string) => `¿Buscas compañero de piso en ${name}?`,
     flatBody: (name: string) =>
       `Pon tus fechas, tu presupuesto y cómo vives, y verás a otros estudiantes que buscan en ${name}, los más afines primero. Buscad piso juntos.`,
-    flatRoom: (range: string) => `Una habitación en piso compartido suele costar ${range} al mes.`,
+    flatRoom: (range: string, budget: boolean) =>
+      budget ? `El alojamiento de estudiantes cuesta ${range} al mes, según la universidad.` : `Una habitación en piso compartido cuesta de media ${range} al mes.`,
     flatCta: "Buscar compañero de piso",
     flatCardFrom: "Desde el 2 feb · 5 meses",
     flatCardBudget: "Hasta 650 €/mes",
-    flatReasons: ["Misma semana de entrada", "Presupuesto parecido", "Los dos nocturnos"],
+    flatReasons: ["Misma semana de entrada", "Presupuesto parecido", "Los dos noctámbulos"],
     flatMessage: "Escribir",
     factsTitle: (name: string) => `Erasmus en ${name}: lo esencial`,
-    factRoom: "Habitación en piso compartido",
+    factRoom: "Habitación media en piso compartido",
+    factBudget: "Alojamiento de estudiantes (estimación de la universidad)",
     factRoomPer: "al mes",
     factArrivals: "Cuándo llegan los estudiantes",
-    factUnis: "Universidades principales",
     factEsn: "Sección de ESN",
-    factTip: "Conviene saber",
+    factTip: "Un consejo",
     source: "Fuente",
-    whyTitle: (name: string) => `¿Por qué ${name}?`,
     faqTitle: (name: string) => `Erasmus en ${name}: preguntas frecuentes`,
     unisTitle: (name: string) => `Universidades de ${name} en ErasMatch`,
-    unisSub: "Mira los estudiantes de cada una.",
+    unisSub: "Mira quién va a cada una.",
     othersTitle: "Otras ciudades Erasmus",
     finalTitle: (name: string) => `¿Vas a ${name}? Conócelos antes de ir.`,
     finalSub: "Gratis, en un minuto, y puedes borrar tu cuenta cuando quieras.",

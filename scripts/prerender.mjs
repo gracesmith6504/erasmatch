@@ -74,9 +74,8 @@ function cityBody(city, others, lang, copy, seo) {
     .map((f) => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`)
     .join("");
   const facts = [
-    room ? `<li><strong>${esc(t.factRoom)}:</strong> ${esc(room)} ${esc(t.factRoomPer)} (${esc(t.source)}: <a href="${esc(city.room.url)}">${esc(copy.roomSource(city, lang))}</a>)</li>` : "",
+    room ? `<li><strong>${esc(city.room.kind === "budget" ? t.factBudget : t.factRoom)}:</strong> ${esc(room)} ${esc(t.factRoomPer)} (${esc(t.source)}: <a href="${esc(city.room.url)}">${esc(copy.roomSource(city, lang))}</a>)</li>` : "",
     l.arrivals ? `<li><strong>${esc(t.factArrivals)}:</strong> ${esc(l.arrivals)}</li>` : "",
-    city.keyUniversities?.length ? `<li><strong>${esc(t.factUnis)}:</strong> ${esc(city.keyUniversities.join(", "))}</li>` : "",
     city.esn?.length ? `<li><strong>${esc(t.factEsn)}:</strong> ${esc(city.esn.join(", "))}</li>` : "",
     l.tip ? `<li><strong>${esc(t.factTip)}:</strong> ${esc(l.tip)}</li>` : "",
   ].join("");
@@ -95,7 +94,7 @@ function cityBody(city, others, lang, copy, seo) {
     `<p>${esc(t.sub(l.name))}</p>` +
     `<p><a href="/auth?mode=signup">${esc(t.ctaJoin)}</a></p>` +
     `<h2>${esc(t.howTitle)}</h2><ol>${how}</ol>` +
-    `<h2>${esc(t.flatTitle(l.name))}</h2><p>${esc(t.flatBody(l.name))}${room ? ` ${esc(t.flatRoom(room))}` : ""}</p>` +
+    `<h2>${esc(t.flatTitle(l.name))}</h2><p>${esc(t.flatBody(l.name))}${room ? ` ${esc(t.flatRoom(room, city.room.kind === "budget"))}` : ""}</p>` +
     `<h2>${esc(t.factsTitle(l.name))}</h2><p><strong>${esc(l.tagline)}.</strong> ${esc(l.description)}</p><ul>${facts}</ul>` +
     `<h2>${esc(t.faqTitle(l.name))}</h2>${faqs}` +
     `<h2>${esc(t.othersTitle)}</h2><ul>${links}</ul>` +

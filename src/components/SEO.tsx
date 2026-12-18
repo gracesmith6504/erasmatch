@@ -36,7 +36,7 @@ export const SEO = ({
   jsonLd,
   alternates,
   locale = "en_US",
-  htmlLang,
+  htmlLang = "en",
 }: SEOProps) => {
   const url = `${SITE_URL}${path}`;
   const ogImage = image || DEFAULT_IMAGE;
@@ -44,7 +44,7 @@ export const SEO = ({
 
   return (
     <Helmet>
-      {htmlLang && <html lang={htmlLang} />}
+      <html lang={htmlLang} />
       <title>{title}</title>
       <meta name="description" content={description} />
       {keywords && <meta name="keywords" content={keywords} />}

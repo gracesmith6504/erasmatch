@@ -89,5 +89,12 @@
       "source": "/((?!assets/).*)",
       "destination": "/"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/es/erasmus/:city(barcelona|madrid|seville|granada|valencia|murcia|salamanca)",
+      "destination": "/erasmus/:city",
+      "permanent": true
+    }
   ]
 }

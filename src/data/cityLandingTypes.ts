@@ -7,11 +7,15 @@ export interface CityRoomPrice {
   /** EUR per month for a room in a shared flat. */
   min: number;
   max: number;
-  /** Where the range comes from, e.g. "HousingAnywhere rent index". */
+  /** Where the figures come from, e.g. "idealista and HousingAnywhere". */
   source: string;
+  sourceEs?: string;
   url: string;
   /** When the source was published, e.g. "Q3 2026". */
   date: string;
+  dateEs?: string;
+  /** "budget": a university's housing budget estimate, not a market average. */
+  kind?: "budget";
 }
 
 export interface CityLandingInfo {

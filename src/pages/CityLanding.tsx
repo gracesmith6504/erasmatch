@@ -14,19 +14,15 @@ import { ESimRecommendation } from "@/components/esim/ESimRecommendation";
 
 const AVATAR_COLORS = ["#F6C945", "#2F5AE3", "#F2564A", "#10B981", "#8B5CF6"];
 
-/** One row of the "who's going" card. Names stay hidden until you join. */
-const PreviewRow = ({ avatar, color, initial, label, last }: { avatar?: string; color: string; initial: string; label: string; last?: boolean }) => (
+/** One row of the example "who's going" card. */
+const PreviewRow = ({ color, initial, label, last }: { color: string; initial: string; label: string; last?: boolean }) => (
   <div className={`flex items-center gap-3 py-3.5 ${last ? "" : "border-b border-border/70"}`}>
-    {avatar ? (
-      <img src={avatar} alt="" className="h-11 w-11 shrink-0 rounded-full object-cover" loading="lazy" decoding="async" />
-    ) : (
-      <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full font-display text-base font-extrabold text-white" style={{ background: color }}>
-        {initial}
-      </span>
-    )}
+    <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full font-display text-base font-extrabold text-white" style={{ background: color }}>
+      {initial}
+    </span>
     <div className="flex min-w-0 flex-1 flex-col gap-1.5" aria-hidden="true">
-      <span className="h-3 w-24 rounded-full bg-foreground/15" />
-      <span className="h-2.5 w-36 rounded-full bg-foreground/10" />
+      <span className="h-3 w-full max-w-24 rounded-full bg-foreground/15" />
+      <span className="h-2.5 w-full max-w-36 rounded-full bg-foreground/10" />
     </div>
     <span className="shrink-0 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300">
       {label}
@@ -50,7 +46,7 @@ const CityLanding = () => {
   const room = roomRange(cityInfo, lang);
   const faqs = [...cityFaqs(cityInfo, lang, year), ...(lang === "es" ? cityInfo.es?.faqs ?? [] : cityInfo.faqs)];
   const otherCities = cityLandingData.filter((c) => c.slug !== cityInfo.slug && (lang === "en" || hasSpanish(c)));
-  const unis = cityInfo.keyUniversities?.length ? cityInfo.keyUniversities : universities.slice(0, 5).map((u) => u.name);
+  const budget = cityInfo.room?.kind === "budget";
 
   // Wait for auth before choosing where the buttons go: signed-in people go
   // straight to the city's students.
@@ -105,19 +101,41 @@ const CityLanding = () => {
             </div>
           </div>
 
-          {/* Who's going: real avatars from this city, names hidden */}
-          <div className="rounded-[28px] border-2 border-border/70 bg-card p-5 shadow-[0_24px_60px_-20px_rgba(25,32,44,0.18)] sm:p-7">
-            <div className="flex items-center justify-between gap-3">
-              <p className="font-display text-lg font-bold text-foreground">{t.heading(studentCount, l.name)}</p>
-              <Users className="h-5 w-5 shrink-0 text-muted-foreground" aria-hidden="true" />
+          {/* Who's going. With enough real members: their photos (names
+              hidden, no claims about them). Otherwise an example, labelled. */}
+          {avatars.length >= 3 ? (
+            <div className="rounded-[28px] border-2 border-border/70 bg-card p-6 shadow-[0_24px_60px_-20px_rgba(25,32,44,0.18)] sm:p-8">
+              <p className="font-display text-xl font-bold text-foreground">{t.heading(studentCount, l.name)}</p>
+              <div className="mt-6 flex items-center">
+                {avatars.slice(0, 6).map((url, i) => (
+                  <img
+                    key={url}
+                    src={url}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    className="h-14 w-14 rounded-full border-[3px] border-card object-cover"
+                    style={{ marginLeft: i === 0 ? 0 : -14 }}
+                  />
+                ))}
+              </div>
+              <div aria-hidden="true" className="mt-6 space-y-3">
+                <span className="block h-3 w-3/4 rounded-full bg-foreground/10" />
+                <span className="block h-3 w-1/2 rounded-full bg-foreground/10" />
+              </div>
+              <p className="mt-6 text-sm font-medium text-muted-foreground">{t.hiddenNames}</p>
             </div>
-            <div className="mt-2">
-              <PreviewRow avatar={avatars[0]} color={AVATAR_COLORS[0]} initial="L" label={t.sameUni} />
-              <PreviewRow avatar={avatars[1]} color={AVATAR_COLORS[1]} initial="T" label={t.sameWeek} />
-              <PreviewRow avatar={avatars[2]} color={AVATAR_COLORS[2]} initial="C" label={t.flatmate} last />
+          ) : (
+            <div className="relative rounded-[28px] border-2 border-border/70 bg-card p-5 shadow-[0_24px_60px_-20px_rgba(25,32,44,0.18)] sm:p-7">
+              <span className="absolute right-5 top-5 rounded-full bg-secondary px-2.5 py-1 text-xs font-semibold text-foreground/70">{t.example}</span>
+              <p className="pr-20 font-display text-lg font-bold text-foreground">{t.heading(0, l.name)}</p>
+              <div className="mt-2">
+                <PreviewRow color={AVATAR_COLORS[0]} initial="L" label={t.sameUni} />
+                <PreviewRow color={AVATAR_COLORS[1]} initial="T" label={t.sameWeek} />
+                <PreviewRow color={AVATAR_COLORS[2]} initial="C" label={t.flatmate} last />
+              </div>
             </div>
-            <p className="mt-3 text-center text-xs font-medium text-muted-foreground">{t.hiddenNames}</p>
-          </div>
+          )}
         </div>
       </section>
 
@@ -155,7 +173,7 @@ const CityLanding = () => {
               {t.flatTitle(l.name)}
             </h2>
             <p className="mt-4 max-w-lg text-lg leading-relaxed text-foreground/75">{t.flatBody(l.name)}</p>
-            {room && <p className="mt-3 max-w-lg font-semibold text-foreground">{t.flatRoom(room)}</p>}
+            {room && <p className="mt-3 max-w-lg font-semibold text-foreground">{t.flatRoom(room, budget)}</p>}
             <Button asChild size="lg" className="mt-7 h-12 rounded-full px-7 font-semibold">
               <Link to={flatLink}>
                 {t.flatCta}
@@ -163,7 +181,9 @@ const CityLanding = () => {
               </Link>
             </Button>
           </div>
-          <div aria-hidden="true" className="mx-auto w-full max-w-md rounded-[28px] bg-card p-6 shadow-[0_24px_60px_-20px_rgba(25,32,44,0.25)] sm:p-7">
+          <div className="relative mx-auto w-full max-w-md rounded-[28px] bg-card p-6 shadow-[0_24px_60px_-20px_rgba(25,32,44,0.25)] sm:p-7">
+            <span className="absolute right-5 top-5 rounded-full bg-secondary px-2.5 py-1 text-xs font-semibold text-foreground/70">{t.example}</span>
+            <div aria-hidden="true">
             <div className="flex items-center gap-3">
               <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#2F5AE3] font-display text-lg font-extrabold text-white">I</span>
               <div className="flex flex-col gap-1.5">
@@ -183,6 +203,7 @@ const CityLanding = () => {
               ))}
             </div>
             <div className="mt-5 rounded-full bg-foreground py-2.5 text-center text-sm font-semibold text-background">{t.flatMessage}</div>
+            </div>
           </div>
         </div>
       </section>
@@ -197,7 +218,7 @@ const CityLanding = () => {
           {room && cityInfo.room && (
             <div className="rounded-3xl border-2 border-border/70 p-6">
               <dt className="flex items-center gap-2 text-sm font-semibold text-muted-foreground">
-                <Home className="h-4 w-4" aria-hidden="true" /> {t.factRoom}
+                <Home className="h-4 w-4" aria-hidden="true" /> {budget ? t.factBudget : t.factRoom}
               </dt>
               <dd className="mt-3">
                 <span className="font-display text-3xl font-extrabold tracking-[-0.02em] text-foreground">{room}</span>{" "}
@@ -219,14 +240,6 @@ const CityLanding = () => {
                 <CalendarDays className="h-4 w-4" aria-hidden="true" /> {t.factArrivals}
               </dt>
               <dd className="mt-3 leading-relaxed text-foreground">{l.arrivals}</dd>
-            </div>
-          )}
-          {unis.length > 0 && (
-            <div className="rounded-3xl border-2 border-border/70 p-6">
-              <dt className="flex items-center gap-2 text-sm font-semibold text-muted-foreground">
-                <GraduationCap className="h-4 w-4" aria-hidden="true" /> {t.factUnis}
-              </dt>
-              <dd className="mt-3 leading-relaxed text-foreground">{unis.join(" · ")}</dd>
             </div>
           )}
           {cityInfo.esn && cityInfo.esn.length > 0 && (
@@ -279,7 +292,9 @@ const CityLanding = () => {
           {faqs.map((faq, i) => (
             <AccordionItem key={i} value={`faq-${i}`}>
               <AccordionTrigger className="text-left text-base font-semibold text-foreground">{faq.question}</AccordionTrigger>
-              <AccordionContent className="text-base leading-relaxed text-muted-foreground">{faq.answer}</AccordionContent>
+              <AccordionContent forceMount className="text-base leading-relaxed text-muted-foreground data-[state=closed]:hidden">
+                {faq.answer}
+              </AccordionContent>
             </AccordionItem>
           ))}
         </Accordion>

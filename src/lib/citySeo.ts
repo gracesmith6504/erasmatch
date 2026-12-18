@@ -38,16 +38,17 @@ export function intakeYear(now = new Date()): number {
 export function cityTitle(city: CityLandingInfo, year = intakeYear(), lang: CityLang = "en"): string {
   const name = local(city, lang).name;
   return lang === "es"
-    ? `Erasmus en ${name} ${year}: conoce a quién va | ErasMatch`
-    : `Erasmus in ${name} ${year}: Meet Students Going There | ErasMatch`;
+    ? `Erasmus en ${name} ${year}: descubre quién más va | ErasMatch`
+    : `Erasmus in ${name} ${year}: Meet Who's Going | ErasMatch`;
 }
 
 export function cityDescription(city: CityLandingInfo, lang: CityLang = "en"): string {
   const name = local(city, lang).name;
-  const room = roomRange(city, lang);
+  // Budget estimates (a university's range) aren't a room price, so keep them out.
+  const room = city.room?.kind === "budget" ? null : roomRange(city, lang);
   if (lang === "es") {
     return metaDescription(
-      `Conoce a los estudiantes Erasmus que van a ${name} antes de llegar: mira quién va a tu universidad y en tus fechas, y encuentra compañero de piso.${room ? ` Habitación: ${room} al mes.` : ""}`,
+      `Conoce a los Erasmus que van a ${name}: mira quién va a tu uni y en tus fechas, y busca compi de piso.${room ? ` Habitación: ${room}/mes.` : ""}`,
     );
   }
   return metaDescription(
