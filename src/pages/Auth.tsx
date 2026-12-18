@@ -219,7 +219,7 @@ const Auth = ({ onLogin }: AuthProps) => {
           </h1>
           <p className="mt-4 hidden max-w-md text-base font-medium leading-relaxed text-white/80 sm:block sm:text-lg">
             {isSignup
-              ? "See who's going to your city, uni and dates, join your city group chat and find a flatmate before you land."
+              ? "See who's going to your city, uni and dates, message them directly and find a flatmate before you land."
               : "Sign in to see who's new in your city and pick up your chats."}
           </p>
           <ul className="mt-8 hidden space-y-3 text-base font-medium text-white/90 lg:block">

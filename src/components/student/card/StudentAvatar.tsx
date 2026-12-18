@@ -40,7 +40,7 @@ const StudentAvatar = ({ avatarUrl, name, className = "", lastActiveAt, priority
             onError={() => setImgError(true)}
           />
         ) : (
-          <AvatarFallback className={`text-xl font-bold ${fallbackColour(name)}`}>
+          <AvatarFallback className={`text-2xl font-bold sm:text-3xl ${fallbackColour(name)}`}>
             {getInitials(name)}
           </AvatarFallback>
         )}

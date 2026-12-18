@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { UserPlus } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 import ConnectModal from "@/components/student/ConnectModal";
 import { useAuth } from "@/contexts/AuthContext";
 import { isPastSemester } from "@/lib/semesterParsing";
@@ -62,7 +62,7 @@ const StudentCardActions: React.FC<StudentCardActionsProps> = ({
         className="relative z-10 h-11 w-full rounded-full border-0 bg-[#2F5AE3] text-[15px] font-bold text-white transition-colors hover:bg-[#2F5AE3]/90 hover:text-white"
         onClick={handleConnectClick}
       >
-        <UserPlus className="mr-1.5 h-4 w-4" aria-hidden="true" /> Connect
+        <MessageCircle className="mr-1.5 h-4 w-4" aria-hidden="true" /> Message
       </Button>
 
       <ConnectModal

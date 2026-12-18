@@ -30,7 +30,7 @@ const STORAGE_KEY = "peopleToMeetDismissed";
 const RecommendationAvatar = ({ profile, index }: { profile: Profile; index: number }) => {
   const priority = index < 4;
   return (
-    <Avatar className="h-16 w-16 ring-1 ring-transparent group-hover:ring-border transition-all">
+    <Avatar className="h-20 w-20 ring-1 ring-transparent group-hover:ring-border transition-all">
       <AvatarImage
         src={transformAvatarUrl(profile.avatar_url)}
         alt={profile.name || "Student profile photo"}
@@ -40,7 +40,7 @@ const RecommendationAvatar = ({ profile, index }: { profile: Profile; index: num
         decoding="async"
       />
       <AvatarFallback className="bg-transparent p-0">
-        <span className={`flex h-full w-full items-center justify-center text-xl font-bold ${fallbackColour(profile.name)}`}>{getInitials(profile.name)}</span>
+        <span className={`flex h-full w-full items-center justify-center text-2xl font-bold ${fallbackColour(profile.name)}`}>{getInitials(profile.name)}</span>
       </AvatarFallback>
     </Avatar>
   );
@@ -192,7 +192,7 @@ const PeopleToMeet: React.FC<PeopleToMeetProps> = ({
                   await recordProfileView(p.id);
                   navigate(`/profile/${p.id}`, { state: { fromProfile: true } });
                 }}
-                className="flex flex-col items-center text-center gap-1.5 flex-shrink-0 w-[88px] snap-start group"
+                className="flex flex-col items-center text-center gap-1.5 flex-shrink-0 w-[96px] snap-start group"
               >
                 <RecommendationAvatar profile={p} index={i} />
                 <span className="max-w-full truncate text-sm font-bold leading-tight text-foreground">

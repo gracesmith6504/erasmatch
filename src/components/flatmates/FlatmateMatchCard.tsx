@@ -1,9 +1,9 @@
+import { fallbackColour } from "@/lib/avatarColour";
 import { useNavigate } from "react-router-dom";
 import { CalendarDays, Euro, GraduationCap, MessageCircle, MoreHorizontal, Flag, Ban, Home } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import GradientAvatar from "@/components/ui/GradientAvatar";
 import { transformAvatarUrl } from "@/lib/avatar";
 import { cn } from "@/lib/utils";
 import {
@@ -54,10 +54,10 @@ export const FlatmateMatchCard = ({ match: m, onMessage, onReport, onBlock, hasC
           className="shrink-0 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           aria-label={`View ${name}'s profile`}
         >
-          <Avatar className="h-14 w-14">
-            <AvatarImage src={transformAvatarUrl(m.avatar_url, 112)} alt="" className="object-cover" loading="lazy" decoding="async" />
-            <AvatarFallback className="bg-transparent p-0">
-              <GradientAvatar id={m.user_id} name={name} size={56} className="shadow-none ring-0" />
+          <Avatar className="h-16 w-16">
+            <AvatarImage src={transformAvatarUrl(m.avatar_url, 128)} alt="" className="object-cover" loading="lazy" decoding="async" />
+            <AvatarFallback className={`text-xl font-bold ${fallbackColour(name)}`}>
+              {(name || "?")[0]?.toUpperCase()}
             </AvatarFallback>
           </Avatar>
         </button>

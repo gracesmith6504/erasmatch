@@ -10,6 +10,8 @@ export const useNavigation = () => {
   const unreadCount = useUnreadMessageCount(currentUserId);
 
   const isActive = (path: string) => {
+    // Group chats are reached from Messages, so that tab stays lit on /groups.
+    if (path === "/messages" && location.pathname === "/groups") return true;
     return location.pathname === path;
   };
 

@@ -166,13 +166,13 @@ export const HomeHero = ({ isAuthenticated, primaryHref }: HomeSectionsProps) =>
                 {avatars.map((url, i) => (
                   <img
                     key={url}
-                    src={transformAvatarUrl(url, 80)}
+                    src={transformAvatarUrl(url, 96)}
                     alt=""
-                    width={40}
-                    height={40}
+                    width={48}
+                    height={48}
                     loading="eager"
                     decoding="async"
-                    className="h-10 w-10 rounded-full border-2 border-[#19202C] object-cover"
+                    className="h-12 w-12 rounded-full border-2 border-[#19202C] object-cover"
                     style={{ marginLeft: i === 0 ? 0 : -10 }}
                   />
                 ))}
@@ -184,7 +184,7 @@ export const HomeHero = ({ isAuthenticated, primaryHref }: HomeSectionsProps) =>
             </p>
           </div>
           <ol className="mt-6 flex flex-wrap gap-2 text-sm font-semibold">
-            {["Add your city, uni and dates", "Join your city chat", "Message anyone going"].map((step, i) => (
+            {["Add your city, uni and dates", "See who's going", "Message them directly"].map((step, i) => (
               <li key={step} className="inline-flex items-center gap-2 rounded-full bg-white/10 py-1.5 pl-1.5 pr-3.5 text-white/90">
                 <span aria-hidden="true" className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-xs font-bold text-[#19202C]">
                   {i + 1}
@@ -224,49 +224,54 @@ export const HomeHero = ({ isAuthenticated, primaryHref }: HomeSectionsProps) =>
   );
 };
 
-export const HomeGroupChats = ({ groupsHref }: HomeSectionsProps) => (
+export const HomeDirectMessages = ({ primaryHref }: HomeSectionsProps) => (
   <section className="relative overflow-hidden bg-[#F6C945] text-[#19202C]">
     <div aria-hidden="true" className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-white/20" />
     <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 sm:px-8 md:py-24 lg:grid-cols-2 lg:gap-16">
       <div>
-        <h2 className="font-display text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] [text-wrap:balance] sm:text-5xl">
-          Arrive knowing someone.
+        <span className="inline-flex items-center gap-2 rounded-full bg-[#19202C] px-3.5 py-1.5 text-sm font-bold text-white">
+          <MessageCircle className="h-4 w-4 text-[#F6C945]" aria-hidden="true" /> Direct messages
+        </span>
+        <h2 className="mt-5 font-display text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] [text-wrap:balance] sm:text-5xl">
+          Message anyone going. Just the two of you.
         </h2>
         <p className="mt-5 max-w-lg text-lg leading-relaxed text-[#19202C]/85">
-          As soon as you sign up, you're in the group chat for your city and your uni. Ask about housing, plan welcome
-          week, and find the people arriving the same week as you.
+          Found someone at your uni or landing the same week? Send them a message straight from their profile.
+          Almost every message on ErasMatch is sent this way.
         </p>
-        <Button asChild size="lg" className="mt-8 h-12 w-full rounded-full sm:w-auto bg-[#19202C] px-7 font-bold text-white hover:bg-[#19202C]/90">
-          <Link to={groupsHref}>
-            Find your group chat
+        <Button asChild size="lg" className="mt-8 h-12 w-full rounded-full bg-[#19202C] px-7 font-bold text-white hover:bg-[#19202C]/90 sm:w-auto">
+          <Link to={primaryHref}>
+            See who you can message
             <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
           </Link>
         </Button>
+        <p className="mt-4 text-sm font-medium text-[#19202C]/80">There's also a group chat for your city and your uni.</p>
       </div>
-      <div className="rounded-[28px] bg-[#19202C] p-5 text-white shadow-[0_30px_60px_-30px_rgba(25,32,44,0.7)] sm:p-7" role="img" aria-label="Example of a city group chat">
-        <div className="flex items-center justify-between gap-3">
+      <div className="rounded-[28px] bg-white p-5 text-[#19202C] shadow-[0_30px_60px_-30px_rgba(25,32,44,0.6)] sm:p-7" role="img" aria-label="Example of a direct message conversation">
+        <div className="flex items-center justify-between gap-3 border-b border-[#19202C]/10 pb-4">
           <div className="flex items-center gap-3">
-            <MessageCircle className="h-5 w-5 text-white/70" aria-hidden="true" />
-            <p className="font-display font-bold">Lisbon group chat</p>
+            <Initial letter="L" color="#2F5AE3" size="h-11 w-11 text-base" />
+            <div>
+              <p className="font-display font-extrabold leading-tight">Lucía</p>
+              <p className="text-xs font-medium text-[#19202C]/70">Also going to Lisbon · arrives 3 Sep</p>
+            </div>
           </div>
-          <ExampleTag dark />
+          <ExampleTag light />
         </div>
-        <div className="mt-6 space-y-3" aria-hidden="true">
-          <div className="flex items-end gap-2.5">
-            <Initial letter="A" color="#F2564A" size="h-8 w-8 text-xs" />
-            <p className="max-w-[80%] rounded-2xl rounded-bl-md bg-white/10 px-4 py-3 text-[15px]">
-              Anyone else arriving the first week of September?
+        <div className="mt-5 space-y-3" aria-hidden="true">
+          <div className="flex justify-end">
+            <p className="max-w-[80%] rounded-[20px] rounded-br-md bg-[#2F5AE3] px-4 py-3 text-[15px] text-white">
+              Hi! Saw we're both at NOVA in September. Where are you living?
             </p>
           </div>
-          <div className="flex items-end gap-2.5">
-            <Initial letter="L" color="#2F5AE3" size="h-8 w-8 text-xs" />
-            <p className="max-w-[80%] rounded-2xl rounded-bl-md bg-white/10 px-4 py-3 text-[15px]">
-              Me! Landing on the 3rd. Want to do welcome week together?
+          <div className="flex">
+            <p className="max-w-[80%] rounded-[20px] rounded-bl-md bg-[#F3EEE8] px-4 py-3 text-[15px]">
+              Hey!! Still looking, probably Arroios. Want to look together?
             </p>
           </div>
           <div className="flex justify-end">
-            <p className="max-w-[80%] rounded-2xl rounded-br-md bg-[#F6C945] px-4 py-3 text-[15px] font-medium text-[#19202C]">
-              Yes! I'm at NOVA, where are you studying?
+            <p className="max-w-[80%] rounded-[20px] rounded-br-md bg-[#2F5AE3] px-4 py-3 text-[15px] text-white">
+              Yes! I land on the 3rd too
             </p>
           </div>
         </div>
@@ -459,16 +464,17 @@ export const HomeCities = () => {
 };
 
 export const HomeFinal = ({ isAuthenticated, primaryHref }: HomeSectionsProps) => (
-  <section className="bg-[#19202C] text-white">
-    <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 md:py-24">
-      <dl className="grid grid-cols-3 gap-4 border-b border-white/15 pb-10 sm:max-w-2xl">
+  <section className="relative overflow-hidden bg-[#2F5AE3] text-white">
+    <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 -right-20 hidden h-72 w-72 rounded-full bg-[#F6C945] md:block" />
+    <div className="relative mx-auto max-w-6xl px-5 py-16 sm:px-8 md:py-24">
+      <dl className="grid grid-cols-3 gap-4 border-b border-white/25 pb-10 sm:max-w-2xl">
         {[
           [HOME_STATS.students, "students"],
           [HOME_STATS.messages, "messages sent"],
           [HOME_STATS.countries, "home countries"],
         ].map(([n, label]) => (
           <div key={label} className="flex flex-col-reverse">
-            <dt className="mt-1 text-sm text-white/75 sm:text-base">{label}</dt>
+            <dt className="mt-1 text-sm text-white/90 sm:text-base">{label}</dt>
             <dd className="font-display text-3xl font-extrabold tracking-[-0.02em] sm:text-5xl">{n}</dd>
           </div>
         ))}
@@ -478,11 +484,11 @@ export const HomeFinal = ({ isAuthenticated, primaryHref }: HomeSectionsProps) =
           <h2 className="max-w-2xl font-display text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] [text-wrap:balance] sm:text-5xl">
             Your Erasmus starts before you land.
           </h2>
-          <p className="mt-4 text-lg text-white/75">
+          <p className="mt-4 text-lg text-white/90">
             Free, made by an Erasmus student, and you can delete your account any time.
           </p>
         </div>
-        <Button asChild size="lg" className="h-14 shrink-0 rounded-full bg-[#F6C945] px-8 text-base font-bold text-[#19202C] hover:bg-[#F6C945]/90">
+        <Button asChild size="lg" className="relative h-14 shrink-0 rounded-full bg-[#19202C] px-8 text-base font-bold text-white hover:bg-[#19202C]/90">
           <Link to={primaryHref}>
             {isAuthenticated ? "See who's going" : "Find your people"}
             <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />

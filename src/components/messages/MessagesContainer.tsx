@@ -1,3 +1,6 @@
+import { setMobileChatOpen } from "@/lib/chatOpenStore";
+import { MessagesSquare } from "lucide-react";
+import { Link } from "react-router-dom";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { Message, Profile } from "@/types";
 import { MobileMessagesView } from "./MobileMessagesView";
@@ -64,6 +67,12 @@ export const MessagesContainer = ({
     }
     prevSelectedRef.current = currentId;
   }, [selectedThread, isMobile, showMobileThreadList]);
+
+  // Tell the bottom tab bar when a conversation fills the phone screen.
+  useEffect(() => {
+    setMobileChatOpen(isMobile && !showMobileThreadList);
+    return () => setMobileChatOpen(false);
+  }, [isMobile, showMobileThreadList]);
 
   useInitialUserSelection({
     initialSelectedUserId: initialSelectedUser,
@@ -151,7 +160,12 @@ export const MessagesContainer = ({
 
   return (
     <div className="h-full flex flex-col overflow-hidden">
-      <h1 className="px-4 py-6 font-display text-3xl font-extrabold tracking-[-0.03em] text-foreground">Messages</h1>
+      <div className="flex items-center justify-between gap-3 px-4 py-6">
+        <h1 className="font-display text-3xl font-extrabold tracking-[-0.03em] text-foreground">Messages</h1>
+        <Link to="/groups" className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#F6C945] px-3.5 text-sm font-bold text-[#19202C] hover:bg-[#F6C945]/90">
+          <MessagesSquare className="h-4 w-4" aria-hidden="true" /> Group chats
+        </Link>
+      </div>
 
       <DesktopMessagesView
         threads={filteredThreads}

@@ -39,7 +39,7 @@ export const WelcomeBanner = ({ cityName, variant = "default", hasAvatar = false
               </Button>
               <Button asChild size="sm" variant="outline" className="h-10 rounded-full border-2 border-[#19202C]/20 bg-transparent px-4 font-bold">
                 <Link to="/groups">
-                  Browse groups
+                  Group chats
                 </Link>
               </Button>
             </div>
@@ -47,11 +47,11 @@ export const WelcomeBanner = ({ cityName, variant = "default", hasAvatar = false
         )}
         {hasAvatar && (
           <>
-            <p>Your profile is done. Next, say hi in your group chats:</p>
+            <p>Your profile is done. Say hi to someone going to your city, or post in your group chat.</p>
             <div className="mt-2 flex flex-wrap gap-2">
               <Button asChild size="sm" variant="outline" className="h-10 rounded-full border-2 border-[#19202C]/20 bg-transparent px-4 font-bold">
                 <Link to="/groups">
-                  Browse groups
+                  Group chats
                 </Link>
               </Button>
             </div>

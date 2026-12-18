@@ -68,11 +68,12 @@ const CityLanding = () => {
       />
 
       {/* Hero */}
-      <section className="border-b border-border/60">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 pb-14 pt-10 sm:px-8 md:pb-20 md:pt-16 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
+      <section className="relative overflow-hidden bg-[#19202C] text-white">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full bg-[#2F5AE3] sm:h-[28rem] sm:w-[28rem]" />
+        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 pb-14 pt-8 sm:px-8 md:pb-20 md:pt-16 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
           <div>
             <div className="flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center rounded-full bg-secondary px-3.5 py-1.5 text-sm font-semibold text-foreground">
+              <span className="inline-flex items-center rounded-full bg-[#F6C945] px-3.5 py-1.5 text-sm font-bold text-[#19202C]">
                 {flagPrefix(cityInfo.flag)}
                 {t.eyebrow(l.name, year)}
               </span>
@@ -80,31 +81,34 @@ const CityLanding = () => {
                 <Link
                   to={cityPath(cityInfo, lang === "es" ? "en" : "es")}
                   hrefLang={lang === "es" ? "en" : "es"}
-                  className="text-sm font-medium text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+                  className="text-sm font-semibold text-white/85 underline underline-offset-4 hover:text-white"
                 >
                   {t.langSwitch}
                 </Link>
               )}
             </div>
-            <h1 className="mt-6 font-display text-[2.6rem] font-extrabold leading-[1.03] tracking-[-0.035em] text-foreground [text-wrap:balance] sm:text-6xl lg:text-7xl">
-              {t.h1a} <span className="text-emerald-700 dark:text-emerald-400">{l.name}</span>?
+            <h1 className="mt-6 font-display text-[2.6rem] font-extrabold leading-[1.05] tracking-[-0.035em] sm:text-6xl lg:text-7xl">
+              {t.h1a}{" "}
+              <span className="mt-2 inline-block rounded-[18px] bg-[#F6C945] px-3 pb-1.5 pt-0.5 text-[#19202C] [overflow-wrap:anywhere] sm:rounded-3xl sm:px-4">
+                {l.name}?
+              </span>
             </h1>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl">{t.sub(l.name)}</p>
+            <p className="mt-5 max-w-xl text-lg font-medium leading-relaxed text-white/85 sm:text-xl">{t.sub(l.name)}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <Button asChild size="lg" className="h-14 rounded-full px-8 text-base font-semibold">
+              <Button asChild size="lg" className="h-14 rounded-full bg-[#F6C945] px-8 text-base font-bold text-[#19202C] hover:bg-[#F6C945]/90">
                 <Link to={ctaLink}>
                   {ctaLabel}
                   <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
                 </Link>
               </Button>
-              <span className="text-sm font-medium text-muted-foreground sm:ml-2">{t.free}</span>
+              <span className="text-sm font-medium text-white/80 sm:ml-2">{t.free}</span>
             </div>
           </div>
 
           {/* Who's going. With enough real members: their photos (names
               hidden, no claims about them). Otherwise an example, labelled. */}
           {avatars.length >= 3 ? (
-            <div className="rounded-[28px] border-2 border-border/70 bg-card p-6 shadow-[0_24px_60px_-20px_rgba(25,32,44,0.18)] sm:p-8">
+            <div className="relative rounded-[28px] bg-card p-6 text-foreground shadow-[0_30px_70px_-24px_rgba(0,0,0,0.6)] sm:p-8">
               <p className="font-display text-xl font-bold text-foreground">{t.heading(studentCount, l.name)}</p>
               <div className="mt-6 flex items-center">
                 {avatars.slice(0, 6).map((url, i) => (
@@ -126,7 +130,7 @@ const CityLanding = () => {
               <p className="mt-6 text-sm font-medium text-muted-foreground">{t.hiddenNames}</p>
             </div>
           ) : (
-            <div className="relative rounded-[28px] border-2 border-border/70 bg-card p-5 shadow-[0_24px_60px_-20px_rgba(25,32,44,0.18)] sm:p-7">
+            <div className="relative rounded-[28px] bg-card p-5 text-foreground shadow-[0_30px_70px_-24px_rgba(0,0,0,0.6)] sm:p-7">
               <span className="absolute right-5 top-5 rounded-full bg-secondary px-2.5 py-1 text-xs font-semibold text-foreground/70">{t.example}</span>
               <p className="pr-20 font-display text-lg font-bold text-foreground">{t.heading(0, l.name)}</p>
               <div className="mt-2">

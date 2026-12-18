@@ -41,10 +41,10 @@ export const ProfileHeader = ({ profile, isOwnProfile, city }: ProfileHeaderProp
         <div className="absolute -right-10 -top-16 h-48 w-48 rounded-full bg-[#F6C945]" />
         <div className="absolute -bottom-20 left-1/3 h-40 w-40 rounded-full bg-white/10" />
       </div>
-      <div className="-mt-14 px-5 sm:px-7">
-        <Avatar className="h-28 w-28 border-[5px] border-card text-3xl font-bold">
+      <div className="-mt-16 px-5 sm:px-7">
+        <Avatar className="h-32 w-32 border-[5px] border-card text-3xl font-bold">
           <AvatarImage src={transformAvatarUrl(profile.avatar_url)} alt={profile.name || "Profile"} decoding="async" />
-          <AvatarFallback className={`text-3xl font-bold ${fallbackColour(profile.name)}`}>
+          <AvatarFallback className={`text-4xl font-bold ${fallbackColour(profile.name)}`}>
             {getInitials(profile.name)}
           </AvatarFallback>
         </Avatar>

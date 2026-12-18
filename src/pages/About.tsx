@@ -47,8 +47,8 @@ const About = () => {
           </div>
           <div className="rounded-[28px] bg-[#F6C945] p-6 text-[#19202C] shadow-[0_30px_60px_-34px_rgba(25,32,44,0.6)]">
             <MessageSquare className="h-8 w-8" aria-hidden="true" />
-            <h3 className="mt-4 font-display text-2xl font-extrabold tracking-[-0.02em]">Group chats</h3>
-            <p className="mt-2 text-[#19202C]/85">Every city and uni has its own chat for questions, plans and meetups.</p>
+            <h3 className="mt-4 font-display text-2xl font-extrabold tracking-[-0.02em]">Message anyone</h3>
+            <p className="mt-2 text-[#19202C]/85">Message people one-to-one from their profile. There's a group chat for your city and uni too.</p>
           </div>
           <div className="rounded-[28px] bg-[#FF6B57] p-6 text-[#19202C] shadow-[0_30px_60px_-34px_rgba(25,32,44,0.6)]">
             <BedDouble className="h-8 w-8" aria-hidden="true" />
