@@ -42,9 +42,9 @@ export function ProfileFormFields() {
 
       {/* About Me — moved above Academic Details to boost completion */}
       <section className="space-y-2">
-        <h3 className="text-base font-display font-semibold text-foreground">✍️ About You</h3>
+        <h3 className="font-display text-lg font-extrabold text-foreground">About you</h3>
         <p className="text-sm text-muted-foreground mb-4">
-          A 1-sentence intro goes a long way — profiles with a bio get noticeably more connects.
+          One sentence about you helps people know what to say.
         </p>
         <AboutMeSection
           bio={form.bio}
@@ -54,7 +54,7 @@ export function ProfileFormFields() {
 
       {/* University & Academic Details */}
       <section className="space-y-2">
-        <h3 className="text-base font-display font-semibold text-foreground">🎓 Academic Details</h3>
+        <h3 className="font-display text-lg font-extrabold text-foreground">Academic details</h3>
         <p className="text-sm text-muted-foreground mb-4">Where you're studying and where you're headed.</p>
         <UniversityDetails
           form={form}

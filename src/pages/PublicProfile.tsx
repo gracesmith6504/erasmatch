@@ -1,11 +1,11 @@
 import { useState, useEffect } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { transformAvatarUrl } from "@/lib/avatar";
-import { Home, School, Calendar, User, LogIn } from "lucide-react";
+import { Home, School, Calendar, LogIn, MapPin } from "lucide-react";
+import { fallbackColour } from "@/lib/avatarColour";
 import { supabase } from "@/integrations/supabase/client";
 import { Profile } from "@/types";
 import { useAuth } from "@/contexts/AuthContext";
@@ -62,19 +62,12 @@ const PublicProfile = () => {
     return name.split(" ").map((n) => n[0]).join("").toUpperCase().substring(0, 2);
   };
 
-  const getSecondaryInfo = (profile: Profile) => {
-    if (profile.city) return profile.city;
-    if (profile.university) return profile.university;
-    if (profile.home_university) return profile.home_university;
-    if (profile.course) return profile.course;
-    return "Erasmus Student";
-  };
 
   if (loading) {
     return (
       <div className="max-w-2xl mx-auto py-8 px-4 sm:px-6">
-        <div className="bg-card shadow-card rounded-2xl overflow-hidden border border-border">
-          <div className="h-32 bg-gradient-to-r from-erasmatch-green/30 to-erasmatch-blue/30"></div>
+        <div className="overflow-hidden rounded-[28px] bg-card ring-1 ring-border/70">
+          <div className="h-32 bg-[#2F5AE3]"></div>
           <div className="-mt-16 flex justify-center">
             <Skeleton className="w-32 h-32 rounded-full border-4 border-card" />
           </div>
@@ -94,89 +87,94 @@ const PublicProfile = () => {
   if (error || !profile) {
     return (
       <div className="max-w-2xl mx-auto py-8 px-4 sm:px-6">
-        <div className="bg-card shadow-card rounded-2xl p-6 text-center border border-border">
-          <h2 className="text-2xl font-display font-bold text-foreground">User Not Found</h2>
-          <p className="mt-2 text-muted-foreground">The user you're looking for doesn't exist or the link is invalid.</p>
-          <Link to="/" className="mt-4 inline-block">
-            <Button>Return to Home</Button>
-          </Link>
+        <div className="rounded-[28px] bg-card p-8 text-center ring-1 ring-border/70">
+          <h1 className="font-display text-2xl font-extrabold text-foreground">This link doesn't work</h1>
+          <p className="mt-2 text-muted-foreground">The person may have deleted their account, or the link was copied wrong.</p>
+          <Button asChild className="mt-5 h-11 rounded-full bg-[#19202C] px-6 font-bold text-white hover:bg-[#19202C]/90 dark:bg-[#F6C945] dark:text-[#19202C]">
+            <Link to="/">Go to ErasMatch</Link>
+          </Button>
         </div>
       </div>
     );
   }
 
+  const firstName = profile.name?.split(" ")[0] || "";
+  const place = profile.city;
+  const facts = [
+    { icon: School, label: "Studying at", value: profile.university },
+    { icon: Home, label: "Home university", value: profile.home_university },
+    { icon: Calendar, label: "Semester", value: profile.semester },
+  ].filter((f) => !!f.value) as { icon: typeof School; label: string; value: string }[];
+
   return (
-    <div className="max-w-2xl mx-auto py-8 px-4 sm:px-6">
-      <div className="bg-card shadow-card rounded-2xl overflow-hidden border border-border">
-        <div className="h-32 bg-gradient-to-r from-erasmatch-green/30 to-erasmatch-blue/30"></div>
+    <div className="mx-auto max-w-2xl px-4 py-8 sm:px-6">
+      <div className="overflow-hidden rounded-[28px] bg-card shadow-[0_30px_60px_-34px_rgba(25,32,44,0.45)] ring-1 ring-border/70">
+        <div aria-hidden="true" className="relative h-32 overflow-hidden bg-[#2F5AE3]">
+          <div className="absolute -right-10 -top-16 h-48 w-48 rounded-full bg-[#F6C945]" />
+          <div className="absolute -bottom-20 left-1/4 h-40 w-40 rounded-full bg-white/10" />
+        </div>
         <div className="-mt-16 flex justify-center">
-          <Avatar className="w-32 h-32 rounded-full border-4 border-card bg-card">
+          <Avatar className="h-32 w-32 rounded-full border-[5px] border-card">
             <AvatarImage src={transformAvatarUrl(profile.avatar_url, 128)} alt={profile.name || "Profile"} fetchPriority="high" decoding="async" />
-            <AvatarFallback className="bg-secondary text-foreground text-2xl">
+            <AvatarFallback className={`text-3xl font-bold ${fallbackColour(profile.name)}`}>
               {getInitials(profile.name)}
             </AvatarFallback>
           </Avatar>
         </div>
-        
-        <div className="pt-5 px-6 text-center">
-          <h1 className="text-2xl font-display font-bold text-foreground">{profile.name || "Erasmus Student"}</h1>
-          <p className="text-sm text-muted-foreground mt-1">{getSecondaryInfo(profile)}</p>
-          
-          {profile.university && (
-            <Badge variant="outline" className="mt-2 bg-erasmatch-green/10 text-erasmatch-green border-erasmatch-green/20">
-              {profile.university}
-            </Badge>
+
+        <div className="px-6 pt-4 text-center">
+          <h1 className="font-display text-[2rem] font-extrabold leading-tight tracking-[-0.03em] text-foreground [overflow-wrap:anywhere]">
+            {profile.name || "Erasmus student"}
+          </h1>
+          {place && (
+            <p className="mt-1 inline-flex items-center gap-1.5 text-lg font-bold text-[#2F5AE3] dark:text-[#8AA6FF]">
+              <MapPin className="h-5 w-5" aria-hidden="true" /> {place}
+            </p>
           )}
         </div>
-        
+
         <div className="p-6">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 mb-6">
-            {profile.home_university && (
-              <div className="flex items-center">
-                <Home className="h-5 w-5 mr-2 text-erasmatch-purple" />
-                <span className="text-foreground">{profile.home_university}</span>
-              </div>
-            )}
-            {profile.university && (
-              <div className="flex items-center">
-                <School className="h-5 w-5 mr-2 text-erasmatch-blue" />
-                <span className="text-foreground">{profile.university}</span>
-              </div>
-            )}
-            {profile.semester && (
-              <div className="flex items-center">
-                <Calendar className="h-5 w-5 mr-2 text-erasmatch-coral" />
-                <span className="text-foreground">{profile.semester}</span>
-              </div>
-            )}
-            {profile.city && (
-              <div className="flex items-center">
-                <User className="h-5 w-5 mr-2 text-erasmatch-green" />
-                <span className="text-foreground">{profile.city}</span>
-              </div>
-            )}
-          </div>
-          
+          {facts.length > 0 && (
+            <ul className="space-y-4 rounded-[24px] bg-secondary/50 p-5">
+              {facts.map(({ icon: Icon, label, value }) => (
+                <li key={label} className="flex items-center gap-3">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#E8EEFD] text-[#2F5AE3] dark:bg-[#2F5AE3]/20 dark:text-[#8AA6FF]">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <span className="min-w-0 text-left">
+                    <span className="block text-xs font-semibold uppercase tracking-wide text-muted-foreground">{label}</span>
+                    <span className="block font-semibold text-foreground [overflow-wrap:anywhere]">{value}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+
           {profile.bio && (
-            <div className="mt-4">
-              <h2 className="text-lg font-display font-semibold text-foreground mb-2">About</h2>
-              <p className="text-muted-foreground">{profile.bio}</p>
+            <div className="mt-5">
+              <h2 className="font-display text-lg font-extrabold text-foreground">About</h2>
+              <p className="mt-1 whitespace-pre-line text-foreground/85">{profile.bio}</p>
             </div>
           )}
-          
+
           <div className="mt-6">
             {isAuthenticated ? (
-              <Link to={`/profile/${profile.id}`}>
-                <Button className="w-full rounded-full bg-foreground text-background hover:bg-foreground/90">View Full Profile</Button>
-              </Link>
-            ) : (
-              <Button 
-                onClick={handleConnectClick} 
-                className="w-full flex items-center justify-center rounded-full bg-foreground text-background hover:bg-foreground/90"
-              >
-                <LogIn className="mr-2 h-5 w-5" /> 
-                Log in to connect
+              <Button asChild className="h-12 w-full rounded-full bg-[#2F5AE3] text-base font-bold text-white hover:bg-[#2F5AE3]/90">
+                <Link to={`/profile/${profile.id}`}>{firstName ? `See ${firstName}'s profile` : "See full profile"}</Link>
               </Button>
+            ) : (
+              <>
+                <Button
+                  onClick={handleConnectClick}
+                  className="flex h-12 w-full items-center justify-center rounded-full bg-[#2F5AE3] text-base font-bold text-white hover:bg-[#2F5AE3]/90"
+                >
+                  <LogIn className="mr-2 h-5 w-5" aria-hidden="true" />
+                  {firstName ? `Join free to say hi to ${firstName}` : "Join free to say hi"}
+                </Button>
+                <p className="mt-3 text-center text-sm text-muted-foreground">
+                  ErasMatch is free for Erasmus and exchange students.
+                </p>
+              </>
             )}
           </div>
         </div>

@@ -124,14 +124,14 @@ const ProfileView = ({ currentUserId }: ProfileViewProps) => {
     return (
       <div className="max-w-3xl mx-auto py-8 px-4 sm:px-6">
         <div className="mb-4">
-          <Button variant="ghost" size="sm" onClick={handleBackToStudents} className="rounded-full -ml-2 text-muted-foreground hover:text-foreground">
+          <Button variant="ghost" size="sm" onClick={handleBackToStudents} className="-ml-2 h-10 rounded-full px-3 font-semibold text-foreground/80 hover:text-foreground">
             <ArrowLeft className="mr-1 h-4 w-4" />
             Back
           </Button>
         </div>
-        <div className="bg-card shadow rounded-lg p-12 text-center">
+        <div className="rounded-[28px] bg-card p-12 text-center ring-1 ring-border/70">
           <Ban className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-          <h2 className="text-lg font-semibold text-foreground mb-2">Profile not available</h2>
+          <h1 className="mb-2 font-display text-2xl font-extrabold text-foreground">Profile not available</h1>
           <p className="text-muted-foreground">This profile is no longer accessible.</p>
         </div>
       </div>
@@ -146,23 +146,27 @@ const ProfileView = ({ currentUserId }: ProfileViewProps) => {
           variant="ghost"
           size="sm"
           onClick={handleBackToStudents}
-          className="rounded-full -ml-2 text-muted-foreground hover:text-foreground"
+          className="-ml-2 h-10 rounded-full px-3 font-semibold text-foreground/80 hover:text-foreground"
         >
           <ArrowLeft className="mr-1 h-4 w-4" />
           Back
         </Button>
       </div>
       
-      <div className="bg-card shadow rounded-lg overflow-hidden">
-        <ProfileHeader profile={profile} isOwnProfile={isOwnProfile} />
-        
-        <div className="px-4 sm:px-6 pb-5">
+      <div className="rounded-[28px] bg-card shadow-[0_30px_60px_-34px_rgba(25,32,44,0.45)] ring-1 ring-border/70">
+        <ProfileHeader
+          profile={profile}
+          isOwnProfile={isOwnProfile}
+          city={isLoadingCity ? profile.city : universityCity || profile.city}
+        />
+
+        <div className="px-5 pb-6 sm:px-7">
           {!isOwnProfile && currentUserId && (
             <div className="mt-4 flex items-center gap-2">
               <Button
                 onClick={handleMessageOrConnect}
                 size="sm"
-                className="flex-1 sm:flex-none sm:px-5 rounded-full h-10 font-medium"
+                className="h-12 flex-1 rounded-full bg-[#2F5AE3] text-base font-bold text-white hover:bg-[#2F5AE3]/90 sm:flex-none sm:px-7"
               >
                 {hasExistingConversation ? (
                   <>
@@ -178,7 +182,7 @@ const ProfileView = ({ currentUserId }: ProfileViewProps) => {
               </Button>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button aria-label="More options" variant="ghost" size="icon" className="rounded-full h-10 w-10 text-muted-foreground hover:text-foreground shrink-0">
+                  <Button aria-label="More options" variant="outline" size="icon" className="h-12 w-12 shrink-0 rounded-full border-2 text-foreground">
                     <MoreVertical className="h-4 w-4" />
                   </Button>
                 </DropdownMenuTrigger>
@@ -214,14 +218,15 @@ const ProfileView = ({ currentUserId }: ProfileViewProps) => {
             />
           )}
 
-          <ProfileDetails 
-            profile={profile} 
-            universityCity={universityCity} 
-            isLoadingCity={isLoadingCity} 
-            isOwnProfile={isOwnProfile}
-          />
         </div>
       </div>
+
+      <ProfileDetails
+        profile={profile}
+        universityCity={universityCity}
+        isLoadingCity={isLoadingCity}
+        isOwnProfile={isOwnProfile}
+      />
 
       {profile && id && (() => {
         const city = universityCity || profile.city;
@@ -241,7 +246,7 @@ const ProfileView = ({ currentUserId }: ProfileViewProps) => {
             studentLastActiveAt={profile.last_active_at}
             sharedCity={sharedCity}
             sharedUniversity={sharedUniversity}
-            initialNote={flatmateNote ?? (isAlumnus ? (city ? `Hey! Saw you went to ${city} — any tips?` : profile.university ? `Hey! Saw you studied at ${profile.university} — any tips?` : `Hey! Saw you've already done your Erasmus — any tips?`) : undefined)}
+            initialNote={flatmateNote ?? (isAlumnus ? (city ? `Hey! Saw you went to ${city}. Any tips?` : profile.university ? `Hey! Saw you studied at ${profile.university}. Any tips?` : `Hey! Saw you've already done your Erasmus. Any tips?`) : undefined)}
           />
         );
       })()}
