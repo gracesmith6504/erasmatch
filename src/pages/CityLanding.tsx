@@ -67,13 +67,14 @@ const CityLanding = () => {
         htmlLang={lang}
       />
 
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-[#19202C] text-white">
-        <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full bg-[#2F5AE3] sm:h-[28rem] sm:w-[28rem]" />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 pb-14 pt-8 sm:px-8 md:pb-20 md:pt-16 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
+      {/* Hero: blue city-guide band, so city pages look different from the homepage */}
+      <section className="relative overflow-hidden bg-[#2F5AE3] text-white">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 hidden h-96 w-96 rounded-full bg-[#F6C945] lg:block" />
+        <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 left-1/3 h-80 w-80 rounded-full bg-white/10" />
+        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 pb-14 pt-8 sm:px-8 md:pb-20 md:pt-14 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
           <div>
             <div className="flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center rounded-full bg-[#F6C945] px-3.5 py-1.5 text-sm font-bold text-[#19202C]">
+              <span className="inline-flex items-center rounded-full bg-[#19202C] px-3.5 py-1.5 text-sm font-bold text-white">
                 {flagPrefix(cityInfo.flag)}
                 {t.eyebrow(l.name, year)}
               </span>
@@ -81,35 +82,33 @@ const CityLanding = () => {
                 <Link
                   to={cityPath(cityInfo, lang === "es" ? "en" : "es")}
                   hrefLang={lang === "es" ? "en" : "es"}
-                  className="text-sm font-semibold text-white/85 underline underline-offset-4 hover:text-white"
+                  className="text-sm font-semibold text-white underline underline-offset-4 hover:text-white/85"
                 >
                   {t.langSwitch}
                 </Link>
               )}
             </div>
-            <h1 className="mt-6 font-display text-[2.6rem] font-extrabold leading-[1.05] tracking-[-0.035em] sm:text-6xl lg:text-7xl">
+            <h1 className="mt-6 font-display text-[2.8rem] font-extrabold leading-[1.02] tracking-[-0.035em] sm:text-6xl lg:text-7xl">
               {t.h1a}{" "}
-              <span className="mt-2 inline-block rounded-[18px] bg-[#F6C945] px-3 pb-1.5 pt-0.5 text-[#19202C] [overflow-wrap:anywhere] sm:rounded-3xl sm:px-4">
-                {l.name}?
-              </span>
+              <span className="block [overflow-wrap:anywhere]">{l.name}</span>
             </h1>
-            <p className="mt-5 max-w-xl text-lg font-medium leading-relaxed text-white/85 sm:text-xl">{t.sub(l.name)}</p>
+            <p className="mt-5 max-w-xl text-lg font-medium leading-relaxed text-white sm:text-xl">{t.sub(l.name)}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <Button asChild size="lg" className="h-14 rounded-full bg-[#F6C945] px-8 text-base font-bold text-[#19202C] hover:bg-[#F6C945]/90">
+              <Button asChild size="lg" className="h-14 rounded-full bg-[#19202C] px-8 text-base font-bold text-white ring-1 ring-white/30 hover:bg-[#19202C]/90">
                 <Link to={ctaLink}>
                   {ctaLabel}
                   <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
                 </Link>
               </Button>
-              <span className="text-sm font-medium text-white/80 sm:ml-2">{t.free}</span>
+              <span className="text-sm font-semibold text-white sm:ml-2">{t.free}</span>
             </div>
           </div>
 
-          {/* Who's going. With enough real members: their photos (names
-              hidden, no claims about them). Otherwise an example, labelled. */}
+          {/* Who's going: real members' photos when there are enough (no names, no count),
+              otherwise a labelled example. */}
           {avatars.length >= 3 ? (
-            <div className="relative rounded-[28px] bg-card p-6 text-foreground shadow-[0_30px_70px_-24px_rgba(0,0,0,0.6)] sm:p-8">
-              <p className="font-display text-xl font-bold text-foreground">{t.heading(studentCount, l.name)}</p>
+            <div className="relative rounded-[28px] bg-card p-6 text-foreground shadow-[0_30px_70px_-24px_rgba(0,0,0,0.5)] sm:p-8">
+              <p className="font-display text-xl font-extrabold text-foreground">{t.heading(studentCount, l.name)}</p>
               <div className="mt-6 flex items-center">
                 {avatars.slice(0, 6).map((url, i) => (
                   <img
@@ -118,19 +117,21 @@ const CityLanding = () => {
                     alt=""
                     loading="lazy"
                     decoding="async"
-                    className="h-14 w-14 rounded-full border-[3px] border-card object-cover"
+                    className="h-16 w-16 rounded-full border-[3px] border-card object-cover"
                     style={{ marginLeft: i === 0 ? 0 : -14 }}
                   />
                 ))}
               </div>
-              <div aria-hidden="true" className="mt-6 space-y-3">
-                <span className="block h-3 w-3/4 rounded-full bg-foreground/10" />
-                <span className="block h-3 w-1/2 rounded-full bg-foreground/10" />
-              </div>
-              <p className="mt-6 text-sm font-medium text-muted-foreground">{t.hiddenNames}</p>
+              <Link
+                to={ctaLink}
+                className="mt-6 inline-flex h-11 items-center gap-1.5 rounded-full bg-[#F6C945] px-5 text-sm font-bold text-[#19202C] hover:bg-[#F6C945]/90"
+              >
+                {t.seeWho}
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
             </div>
           ) : (
-            <div className="relative rounded-[28px] bg-card p-5 text-foreground shadow-[0_30px_70px_-24px_rgba(0,0,0,0.6)] sm:p-7">
+            <div className="relative rounded-[28px] bg-card p-5 text-foreground shadow-[0_30px_70px_-24px_rgba(0,0,0,0.5)] sm:p-7">
               <span className="absolute right-5 top-5 rounded-full bg-secondary px-2.5 py-1 text-xs font-semibold text-foreground/70">{t.example}</span>
               <p className="pr-20 font-display text-lg font-bold text-foreground">{t.heading(0, l.name)}</p>
               <div className="mt-2">
@@ -143,27 +144,36 @@ const CityLanding = () => {
         </div>
       </section>
 
-      {/* How it works */}
-      <section className="mx-auto max-w-6xl px-5 py-14 sm:px-8 md:py-20">
+      {/* How it works (less bottom space: the eSIM card follows) */}
+      <section className={`mx-auto max-w-6xl px-5 pt-14 sm:px-8 md:pt-20 ${lang === "en" ? "pb-2" : "pb-14 md:pb-20"}`}>
         <h2 className="font-display text-3xl font-extrabold tracking-[-0.02em] text-foreground sm:text-4xl">{t.howTitle}</h2>
         <ol className="mt-8 grid gap-4 md:grid-cols-3">
           {t.how.map(([title, body], i) => {
             const Icon = [GraduationCap, Search, MessageCircle][i];
+            const tile = [
+              "bg-[#E8EEFD] text-[#2F5AE3] dark:bg-[#2F5AE3]/20 dark:text-[#9DB4FF]",
+              "bg-[#FFF1C7] text-[#8A6400] dark:bg-[#F6C945]/15 dark:text-[#F6C945]",
+              "bg-[#FFE7E0] text-[#A3301F] dark:bg-[#E5533D]/15 dark:text-[#FF9C8A]",
+            ][i];
             return (
-              <li key={title} className="rounded-3xl bg-secondary/70 p-6">
-                <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-foreground font-display text-base font-extrabold text-background">
-                    {i + 1}
-                  </span>
-                  <Icon className="h-5 w-5 text-muted-foreground" aria-hidden="true" />
-                </div>
-                <h3 className="mt-5 font-display text-xl font-bold text-foreground">{title}</h3>
+              <li key={title} className="rounded-3xl bg-card p-6 ring-1 ring-border/70">
+                <span aria-hidden="true" className={`flex h-12 w-12 items-center justify-center rounded-2xl ${tile}`}>
+                  <Icon className="h-6 w-6" />
+                </span>
+                <p className="mt-5 text-sm font-bold text-muted-foreground">
+                  {lang === "es" ? "Paso" : "Step"} {i + 1}
+                </p>
+                <h3 className="mt-1 font-display text-xl font-bold text-foreground">{title}</h3>
                 <p className="mt-2 leading-relaxed text-foreground/75">{body}</p>
               </li>
             );
           })}
         </ol>
       </section>
+
+      {/* eSIM recommendation (Airalo affiliate), English pages only. Early on the page,
+          since it's something to sort before you fly. */}
+      {lang === "en" && <ESimRecommendation country={cityInfo.country} city={cityInfo.name} />}
 
       {/* Flatmates */}
       <section className="bg-[#EAE1D4] dark:bg-secondary">
@@ -264,9 +274,6 @@ const CityLanding = () => {
           )}
         </dl>
       </section>
-
-      {/* eSIM recommendation (Airalo affiliate), English pages only */}
-      {lang === "en" && <ESimRecommendation country={cityInfo.country} city={cityInfo.name} />}
 
       {/* Universities on ErasMatch */}
       {universities.length > 0 && (

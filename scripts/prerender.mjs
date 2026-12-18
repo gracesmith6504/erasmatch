@@ -90,7 +90,7 @@ function cityBody(city, others, lang, copy, seo) {
     `<main class="container mx-auto px-4 py-12 max-w-3xl">` +
     `<nav aria-label="Breadcrumb"><a href="/">ErasMatch</a> › ${esc(t.breadcrumb(l.name))}</nav>` +
     other +
-    `<h1>${esc(t.h1a)} ${esc(l.name)}?</h1>` +
+    `<h1>${esc(t.h1a)} ${esc(l.name)}</h1>` +
     `<p>${esc(t.sub(l.name))}</p>` +
     `<p><a href="/auth?mode=signup">${esc(t.ctaJoin)}</a></p>` +
     `<h2>${esc(t.howTitle)}</h2><ol>${how}</ol>` +

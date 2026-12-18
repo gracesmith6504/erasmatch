@@ -104,20 +104,19 @@ export function cityFaqs(city: CityLandingInfo, lang: CityLang, year: number): C
 /** Fixed UI words. */
 export const CITY_UI = {
   en: {
-    eyebrow: (name: string, year: number) => `Erasmus in ${name} · ${year}`,
-    h1a: "Is anyone else going to",
+    eyebrow: (name: string, year: number) => `City guide · ${year}`,
+    h1a: "Erasmus in",
     sub: (name: string) =>
       `See the Erasmus students heading to ${name}, who's at your uni and on your dates, and say hi before you land.`,
     ctaJoin: "Find your people",
     ctaSee: (name: string) => `See students in ${name}`,
     free: "Free · made by an Erasmus student",
-    heading: (n: number, name: string) =>
-      n >= 5 ? `${n} students have joined for ${name}` : `Students heading to ${name}`,
+    heading: (_n: number, name: string) => `Students heading to ${name}`,
+    seeWho: "See who's going",
     example: "Example",
     sameUni: "Same uni",
     sameWeek: "Same week",
     flatmate: "Wants a flatmate",
-    hiddenNames: "Names show once you join",
     howTitle: "How it works",
     how: [
       ["Add your city, uni and dates", "Takes a minute. You can keep your profile as short as you like."],
@@ -152,20 +151,19 @@ export const CITY_UI = {
     breadcrumb: (name: string) => `Erasmus in ${name}`,
   },
   es: {
-    eyebrow: (name: string, year: number) => `Erasmus en ${name} · ${year}`,
-    h1a: "¿Alguien más va a",
+    eyebrow: (name: string, year: number) => `Guía de ciudad · ${year}`,
+    h1a: "Erasmus en",
     sub: (name: string) =>
       `Mira qué estudiantes Erasmus van a ${name}, quién va a tu uni y llega en tus fechas, y escríbeles antes de ir.`,
     ctaJoin: "Encuentra a tu gente",
     ctaSee: (name: string) => `Ver estudiantes en ${name}`,
     free: "Gratis · hecho por una estudiante Erasmus",
-    heading: (n: number, name: string) =>
-      n >= 5 ? `${n} estudiantes se han unido para ${name}` : `Estudiantes que van a ${name}`,
+    heading: (_n: number, name: string) => `Estudiantes que van a ${name}`,
+    seeWho: "Ver quién va",
     example: "Ejemplo",
     sameUni: "Misma uni",
     sameWeek: "Misma semana",
     flatmate: "Busca compi de piso",
-    hiddenNames: "Los nombres se ven al registrarte",
     howTitle: "Cómo funciona",
     how: [
       ["Pon tu ciudad, universidad y fechas", "Un minuto. Tu perfil puede ser tan corto como quieras."],
