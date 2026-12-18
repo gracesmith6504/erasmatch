@@ -36,26 +36,52 @@
 
 ## City Guides
 
-- [Erasmus in Barcelona](https://www.erasmatch.com/erasmus/barcelona): Students, universities, and FAQs.
-- [Erasmus in Lisbon](https://www.erasmatch.com/erasmus/lisbon): Students, universities, and FAQs.
-- [Erasmus in Milan](https://www.erasmatch.com/erasmus/milan): Students, universities, and FAQs.
-- [Erasmus in Prague](https://www.erasmatch.com/erasmus/prague): Students, universities, and FAQs.
-- [Erasmus in Budapest](https://www.erasmatch.com/erasmus/budapest): Students, universities, and FAQs.
-- [Erasmus in Amsterdam](https://www.erasmatch.com/erasmus/amsterdam): Students, universities, and FAQs.
-- [Erasmus in Madrid](https://www.erasmatch.com/erasmus/madrid): Students, universities, and FAQs.
-- [Erasmus in Rome](https://www.erasmatch.com/erasmus/rome): Students, universities, and FAQs.
-- [Erasmus in Paris](https://www.erasmatch.com/erasmus/paris): Students, universities, and FAQs.
-- [Erasmus in Berlin](https://www.erasmatch.com/erasmus/berlin): Students, universities, and FAQs.
-- [Erasmus in Vienna](https://www.erasmatch.com/erasmus/vienna): Students, universities, and FAQs.
-- [Erasmus in Munich](https://www.erasmatch.com/erasmus/munich): Students, universities, and FAQs.
-- [Erasmus in Porto](https://www.erasmatch.com/erasmus/porto): Students, universities, and FAQs.
-- [Erasmus in Krakow](https://www.erasmatch.com/erasmus/krakow): Students, universities, and FAQs.
-- [Erasmus in Istanbul](https://www.erasmatch.com/erasmus/istanbul): Students, universities, and FAQs.
-- [Erasmus in Seville](https://www.erasmatch.com/erasmus/seville): Students, universities, and FAQs.
-- [Erasmus in Copenhagen](https://www.erasmatch.com/erasmus/copenhagen): Students, universities, and FAQs.
-- [Erasmus in Dublin](https://www.erasmatch.com/erasmus/dublin): Students, universities, and FAQs.
-- [Erasmus in Lyon](https://www.erasmatch.com/erasmus/lyon): Students, universities, and FAQs.
-- [Erasmus in Warsaw](https://www.erasmatch.com/erasmus/warsaw): Students, universities, and FAQs.
+Each page: how to meet students going there, flatmate search, room prices with sources, arrival dates and FAQs.
+
+- [Erasmus in Barcelona](https://www.erasmatch.com/erasmus/barcelona)
+- [Erasmus in Lisbon](https://www.erasmatch.com/erasmus/lisbon)
+- [Erasmus in Milan](https://www.erasmatch.com/erasmus/milan)
+- [Erasmus in Prague](https://www.erasmatch.com/erasmus/prague)
+- [Erasmus in Budapest](https://www.erasmatch.com/erasmus/budapest)
+- [Erasmus in Amsterdam](https://www.erasmatch.com/erasmus/amsterdam)
+- [Erasmus in Madrid](https://www.erasmatch.com/erasmus/madrid)
+- [Erasmus in Rome](https://www.erasmatch.com/erasmus/rome)
+- [Erasmus in Paris](https://www.erasmatch.com/erasmus/paris)
+- [Erasmus in Berlin](https://www.erasmatch.com/erasmus/berlin)
+- [Erasmus in Vienna](https://www.erasmatch.com/erasmus/vienna)
+- [Erasmus in Munich](https://www.erasmatch.com/erasmus/munich)
+- [Erasmus in Porto](https://www.erasmatch.com/erasmus/porto)
+- [Erasmus in Krakow](https://www.erasmatch.com/erasmus/krakow)
+- [Erasmus in Istanbul](https://www.erasmatch.com/erasmus/istanbul)
+- [Erasmus in Seville](https://www.erasmatch.com/erasmus/seville)
+- [Erasmus in Copenhagen](https://www.erasmatch.com/erasmus/copenhagen)
+- [Erasmus in Dublin](https://www.erasmatch.com/erasmus/dublin)
+- [Erasmus in Lyon](https://www.erasmatch.com/erasmus/lyon)
+- [Erasmus in Warsaw](https://www.erasmatch.com/erasmus/warsaw)
+- [Erasmus in Granada](https://www.erasmatch.com/erasmus/granada)
+- [Erasmus in Valencia](https://www.erasmatch.com/erasmus/valencia)
+- [Erasmus in Bologna](https://www.erasmatch.com/erasmus/bologna)
+- [Erasmus in Oslo](https://www.erasmatch.com/erasmus/oslo)
+- [Erasmus in Lund](https://www.erasmatch.com/erasmus/lund)
+- [Erasmus in Bordeaux](https://www.erasmatch.com/erasmus/bordeaux)
+- [Erasmus in Braga](https://www.erasmatch.com/erasmus/braga)
+- [Erasmus in Leuven](https://www.erasmatch.com/erasmus/leuven)
+- [Erasmus in Brussels](https://www.erasmatch.com/erasmus/brussels)
+- [Erasmus in Athens](https://www.erasmatch.com/erasmus/athens)
+- [Erasmus in Padua](https://www.erasmatch.com/erasmus/padua)
+- [Erasmus in Aarhus](https://www.erasmatch.com/erasmus/aarhus)
+- [Erasmus in Nice](https://www.erasmatch.com/erasmus/nice)
+- [Erasmus in Murcia](https://www.erasmatch.com/erasmus/murcia)
+- [Erasmus in Poznan](https://www.erasmatch.com/erasmus/poznan)
+- [Erasmus in Maribor](https://www.erasmatch.com/erasmus/maribor)
+- [Erasmus in Thessaloniki](https://www.erasmatch.com/erasmus/thessaloniki)
+- [Erasmus in Salamanca](https://www.erasmatch.com/erasmus/salamanca)
+- [Erasmus in Coimbra](https://www.erasmatch.com/erasmus/coimbra)
+- [Erasmus in Strasbourg](https://www.erasmatch.com/erasmus/strasbourg)
+- [Erasmus in Florence](https://www.erasmatch.com/erasmus/florence)
+- [Erasmus in Lille](https://www.erasmatch.com/erasmus/lille)
+
+Spanish versions (for students from Spain) live at https://www.erasmatch.com/es/erasmus/<city>, for example [Erasmus en Lisboa](https://www.erasmatch.com/es/erasmus/lisbon).
 
 ## Attribution
 
