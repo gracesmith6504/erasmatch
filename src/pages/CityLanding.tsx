@@ -69,7 +69,7 @@ const CityLanding = () => {
 
       {/* Hero: blue city-guide band, so city pages look different from the homepage */}
       <section className="relative overflow-hidden bg-[#2F5AE3] text-white">
-        <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 hidden h-72 w-72 rounded-full bg-[#F6C945] sm:block sm:h-96 sm:w-96" />
+        <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 hidden h-96 w-96 rounded-full bg-[#F6C945] lg:block" />
         <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 left-1/3 h-80 w-80 rounded-full bg-white/10" />
         <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 pb-14 pt-8 sm:px-8 md:pb-20 md:pt-14 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
           <div>
@@ -89,12 +89,12 @@ const CityLanding = () => {
               )}
             </div>
             <h1 className="mt-6 font-display text-[2.8rem] font-extrabold leading-[1.02] tracking-[-0.035em] sm:text-6xl lg:text-7xl">
-              {t.h1a}
+              {t.h1a}{" "}
               <span className="block [overflow-wrap:anywhere]">{l.name}</span>
             </h1>
             <p className="mt-5 max-w-xl text-lg font-medium leading-relaxed text-white sm:text-xl">{t.sub(l.name)}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <Button asChild size="lg" className="h-14 rounded-full bg-[#19202C] px-8 text-base font-bold text-white hover:bg-[#19202C]/90">
+              <Button asChild size="lg" className="h-14 rounded-full bg-[#19202C] px-8 text-base font-bold text-white ring-1 ring-white/30 hover:bg-[#19202C]/90">
                 <Link to={ctaLink}>
                   {ctaLabel}
                   <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
@@ -150,7 +150,11 @@ const CityLanding = () => {
         <ol className="mt-8 grid gap-4 md:grid-cols-3">
           {t.how.map(([title, body], i) => {
             const Icon = [GraduationCap, Search, MessageCircle][i];
-            const tile = ["bg-[#E8EEFD] text-[#2F5AE3]", "bg-[#FFF1C7] text-[#8A6400]", "bg-[#FFE7E0] text-[#A3301F]"][i];
+            const tile = [
+              "bg-[#E8EEFD] text-[#2F5AE3] dark:bg-[#2F5AE3]/20 dark:text-[#9DB4FF]",
+              "bg-[#FFF1C7] text-[#8A6400] dark:bg-[#F6C945]/15 dark:text-[#F6C945]",
+              "bg-[#FFE7E0] text-[#A3301F] dark:bg-[#E5533D]/15 dark:text-[#FF9C8A]",
+            ][i];
             return (
               <li key={title} className="rounded-3xl bg-card p-6 ring-1 ring-border/70">
                 <span aria-hidden="true" className={`flex h-12 w-12 items-center justify-center rounded-2xl ${tile}`}>
