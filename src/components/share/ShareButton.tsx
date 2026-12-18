@@ -26,7 +26,7 @@ export function ShareButton({
       case "default":
         return "rounded-full bg-blue-100 hover:bg-blue-200 text-blue-700";
       case "ghost":
-        return "bg-transparent hover:bg-gray-100";
+        return "bg-transparent hover:bg-black/5";
       default:
         return "";
     }
@@ -39,9 +39,10 @@ export function ShareButton({
         variant="ghost"
         className={`${getButtonStyle()} ${className}`}
         onClick={() => setIsModalOpen(true)}
+        aria-label={showText ? undefined : "Invite a friend"}
         {...props}
       >
-        <Share2 className="h-4 w-4 mr-1" />
+        <Share2 className={`h-4 w-4 ${showText ? "mr-1" : ""}`} aria-hidden="true" />
         {showText && "Invite a friend"}
       </Button>
       

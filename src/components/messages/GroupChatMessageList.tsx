@@ -22,8 +22,8 @@ export const GroupChatMessageList = ({
     return (
       <div className="flex-1 flex items-center justify-center">
         <div className="text-center">
-          <p className="text-gray-500 mb-2">No messages yet</p>
-          <p className="text-sm text-gray-400">
+          <p className="mb-1 font-display text-lg font-extrabold text-foreground">No messages yet</p>
+          <p className="text-sm text-muted-foreground">
             Be the first to start the conversation!
           </p>
         </div>

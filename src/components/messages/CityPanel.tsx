@@ -1,4 +1,5 @@
 
+import { cityLandingData } from "@/data/cityLandingData";
 import { useState, useEffect, useMemo } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Profile, CityMessage } from "@/types";
@@ -138,49 +139,57 @@ export const CityPanel = ({
   const handleSuggestionUsed = () => {
   };
   
+  // Share the public city page when there is one; /city/... was never a route.
+  const landing = cityLandingData.find((c) => c.name.toLowerCase() === cityName.trim().toLowerCase());
+  const shareLink = landing ? `https://www.erasmatch.com/erasmus/${landing.slug}` : "https://www.erasmatch.com";
+
   return (
     <div className="flex flex-col h-full w-full overflow-x-hidden">
-      <div className="p-3 sm:p-4 border-b flex items-center justify-between bg-white">
-        <div className="flex items-center overflow-hidden">
+      <div className="flex items-center justify-between gap-2 bg-[#F6C945] p-3 text-[#19202C] sm:p-4">
+        <div className="flex min-w-0 flex-1 items-center overflow-hidden">
           {isFullScreen && onBack && (
             <Button 
               variant="ghost" 
               size="sm" 
               onClick={onBack} 
-              className="mr-1 sm:mr-2 flex-shrink-0"
+              className="mr-1 sm:mr-2 h-10 flex-shrink-0 rounded-full px-3 text-[#19202C] hover:bg-[#19202C]/10 hover:text-[#19202C]"
             >
-              <ArrowLeft className="h-4 w-4" />
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               <span className="sr-only sm:not-sr-only sm:ml-1">Back</span>
             </Button>
           )}
           <div className="truncate">
-            <h2 className="font-medium text-base sm:text-lg truncate">📍 {cityName} Chat</h2>
+            <h2 className="truncate font-display text-lg font-extrabold tracking-[-0.02em] sm:text-xl">{cityName} group chat</h2>
             <CityParticipantsInfo count={participants.length} participants={participants} />
           </div>
         </div>
         
-        <ShareButton city={cityName}
-                     link={`https://www.erasmatch.com/city/${encodeURIComponent(cityName)}`}/>
+        <ShareButton variant="ghost" className="h-10 w-10 shrink-0 rounded-full p-0 text-[#19202C] hover:bg-[#19202C]/10 hover:text-[#19202C]" city={cityName}
+                     link={shareLink}/>
       </div>
       
-      <div className="flex-1 overflow-y-auto p-3 sm:p-4 flex flex-col bg-gray-50">
-        <CityMessageList
-          messages={messages}
-          profiles={profiles}
-          currentUserId={currentUserId}
-          reactionsByMessage={summariesByMessage}
-          onToggleReaction={toggleReaction}
-        />
+      <div className="flex-1 overflow-y-auto overscroll-contain p-3 sm:p-4 flex flex-col bg-background">
+        <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col">
+          <CityMessageList
+            messages={messages}
+            profiles={profiles}
+            currentUserId={currentUserId}
+            reactionsByMessage={summariesByMessage}
+            onToggleReaction={toggleReaction}
+          />
+        </div>
       </div>
       
-      <div className="p-3 sm:p-4 border-t bg-white sticky bottom-0 z-10">
-        <CityInput
-          onSendMessage={handleSendMessage}
-          isSending={isSending}
-          cityName={cityName}
-          showSuggestions={!hasSentMessage}
-          onSuggestionUsed={handleSuggestionUsed}
-        />
+      <div className="sticky bottom-0 z-10 border-t border-border bg-card p-3 sm:p-4">
+        <div className="mx-auto w-full max-w-3xl">
+          <CityInput
+            onSendMessage={handleSendMessage}
+            isSending={isSending}
+            cityName={cityName}
+            showSuggestions={!hasSentMessage}
+            onSuggestionUsed={handleSuggestionUsed}
+          />
+        </div>
       </div>
     </div>
   );

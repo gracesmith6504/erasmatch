@@ -128,7 +128,7 @@ export const GroupChatsList = ({
                   <span className="font-medium">{group.last_message.sender_name}: </span>
                   {group.last_message.content}
                 </div>
-                <div className="text-xs text-gray-400">
+                <div className="text-xs text-muted-foreground">
                   {format(new Date(group.last_message.created_at), "MMM d")}
                 </div>
               </div>

@@ -1,4 +1,5 @@
 
+import { fallbackColour } from "@/lib/avatarColour";
 import React from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { transformAvatarUrl } from "@/lib/avatar";
@@ -44,8 +45,8 @@ const MessageEmptyState: React.FC<MessageEmptyStateProps> = ({ partner, currentU
   if (!partner) {
     return (
       <div className="flex-1 flex flex-col items-center justify-center py-16">
-        <div className="w-12 h-12 rounded-full bg-muted flex items-center justify-center mb-3">
-          <MessageSquare className="h-5 w-5 text-muted-foreground" />
+        <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-[#E8EEFD] dark:bg-[#2F5AE3]/20">
+          <MessageSquare className="h-6 w-6 text-[#2F5AE3] dark:text-[#8AA6FF]" aria-hidden="true" />
         </div>
         <p className="text-muted-foreground text-sm">Select a conversation to start chatting</p>
       </div>
@@ -58,17 +59,17 @@ const MessageEmptyState: React.FC<MessageEmptyStateProps> = ({ partner, currentU
     <div className="flex-1 flex flex-col items-center justify-center py-12 px-4">
       {/* Profile card */}
       <div className="flex flex-col items-center text-center max-w-[280px]">
-        <Avatar className="h-20 w-20 mb-3 ring-4 ring-background shadow-sm">
+        <Avatar className="mb-3 h-20 w-20 ring-4 ring-[#E8EEFD] dark:ring-[#2F5AE3]/30">
           <AvatarImage
             src={transformAvatarUrl(partner.avatar_url, 160)}
             alt={partner.name || "User"}
           />
-          <AvatarFallback className="bg-muted text-muted-foreground font-semibold text-xl">
+          <AvatarFallback className={`text-2xl font-bold ${fallbackColour(partner.name)}`}>
             {getInitials(partner.name)}
           </AvatarFallback>
         </Avatar>
 
-        <h3 className="font-semibold text-foreground text-lg leading-tight">
+        <h3 className="font-display text-xl font-extrabold leading-tight tracking-[-0.02em] text-foreground">
           {partner.name}
         </h3>
 
@@ -84,7 +85,7 @@ const MessageEmptyState: React.FC<MessageEmptyStateProps> = ({ partner, currentU
             {traits.map((trait) => (
               <span
                 key={trait}
-                className="text-xs px-2.5 py-1 rounded-full bg-primary/10 text-primary font-medium"
+                className="rounded-full bg-[#E8EEFD] px-2.5 py-1 text-xs font-semibold text-[#1E3FB0] dark:bg-[#2F5AE3]/20 dark:text-[#B7C8FF]"
               >
                 {trait}
               </span>
@@ -93,7 +94,7 @@ const MessageEmptyState: React.FC<MessageEmptyStateProps> = ({ partner, currentU
         )}
 
         <p className="text-sm text-muted-foreground mt-4">
-          Say hi to {firstName} — you're both doing Erasmus!
+          Say hi to {firstName}. You're both doing Erasmus!
         </p>
       </div>
     </div>

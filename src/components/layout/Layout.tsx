@@ -50,6 +50,7 @@ const Layout = ({ children }: LayoutProps) => {
 
   const isMessagesPage = location.pathname === "/messages";
   const isHomePage = location.pathname === "/";
+  const isGroupChatOpen = location.pathname === "/groups" && new URLSearchParams(location.search).has("chat");
   const isOnboarding = location.pathname === "/onboarding";
 
   if (isOnboarding) {
@@ -69,7 +70,7 @@ const Layout = ({ children }: LayoutProps) => {
       </main>
 
       {/* Footer — only on non-message, non-home pages (home has its own footer) */}
-      {!isMessagesPage && !isHomePage && (
+      {!isMessagesPage && !isHomePage && !isGroupChatOpen && (
         <div>
           <HomeFooter />
         </div>

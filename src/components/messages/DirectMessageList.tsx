@@ -18,7 +18,7 @@ const formatDateLabel = (date: Date): string => {
 
 const DateSeparator = ({ date }: { date: Date }) => (
   <div className="flex items-center justify-center my-4 select-none">
-    <span className="text-[11px] font-medium text-muted-foreground bg-muted/60 backdrop-blur-sm px-3 py-1 rounded-full">
+    <span className="rounded-full bg-card px-3 py-1 text-xs font-semibold text-foreground/75 ring-1 ring-border/70">
       {formatDateLabel(date)}
     </span>
   </div>

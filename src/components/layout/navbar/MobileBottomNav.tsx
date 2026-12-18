@@ -13,6 +13,8 @@ export const MobileBottomNav = ({ isActive }: MobileBottomNavProps) => {
   // Hide bottom nav on the messages page — the conversation view needs
   // the full screen and the nav covers the text input otherwise
   if (location.pathname === "/messages") return null;
+  // Same for an open group chat on /groups (?chat=city|uni).
+  if (location.pathname === "/groups" && new URLSearchParams(location.search).has("chat")) return null;
 
   return (
     <div

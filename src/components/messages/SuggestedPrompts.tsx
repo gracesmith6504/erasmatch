@@ -42,8 +42,8 @@ export const SuggestedPrompts: React.FC<SuggestedPromptsProps> = ({
       if (currentUser.university && selectedUser.university &&
           currentUser.university === selectedUser.university) {
         suggestions.push(
-          `Hey! Saw you're going to ${currentUser.university} too — nice to know someone else headed there.`,
-          `Hey! Just saw we're both going to ${currentUser.university} — have you heard anything about student housing there?`
+          `Hey! Saw you're going to ${currentUser.university} too. Nice to know someone else headed there.`,
+          `Hey! Just saw we're both going to ${currentUser.university}! Have you heard anything about student housing there?`
         );
       }
 
@@ -61,7 +61,7 @@ export const SuggestedPrompts: React.FC<SuggestedPromptsProps> = ({
           currentUser.home_university === selectedUser.home_university) {
         const cityToMention = currentUser.city || "your exchange destination";
         suggestions.push(
-          `Hey! We're both from ${currentUser.home_university} — have you chatted with anyone else going to ${cityToMention}?`
+          `Hey! We're both from ${currentUser.home_university}! Have you chatted with anyone else going to ${cityToMention}?`
         );
       }
     }
@@ -76,18 +76,19 @@ export const SuggestedPrompts: React.FC<SuggestedPromptsProps> = ({
   };
 
   return (
-    <div className="p-3 mb-2 relative rounded-xl border border-border bg-muted/40 backdrop-blur-sm w-full max-w-full overflow-hidden">
+    <div className="relative mb-2 w-full max-w-full overflow-hidden rounded-[20px] bg-card p-3 ring-1 ring-border/70">
       <Button
         variant="ghost"
         size="sm"
-        className="absolute right-0 top-0 p-1 h-auto w-auto"
+        className="absolute right-1 top-1 h-9 w-9 rounded-full p-0"
         onClick={onDismiss}
+        aria-label="Hide suggestions"
       >
-        <X className="h-4 w-4 text-muted-foreground" />
+        <X className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
       </Button>
 
       <div className="mb-2">
-        <p className="text-sm text-muted-foreground">Not sure what to say? Try one of these!</p>
+        <p className="pr-10 text-sm font-semibold text-foreground">Not sure what to say? Tap one to use it.</p>
       </div>
 
       {isMobile ? (
@@ -99,7 +100,7 @@ export const SuggestedPrompts: React.FC<SuggestedPromptsProps> = ({
                 key={index}
                 variant="outline"
                 size="sm"
-                className="text-sm bg-background hover:bg-accent border border-border text-foreground rounded-full transition-all whitespace-normal flex-shrink-0 max-w-[90vw]"
+                className="h-auto min-h-[36px] max-w-[85vw] flex-shrink-0 whitespace-normal rounded-full border-0 bg-[#E8EEFD] px-4 py-2 text-left text-sm font-medium text-[#1E3FB0] transition-colors hover:bg-[#D9E2FC] hover:text-[#1E3FB0] dark:bg-[#2F5AE3]/20 dark:text-[#B7C8FF]"
                 onClick={() => handleSelectPrompt(prompt)}
               >
                 <span className="line-clamp-2">{prompt}</span>
@@ -115,7 +116,7 @@ export const SuggestedPrompts: React.FC<SuggestedPromptsProps> = ({
               key={index}
               variant="outline"
               size="sm"
-              className="text-sm bg-background hover:bg-accent border border-border text-foreground rounded-full transition-all"
+              className="h-auto min-h-[36px] max-w-full whitespace-normal rounded-full border-0 bg-[#E8EEFD] px-4 py-2 text-left text-sm font-medium text-[#1E3FB0] transition-colors hover:bg-[#D9E2FC] hover:text-[#1E3FB0] dark:bg-[#2F5AE3]/20 dark:text-[#B7C8FF]"
               onClick={() => handleSelectPrompt(prompt)}
             >
               {prompt}

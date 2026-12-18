@@ -1,3 +1,4 @@
+import { fallbackColour } from "@/lib/avatarColour";
 import { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { ChatThread, Profile } from "@/types";
@@ -5,7 +6,7 @@ import { format, isToday, isYesterday, differenceInDays, differenceInMinutes } f
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { transformAvatarUrl } from "@/lib/avatar";
 import { Button } from "@/components/ui/button";
-import { Search, X } from "lucide-react";
+import { Search, X, MessageCircle } from "lucide-react";
 
 interface ThreadsListProps {
   threads: (ChatThread & { hasUnreadMessages?: boolean })[];
@@ -45,13 +46,15 @@ export const ThreadsList = ({
 
   if (threads.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center h-full p-8">
-        <p className="text-muted-foreground mb-4 text-sm">No messages yet</p>
-        <Link to="/students">
-          <Button className="rounded-full bg-foreground text-background hover:bg-foreground/90 text-sm px-6">
-            Find Students
-          </Button>
-        </Link>
+      <div className="flex h-full flex-col items-center justify-center p-8 text-center">
+        <span className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#2F5AE3] text-white">
+          <MessageCircle className="h-8 w-8" aria-hidden="true" />
+        </span>
+        <p className="font-display text-xl font-extrabold text-foreground">No messages yet</p>
+        <p className="mb-5 mt-1 max-w-xs text-sm text-muted-foreground">Find someone going to your city and say hi.</p>
+        <Button asChild className="h-11 rounded-full bg-[#19202C] px-6 font-bold text-white hover:bg-[#19202C]/90 dark:bg-[#F6C945] dark:text-[#19202C]">
+          <Link to="/students">Find students</Link>
+        </Button>
       </div>
     );
   }
@@ -72,6 +75,8 @@ export const ThreadsList = ({
             />
             {search && (
               <button
+                type="button"
+                aria-label="Clear search"
                 onClick={() => setSearch("")}
                 className="absolute right-2.5 top-1/2 -translate-y-1/2 p-0.5 rounded-full hover:bg-muted"
               >
@@ -98,8 +103,8 @@ export const ThreadsList = ({
             key={thread.partner.id}
             className={`w-full px-4 py-3 flex items-center gap-3 transition-colors border-b border-border/50 ${
               isSelected
-                ? "bg-secondary shadow-[inset_3px_0_0_hsl(var(--accent))]"
-                : "hover:bg-secondary/50"
+                ? "bg-[#E8EEFD] shadow-[inset_4px_0_0_#2F5AE3] dark:bg-[#2F5AE3]/15"
+                : "hover:bg-secondary/60"
             }`}
             onClick={() => onSelectThread(thread)}
           >
@@ -107,7 +112,7 @@ export const ThreadsList = ({
             <div className="relative shrink-0">
               <Avatar className="h-12 w-12">
                 <AvatarImage src={transformAvatarUrl(thread.partner.avatar_url)} loading="lazy" decoding="async" />
-                <AvatarFallback className="bg-muted text-muted-foreground text-sm font-medium">
+                <AvatarFallback className={`text-sm font-bold ${fallbackColour(thread.partner.name)}`}>
                   {getInitials(thread.partner.name)}
                 </AvatarFallback>
               </Avatar>
@@ -119,11 +124,11 @@ export const ThreadsList = ({
             {/* Content */}
             <div className="flex-1 min-w-0 text-left">
               <div className="flex items-center justify-between gap-2">
-                <span className={`text-sm truncate ${unread ? "font-semibold text-foreground" : "font-medium text-foreground"}`}>
+                <span className={`text-[15px] truncate ${unread ? "font-extrabold text-foreground" : "font-semibold text-foreground"}`}>
                   {thread.partner.name}
                 </span>
                 {thread.lastMessage && (
-                  <span className="text-[11px] text-muted-foreground shrink-0">
+                  <span className="shrink-0 text-xs text-foreground/65">
                     {formatMessageTime(thread.lastMessage.created_at)}
                   </span>
                 )}
@@ -140,7 +145,7 @@ export const ThreadsList = ({
                   <p className="text-[13px] text-muted-foreground italic">No messages yet</p>
                 )}
                 {unread && (
-                  <span className="shrink-0 h-2.5 w-2.5 rounded-full bg-blue-500" />
+                  <span className="shrink-0 h-2.5 w-2.5 rounded-full bg-[#2F5AE3]" role="img" aria-label="Unread" />
                 )}
               </div>
             </div>

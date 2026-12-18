@@ -151,7 +151,7 @@ export const MessagesContainer = ({
 
   return (
     <div className="h-full flex flex-col overflow-hidden">
-      <h1 className="text-2xl font-display font-bold text-foreground px-4 py-6">Messages</h1>
+      <h1 className="px-4 py-6 font-display text-3xl font-extrabold tracking-[-0.03em] text-foreground">Messages</h1>
 
       <DesktopMessagesView
         threads={filteredThreads}

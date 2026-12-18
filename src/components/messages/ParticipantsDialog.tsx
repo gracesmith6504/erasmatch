@@ -1,3 +1,4 @@
+import { fallbackColour } from "@/lib/avatarColour";
 import { useNavigate } from "react-router-dom";
 import { Profile } from "@/types";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -67,7 +68,7 @@ export const ParticipantsDialog = ({
                         decoding="async"
                       />
                     )}
-                    <AvatarFallback className="bg-secondary text-foreground text-sm">
+                    <AvatarFallback className={`text-sm font-bold ${fallbackColour(participant.name)}`}>
                       {getInitials(participant.name)}
                     </AvatarFallback>
                   </Avatar>
