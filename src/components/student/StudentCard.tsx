@@ -52,7 +52,7 @@ const StudentCard = ({ profile, isFeatured = false, universityCity = null, prior
       <div
         aria-hidden="true"
         className={cn(
-          "relative h-12 overflow-hidden sm:h-[72px]",
+          "relative h-14 overflow-hidden sm:h-[72px]",
           isAlumnus ? "bg-[#FFF4CF] dark:bg-[#F6C945]/15" : "bg-[#E8EEFD] dark:bg-[#2F5AE3]/20",
         )}
       >
@@ -74,12 +74,12 @@ const StudentCard = ({ profile, isFeatured = false, universityCity = null, prior
           Been there
         </span>
       )}
-      <CardContent className="-mt-8 flex flex-1 sm:-mt-9 flex-col px-5 pb-3 pt-0">
+      <CardContent className="-mt-10 flex flex-1 sm:-mt-12 flex-col px-5 pb-3 pt-0">
         {/* Avatar + Name */}
         <StudentAvatar
           avatarUrl={profile.avatar_url}
           name={profile.name}
-          className="h-16 w-16 sm:h-[72px] sm:w-[72px]"
+          className="h-20 w-20 sm:h-24 sm:w-24"
           lastActiveAt={profile.last_active_at}
           priority={priority}
         />

@@ -3,7 +3,7 @@ import { PageTitle } from "@/components/PageTitle";
 import { useParams, useNavigate } from "react-router-dom";
 import { useEffect, useState, useMemo } from "react";
 import { Button } from "@/components/ui/button";
-import { MessageSquare, ArrowLeft, MoreVertical, Ban, UserPlus, Flag } from "lucide-react";
+import { MessageSquare, ArrowLeft, MoreVertical, Ban, Flag } from "lucide-react";
 import { ProfileHeader } from "@/components/profile/view/ProfileHeader";
 import { ProfileDetails } from "@/components/profile/view/ProfileDetails";
 import { NotFoundView } from "@/components/profile/view/NotFoundView";
@@ -175,8 +175,8 @@ const ProfileView = ({ currentUserId }: ProfileViewProps) => {
                   </>
                 ) : (
                   <>
-                    <UserPlus className="mr-2 h-4 w-4" />
-                    Connect
+                    <MessageSquare className="mr-2 h-4 w-4" aria-hidden="true" />
+                    Message
                   </>
                 )}
               </Button>

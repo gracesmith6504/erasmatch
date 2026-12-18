@@ -87,7 +87,7 @@ export const MessageHeader = ({ isMobile, onBack, profile, onUserBlocked }: Mess
           <div className="flex items-center gap-3 flex-1">
             {profile.id && (
               <Link to={`/profile/${profile.id}`} className="hover:opacity-80 transition-opacity">
-                <Avatar className="h-10 w-10 cursor-pointer hover:ring-2 hover:ring-primary/30 transition-all">
+                <Avatar className="h-11 w-11 cursor-pointer hover:ring-2 hover:ring-primary/30 transition-all">
                   <AvatarImage src={transformAvatarUrl(profile.avatar_url)} alt={profile.name || "User"} decoding="async" />
                   <AvatarFallback className={`font-bold ${fallbackColour(profile.name)}`}>
                     {getInitials(profile.name)}

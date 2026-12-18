@@ -53,7 +53,7 @@ export const GroupChatMessage = ({
       <div className={`flex max-w-[75%] ${isCurrentUser ? "flex-row-reverse" : ""}`}>
         {!isCurrentUser && (
           <Link to={`/profile/${senderId}`}>
-            <Avatar className="h-8 w-8 mr-2 hover:ring-2 hover:ring-primary/30 transition">
+            <Avatar className="h-9 w-9 mr-2 hover:ring-2 hover:ring-primary/30 transition">
               <AvatarImage src={transformAvatarUrl(senderProfile?.avatar_url)} loading="lazy" decoding="async" />
               <AvatarFallback className={`text-xs font-bold ${fallbackColour(senderProfile?.name)}`}>
                 {getInitials(senderProfile?.name)}

@@ -110,9 +110,9 @@ export const ThreadsList = ({
           >
             {/* Avatar with online indicator */}
             <div className="relative shrink-0">
-              <Avatar className="h-12 w-12">
+              <Avatar className="h-14 w-14">
                 <AvatarImage src={transformAvatarUrl(thread.partner.avatar_url)} loading="lazy" decoding="async" />
-                <AvatarFallback className={`text-sm font-bold ${fallbackColour(thread.partner.name)}`}>
+                <AvatarFallback className={`text-base font-bold ${fallbackColour(thread.partner.name)}`}>
                   {getInitials(thread.partner.name)}
                 </AvatarFallback>
               </Avatar>

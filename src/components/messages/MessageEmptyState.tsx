@@ -59,7 +59,7 @@ const MessageEmptyState: React.FC<MessageEmptyStateProps> = ({ partner, currentU
     <div className="flex-1 flex flex-col items-center justify-center py-12 px-4">
       {/* Profile card */}
       <div className="flex flex-col items-center text-center max-w-[280px]">
-        <Avatar className="mb-3 h-20 w-20 ring-4 ring-[#E8EEFD] dark:ring-[#2F5AE3]/30">
+        <Avatar className="mb-3 h-24 w-24 ring-4 ring-[#E8EEFD] dark:ring-[#2F5AE3]/30">
           <AvatarImage
             src={transformAvatarUrl(partner.avatar_url, 160)}
             alt={partner.name || "User"}

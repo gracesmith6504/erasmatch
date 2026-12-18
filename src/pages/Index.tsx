@@ -45,9 +45,9 @@ const Index = () => {
     <div className="min-h-screen">
       <SEO
         title="ErasMatch: Meet the Erasmus Students Going to Your City"
-        description="Free for Erasmus and exchange students: see who's going to your city, uni and dates, join your city group chat, and find a flatmate before you land."
+        description="Free for Erasmus and exchange students: see who's going to your city, uni and dates, message them directly, and find a flatmate before you land."
         path="/"
-        keywords="erasmus students, study abroad, exchange semester, find erasmus friends, erasmus group chat, erasmus flatmate, erasmus community, erasmus buddy"
+        keywords="erasmus students, study abroad, exchange semester, find erasmus friends, erasmus flatmate, erasmus community, erasmus buddy"
       />
       <ReferralBanner />
 

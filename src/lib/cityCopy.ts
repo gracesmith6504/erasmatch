@@ -55,7 +55,7 @@ export function cityFaqs(city: CityLandingInfo, lang: CityLang, year: number): C
     });
     faqs.push({
       question: `¿Hay un grupo de WhatsApp de Erasmus ${l.name} ${year}?`,
-      answer: `Las secciones de ESN abren grupos cada semestre, pero acaban siendo enormes y cuesta encontrar a quien va a tu universidad o llega en tus mismas fechas. En ErasMatch hay un chat de grupo de ${l.name} y puedes filtrar por universidad y fecha de llegada.`,
+      answer: `Las secciones de ESN abren grupos cada semestre, pero acaban siendo enormes y cuesta encontrar a quien va a tu universidad o llega en tus mismas fechas. En ErasMatch puedes filtrar por universidad y fecha de llegada y escribir directamente a quien quieras conocer. También hay un chat de grupo de ${l.name}.`,
     });
     if (room) {
       faqs.push({
@@ -81,7 +81,7 @@ export function cityFaqs(city: CityLandingInfo, lang: CityLang, year: number): C
   });
   faqs.push({
     question: `Is there a WhatsApp group for Erasmus ${l.name} ${year}?`,
-    answer: `ESN sections usually open group chats each semester, but they get huge and it's hard to find the people at your university or arriving on your dates. ErasMatch has a ${l.name} group chat, and you can filter students by university and arrival date.`,
+    answer: `ESN sections usually open group chats each semester, but they get huge and it's hard to find the people at your university or arriving on your dates. On ErasMatch you can filter students by university and arrival date and message the ones you want to meet directly. There's a ${l.name} group chat too.`,
   });
   if (room) {
     faqs.push({
@@ -121,8 +121,8 @@ export const CITY_UI = {
     howTitle: "How it works",
     how: [
       ["Add your city, uni and dates", "Takes a minute. You can keep your profile as short as you like."],
-      ["See who's going", "Filter by university and arrival date, and see who's looking for a flatmate."],
-      ["Say hi before you land", "Message people directly or join the city's group chat."],
+      ["See who's going", "Filter by university and dates, and see who's looking for a flatmate."],
+      ["Say hi before you land", "Message anyone directly from their profile. There's a city group chat too."],
     ],
     flatTitle: (name: string) => `Looking for a flatmate in ${name}?`,
     flatBody: (name: string) =>
@@ -170,7 +170,7 @@ export const CITY_UI = {
     how: [
       ["Pon tu ciudad, universidad y fechas", "Un minuto. Tu perfil puede ser tan corto como quieras."],
       ["Mira quién va", "Filtra por universidad y fecha de llegada, y mira quién busca compañero de piso."],
-      ["Saluda antes de llegar", "Escribe directamente o únete al chat de grupo de la ciudad."],
+      ["Saluda antes de llegar", "Escribe a quien quieras desde su perfil. También hay un chat de grupo de la ciudad."],
     ],
     flatTitle: (name: string) => `¿Buscas compañero de piso en ${name}?`,
     flatBody: (name: string) =>
