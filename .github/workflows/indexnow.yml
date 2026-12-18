@@ -1,0 +1,30 @@
+name: Ping IndexNow
+
+# After a deploy to main, tell Bing (and other IndexNow engines) which public
+# pages exist, so changes show up in Bing, ChatGPT search and Copilot faster.
+# The key is public by design: it's served at /66e46cda6c5f7079f33b9594565d36c5.txt.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "scripts/prerender.mjs"
+      - "index.html"
+      - "public/**"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wait for the Vercel deploy
+        run: sleep 240
+      - name: Send the sitemap URLs to IndexNow
+        run: |
+          set -euo pipefail
+          urls=$(curl -fsSL https://www.erasmatch.com/sitemap.xml | grep -o '<loc>[^<]*</loc>' | sed -e 's/<loc>//' -e 's#</loc>##' | jq -R . | jq -s .)
+          body=$(jq -n --argjson urls "$urls" '{host: "www.erasmatch.com", key: "66e46cda6c5f7079f33b9594565d36c5", keyLocation: "https://www.erasmatch.com/66e46cda6c5f7079f33b9594565d36c5.txt", urlList: $urls}')
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' -d "$body")
+          echo "IndexNow answered $code"
+          case "$code" in 200|202) ;; *) exit 1 ;; esac
