@@ -1,38 +1,37 @@
-import { useState } from "react";
+import { useId, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 
 const SHOWN = 6;
 
-/** Name without accents, case or company suffixes, to spot the same place listed twice. */
-const nameKey = (n: string) =>
+const plain = (n: string) =>
   n
     .normalize("NFD")
     .replace(/\p{M}/gu, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9 ]/g, " ")
-    .replace(/\b(s ?l ?u?|s ?a|sccl|sl|sa)\b/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
+    .toLowerCase();
 
-/** Main universities first, then business schools and other unis, then colleges and schools. */
+/**
+ * Main universities first, then business schools, polytechnics and other unis,
+ * then colleges and schools. Names come in many languages.
+ */
 const rank = (n: string) => {
-  const uni = /universi/i.test(n);
-  const sub = /^(fundaci|escola|institut|centro|colegio|ies |ins )|school|faculty|facultad/i.test(n);
-  if (uni && !sub) return 0;
-  if (uni || /business school|polytechnic|polit[eè]cnic|institute of technology|esade|iese|eada/i.test(n)) return 1;
+  const p = plain(n);
+  const uniWord =
+    /univer[sz]|uniwersytet|egyetem|sveucilist|yliopisto|universitesi|πανεπιστημ/.test(p) &&
+    !/universitari|universitaire/.test(p);
+  const school = /^(fundaci|escola|escuela|institut |instituto |centro|colegio|ies |ins )|school|faculty|facultad/.test(p);
+  if (uniWord && !school) return 0;
+  if (
+    uniWord ||
+    /universitari|business school|polytechn|politecn|politecnic|πολυτεχν|hochschule|^tu |^eth |ecole|institute of technology|instituto superior|esade|iese|eada/.test(p)
+  )
+    return 1;
   return 2;
 };
 
+/** Each name stays as stored, so its link matches the students saved under it exactly. */
 export function cityUniversityOrder(names: string[]): string[] {
-  const seen = new Set<string>();
-  const unique = names.filter((n) => {
-    const k = nameKey(n);
-    if (seen.has(k)) return false;
-    seen.add(k);
-    return true;
-  });
-  return unique.sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
+  return Array.from(new Set(names)).sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
 }
 
 type Props = {
@@ -46,15 +45,17 @@ type Props = {
 
 export const CityUniversities = ({ title, sub, allLabel, fewerLabel, names, hrefFor }: Props) => {
   const [showAll, setShowAll] = useState(false);
-  const ordered = cityUniversityOrder(names);
+  const ordered = useMemo(() => cityUniversityOrder(names), [names]);
+  const listId = useId();
+  const headingRef = useRef<HTMLHeadingElement>(null);
   const visible = showAll ? ordered : ordered.slice(0, SHOWN);
 
   return (
     <section className="border-t border-border/60">
       <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 md:py-14">
-        <h2 className="font-display text-2xl font-extrabold tracking-[-0.02em] text-foreground sm:text-3xl">{title}</h2>
+        <h2 ref={headingRef} className="scroll-mt-20 font-display text-2xl font-extrabold tracking-[-0.02em] text-foreground sm:text-3xl">{title}</h2>
         <p className="mt-2 text-muted-foreground">{sub}</p>
-        <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <ul id={listId} className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {visible.map((name) => (
             <li key={name}>
               <Link
@@ -70,8 +71,12 @@ export const CityUniversities = ({ title, sub, allLabel, fewerLabel, names, href
         {ordered.length > SHOWN && (
           <button
             type="button"
-            onClick={() => setShowAll((v) => !v)}
+            onClick={() => {
+              if (showAll) headingRef.current?.scrollIntoView({ block: "start" });
+              setShowAll((v) => !v);
+            }}
             aria-expanded={showAll}
+            aria-controls={listId}
             className="mt-5 inline-flex h-11 items-center rounded-full border-2 border-border px-5 text-sm font-bold text-foreground hover:border-foreground/40"
           >
             {showAll ? fewerLabel : allLabel(ordered.length)}

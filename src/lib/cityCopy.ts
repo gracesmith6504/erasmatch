@@ -193,7 +193,7 @@ export const CITY_UI = {
     faqTitle: (name: string) => `Erasmus en ${name}: preguntas frecuentes`,
     unisTitle: (name: string) => `Universidades de ${name} en ErasMatch`,
     unisSub: "Mira quién va a cada una.",
-    unisAll: (n: number) => `Ver las ${n}`,
+    unisAll: (n: number) => `Ver todas (${n})`,
     unisFewer: "Ver menos",
     othersTitle: "Otras ciudades Erasmus",
     finalTitle: (name: string) => `¿Vas a ${name}? Conócelos antes de ir.`,
