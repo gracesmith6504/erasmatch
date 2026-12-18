@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { PENDING_CITY_KEY } from "@/lib/pendingCity";
 import { ArrowRight, Check, GraduationCap, MessageCircle, BedDouble } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { supabase } from "@/integrations/supabase/client";
-import { transformAvatarUrl } from "@/lib/avatar";
 import { flagPrefix } from "@/lib/flagEmoji";
 import { cityLandingData } from "@/data/cityLandingData";
 
@@ -56,37 +55,6 @@ function useCyclingCity() {
   return HERO_CITIES[i];
 }
 
-type CityPreview = { count: number; avatars: string[] };
-
-/** Real people per hero city: a count and up to 6 photos (no names), for the signed-out preview. */
-function useHeroCityPreviews(enabled: boolean) {
-  const [previews, setPreviews] = useState<Record<string, CityPreview>>({});
-  useEffect(() => {
-    if (!enabled) return;
-    let alive = true;
-    Promise.all(
-      HERO_CITIES.map(async (c) => {
-        const [stats, pics] = await Promise.all([
-          supabase.rpc("get_city_stats", { _city_name: c }),
-          supabase.rpc("get_city_preview_avatars", { _city_name: c }),
-        ]);
-        const count = Number(stats.data?.[0]?.student_count ?? 0);
-        const avatars = ((pics.data as { avatar_url: string | null }[] | null) ?? [])
-          .map((r) => r.avatar_url)
-          .filter((u): u is string => !!u)
-          .slice(0, 6);
-        return [c, { count, avatars }] as const;
-      }),
-    ).then((rows) => {
-      if (alive) setPreviews(Object.fromEntries(rows));
-    });
-    return () => {
-      alive = false;
-    };
-  }, [enabled]);
-  return previews;
-}
-
 const ExampleTag = ({ dark = false, light = false }: { dark?: boolean; light?: boolean }) => (
   <span
     className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
@@ -130,38 +98,86 @@ interface HomeSectionsProps {
   groupsHref: string;
 }
 
+const POPULAR_CITIES = ["Madrid", "Barcelona", "Lisbon", "Budapest", "Granada", "Vienna", "Prague", "Berlin"];
+
+/**
+ * Hero card: one big true number (1,300+) and "where are you going?".
+ * No per-city counts (most cities are small) and no photos of real students.
+ * Signed out: remembers the city for onboarding and goes to sign-up.
+ * Signed in: goes straight to the students in that city.
+ */
+const WhereAreYouGoing = ({ isAuthenticated, primaryHref }: { isAuthenticated: boolean; primaryHref: string }) => {
+  const navigate = useNavigate();
+  const [city, setCity] = useState("");
+  const go = (picked: string) => {
+    const c = picked.trim().slice(0, 80);
+    if (isAuthenticated) {
+      navigate(c ? `/students?city=${encodeURIComponent(c)}` : "/students");
+      return;
+    }
+    try {
+      if (c) sessionStorage.setItem(PENDING_CITY_KEY, c);
+    } catch {
+      // storage blocked: they'll pick the city again in onboarding
+    }
+    navigate(primaryHref);
+  };
+  return (
+    <div className="relative rounded-[28px] bg-white p-6 text-[#19202C] shadow-[0_30px_70px_-24px_rgba(0,0,0,0.6)] sm:p-8">
+      <p className="font-display text-5xl font-extrabold tracking-[-0.03em] sm:text-6xl">{HOME_STATS.students}</p>
+      <p className="mt-1 text-base font-semibold text-[#19202C]/80">Erasmus and exchange students have joined</p>
+      <form
+        className="mt-6"
+        onSubmit={(e) => {
+          e.preventDefault();
+          go(city);
+        }}
+      >
+        <label htmlFor="hero-city" className="font-display text-lg font-extrabold">
+          Where are you going?
+        </label>
+        <div className="mt-3 flex gap-2">
+          <input
+            id="hero-city"
+            value={city}
+            onChange={(e) => setCity(e.target.value)}
+            placeholder="Your city"
+            autoComplete="off"
+            className="h-12 min-w-0 flex-1 rounded-full border-2 border-[#19202C]/15 bg-[#F7F4EE] px-5 text-base font-medium outline-none placeholder:text-[#19202C]/50 focus:border-[#2F5AE3]"
+          />
+          <button
+            type="submit"
+            aria-label="Find people going there"
+            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#19202C] text-white hover:bg-[#19202C]/90"
+          >
+            <ArrowRight className="h-5 w-5" aria-hidden="true" />
+          </button>
+        </div>
+      </form>
+      <ul className="mt-4 flex flex-wrap gap-2" aria-label="Popular cities">
+        {POPULAR_CITIES.map((c) => (
+          <li key={c}>
+            <button
+              type="button"
+              onClick={() => go(c)}
+              className="h-9 rounded-full border-2 border-[#19202C]/12 px-3.5 text-sm font-bold hover:border-[#19202C]/40"
+            >
+              {c}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+};
+
 export const HomeHero = ({ isAuthenticated, primaryHref }: HomeSectionsProps) => {
   const city = useCyclingCity();
-  // Signed-out visitors see real photos for the hero city with the most of them.
-  // The card stays on that one city (the headline keeps cycling), so it never jumps.
-  const previews = useHeroCityPreviews(!isAuthenticated);
-  const previewCity = Object.entries(previews)
-    .filter(([, p]) => p.avatars.length >= 4)
-    .sort((a, b) => b[1].avatars.length - a[1].avatars.length || b[1].count - a[1].count)[0]?.[0];
-  const preview = previewCity ? previews[previewCity] : undefined;
-  const [avatars, setAvatars] = useState<string[]>([]);
-
-  useEffect(() => {
-    let alive = true;
-    // Photos only: signed-out visitors don't get names or countries.
-    const show = (data: { avatar_url: string | null }[] | null) => {
-      if (alive && data) setAvatars(data.filter((p) => p.avatar_url).map((p) => p.avatar_url!).slice(0, 6));
-    };
-    supabase.rpc("get_featured_avatars").then(({ data, error }) => {
-      // Until the database update is applied, fall back to the older function.
-      if (error) supabase.rpc("get_featured_activity_profiles").then(({ data: old }) => show(old));
-      else show(data);
-    });
-    return () => {
-      alive = false;
-    };
-  }, []);
-
   return (
     <section className="relative overflow-hidden bg-[#19202C] text-white">
       <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full bg-[#2F5AE3] sm:h-[28rem] sm:w-[28rem]" />
       <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 -left-24 h-80 w-80 rounded-full bg-white/[0.05]" />
-      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 pb-14 pt-8 sm:px-8 md:pb-24 md:pt-16 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
+      <div className="relative mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-12 px-5 pb-14 pt-8 sm:px-8 md:pb-24 md:pt-16 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-16">
         <div>
           <span className="inline-flex items-center rounded-full bg-[#F6C945] px-3.5 py-1.5 text-sm font-bold text-[#19202C]">
             Free for Erasmus and exchange students
@@ -204,30 +220,7 @@ export const HomeHero = ({ isAuthenticated, primaryHref }: HomeSectionsProps) =>
               </Button>
             )}
           </div>
-          <div className="mt-7 flex min-h-10 flex-wrap items-center gap-x-4 gap-y-2">
-            {avatars.length >= 3 && (
-              <div className="flex shrink-0 items-center">
-                {avatars.map((url, i) => (
-                  <img
-                    key={url}
-                    src={transformAvatarUrl(url, 96)}
-                    alt=""
-                    width={48}
-                    height={48}
-                    loading="eager"
-                    decoding="async"
-                    className="h-12 w-12 rounded-full border-2 border-[#19202C] object-cover"
-                    style={{ marginLeft: i === 0 ? 0 : -10 }}
-                  />
-                ))}
-              </div>
-            )}
-            <p className="text-sm font-medium text-white/80">
-              <span className="font-bold text-white">{HOME_STATS.students} students</span> from {HOME_STATS.countries}{" "}
-              countries have joined
-            </p>
-          </div>
-          <ul className="mt-6 flex flex-col gap-2 text-[15px] font-semibold sm:flex-row sm:flex-wrap">
+          <ul className="mt-8 flex flex-col gap-2 text-[15px] font-semibold sm:flex-row sm:flex-wrap">
             {[
               { icon: MessageCircle, text: "Meet people before you land" },
               { icon: BedDouble, text: "Find someone to flat-hunt with" },
@@ -243,58 +236,7 @@ export const HomeHero = ({ isAuthenticated, primaryHref }: HomeSectionsProps) =>
           </ul>
         </div>
 
-        {/* Who's going: real photos (no names) when the city has enough people; otherwise a labelled example. */}
-        {preview && previewCity ? (
-          <div className="relative rounded-[28px] bg-white p-5 text-[#19202C] shadow-[0_30px_70px_-24px_rgba(0,0,0,0.6)] sm:p-7">
-            <p className="font-display text-lg font-extrabold">
-              {preview.count >= 10 ? `${preview.count} students have signed up for ${previewCity}` : `Students heading to ${previewCity}`}
-            </p>
-            <div className="mt-5 grid grid-cols-3 gap-3" role="img" aria-label={`Photos of students heading to ${previewCity}`}>
-              {preview.avatars.map((url) => (
-                <img
-                  key={url}
-                  src={transformAvatarUrl(url, 192)}
-                  alt=""
-                  loading="eager"
-                  decoding="async"
-                  className="aspect-square w-full rounded-2xl bg-[#F3EEE8] object-cover"
-                />
-              ))}
-            </div>
-            <p className="mt-4 text-sm font-medium text-[#19202C]/75">Names and profiles show once you join.</p>
-            <Link
-              to={primaryHref}
-              className="mt-4 inline-flex h-11 items-center gap-1.5 rounded-full bg-[#19202C] px-5 text-sm font-bold text-white hover:bg-[#19202C]/90"
-            >
-              See who's going to {previewCity}
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
-        ) : (
-          <div
-            className="relative rounded-[28px] bg-white p-5 text-[#19202C] shadow-[0_30px_70px_-24px_rgba(0,0,0,0.6)] sm:p-7"
-            aria-label="Example of what you see: students heading to the same city, with what you have in common"
-            role="img"
-          >
-            <div className="flex items-start justify-between gap-3">
-              <p className="min-h-[3.5rem] font-display text-lg font-extrabold text-[#19202C] sm:min-h-0">Students heading to {city}</p>
-              <ExampleTag light />
-            </div>
-            <div className="mt-2" aria-hidden="true">
-              {[
-                ["L", "#F6C945", "From Germany · arrives 2 Sep", "Same uni"],
-                ["T", "#2F5AE3", "From Poland · arrives 8 Sep", "Arrives same week"],
-                ["C", "#F2564A", "From Italy · Sep to Feb", "Wants a flatmate"],
-              ].map(([l, c, line, label], i) => (
-                <div key={l} className={`flex items-center gap-3 py-3.5 text-[#19202C] ${i < 2 ? "border-b border-[#19202C]/10" : ""}`}>
-                  <Initial letter={l} color={c} />
-                  <p className="min-w-0 flex-1 text-[13px] font-medium leading-snug text-[#19202C]/80 sm:text-sm">{line}</p>
-                  <Chip light>{label}</Chip>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
+        <WhereAreYouGoing isAuthenticated={isAuthenticated} primaryHref={primaryHref} />
       </div>
     </section>
   );
