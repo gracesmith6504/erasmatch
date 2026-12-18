@@ -237,7 +237,6 @@ export const HomeDirectMessages = ({ primaryHref }: HomeSectionsProps) => (
         </h2>
         <p className="mt-5 max-w-lg text-lg leading-relaxed text-[#19202C]/85">
           Found someone at your uni or landing the same week? Send them a message straight from their profile.
-          Almost every message on ErasMatch is sent this way.
         </p>
         <Button asChild size="lg" className="mt-8 h-12 w-full rounded-full bg-[#19202C] px-7 font-bold text-white hover:bg-[#19202C]/90 sm:w-auto">
           <Link to={primaryHref}>
