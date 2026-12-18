@@ -1,4 +1,4 @@
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import {
   addMonths,
   endOfMonth,
@@ -63,6 +63,16 @@ export const DateField = ({
     selected ?? (min && min > now ? min : new Date(now.getFullYear(), now.getMonth() + 1, 1)),
   );
   const [month, setMonth] = useState(initialMonth);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  // If the date changes from outside while closed, open on that month next time.
+  const initialKey = initialMonth.getTime();
+  useEffect(() => {
+    if (!open) setMonth(new Date(initialKey));
+  }, [initialKey, open]);
+  const close = () => {
+    setOpen(false);
+    triggerRef.current?.focus();
+  };
 
   const toggle = () => {
     if (!open) setMonth(initialMonth);
@@ -87,6 +97,7 @@ export const DateField = ({
   const trigger =
     inputStyle === "input" ? (
       <button
+        ref={triggerRef}
         type="button"
         disabled={disabled}
         onClick={toggle}
@@ -109,6 +120,7 @@ export const DateField = ({
       </button>
     ) : (
       <button
+        ref={triggerRef}
         type="button"
         disabled={disabled}
         onClick={toggle}
@@ -145,14 +157,17 @@ export const DateField = ({
   return (
     <div>
       {trigger}
-      {open && (
+      {open && !disabled && (
         <div
           id={panelId}
           role="group"
           aria-label={`${label} calendar`}
-          className="mt-2 rounded-2xl border-2 border-border bg-card p-3 sm:p-4"
+          className="mt-2 rounded-2xl border-2 border-border bg-card p-2 sm:p-4"
           onKeyDown={(e) => {
-            if (e.key === "Escape") setOpen(false);
+            if (e.key === "Escape") {
+              e.stopPropagation();
+              close();
+            }
           }}
         >
           <div className="flex items-center justify-between">
@@ -194,12 +209,13 @@ export const DateField = ({
                   disabled={isDisabled(d)}
                   onClick={() => {
                     onChange(toIso(d));
-                    setOpen(false);
+                    close();
                   }}
                   aria-label={format(d, "EEEE d MMMM yyyy")}
                   aria-pressed={selected ? isSameDay(d, selected) : false}
+                  aria-current={isSameDay(d, now) ? "date" : undefined}
                   className={cn(
-                    "mx-auto flex h-10 w-10 items-center justify-center rounded-full text-sm font-semibold transition-colors",
+                    "mx-auto flex aspect-square w-full max-w-[2.5rem] items-center justify-center rounded-full text-sm font-semibold transition-colors",
                     "hover:bg-[#E8EEFD] dark:hover:bg-[#2F5AE3]/20 disabled:text-muted-foreground/40 disabled:hover:bg-transparent",
                     selected && isSameDay(d, selected) && "bg-[#2F5AE3] text-white hover:bg-[#2F5AE3] dark:hover:bg-[#2F5AE3]",
                     isSameDay(d, now) && !(selected && isSameDay(d, selected)) && "ring-2 ring-inset ring-border",

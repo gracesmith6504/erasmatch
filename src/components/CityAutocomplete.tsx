@@ -133,7 +133,7 @@ export function CityAutocomplete({
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-[--radix-popover-trigger-width] p-0" align="start">
-        <Command>
+        <Command shouldFilter={false}>
           <CommandInput
             placeholder="Search cities..."
             value={search}
@@ -154,7 +154,7 @@ export function CityAutocomplete({
                   <Check
                     className={cn(
                       "mr-2 h-4 w-4",
-                      value === city ? "opacity-100" : "opacity-0"
+                      cityKey(value) === cityKey(city) ? "opacity-100" : "opacity-0"
                     )}
                   />
                   {city}

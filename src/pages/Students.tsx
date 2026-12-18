@@ -272,7 +272,9 @@ const Students = ({ currentUserId }: StudentsProps) => {
         // Keep the switch (and the new results) in view instead of leaving people scrolled down the old list.
         requestAnimationFrame(() => {
           const bar = document.getElementById("students-switch");
-          if (bar && bar.getBoundingClientRect().top < 64) bar.scrollIntoView({ block: "start" });
+          const anchor = document.getElementById("students-switch-anchor");
+          // Once the bar is stuck under the navbar, jump back to where the results start.
+          if (bar && anchor && bar.getBoundingClientRect().top <= 65) anchor.scrollIntoView({ block: "start" });
         });
       }}
       className="w-full overflow-x-clip"
@@ -333,6 +335,7 @@ const Students = ({ currentUserId }: StudentsProps) => {
 
         {showFlatmateCard && !flatmateFirst && flatmateCard}
 
+        {!showFullRecommendations && <div id="students-switch-anchor" className="scroll-mt-16" aria-hidden="true" />}
         {!showFullRecommendations && (
           <div
             id="students-switch"

@@ -11,8 +11,8 @@ export function canonicalCity(raw: string | null | undefined): string {
   c = c.replace(/\s+cedex(\s+\d{1,2})?$/i, "").trim();
   // Postal districts: "Dublin 2", "Dublin 15", "Paris 11e", "Lyon 3eme"
   c = c.replace(/\s+\d{1,2}(e|er|eme|ème|th|st|nd|rd)?$/i, "").trim();
-  // "dublin" -> "Dublin", but keep names that already have capitals ("A Coruña", "s-Hertogenbosch")
-  if (c === c.toLowerCase()) c = c.replace(/(^|[\s-])\p{L}/gu, (m) => m.toUpperCase());
+  // "dublin" -> "Dublin". Only the first letter, so "frankfurt am main" doesn't become "Frankfurt Am Main".
+  if (c === c.toLowerCase()) c = c.charAt(0).toUpperCase() + c.slice(1);
   return c;
 }
 
