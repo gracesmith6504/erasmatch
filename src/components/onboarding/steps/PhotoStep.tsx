@@ -1,10 +1,11 @@
 import { useState, useRef, useEffect } from "react";
 import { avatarExtension } from "@/lib/avatarFileName";
 import { OnboardingLayout } from "../OnboardingLayout";
+import { HOME_STATS } from "@/lib/homeStats";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { transformAvatarUrl } from "@/lib/avatar";
-import { Camera, Upload, Loader2, MapPin, EyeOff, Sparkles, ChevronUp } from "lucide-react";
+import { Camera, Upload, Loader2, MapPin, EyeOff, ChevronUp } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { v4 as uuidv4 } from "uuid";
 import { toast } from "sonner";
@@ -186,10 +187,6 @@ export const PhotoStep = ({ onNext, onBack, onUpdateProfile }: PhotoStepProps) =
       <div className="flex flex-col items-center text-center space-y-5">
         {/* Headline — benefit-led, personalized */}
         <div>
-          <div className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-[#F6C945] px-3 py-1 text-xs font-bold uppercase tracking-wide text-[#19202C]">
-            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-            Last step
-          </div>
           <h1 className="font-display text-[1.85rem] font-extrabold leading-[1.1] tracking-[-0.03em] text-foreground [text-wrap:balance] sm:text-[2.1rem]">
             {city ? `Stand out in ${city}` : "Make your profile stand out"}
           </h1>
@@ -253,7 +250,7 @@ export const PhotoStep = ({ onNext, onBack, onUpdateProfile }: PhotoStepProps) =
               ))}
             </div>
             <span className="text-xs text-muted-foreground">
-              Join 1,000+ students already on ErasMatch
+              Join {HOME_STATS.students} students already on ErasMatch
             </span>
           </div>
         </div>
@@ -298,7 +295,7 @@ export const PhotoStep = ({ onNext, onBack, onUpdateProfile }: PhotoStepProps) =
             onNext();
           }}
           disabled={!showSkip}
-          className={`min-h-[40px] px-3 text-sm text-muted-foreground underline-offset-4 hover:underline cursor-pointer select-none transition-opacity duration-700 bg-transparent border-none p-0 ${
+          className={`min-h-[40px] px-3 text-sm text-muted-foreground underline-offset-4 hover:underline cursor-pointer select-none transition-opacity duration-700 bg-transparent border-none ${
             showSkip ? "opacity-100" : "opacity-0 pointer-events-none"
           }`}
         >

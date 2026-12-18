@@ -33,7 +33,7 @@ export const HomeFooter = () => {
             <p className="mt-3 text-sm text-white/70">Free for Erasmus and exchange students.</p>
           </div>
           <nav aria-label="Footer">
-            <h2 className="text-sm font-bold text-[#F6C945]">ErasMatch</h2>
+            <h2 className="text-sm font-bold text-[#F6C945]">Explore</h2>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li><Link to="/students" className={LINK}>Find students</Link></li>
               <li><Link to="/flatmates" className={LINK}>Find a flatmate</Link></li>

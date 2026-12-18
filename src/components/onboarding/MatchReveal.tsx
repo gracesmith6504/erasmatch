@@ -203,7 +203,7 @@ export const MatchReveal = ({ currentProfile, onComplete, onBrowseAll }: MatchRe
   const initialNote =
     reasons.length > 0
       ? `Hey! Saw we're ${joinReasons(reasons)}! How's your prep going?`
-      : "Hey! Saw we're both doing Erasmus! How's your prep going?";
+      : "Hey! Saw we're both doing Erasmus. How's your prep going?";
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-[#19202C] text-white">

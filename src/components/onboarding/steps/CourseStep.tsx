@@ -65,7 +65,7 @@ export const CourseStep = ({
           </h1>
           
           <p className="text-gray-500 mb-1">
-            Add your course or field of study — it helps others know what you're about.
+            Add your course or field of study. It helps others know what you're about.
           </p>
           
           <p className="text-sm text-gray-400">

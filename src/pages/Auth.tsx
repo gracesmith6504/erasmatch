@@ -207,7 +207,7 @@ const Auth = ({ onLogin }: AuthProps) => {
       />
 
       {/* Navy side: what you get */}
-      <section className="relative overflow-hidden bg-[#19202C] px-5 pb-20 pt-8 text-white sm:px-8 lg:flex lg:flex-col lg:justify-center lg:px-14 lg:py-16">
+      <section className="relative overflow-hidden bg-[#19202C] px-5 pb-20 pt-6 text-white sm:px-8 lg:flex lg:flex-col lg:justify-center lg:px-14 lg:py-16">
         <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-[#2F5AE3]" />
         <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 -left-24 h-96 w-96 rounded-full bg-white/[0.06]" />
         <div className="relative mx-auto w-full max-w-md lg:mx-0 lg:max-w-lg">
@@ -217,7 +217,7 @@ const Auth = ({ onLogin }: AuthProps) => {
           <h1 className="mt-5 font-display text-[2.4rem] font-extrabold leading-[1.03] tracking-[-0.035em] [text-wrap:balance] sm:text-5xl lg:text-6xl">
             {isSignup ? "Meet the people going to your city." : "Welcome back."}
           </h1>
-          <p className="mt-4 max-w-md text-base font-medium leading-relaxed text-white/80 sm:text-lg">
+          <p className="mt-4 hidden max-w-md text-base font-medium leading-relaxed text-white/80 sm:block sm:text-lg">
             {isSignup
               ? "See who's going to your city, uni and dates, join your city group chat and find a flatmate before you land."
               : "Sign in to see who's new in your city and pick up your chats."}
@@ -380,7 +380,7 @@ const Auth = ({ onLogin }: AuthProps) => {
                     type="button"
                     className="absolute inset-y-0 right-0 flex w-12 items-center justify-center rounded-r-xl text-muted-foreground hover:text-foreground"
                     onClick={() => setShowPassword(!showPassword)}
-                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    aria-label="Show password"
                     aria-pressed={showPassword}
                   >
                     {showPassword ? <EyeOff className="h-4 w-4" aria-hidden="true" /> : <Eye className="h-4 w-4" aria-hidden="true" />}

@@ -339,14 +339,14 @@ export const OnboardingFlow = () => {
         {showWelcomeBack && (
           <motion.div
             key="welcome-back"
-            initial={{ x: "-50%", y: 60, opacity: 0 }}
+            initial={{ x: "-50%", y: -20, opacity: 0 }}
             animate={{ x: "-50%", y: 0, opacity: 1 }}
-            exit={{ x: "-50%", y: 60, opacity: 0 }}
+            exit={{ x: "-50%", y: -20, opacity: 0 }}
             transition={{ duration: 0.4, ease: "easeOut" }}
             role="status"
-            className="fixed bottom-6 left-1/2 z-50 w-max max-w-[90vw] rounded-full bg-[#F6C945] px-5 py-3 text-center text-sm font-bold text-[#19202C] shadow-lg"
+            className="fixed top-24 left-1/2 z-50 w-max max-w-[92vw] whitespace-nowrap rounded-full bg-[#F6C945] px-4 py-2 text-center text-sm font-bold text-[#19202C] shadow-lg"
           >
-            Welcome back! Let's pick up where you left off 👋
+            Welcome back! Pick up where you left off 👋
           </motion.div>
         )}
       </AnimatePresence>

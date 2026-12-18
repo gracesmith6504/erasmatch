@@ -80,7 +80,7 @@ const ResetPassword = () => {
 
   if (!isValidSession) {
     return (
-      <ResetShell title="This link has expired." line="Password reset links only work once and for a short time.">
+      <ResetShell title="This link doesn't work anymore." line="Password reset links only work once and for a short time.">
         <p className="mb-6 text-base text-muted-foreground">Request a new one from the sign in page.</p>
         <Button onClick={() => navigate("/auth?mode=login")} className={NAVY_BTN}>
           Back to sign in
@@ -110,7 +110,7 @@ const ResetPassword = () => {
                   type="button"
                   className="absolute inset-y-0 right-0 flex w-12 items-center justify-center"
                   onClick={() => setShowPassword(!showPassword)}
-                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  aria-label="Show password"
                   aria-pressed={showPassword}
                 >
                   {showPassword ? (

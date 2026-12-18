@@ -64,13 +64,13 @@ const Layout = ({ children }: LayoutProps) => {
     <div className={`flex flex-col ${isMessagesPage ? 'h-dvh overflow-hidden' : 'min-h-screen'} bg-background overflow-x-hidden w-full max-w-full`}>
       <Navbar isAuthenticated={isAuthenticated} onLogout={handleLogoutClick} />
 
-      <main className={`flex-1 pt-16 w-full max-w-full overflow-x-hidden ${!isMessagesPage ? 'pb-20 md:pb-8' : 'overflow-hidden min-h-0'}`}>
+      <main className={`flex-1 pt-16 w-full max-w-full overflow-x-hidden ${!isMessagesPage ? 'pb-10 md:pb-8' : 'overflow-hidden min-h-0'}`}>
         {children}
       </main>
 
       {/* Footer — only on non-message, non-home pages (home has its own footer) */}
       {!isMessagesPage && !isHomePage && (
-        <div className="mt-8 md:mt-12">
+        <div>
           <HomeFooter />
         </div>
       )}
