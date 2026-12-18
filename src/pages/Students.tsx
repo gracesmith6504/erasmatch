@@ -8,7 +8,7 @@ import StudentCardGrid from "@/components/student/StudentCardGrid";
 import CitiesView from "@/components/student/CitiesView";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Users, MapPin, GraduationCap } from "lucide-react";
-import { isPastSeasonLabel } from "@/lib/semesterParsing";
+import { isPastSeasonLabel, isPastSemester } from "@/lib/semesterParsing";
 import { useLocation, Link } from "react-router-dom";
 import { WelcomeBanner } from "@/components/WelcomeBanner";
 import { ESimRecommendation } from "@/components/esim/ESimRecommendation";
@@ -106,8 +106,17 @@ const Students = ({ currentUserId }: StudentsProps) => {
     const past = seasonOptions.filter((x) => isPastSeasonLabel(x));
     if (past.length === 0) return;
     viewApplied.current = true;
-    setSeasonFilter(past);
-  }, [urlParams, seasonOptions, setSeasonFilter]);
+    // Nobody who's been to this city yet: stay on everyone rather than show an empty list.
+    const anyBeen = profiles.some(
+      (p) => p.id !== currentUserId && !p.deleted_at && (!cityFilter || p.city === cityFilter) && isPastSemester(p.semester),
+    );
+    if (anyBeen) setSeasonFilter(past);
+    // Drop ?view= so going back or refreshing doesn't bring the filter back.
+    const params = new URLSearchParams(window.location.search);
+    params.delete("view");
+    const qs = params.toString();
+    window.history.replaceState(window.history.state, "", `${window.location.pathname}${qs ? `?${qs}` : ""}`);
+  }, [urlParams, seasonOptions, setSeasonFilter, profiles, currentUserId, cityFilter]);
 
   // Sync season filter to URL
   useEffect(() => {
@@ -237,6 +246,12 @@ const Students = ({ currentUserId }: StudentsProps) => {
   // Quick views: everyone, people still to go, or people who've already done it (to ask for tips).
   const pastSeasons = seasonOptions.filter((x) => isPastSeasonLabel(x));
   const upcomingSeasons = seasonOptions.filter((x) => !isPastSeasonLabel(x));
+  // How many people in the current city fall in each view, so a view with nobody isn't offered.
+  const inCity = profiles.filter(
+    (p) => p.id !== currentUserId && !p.deleted_at && (!cityFilter || p.city === cityFilter),
+  );
+  const beenCount = inCity.filter((p) => isPastSemester(p.semester)).length;
+  const goingCount = inCity.length - beenCount;
   const sameSet = (a: string[], b: string[]) => a.length === b.length && a.every((x) => b.includes(x));
   const quickView =
     seasonFilter.length === 0
@@ -333,14 +348,14 @@ const Students = ({ currentUserId }: StudentsProps) => {
           <>
             <TabsContent value="list" className="mt-0 w-full">
               <h2 className="sr-only">All students</h2>
-              {(pastSeasons.length > 0 || upcomingSeasons.length > 0) && (
-                <div role="group" aria-label="Show" className="mb-4 flex flex-wrap gap-2">
+              {pastSeasons.length > 0 && beenCount > 0 && (
+                <div role="group" aria-label="Show students" className="mb-4 flex flex-wrap gap-2">
                   {[
-                    { key: "all", label: "Everyone", seasons: [] as string[] },
-                    { key: "soon", label: "Going soon", seasons: upcomingSeasons },
-                    { key: "been", label: "Already been", seasons: pastSeasons },
+                    { key: "all", label: "Everyone", seasons: [] as string[], count: inCity.length },
+                    { key: "soon", label: "Going", seasons: upcomingSeasons, count: goingCount },
+                    { key: "been", label: "Been there", seasons: pastSeasons, count: beenCount },
                   ]
-                    .filter((v) => v.key === "all" || v.seasons.length > 0)
+                    .filter((v) => v.key === "all" || (v.seasons.length > 0 && (v.count ?? 0) > 0))
                     .map((v) => {
                       const active = quickView === v.key;
                       return (
