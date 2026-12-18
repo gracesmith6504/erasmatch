@@ -63,14 +63,14 @@ export const ExchangeDetailsStep = ({
       <div className="w-full max-w-md space-y-5">
         <div className="text-center">
           <div className="flex justify-center mb-4">
-            <div className="bg-secondary rounded-full w-14 h-14 flex items-center justify-center">
-              <Calendar className="h-7 w-7 text-accent" />
+            <div className="rounded-full w-16 h-16 flex items-center justify-center bg-[#F6C945]">
+              <Calendar className="h-8 w-8 text-[#19202C]" aria-hidden="true" />
             </div>
           </div>
-          <h1 className="text-2xl font-display font-bold mb-2 text-foreground">
+          <h1 className="font-display text-[1.85rem] font-extrabold leading-[1.1] tracking-[-0.03em] mb-2 text-foreground [text-wrap:balance] sm:text-[2.1rem]">
             About your exchange
           </h1>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-base text-muted-foreground">
             This helps us match you with students on the same timeline.
           </p>
         </div>
@@ -107,7 +107,7 @@ export const ExchangeDetailsStep = ({
           <Button
             type="submit"
             disabled={isSubmitting || !datesValid}
-            className="w-full py-6 bg-primary hover:bg-primary/90 text-primary-foreground"
+            className="w-full h-14 rounded-full bg-[#19202C] text-base font-bold text-white hover:bg-[#19202C]/90 dark:bg-[#F6C945] dark:text-[#19202C] dark:hover:bg-[#F6C945]/90"
           >
             Next
             <ArrowRight className="ml-2 h-4 w-4" />

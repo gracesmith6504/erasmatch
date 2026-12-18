@@ -138,20 +138,20 @@ export const HomeUniversityStep = ({
       <div className="w-full max-w-md space-y-5">
         <div className="text-center">
           <div className="flex justify-center mb-4">
-            <div className="bg-secondary rounded-full w-14 h-14 flex items-center justify-center">
-              <Home className="h-7 w-7 text-primary" />
+            <div className="rounded-full w-16 h-16 flex items-center justify-center bg-[#F6C945]">
+              <Home className="h-8 w-8 text-[#19202C]" aria-hidden="true" />
             </div>
           </div>
-          <h1 className="text-2xl font-display font-bold mb-2 text-foreground">
+          <h1 className="font-display text-[1.85rem] font-extrabold leading-[1.1] tracking-[-0.03em] mb-2 text-foreground [text-wrap:balance] sm:text-[2.1rem]">
             Where are you coming from?
           </h1>
-          <p className="text-sm text-muted-foreground">
-            Pick your home city — we'll show universities there.
+          <p className="text-base text-muted-foreground">
+            Pick your home city and we'll show universities there.
           </p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="bg-card rounded-xl p-4 shadow-sm border border-border space-y-4">
+          <div className="rounded-[24px] bg-card p-5 ring-1 ring-border/60 shadow-[0_20px_50px_-30px_rgba(25,32,44,0.35)] space-y-4">
             {/* City — always first */}
             <div>
               <p className="text-xs font-medium text-muted-foreground mb-1.5 ml-0.5 flex items-center gap-1">
@@ -257,7 +257,7 @@ export const HomeUniversityStep = ({
           <Button
             type="submit"
             disabled={isSubmitting || !homeUniversity.trim()}
-            className="w-full py-6 bg-primary hover:bg-primary/90 text-primary-foreground"
+            className="w-full h-14 rounded-full bg-[#19202C] text-base font-bold text-white hover:bg-[#19202C]/90 dark:bg-[#F6C945] dark:text-[#19202C] dark:hover:bg-[#F6C945]/90"
           >
             Next
             <ArrowRight className="ml-2 h-4 w-4" />

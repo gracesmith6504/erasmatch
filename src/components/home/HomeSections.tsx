@@ -9,7 +9,8 @@ import { cityLandingData } from "@/data/cityLandingData";
 
 /** The site's real numbers (checked Dec 2026). Round down, never up. */
 // Also used in index.html's <noscript> fallback: keep the two in step.
-export const HOME_STATS = { students: "1,300+", messages: "1,800+", countries: "49" };
+import { HOME_STATS } from "@/lib/homeStats";
+export { HOME_STATS };
 
 const HERO_CITIES = ["Budapest", "Lisbon", "Barcelona", "Madrid", "Granada", "Berlin", "Prague"];
 

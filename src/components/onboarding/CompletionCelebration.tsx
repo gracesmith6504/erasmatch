@@ -22,7 +22,7 @@ export const CompletionCelebration = ({ onComplete }: CompletionCelebrationProps
   }, [onComplete]);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-background">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#19202C] text-white">
       {/* Floating particles */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         {[...Array(12)].map((_, i) => (
@@ -61,14 +61,14 @@ export const CompletionCelebration = ({ onComplete }: CompletionCelebrationProps
               transition={{ type: "spring", stiffness: 200, damping: 15 }}
               className="relative"
             >
-              <div className="w-24 h-24 rounded-full bg-primary flex items-center justify-center shadow-lg">
-                <Check className="h-12 w-12 text-white" strokeWidth={3} />
+              <div className="w-24 h-24 rounded-full bg-[#F6C945] flex items-center justify-center shadow-lg">
+                <Check className="h-12 w-12 text-[#19202C]" strokeWidth={3} aria-hidden="true" />
               </div>
               <motion.div
                 initial={{ scale: 1, opacity: 0.5 }}
                 animate={{ scale: 1.8, opacity: 0 }}
                 transition={{ duration: 0.8, delay: 0.2 }}
-                className="absolute inset-0 rounded-full bg-primary"
+                className="absolute inset-0 rounded-full bg-[#F6C945]"
               />
             </motion.div>
           )}
@@ -83,11 +83,11 @@ export const CompletionCelebration = ({ onComplete }: CompletionCelebrationProps
               transition={{ duration: 0.5, ease: "easeOut" }}
               className="text-center"
             >
-              <h1 className="text-3xl font-display font-bold text-foreground mb-2 flex items-center gap-2 justify-center">
+              <h1 className="font-display text-4xl font-extrabold tracking-[-0.03em] text-white mb-2 flex items-center gap-2 justify-center">
                 You're all set
-                <Sparkles className="h-6 w-6 text-erasmatch-green" />
+                <Sparkles className="h-7 w-7 text-[#F6C945]" aria-hidden="true" />
               </h1>
-              <p className="text-muted-foreground text-base">
+              <p className="text-lg text-white/80">
                 Let's find your people.
               </p>
             </motion.div>

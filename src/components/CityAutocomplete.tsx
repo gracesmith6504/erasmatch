@@ -123,6 +123,7 @@ export function CityAutocomplete({
           variant="outline"
           role="combobox"
           aria-expanded={open}
+          aria-label={value ? `City: ${value}` : placeholder}
           ref={buttonRef}
           className={cn(
             "w-full justify-between",

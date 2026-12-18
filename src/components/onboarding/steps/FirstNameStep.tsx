@@ -41,15 +41,15 @@ export const FirstNameStep = ({
       <div className="w-full max-w-md space-y-6">
         <div className="text-center">
           <div className="flex justify-center mb-5">
-            <span className="text-5xl" role="img" aria-label="wave">👋</span>
+            <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#F6C945] text-[2rem]" role="img" aria-label="wave">👋</span>
           </div>
-          <h1 className="text-2xl font-display font-bold mb-2 text-foreground">
+          <h1 className="font-display text-[1.85rem] font-extrabold leading-[1.1] tracking-[-0.03em] mb-2 text-foreground [text-wrap:balance] sm:text-[2.1rem]">
             Let's get to know you
           </h1>
           <p className="text-muted-foreground mb-1">
             What should we call you?
           </p>
-          <p className="text-sm text-muted-foreground/70">
+          <p className="text-sm text-muted-foreground">
             This is how you'll appear to other students.
           </p>
         </div>
@@ -67,7 +67,7 @@ export const FirstNameStep = ({
           <Button
             type="submit"
             disabled={isSubmitting || !name.trim()}
-            className="w-full py-6 bg-primary hover:bg-primary/90 text-primary-foreground"
+            className="w-full h-14 rounded-full bg-[#19202C] text-base font-bold text-white hover:bg-[#19202C]/90 dark:bg-[#F6C945] dark:text-[#19202C] dark:hover:bg-[#F6C945]/90"
           >
             Next
             <ArrowRight className="ml-2 h-4 w-4" />
