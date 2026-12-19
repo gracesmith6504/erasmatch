@@ -114,7 +114,14 @@ export const initPostHog = (): void => {
     enable_recording_console_log: false,
     // Page titles can contain another student's name (profile pages), so don't send them.
     before_send: (event) => {
-      if (event?.properties) delete event.properties.title;
+      if (event?.properties) {
+        delete event.properties.title;
+        // URLs like /profile/<id> or /messages?user=<id> would show who views or messages whom.
+        for (const k of ["$current_url", "$pathname", "$referrer", "$prev_pageview_pathname"]) {
+          const v = event.properties[k];
+          if (typeof v === "string") event.properties[k] = v.replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi, ":id");
+        }
+      }
       return event;
     },
     // Session recordings never show what's on screen: all text and inputs are

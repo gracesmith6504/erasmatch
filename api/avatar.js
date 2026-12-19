@@ -44,7 +44,7 @@ export default async function handler(req) {
       "Content-Type": contentType,
       "X-Content-Type-Options": "nosniff",
       "Content-Disposition": "inline",
-      "Cache-Control": "public, s-maxage=31536000, max-age=86400, immutable",
+      "Cache-Control": "public, s-maxage=86400, max-age=86400",
     },
   });
 }

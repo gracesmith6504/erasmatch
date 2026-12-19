@@ -168,7 +168,7 @@ serve(async (req) => {
 
     return new Response(
       JSON.stringify({
-        error: error instanceof Error ? error.message : "Failed to delete account",
+        error: "Failed to delete account",
       }),
       {
         status: 500,

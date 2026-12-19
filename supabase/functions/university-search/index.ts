@@ -17,7 +17,7 @@ Deno.serve(async (req) => {
 
   try {
     const url = new URL(req.url);
-    const query = url.searchParams.get("name")?.trim();
+    const query = url.searchParams.get("name")?.trim().slice(0, 100);
 
     if (!query || query.length < 3) {
       return new Response(JSON.stringify([]), {
@@ -34,7 +34,7 @@ Deno.serve(async (req) => {
     }
 
     const apiUrl = `https://universities.hipolabs.com/search?name=${encodeURIComponent(query)}&limit=15`;
-    const response = await fetch(apiUrl);
+    const response = await fetch(apiUrl, { signal: AbortSignal.timeout(5000) });
 
     if (!response.ok) {
       console.warn(`Hipo API returned ${response.status}, returning empty results`);
