@@ -41,7 +41,7 @@ export const useProfileForm = () => {
 
       // Compress + resize to ~512px WebP so we can serve originals directly
       // (no paid Supabase image transformations).
-      const { compressAvatar } = await import("@/lib/avatar");
+      const { compressAvatar } = await import("@/lib/compressAvatar");
       file = await compressAvatar(file);
 
       setUploadStatus({ phase: "uploading", uploading: true, error: null });

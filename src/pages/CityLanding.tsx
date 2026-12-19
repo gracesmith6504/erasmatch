@@ -13,7 +13,8 @@ import { CITY_UI, allCityFaqs, local, roomRange, roomSource, type CityLang } fro
 import { ESimRecommendation } from "@/components/esim/ESimRecommendation";
 import { CityUniversities } from "@/components/city/CityUniversities";
 import { CityGuide } from "@/components/city/CityGuide";
-import { getCityGuide } from "@/data/cityGuides";
+import { loadCityGuide, type CityGuide as CityGuideData } from "@/data/cityGuides";
+import { useEffect, useState } from "react";
 
 const AVATAR_COLORS = ["#F6C945", "#2F5AE3", "#F2564A", "#10B981", "#8B5CF6"];
 
@@ -40,6 +41,16 @@ const CityLanding = () => {
   const cityInfo = citySlug ? getCityBySlug(citySlug) : undefined;
   const { isAuthenticated, loading: authLoading } = useAuth();
   const { studentCount, universities, avatars } = useCityLandingData(cityInfo?.name ?? "");
+  // The practical guide (biggest cities only) loads separately so other pages stay light.
+  const [guide, setGuide] = useState<CityGuideData | undefined>();
+  useEffect(() => {
+    let alive = true;
+    setGuide(undefined);
+    if (cityInfo) loadCityGuide(cityInfo.slug).then((g) => alive && setGuide(g));
+    return () => {
+      alive = false;
+    };
+  }, [cityInfo]);
 
   if (!cityInfo || (lang === "es" && !hasSpanish(cityInfo))) return <NotFound />;
 
@@ -47,10 +58,9 @@ const CityLanding = () => {
   const l = local(cityInfo, lang);
   const year = intakeYear();
   const room = roomRange(cityInfo, lang);
-  const faqs = allCityFaqs(cityInfo, lang, year);
+  const faqs = allCityFaqs(cityInfo, lang, year, guide);
   const otherCities = cityLandingData.filter((c) => c.slug !== cityInfo.slug && (lang === "en" || hasSpanish(c)));
   const budget = cityInfo.room?.kind === "budget";
-  const guide = getCityGuide(cityInfo.slug);
 
   // Wait for auth before choosing where the buttons go: signed-in people go
   // straight to the city's students.
@@ -65,7 +75,7 @@ const CityLanding = () => {
         title={cityTitle(cityInfo, year, lang)}
         description={cityDescription(cityInfo, lang)}
         path={cityPath(cityInfo, lang)}
-        jsonLd={cityJsonLd(cityInfo, lang, year)}
+        jsonLd={cityJsonLd(cityInfo, lang, year, guide)}
         alternates={cityAlternates(cityInfo)}
         locale={lang === "es" ? "es_ES" : "en_US"}
         htmlLang={lang}

@@ -5,7 +5,7 @@ import { transformAvatarUrl } from "@/lib/avatar";
 import { ArrowRight, Check, GraduationCap, MessageCircle, BedDouble } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { flagPrefix } from "@/lib/flagEmoji";
-import { cityLandingData } from "@/data/cityLandingData";
+import { CITY_INDEX } from "@/data/cityIndex";
 
 /** The site's real numbers (checked Dec 2026). Round down, never up. */
 // Also used in index.html's <noscript> fallback: keep the two in step.
@@ -420,10 +420,10 @@ export const HomeCities = () => {
   <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8 md:py-24">
     <h2 className="font-display text-4xl font-extrabold tracking-[-0.03em] text-foreground sm:text-5xl">Pick your city.</h2>
     <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
-      Guides for {cityLandingData.length} Erasmus cities: who's going, room prices, arrival dates and common questions.
+      Guides for {CITY_INDEX.length} Erasmus cities: who's going, room prices, arrival dates and common questions.
     </p>
     <ul className="mt-8 flex flex-wrap gap-2.5">
-      {cityLandingData.map((c, i) => (
+      {CITY_INDEX.map((c, i) => (
         // On phones only the first few show until "Show all"; every link stays in the page.
         <li key={c.slug} className={i >= CITIES_FIRST && !showAll ? "hidden sm:block" : undefined}>
           <Link
@@ -438,7 +438,7 @@ export const HomeCities = () => {
     </ul>
     {!showAll && (
       <Button variant="outline" className="mt-5 h-11 rounded-full px-6 font-semibold sm:hidden" onClick={() => setShowAll(true)} aria-expanded={showAll}>
-        Show all {cityLandingData.length} cities
+        Show all {CITY_INDEX.length} cities
       </Button>
     )}
   </section>

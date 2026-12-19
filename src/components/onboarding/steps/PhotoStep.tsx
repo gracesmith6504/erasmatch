@@ -139,7 +139,7 @@ export const PhotoStep = ({ onNext, onBack, onUpdateProfile }: PhotoStepProps) =
       const { data: userData } = await supabase.auth.getUser();
       if (!userData.user) throw new Error("User not authenticated");
 
-      const { compressAvatar } = await import("@/lib/avatar");
+      const { compressAvatar } = await import("@/lib/compressAvatar");
       const compressed = await compressAvatar(file);
 
       setUploadPhase("uploading");
