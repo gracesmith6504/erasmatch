@@ -1,4 +1,6 @@
 import { Link } from "react-router-dom";
+import { Copy, Mail } from "lucide-react";
+import { toast } from "sonner";
 import { openCookieSettings } from "@/components/CookieConsent";
 import { LogoMark } from "@/components/layout/navbar/AccountMenu";
 
@@ -16,6 +18,18 @@ const TOP_CITIES = [
 ];
 
 const LINK = "text-white/75 transition-colors hover:text-white";
+const CONTACT_EMAIL = "erasmatchbusiness@gmail.com";
+
+/** Copy the address instead of opening a mail app (mailto: pops up Gmail or
+ * Mail on most phones, which people don't expect). */
+async function copyEmail() {
+  try {
+    await navigator.clipboard.writeText(CONTACT_EMAIL);
+    toast.success("Email address copied");
+  } catch {
+    toast(CONTACT_EMAIL);
+  }
+}
 
 /** Site-wide footer (homepage and every page that uses Layout). */
 export const HomeFooter = () => {
@@ -33,6 +47,20 @@ export const HomeFooter = () => {
               Meet the people going to your city.
             </p>
             <p className="mt-3 text-sm text-white/70">Free for Erasmus and exchange students.</p>
+            <div className="mt-6">
+              <h2 className="text-sm font-bold text-[#F6C945]">Contact</h2>
+              <p className="mt-2 flex flex-wrap items-center gap-2 text-sm">
+                <Mail className="h-4 w-4 text-white/60" aria-hidden="true" />
+                <span className="select-all font-semibold text-white">{CONTACT_EMAIL}</span>
+                <button
+                  type="button"
+                  onClick={copyEmail}
+                  className="inline-flex items-center gap-1 rounded-full border border-white/25 px-2.5 py-1 text-xs font-semibold text-white/80 transition-colors hover:border-white/60 hover:text-white"
+                >
+                  <Copy className="h-3 w-3" aria-hidden="true" /> Copy
+                </button>
+              </p>
+            </div>
           </div>
           <nav aria-label="Footer">
             <h2 className="text-sm font-bold text-[#F6C945]">Explore</h2>
@@ -41,7 +69,6 @@ export const HomeFooter = () => {
               <li><Link to="/flatmates" className={LINK}>Find a flatmate</Link></li>
               <li><Link to="/groups" className={LINK}>Group chats</Link></li>
               <li><Link to="/about" className={LINK}>About</Link></li>
-              <li><a href="mailto:erasmatchbusiness@gmail.com" className={LINK}>Contact</a></li>
               <li><Link to="/privacy-policy" className={LINK}>Privacy</Link></li>
               <li><Link to="/terms" className={LINK}>Terms</Link></li>
               <li>

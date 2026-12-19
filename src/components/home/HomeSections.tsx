@@ -121,8 +121,8 @@ export const HomeHero = ({ isAuthenticated, primaryHref }: HomeSectionsProps) =>
     <section className="relative overflow-hidden bg-[#19202C] text-white">
       <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full bg-[#2F5AE3] sm:h-[28rem] sm:w-[28rem]" />
       <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 -left-24 h-80 w-80 rounded-full bg-white/[0.05]" />
-      <div className="relative mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-12 px-5 pb-14 pt-8 sm:px-8 md:pb-24 md:pt-16 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-16">
-        <div>
+      <div className="relative mx-auto max-w-6xl px-5 pb-14 pt-8 sm:px-8 md:pb-24 md:pt-16">
+        <div className="max-w-3xl">
           <span className="inline-flex items-center rounded-full bg-[#F6C945] px-3.5 py-1.5 text-sm font-bold text-[#19202C]">
             Free for Erasmus and exchange students
           </span>
@@ -202,29 +202,6 @@ export const HomeHero = ({ isAuthenticated, primaryHref }: HomeSectionsProps) =>
           </ul>
         </div>
 
-        <div
-          className="relative rounded-[28px] bg-white p-5 text-[#19202C] shadow-[0_30px_70px_-24px_rgba(0,0,0,0.6)] sm:p-7"
-          aria-label="Example of what you see: students heading to the same city, with what you have in common"
-          role="img"
-        >
-          <div className="flex items-start justify-between gap-3">
-            <p className="min-h-[3.5rem] font-display text-lg font-extrabold text-[#19202C] sm:min-h-0">Students heading to {city}</p>
-            <ExampleTag light />
-          </div>
-          <div className="mt-2" aria-hidden="true">
-            {[
-              ["L", "#F6C945", "From Germany · arrives 2 Sep", "Same uni"],
-              ["T", "#2F5AE3", "From Poland · arrives 8 Sep", "Arrives same week"],
-              ["C", "#F2564A", "From Italy · Sep to Feb", "Wants a flatmate"],
-            ].map(([l, c, line, label], i) => (
-              <div key={l} className={`flex items-center gap-3 py-3.5 text-[#19202C] ${i < 2 ? "border-b border-[#19202C]/10" : ""}`}>
-                <Initial letter={l} color={c} />
-                <p className="min-w-0 flex-1 text-[13px] font-medium leading-snug text-[#19202C]/80 sm:text-sm">{line}</p>
-                <Chip light>{label}</Chip>
-              </div>
-            ))}
-          </div>
-        </div>
       </div>
     </section>
   );
