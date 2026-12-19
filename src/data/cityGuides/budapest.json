@@ -1,0 +1,193 @@
+{
+  "slug": "budapest",
+  "checked": "2026-12",
+  "intro": {
+    "en": "Budapest has several big universities that teach exchange students in English, from ELTE and the technical university BME to Corvinus for business and economics. Living costs are moderate: ELTE puts a private flat at about HUF 120,000 to 200,000 a month (about €310 to €530), and the student transport pass is cheap. Nightlife is concentrated in the central districts, especially District VII with its ruin bars.",
+    "es": "Budapest tiene varias universidades grandes que dan clase en inglés a estudiantes de intercambio: desde la ELTE y la técnica BME hasta Corvinus, para empresa y economía. El coste de vida es moderado: según la ELTE, un piso privado sale por unos 120.000 a 200.000 HUF al mes (unos 310 a 530 €), y el abono de transporte para estudiantes es barato. La fiesta se concentra en los distritos céntricos, sobre todo en el VII, con sus ruin bars."
+  },
+  "universities": [
+    {
+      "name": "Eötvös Loránd University (ELTE)",
+      "en": "A large public university with faculties from humanities, law and social sciences to informatics and science, and about 1,200 Erasmus+ partner agreements.",
+      "es": "Una gran universidad pública con facultades que van de humanidades, derecho y ciencias sociales a informática y ciencias, y unos 1.200 acuerdos Erasmus+.",
+      "url": "https://www.elte.hu/en/erasmus"
+    },
+    {
+      "name": "Budapest University of Technology and Economics (BME)",
+      "en": "The big technical university, offering engineering, natural sciences and economics. Its main address is on the Buda riverside in District XI.",
+      "es": "La gran universidad técnica, con ingeniería, ciencias naturales y economía. Su sede principal está junto al río, en el lado de Buda, en el distrito XI.",
+      "url": "https://xplore.bme.hu/?p=8362"
+    },
+    {
+      "name": "Corvinus University of Budapest",
+      "en": "Business, economics and social sciences, with most exchange courses taught in English (some in German). Main buildings on the Pest side, plus a campus on Gellért Hill.",
+      "es": "Empresa, economía y ciencias sociales, con la mayoría de asignaturas de intercambio en inglés (algunas en alemán). Sus edificios principales están en Pest, y tiene otro campus en la colina Gellért.",
+      "url": "https://www.uni-corvinus.hu/post/landing-page/incoming-and-exchange-students/?lang=en"
+    },
+    {
+      "name": "Budapest University of Economics and Business (BGE)",
+      "en": "Business, tourism, management and finance, with faculties in District V and District XIV. Exchange students can take language courses for free.",
+      "es": "Empresa, turismo, gestión y finanzas, con facultades en el distrito V y el XIV. Los estudiantes de intercambio pueden hacer cursos de idiomas gratis.",
+      "url": "https://uni-bge.hu/en/for-students/incoming-erasmus-students"
+    }
+  ],
+  "neighbourhoods": [
+    {
+      "name": "Erzsébetváros (District VII)",
+      "en": "The old Jewish Quarter and the city's nightlife centre, full of ruin bars. Very central, but can be loud at night.",
+      "es": "El antiguo barrio judío y el centro de la fiesta de la ciudad, lleno de ruin bars. Muy céntrico, pero puede haber ruido por la noche."
+    },
+    {
+      "name": "Józsefváros (District VIII)",
+      "en": "A revived area with cafés, wine bars and university buildings. Two metro lines and lower prices than Districts V and VII.",
+      "es": "Una zona renovada con cafeterías, bares de vino y edificios universitarios. Tiene dos líneas de metro y es más barata que los distritos V y VII."
+    },
+    {
+      "name": "Ferencváros (District IX)",
+      "en": "Along the river from the Great Market Hall. Ráday utca is popular with students, and rent is better value, though it is a bit less central.",
+      "es": "Junto al río, desde el Mercado Central. La calle Ráday es muy popular entre estudiantes y el alquiler sale mejor de precio, aunque está algo menos céntrico."
+    },
+    {
+      "name": "Újbuda (District XI)",
+      "en": "A big residential district on the Buda side and home to BME. The M4 metro gets you to the centre quickly, and it is often cheaper than across the river.",
+      "es": "Un distrito residencial grande en el lado de Buda, donde está la BME. El metro M4 te deja rápido en el centro y suele ser más barato que al otro lado del río."
+    }
+  ],
+  "housing": {
+    "en": "Dorm places are limited, so many exchange students rent a room or flat privately. ELTE's Housing Office has about 5,000 dorm places and also forwards private offers from partner agencies if you fill in its online form, and Corvinus has its own dorms, so ask your university first and book as early as you can. For private rentals, ingatlan.com is the biggest site, alongside alberlet.hu and Facebook flat groups, and the deposit is usually two months' rent (sometimes three for foreigners). Always get a written, signed contract and ask the owner for a recent property deed (tulajdoni lap, no older than 30 days) to check they really own the flat.",
+    "es": "Las plazas en residencias son limitadas, así que muchos Erasmus alquilan una habitación o un piso por su cuenta. La oficina de alojamiento de la ELTE tiene unas 5.000 plazas en residencias y, si rellenas su formulario online, te reenvía ofertas privadas de agencias colaboradoras; Corvinus también tiene residencias propias. Pregunta primero a tu universidad y reserva cuanto antes. Para alquilar por tu cuenta, la web más usada es ingatlan.com, junto con alberlet.hu y los grupos de pisos de Facebook, y la fianza suele ser de dos meses (a veces tres si eres extranjero). Pide siempre un contrato por escrito y firmado, y que el propietario te enseñe una nota del registro de la propiedad reciente (tulajdoni lap, de menos de 30 días) para comprobar que el piso es suyo."
+  },
+  "transport": {
+    "en": "The monthly Budapest pass for students costs HUF 3,450 (about €9) and you can buy it in the BudapestGO app. You qualify with a Hungarian student ID or a QR-code student certificate from your Hungarian university, and since 15 June 2026 a foreign EU student card or ISIC only counts if you also show a Hungarian address card or accommodation certificate. From the airport, the 100E express bus goes to Deák Ferenc tér via Kálvin tér in about 40 minutes for a special HUF 2,500 ticket, or HUF 1,000 extra if you already have a Budapest pass.",
+    "es": "El abono mensual de Budapest para estudiantes cuesta 3.450 HUF (unos 9 €) y lo puedes comprar en la app BudapestGO. Te vale con un carné de estudiante húngaro o con un certificado de estudiante con código QR de tu universidad húngara; desde el 15 de junio de 2026, un carné de estudiante de otro país de la UE o el ISIC solo sirven si además enseñas una tarjeta de domicilio húngara o un certificado de alojamiento. Desde el aeropuerto, el autobús exprés 100E va hasta Deák Ferenc tér, pasando por Kálvin tér, en unos 40 minutos con un billete especial de 2.500 HUF, o 1.000 HUF extra si ya tienes un abono de Budapest."
+  },
+  "paperwork": [
+    {
+      "en": "If you stay more than 90 days, apply for an EEA registration certificate by the 93rd day after you arrive. You can do it online, and the fee is HUF 1,000.",
+      "es": "Si te quedas más de 90 días, solicita el certificado de registro para ciudadanos del EEE antes del día 93 desde tu llegada. Se puede hacer online y la tasa es de 1.000 HUF."
+    },
+    {
+      "en": "For that application you need your passport or ID card, a certificate of student status from your university, proof of accommodation (a dorm certificate works), proof of money such as your Erasmus grant or a bank statement, and your EHIC.",
+      "es": "Para la solicitud necesitas tu pasaporte o DNI, un certificado de matrícula de tu universidad, un justificante de alojamiento (vale el de la residencia), un justificante de medios económicos, como la beca Erasmus o un extracto bancario, y tu Tarjeta Sanitaria Europea."
+    },
+    {
+      "en": "Your address card (lakcímkártya) is posted to your Budapest address as part of the same process. Keep an eye on your mailbox, because you need it for the cheap student transport pass.",
+      "es": "Tu tarjeta de domicilio (lakcímkártya) te llega por correo a tu dirección en Budapest dentro del mismo trámite. Vigila el buzón, porque la necesitas para el abono de transporte barato para estudiantes."
+    },
+    {
+      "en": "Get your student status sorted at your university. At BME, for example, you apply for a student card at a government office (Kormányablak), and can request a temporary student certificate in Neptun while you wait.",
+      "es": "Arregla tu condición de estudiante en tu universidad. En la BME, por ejemplo, pides el carné de estudiante en una oficina del gobierno (Kormányablak) y, mientras esperas, puedes solicitar un certificado temporal en Neptun."
+    },
+    {
+      "en": "Before you leave Hungary, cancel your registration certificate and address card.",
+      "es": "Antes de irte de Hungría, da de baja tu certificado de registro y tu tarjeta de domicilio."
+    }
+  ],
+  "budget": {
+    "en": "BME's exchange office estimates a dorm at about HUF 35,000 a month (about €110) or a room in a shared flat at about HUF 55,500 (about €174), plus about HUF 40,000 (about €125) a month for basic food. These figures date from early 2025, so treat them as a minimum.",
+    "es": "La oficina de intercambio de la BME calcula unos 35.000 HUF al mes (unos 110 €) por una residencia o unos 55.500 HUF (unos 174 €) por una habitación en piso compartido, más unos 40.000 HUF (unos 125 €) al mes de comida básica. Son cifras de principios de 2025, así que tómalas como un mínimo.",
+    "url": "https://xplore.bme.hu/useful_info/"
+  },
+  "faqs": [
+    {
+      "q": {
+        "en": "Can I still do Erasmus at any university in Budapest?",
+        "es": "¿Se puede hacer el Erasmus en cualquier universidad de Budapest?"
+      },
+      "a": {
+        "en": "Yes. From 2022, 21 Hungarian universities run by foundations, including Corvinus and Semmelweis, lost some Erasmus+ funding, although they could still host incoming students. In October 2026 the EU lifted those restrictions, so all Hungarian universities have full access again.",
+        "es": "Sí. Desde 2022, 21 universidades húngaras gestionadas por fundaciones, entre ellas Corvinus y Semmelweis, perdieron parte de la financiación Erasmus+, aunque podían seguir recibiendo estudiantes de fuera. En octubre de 2026 la UE levantó esas restricciones, así que todas las universidades húngaras vuelven a tener acceso completo."
+      }
+    },
+    {
+      "q": {
+        "en": "Do I need to speak Hungarian for Erasmus in Budapest?",
+        "es": "¿Necesito hablar húngaro para hacer el Erasmus en Budapest?"
+      },
+      "a": {
+        "en": "No. ELTE, BME and Corvinus all publish course lists in English for exchange students, and BME, for example, asks for at least B2 English. Learning some Hungarian is still a nice bonus, and BGE, for example, offers free language courses to its exchange students.",
+        "es": "No. La ELTE, la BME y Corvinus publican listas de asignaturas en inglés para estudiantes de intercambio, y la BME, por ejemplo, pide al menos un B2 de inglés. Aun así, aprender algo de húngaro siempre suma, y la BGE, por ejemplo, ofrece cursos de idiomas gratis a sus estudiantes de intercambio."
+      }
+    },
+    {
+      "q": {
+        "en": "Where do Erasmus students live in Budapest?",
+        "es": "¿Dónde viven los Erasmus en Budapest?"
+      },
+      "a": {
+        "en": "Dorm places are limited, so plenty of students rent privately. District VII is the nightlife hub, while VIII and IX are good value and still close to the centre. District XI, on the Buda side, is home to BME and often cheaper.",
+        "es": "Las plazas en residencias son limitadas, así que muchos estudiantes alquilan por su cuenta. El distrito VII es el centro de la fiesta, y el VIII y el IX salen mejor de precio sin alejarte mucho del centro. El XI, en el lado de Buda, es donde está la BME y suele ser más barato."
+      }
+    },
+    {
+      "q": {
+        "en": "How much money do I need per month in Budapest?",
+        "es": "¿Cuánto dinero necesito al mes en Budapest?"
+      },
+      "a": {
+        "en": "Rent is the big variable. ELTE puts a private flat at about HUF 120,000 to 200,000 a month (about €310 to €530), while BME estimates a shared flat room at about HUF 55,500 and basic food at about HUF 40,000. The student transport pass is only HUF 3,450 a month.",
+        "es": "Lo que más cambia es el alquiler. La ELTE calcula unos 120.000 a 200.000 HUF al mes (unos 310 a 530 €) por un piso privado, y la BME, unos 55.500 HUF por una habitación en piso compartido y unos 40.000 HUF de comida básica. El abono de transporte para estudiantes cuesta solo 3.450 HUF al mes."
+      }
+    },
+    {
+      "q": {
+        "en": "When does the semester start in Budapest?",
+        "es": "¿Cuándo empieza el semestre en Budapest?"
+      },
+      "a": {
+        "en": "Dates vary by university. At Corvinus, autumn 2026 classes run from 7 September to 13 December, with exams until late January 2027, and the spring semester begins on 8 February 2027.",
+        "es": "Depende de la universidad. En Corvinus, las clases del otoño de 2026 van del 7 de septiembre al 13 de diciembre, con exámenes hasta finales de enero de 2027, y el semestre de primavera empieza el 8 de febrero de 2027."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "ELTE: cost of living in Budapest",
+      "url": "https://www.elte.hu/en/living_costs"
+    },
+    {
+      "label": "ELTE: registration certificate for EEA nationals",
+      "url": "https://www.elte.hu/en/eea"
+    },
+    {
+      "label": "National Directorate-General for Aliens Policing: registration certificate for EEA nationals",
+      "url": "https://oif.gov.hu/factsheets/registration-certificate-for-eea-nationals"
+    },
+    {
+      "label": "ELTE: Housing Office",
+      "url": "https://www.elte.hu/en/housing-office"
+    },
+    {
+      "label": "BME International Mentor Team: apartment and room rentals",
+      "url": "https://www.imt.bme.hu/rentals"
+    },
+    {
+      "label": "BME Xplore: useful info for exchange students",
+      "url": "https://xplore.bme.hu/useful_info/"
+    },
+    {
+      "label": "BKK: monthly Budapest pass for students",
+      "url": "https://bkk.hu/en/tickets-and-passes/prices/monthly-budapest-pass-for-students/"
+    },
+    {
+      "label": "BKK: 100E airport express",
+      "url": "https://bkk.hu/en/travel-information/airport-express/"
+    },
+    {
+      "label": "Budapest In Your Pocket: neighbourhoods guide",
+      "url": "https://www.inyourpocket.com/budapest/budapest-neighbourhoods-guide_81884f"
+    },
+    {
+      "label": "Corvinus: incoming and exchange students",
+      "url": "https://www.uni-corvinus.hu/post/landing-page/incoming-and-exchange-students/?lang=en"
+    },
+    {
+      "label": "Corvinus: 2026/27 academic calendar for guest students",
+      "url": "https://www.uni-corvinus.hu/downloads/ddr7.1o63o3v/4-ec-ame-3.tanev-idobeosztasa-vendeghallgatok-2026-2027-en-2.pdf"
+    },
+    {
+      "label": "Finnish National Agency for Education: all Hungarian institutions have full Erasmus+ access",
+      "url": "https://www.oph.fi/en/news/2026/all-hungarian-higher-education-institutions-and-organisations-have-full-access-erasmus"
+    }
+  ]
+}

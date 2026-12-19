@@ -1,5 +1,5 @@
 import type { CityLandingInfo } from "@/data/cityLandingData";
-import { cityFaqs, local, roomRange, type CityLang } from "@/lib/cityCopy";
+import { allCityFaqs, local, roomRange, type CityLang } from "@/lib/cityCopy";
 
 /**
  * Head content for the /erasmus/:city pages (and the Spanish /es/erasmus/:city
@@ -62,7 +62,7 @@ export const CITY_UPDATED = "2026-12-18";
 export function cityJsonLd(city: CityLandingInfo, lang: CityLang = "en", year = intakeYear()): Record<string, unknown>[] {
   const url = `${SITE_URL}${cityPath(city, lang)}`;
   const l = local(city, lang);
-  const faqs = [...cityFaqs(city, lang, year), ...(lang === "es" ? city.es?.faqs ?? [] : city.faqs)];
+  const faqs = allCityFaqs(city, lang, year);
   return [
     {
       "@context": "https://schema.org",

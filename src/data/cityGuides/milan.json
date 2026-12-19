@@ -1,0 +1,200 @@
+{
+  "slug": "milan",
+  "checked": "2026-12",
+  "intro": {
+    "en": "Milan is a big, busy, expensive city with several large universities, so there is a sizeable international student scene spread across different campuses. Many exchange students come for engineering, design or business, and a good number of courses are taught in English, especially at the private universities. Rent is the main cost, so sort housing early.",
+    "es": "Milán es una ciudad grande, con mucho ritmo y cara, con varias universidades enormes, así que hay bastante ambiente internacional repartido entre distintos campus. Mucha gente viene a estudiar ingeniería, diseño o empresa, y hay bastantes asignaturas en inglés, sobre todo en las universidades privadas. El alquiler es el gasto más fuerte, así que busca piso pronto."
+  },
+  "universities": [
+    {
+      "name": "Politecnico di Milano (Polimi)",
+      "en": "Engineering, architecture and design. Its two Milan campuses are Leonardo, in Città Studi, and Bovisa.",
+      "es": "Ingeniería, arquitectura y diseño. Sus dos campus en Milán son Leonardo, en Città Studi, y Bovisa.",
+      "url": "https://www.polimi.it/en/campus-e-servizi/international-mobility/exchange-students-incoming/exchange-programmes"
+    },
+    {
+      "name": "Università degli Studi di Milano (La Statale)",
+      "en": "Public university whose science faculties are in Città Studi. It offers shared rooms in its own residences to Erasmus students.",
+      "es": "Universidad pública con las facultades de ciencias en Città Studi. Ofrece a los Erasmus habitaciones compartidas en sus propias residencias.",
+      "url": "https://www.unimi.it/en/international/coming-abroad/international-mobility-incoming-students"
+    },
+    {
+      "name": "Università Bocconi",
+      "en": "Private university for economics, management and law. Exchange students can apply for residence halls on or next to campus.",
+      "es": "Universidad privada de economía, empresa y derecho. Los estudiantes de intercambio pueden pedir plaza en residencias dentro o al lado del campus.",
+      "url": "https://www.unibocconi.it/en/international-students/incoming-exchange-students/housing-information-incoming-exchange-students"
+    },
+    {
+      "name": "Università di Milano-Bicocca",
+      "en": "Public university with its campus at Piazza dell'Ateneo Nuovo in Bicocca. English-taught courses need B2 English, Italian-taught ones need B1 Italian.",
+      "es": "Universidad pública con campus en Piazza dell'Ateneo Nuovo, en Bicocca. Para las asignaturas en inglés piden un B2 de inglés y para las de italiano un B1.",
+      "url": "https://en.unimib.it/study/erasmus"
+    },
+    {
+      "name": "Università Cattolica del Sacro Cuore",
+      "en": "Private university based at Largo Gemelli. Its Cattolica International Curriculum is taught fully in English.",
+      "es": "Universidad privada con sede en Largo Gemelli. Su Cattolica International Curriculum se imparte entero en inglés.",
+      "url": "https://international.unicatt.it/ucscinternational-semester-programs-exchange-program-in-milan"
+    }
+  ],
+  "neighbourhoods": [
+    {
+      "name": "Città Studi",
+      "en": "The main student area, next to Polimi's Leonardo campus and La Statale's science faculties. Lots of shared flats and cheap cafés.",
+      "es": "La zona universitaria por excelencia, al lado del campus Leonardo del Polimi y de las facultades de ciencias de La Statale. Muchos pisos compartidos y cafeterías baratas."
+    },
+    {
+      "name": "Bovisa and Dergano",
+      "en": "Cheaper than most of the city and close to Polimi's Bovisa campus, with decent metro and train links.",
+      "es": "Más barato que casi todo Milán y cerca del campus de Bovisa del Polimi, con buenas conexiones de metro y tren."
+    },
+    {
+      "name": "Porta Romana",
+      "en": "Where many Bocconi students look first. Lively and on the M3 metro line, but on the pricier side.",
+      "es": "Donde suelen buscar primero los de la Bocconi. Tiene vida y está en la línea M3 de metro, pero es de lo más caro."
+    },
+    {
+      "name": "Navigli",
+      "en": "The canal area, known for bars and nightlife and popular with design students. Fun to live in, but rents are higher.",
+      "es": "La zona de los canales, famosa por sus bares y la vida nocturna, y muy popular entre estudiantes de diseño. Está genial, pero los alquileres son más altos."
+    },
+    {
+      "name": "Isola and NoLo",
+      "en": "Trendy areas a short metro ride from the centre that can be better value than the classic central districts.",
+      "es": "Barrios de moda a pocas paradas de metro del centro, que pueden salir más a cuenta que las zonas céntricas clásicas."
+    }
+  ],
+  "housing": {
+    "en": "University rooms are limited: La Statale offers Erasmus students shared double rooms at €300 a month (2026/27 deadlines were 30 June for the first semester and 30 November for the second), and Bocconi's residence places are first come, first served and not guaranteed. Most people end up in a room in a shared flat, so start looking around May or June for a September start, or November or December for February. Never pay to 'hold' a room you haven't seen, never pay a deposit without a signed written agreement, and ask for a contract registered with the Agenzia delle Entrate. By Italian law a deposit can't be more than three months' rent.",
+    "es": "Las plazas universitarias son pocas: La Statale ofrece a los Erasmus habitaciones dobles compartidas por 300 € al mes (para 2026/27 el plazo era el 30 de junio para el primer semestre y el 30 de noviembre para el segundo), y en la Bocconi las residencias se adjudican por orden de llegada y sin garantía. Casi todo el mundo acaba en una habitación de piso compartido, así que empieza a buscar en mayo o junio si llegas en septiembre, o en noviembre o diciembre si llegas en febrero. No pagues nunca por 'reservar' una habitación que no has visto ni des una señal sin un acuerdo firmado por escrito, y pide que el contrato esté registrado en la Agenzia delle Entrate. Por ley, la fianza no puede superar tres meses de alquiler."
+  },
+  "transport": {
+    "en": "If you're under 27 when it starts, the ATM pass for the city of Milan costs €22 a month or €200 a year (over 27 it's €39 a month). You load it onto a personal ATM card, which costs €10 and lasts four years, and you can request a digital card in the ATM app with a photo. From Malpensa airport the Malpensa Express train costs €15 one way, and Linate airport is on the M4 metro line, where a normal €2.20 ticket covers you.",
+    "es": "Si tienes menos de 27 años cuando empieza, el abono de ATM para la ciudad de Milán cuesta 22 € al mes o 200 € al año (con más de 27, son 39 € al mes). Se carga en una tarjeta personal de ATM, que cuesta 10 € y dura cuatro años, y puedes pedirla en versión digital desde la app de ATM con una foto. Desde el aeropuerto de Malpensa, el tren Malpensa Express cuesta 15 € el trayecto, y el de Linate tiene la línea M4 de metro, donde vale el billete normal de 2,20 €."
+  },
+  "paperwork": [
+    {
+      "en": "Get your codice fiscale (Italian tax code). You need it to open a bank account or sign contracts, including your rental and phone contracts. You can ask the Italian consulate at home before you leave, or the Agenzia delle Entrate once you're in Milan. Bring your passport.",
+      "es": "Saca tu codice fiscale (el número fiscal italiano). Lo necesitas para abrir una cuenta en el banco o firmar cualquier contrato, incluidos el del piso y el del móvil. Puedes pedirlo en el consulado italiano antes de irte o en la Agenzia delle Entrate cuando ya estés en Milán. Lleva el pasaporte."
+    },
+    {
+      "en": "EU students: bring your European Health Insurance Card (EHIC). You'll need it to register as a resident, and if you want a local family doctor you can sign up with the Italian health service (SSN) by paying a €700 fee.",
+      "es": "Si eres de la UE, llévate la Tarjeta Sanitaria Europea. Te la pedirán para empadronarte, y si quieres médico de cabecera allí puedes darte de alta en la sanidad italiana (SSN) pagando 700 €."
+    },
+    {
+      "en": "EU students staying more than three months: register with the Milan Anagrafe (registry office) as a temporary resident. Book online and bring your ID, codice fiscale, proof of enrolment, EHIC and a signed statement that you have enough money to live on.",
+      "es": "Si eres de la UE y te quedas más de tres meses, inscríbete en la Anagrafe de Milán (el registro civil) como residente temporal. Pide cita online y lleva tu DNI o pasaporte, el codice fiscale, el certificado de matrícula, la Tarjeta Sanitaria Europea y una declaración firmada de que tienes medios suficientes."
+    },
+    {
+      "en": "Non-EU students staying over three months: send your residence permit (permesso di soggiorno) application within 8 working days of arriving, using the kit from a post office with a 'Sportello Amico' desk. The fees are €16, €30 and €70.46.",
+      "es": "Si no eres de la UE y te quedas más de tres meses, tienes que pedir el permiso de residencia (permesso di soggiorno) en los 8 días laborables siguientes a tu llegada, con el kit de una oficina de correos que tenga ventanilla 'Sportello Amico'. Las tasas son de 16 €, 30 € y 70,46 €."
+    }
+  ],
+  "budget": {
+    "en": "Politecnico di Milano estimates rent at €400 to €700 a month, food at €150 to €200, social life at €100 to €200 and the student transport pass at €22. Add those up and you're looking at roughly €700 to €1,100 a month before travel and phone costs.",
+    "es": "Según el Politecnico di Milano, el alquiler va de 400 € a 700 € al mes, la comida de 150 € a 200 €, el ocio de 100 € a 200 € y el abono de transporte para estudiantes cuesta 22 €. Sumándolo, salen más o menos entre 700 € y 1.100 € al mes, sin contar viajes ni móvil.",
+    "url": "https://www.polimi.it/en/international-prospective-students/life/living-in-italy/useful-information/cost-of-living/"
+  },
+  "faqs": [
+    {
+      "q": {
+        "en": "Is Milan good for Erasmus?",
+        "es": "¿Merece la pena hacer el Erasmus en Milán?"
+      },
+      "a": {
+        "en": "It's a strong choice if you study engineering, design, business or economics, and there are plenty of English-taught courses. The trade-off is cost: a 2025 report put the average single room at about €675 a month, higher than in Rome. Getting around is cheap with the €22 Under 27 pass.",
+        "es": "Es muy buena opción si estudias ingeniería, diseño, empresa o economía, y hay muchas asignaturas en inglés. La pega es el precio: un informe de 2025 situaba la media de una habitación individual en unos 675 € al mes, más que en Roma. Moverte sale barato con el abono de 22 € para menores de 27."
+      }
+    },
+    {
+      "q": {
+        "en": "Do I need to speak Italian to study in Milan?",
+        "es": "¿Necesito hablar italiano para estudiar en Milán?"
+      },
+      "a": {
+        "en": "Not always. Many courses are in English, and Cattolica runs a full English curriculum, but you usually need B2 English for them. If you take courses in Italian, Bicocca for example asks for B1 Italian and a compulsory Italian course before the semester.",
+        "es": "No siempre. Hay muchas asignaturas en inglés y la Cattolica tiene un programa entero en inglés, aunque suelen pedir un B2. Si eliges asignaturas en italiano, la Bicocca, por ejemplo, pide un B1 de italiano y un curso obligatorio de italiano antes del semestre."
+      }
+    },
+    {
+      "q": {
+        "en": "How much does a room cost in Milan?",
+        "es": "¿Cuánto cuesta una habitación en Milán?"
+      },
+      "a": {
+        "en": "Polimi puts rent at €400 to €700 a month, while Bocconi lists private single rooms at €600 to €1,100. A 2025 report covered by Il Sole 24 Ore put the average single room at about €675. Bovisa and the north tend to be cheaper than Porta Romana or Navigli.",
+        "es": "El Polimi calcula entre 400 € y 700 € al mes, y la Bocconi da para habitaciones individuales en pisos privados entre 600 € y 1.100 €. Un informe de 2025 recogido por Il Sole 24 Ore situaba la media de una habitación individual en unos 675 €. Bovisa y el norte suelen ser más baratos que Porta Romana o Navigli."
+      }
+    },
+    {
+      "q": {
+        "en": "Where do Erasmus students live in Milan?",
+        "es": "¿Dónde viven los Erasmus en Milán?"
+      },
+      "a": {
+        "en": "Città Studi is the classic student area, especially for Polimi and La Statale. Bocconi students often look around Porta Romana, and Bovisa is a cheaper option near Polimi's second campus. Navigli, Isola and NoLo are popular for their bars and atmosphere.",
+        "es": "Città Studi es la zona estudiantil de siempre, sobre todo para el Polimi y La Statale. Los de la Bocconi suelen buscar por Porta Romana, y Bovisa es más barato y está cerca del segundo campus del Polimi. Navigli, Isola y NoLo gustan mucho por sus bares y su ambiente."
+      }
+    },
+    {
+      "q": {
+        "en": "When does the semester start in Milan?",
+        "es": "¿Cuándo empieza el semestre en Milán?"
+      },
+      "a": {
+        "en": "It depends on the university. At Polimi, classes for 2026/27 start on 14 September 2026 and the second semester starts on 22 February 2027. Other universities usually start in late September and again in February or March, so check your host university's calendar.",
+        "es": "Depende de la universidad. En el Polimi, las clases del curso 2026/27 empiezan el 14 de septiembre de 2026 y el segundo semestre el 22 de febrero de 2027. Las demás suelen empezar a finales de septiembre y otra vez en febrero o marzo, así que mira el calendario de tu universidad de destino."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "Politecnico di Milano: cost of living",
+      "url": "https://www.polimi.it/en/international-prospective-students/life/living-in-italy/useful-information/cost-of-living/"
+    },
+    {
+      "label": "Politecnico di Milano: residence permit and Anagrafe registration",
+      "url": "https://www.polimi.it/en/international-prospective-students/life/living-in-italy/residence-permit"
+    },
+    {
+      "label": "Politecnico di Milano: academic calendar 2026/27",
+      "url": "https://www2.polimi.it/fileadmin/user_upload/studenti/calendari-scadenze/CALENDARIO_A4_ENG_26-27.pdf"
+    },
+    {
+      "label": "University of Milan: Erasmus students accommodation",
+      "url": "https://www.unimi.it/en/international/coming-abroad/international-mobility-incoming-students/erasmus-incoming/erasmus-students-accommodation"
+    },
+    {
+      "label": "University of Milan: residency documents, tax code and health service",
+      "url": "https://www.unimi.it/index.php/en/international/coming-abroad/residency-documents"
+    },
+    {
+      "label": "Bocconi: estimated costs for incoming exchange students",
+      "url": "https://unibocconi.it/en/international-students/incoming-exchange-students/estimated-costs"
+    },
+    {
+      "label": "ATM: how to subscribe to a pass",
+      "url": "https://atm.it/en/ViaggiaConNoi/Abbonamenti/Pages/PublictransportinMilanhowtosubscribe.aspx"
+    },
+    {
+      "label": "ATM: how to get around Milan (tickets, M4 to Linate)",
+      "url": "https://www.atm.it/en/VIAGGIACONNOI/BIGLIETTI/Pages/HowtogetaroundMilanbypublictransport.aspx"
+    },
+    {
+      "label": "Malpensa Express: tickets",
+      "url": "https://www.malpensaexpress.it/en/travel-documents/tickets"
+    },
+    {
+      "label": "Uniplaces: Erasmus in Milan student guide (2026)",
+      "url": "https://www.uniplaces.com/city-explorer/?p=23167"
+    },
+    {
+      "label": "Il Sole 24 Ore: student rents and scams (October 2025)",
+      "url": "https://en.ilsole24ore.com/art/student-rents-advance-deposit-phantom-landlord-scams-and-irregular-contracts-increase-tips-to-defend-yourself-AHskbt2C"
+    },
+    {
+      "label": "Immobiliare.it: legal maximum rental deposit in Italy",
+      "url": "https://www.immobiliare.it/news/economia/contratti-e-documenti/quante-mensilita-si-possono-chiedere-per-la-cauzione-di-una-casa-in-affitto-237067/"
+    }
+  ]
+}
