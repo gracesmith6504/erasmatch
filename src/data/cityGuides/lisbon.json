@@ -1,0 +1,214 @@
+{
+  "slug": "lisbon",
+  "checked": "2026-12",
+  "intro": {
+    "en": "Lisbon is Portugal's capital and has a sizeable international student community spread across a few large universities, mainly ULisboa, NOVA and Iscte. Much of the teaching is in Portuguese, but ULisboa alone offers more than 300 course units in English and Iscte runs many English-taught courses each semester. Housing is the hard part: rooms are scarce and pricey, so sort it out before you arrive.",
+    "es": "Lisboa es la capital de Portugal y tiene una comunidad internacional de estudiantes bastante grande, repartida entre varias universidades grandes, sobre todo la ULisboa, la NOVA y el Iscte. Muchas clases son en portugués, pero solo la ULisboa tiene más de 300 asignaturas en inglés y el Iscte ofrece muchas en inglés cada semestre. Lo complicado es la vivienda: hay pocas habitaciones y son caras, así que déjalo resuelto antes de llegar."
+  },
+  "universities": [
+    {
+      "name": "Universidade de Lisboa (ULisboa)",
+      "en": "Big public university with 19 schools, from sciences, law and arts and humanities to economics (ISEG) and engineering (Técnico). It offers more than 300 course units in English and sets aside some residence places for exchange students each semester.",
+      "es": "Universidad pública grande con 19 facultades, desde ciencias, derecho o letras hasta economía (ISEG) e ingeniería (Técnico). Tiene más de 300 asignaturas en inglés y cada semestre reserva algunas plazas en sus residencias para estudiantes de intercambio.",
+      "url": "https://estudanteinternacional.ulisboa.pt/index-en.html",
+      "nameEs": "Universidad de Lisboa (ULisboa)"
+    },
+    {
+      "name": "Instituto Superior Técnico (IST, part of ULisboa)",
+      "en": "ULisboa's engineering school, next to Alameda. Its mobility office helps exchange students get their NIF (tax number) for free at the start of each semester.",
+      "es": "La escuela de ingeniería de la ULisboa, junto a Alameda. Su oficina de movilidad ayuda gratis a los estudiantes de intercambio a sacar el NIF (número fiscal) al principio de cada semestre.",
+      "url": "https://aai.tecnico.ulisboa.pt/en/",
+      "nameEs": "Instituto Superior Técnico (IST, de la ULisboa)"
+    },
+    {
+      "name": "Universidade NOVA de Lisboa",
+      "en": "Its schools are spread out: law and information management in Campolide, social sciences and humanities on Avenida de Berna, science and technology in Caparica (Almada) and business and economics (NOVA SBE) in Carcavelos.",
+      "es": "Sus facultades están repartidas: derecho y gestión de la información en Campolide, ciencias sociales y humanidades en la Avenida de Berna, ciencias y tecnología en Caparica (Almada) y empresa y economía (NOVA SBE) en Carcavelos.",
+      "url": "https://www.unl.pt/en/internacional/mobilidade-internacional",
+      "nameEs": "Universidad NOVA de Lisboa"
+    },
+    {
+      "name": "Iscte, University Institute of Lisbon",
+      "en": "Based on Avenida das Forças Armadas. Many courses are taught in English each semester, many Portuguese-taught ones have tutorials in English, and exchange students can take up to 30 ECTS a semester (36 if one course is Portuguese as a foreign language).",
+      "es": "Está en la Avenida das Forças Armadas. Cada semestre hay muchas asignaturas en inglés, muchas de las que se dan en portugués tienen tutorías en inglés, y los estudiantes de intercambio pueden coger hasta 30 ECTS por semestre (36 si una de ellas es portugués como lengua extranjera).",
+      "url": "https://iscte-iul.pt/contents/international/incoming-students/1892/courses",
+      "nameEs": "Iscte, Instituto Universitario de Lisboa"
+    }
+  ],
+  "neighbourhoods": [
+    {
+      "name": "Alameda / Arroios",
+      "en": "Central, with direct metro links and Técnico on the doorstep, and cheaper than many central areas. Neighbouring Arroios and Anjos are diverse and busy.",
+      "es": "Céntrico, con metro directo y el Técnico a dos pasos, y más barato que muchas zonas del centro. Arroios y Anjos, justo al lado, son barrios variados y con mucho movimiento."
+    },
+    {
+      "name": "Saldanha",
+      "en": "Modern, central and well connected, convenient for both ULisboa and NOVA.",
+      "es": "Moderno, céntrico y bien comunicado, cómodo tanto para la ULisboa como para la NOVA."
+    },
+    {
+      "name": "Alvalade / Areeiro",
+      "en": "Quieter residential neighbourhoods that are still easy to reach by metro.",
+      "es": "Barrios residenciales más tranquilos y con buen acceso en metro."
+    },
+    {
+      "name": "Bairro Alto / Cais do Sodré",
+      "en": "Where the bars are. Great for nights out, but expect noise late into the night.",
+      "es": "Donde están los bares. Genial para salir, pero cuenta con ruido hasta tarde."
+    },
+    {
+      "name": "Benfica",
+      "en": "Further from the centre, but you tend to get more for your money.",
+      "es": "Más lejos del centro, pero el dinero te cunde más."
+    }
+  ],
+  "housing": {
+    "en": "University places are limited: ULisboa sets aside some residence rooms for exchange students each semester (email your school's international office once your exchange is confirmed), and Iscte's residence has very few rooms, so most people rent privately. Iscte puts rooms at roughly €350 to €950 a month, plus about €50 for bills if they aren't included, and idealista's median room price in Lisbon was around €550 in early 2026. Iscte advises starting your search as soon as you're accepted and not leaving it until you arrive. Check who you're paying before any bank transfer: Iscte warns that a Lisbon room asking for payment into a non-Portuguese bank account is rarely genuine.",
+    "es": "Las plazas universitarias son pocas: la ULisboa reserva cada semestre algunas habitaciones en residencias para estudiantes de intercambio (escribe a la oficina internacional de tu facultad cuando ya tengas confirmado el intercambio), y la residencia del Iscte tiene muy pocas plazas, así que casi todo el mundo alquila por su cuenta. Según el Iscte, una habitación cuesta más o menos entre 350 € y 950 € al mes, más unos 50 € de gastos si no van incluidos, y la mediana de idealista en Lisboa rondaba los 550 € a principios de 2026. El Iscte recomienda empezar a buscar en cuanto te acepten y no esperar a estar allí. Comprueba a quién pagas antes de hacer una transferencia: el Iscte avisa de que una habitación en Lisboa que te pide pagar a una cuenta que no es portuguesa casi nunca es de fiar."
+  },
+  "transport": {
+    "en": "Young people aged 23 or under can load a free Navegante pass that covers the Lisbon metropolitan area (Metro, buses, trains and ferries). It goes on a personal Navegante card, which costs €7, and as a foreign citizen you need a Portuguese NIF to get one. Official pages don't say clearly whether exchange students qualify, so check with your university's international office or at a Navegante counter. If you don't qualify, the Navegante Metropolitano costs €40 a month and the Navegante Municipal €30, and the press reports both stay the same in 2027. The airport has its own Metro station on the red line, and a single Metro ticket was €1.90 in 2026.",
+    "es": "Los jóvenes de 23 años o menos pueden cargar gratis el pase Navegante para el área metropolitana de Lisboa (Metro, autobuses, trenes y barcos). Va en la tarjeta Navegante personal, que cuesta 7 €, y como ciudadano extranjero necesitas un NIF portugués para sacarla. Las webs oficiales no aclaran si los estudiantes de intercambio tienen derecho, así que pregunta en la oficina internacional de tu universidad o en un punto de atención Navegante. Si no te corresponde, el Navegante Metropolitano cuesta 40 € al mes y el Navegante Municipal 30 €, y según la prensa ninguno sube en 2027. El aeropuerto tiene su propia estación de Metro en la línea roja, y un billete sencillo de Metro costaba 1,90 € en 2026."
+  },
+  "paperwork": [
+    {
+      "en": "Get your NIF (Portuguese tax number) early, because you need it for the Navegante card and to open a bank account. Book an appointment at a Finanças office or Loja do Cidadão and bring your passport or ID and proof of your home address abroad if it isn't on your ID. ULisboa says it's free, and some schools, such as Técnico, sort it for you at the start of the semester.",
+      "es": "Saca pronto el NIF (número fiscal portugués), porque lo necesitas para la tarjeta Navegante y para abrir una cuenta en el banco. Pide cita en una oficina de Finanças o en una Loja do Cidadão y lleva tu pasaporte o DNI y un justificante de tu dirección en tu país si no aparece en el documento. Según la ULisboa es gratis, y algunas facultades, como el Técnico, te lo tramitan al principio del semestre."
+    },
+    {
+      "en": "EU students staying more than three months: get an EU registration certificate (Certificado de Registo) from the Câmara Municipal (city council) where you live, within 30 days after your first three months. Bring your ID or passport, a signed statement that you're enrolled at a university and proof you have enough money to live on. AIMA's fee table lists €15 in person if you're under 25 (€12.50 online) and €18 if you're 25 or over.",
+      "es": "Si eres de la UE y te quedas más de tres meses, pide el certificado de registro de ciudadano de la UE (Certificado de Registo) en la Câmara Municipal (el ayuntamiento) de donde vivas, en los 30 días siguientes a tus tres primeros meses. Lleva tu DNI o pasaporte, una declaración firmada de que estás matriculado en una universidad y un justificante de que tienes medios suficientes para vivir. Según la tabla de tasas de la AIMA, cuesta 15 € en persona si tienes menos de 25 años (12,50 € online) y 18 € si tienes 25 o más."
+    },
+    {
+      "en": "EU students: bring your European Health Insurance Card (EHIC), which gives you access to Portugal's national health service (SNS). Non-EU students need private health insurance for the whole stay, and ULisboa schools ask for a copy of the policy when you enrol.",
+      "es": "Si eres de la UE, llévate la Tarjeta Sanitaria Europea, que te da acceso a la sanidad pública portuguesa (SNS). Si no eres de la UE, necesitas un seguro médico privado para toda la estancia, y las facultades de la ULisboa te piden una copia de la póliza al matricularte."
+    },
+    {
+      "en": "Non-EU students: apply for a study visa at the Portuguese consulate in your home country well ahead. ULisboa recommends at least two months before you leave, and its international student guide suggests three.",
+      "es": "Si no eres de la UE, pide con tiempo el visado de estudios en el consulado portugués de tu país. La ULisboa recomienda hacerlo al menos dos meses antes de irte, y su guía para estudiantes internacionales habla de tres."
+    }
+  ],
+  "budget": {
+    "en": "The cost of living page of Católica's medical school in Lisbon (Universidade Católica Portuguesa, updated May 2026) puts a room in a shared flat at €400 to €800 a month, groceries at €150 to €300, phone and internet at €20 to €40 and a monthly transport pass at €30 to €40. Added up, that's roughly €600 to €1,200 a month before going out and travel, or less if your Navegante pass is free.",
+    "es": "La página de coste de vida de la facultad de medicina de la Católica en Lisboa (Universidade Católica Portuguesa, actualizada en mayo de 2026) calcula de 400 € a 800 € al mes por una habitación en piso compartido, de 150 € a 300 € de compra, de 20 € a 40 € de móvil e internet y de 30 € a 40 € de abono de transporte. Sumándolo todo, salen más o menos entre 600 € y 1.200 € al mes sin contar ocio ni viajes, o algo menos si tu pase Navegante es gratis.",
+    "url": "https://fm.ucp.pt/node/8631"
+  },
+  "faqs": [
+    {
+      "q": {
+        "en": "Is Lisbon good for Erasmus?",
+        "es": "¿Merece la pena hacer el Erasmus en Lisboa?"
+      },
+      "a": {
+        "en": "It has a large international student scene, lots of courses in English, and a free transport pass for under-24s, although exchange students should check they qualify. The catch is housing: rooms are scarce, idealista's median room was around €550 a month in early 2026, and universities advise sorting accommodation before you arrive.",
+        "es": "Tiene mucho ambiente internacional, muchas asignaturas en inglés y un pase de transporte gratis para menores de 24 años, aunque si vas de intercambio conviene confirmar que te corresponde. La pega es la vivienda: hay pocas habitaciones, la mediana de idealista rondaba los 550 € al mes a principios de 2026 y las universidades recomiendan dejar el alojamiento resuelto antes de llegar."
+      }
+    },
+    {
+      "q": {
+        "en": "Do I need to speak Portuguese to study in Lisbon?",
+        "es": "¿Necesito hablar portugués para estudiar en Lisboa?"
+      },
+      "a": {
+        "en": "Not necessarily. ULisboa offers more than 300 course units in English, and Iscte has many English-taught courses each semester plus English tutorials for many Portuguese-taught ones. Some Portuguese still helps day to day, and Iscte lets you take up to 36 ECTS if one of your courses is Portuguese as a foreign language.",
+        "es": "No necesariamente. La ULisboa tiene más de 300 asignaturas en inglés, y el Iscte ofrece cada semestre muchas asignaturas en inglés y tutorías en inglés en muchas de las que se dan en portugués. Aun así, algo de portugués te ayuda en el día a día, y en el Iscte puedes llegar a 36 ECTS si una de tus asignaturas es portugués como lengua extranjera."
+      }
+    },
+    {
+      "q": {
+        "en": "How much money do I need per month in Lisbon?",
+        "es": "¿Cuánto dinero necesito al mes en Lisboa?"
+      },
+      "a": {
+        "en": "Católica's 2026 figures add up to roughly €600 to €1,200 a month for a shared room, groceries, phone and transport, before going out. Rent is the big variable: Iscte quotes €350 to €950 for a room, plus about €50 for bills if they aren't included. If you get the free Navegante pass for under-24s, you save the €30 to €40 a month a pass would cost.",
+        "es": "Con las cifras de la Católica de 2026 salen más o menos entre 600 € y 1.200 € al mes entre habitación compartida, compra, móvil y transporte, sin contar el ocio. Lo que más varía es el alquiler: el Iscte habla de 350 € a 950 € por habitación, más unos 50 € de gastos si no van incluidos. Si consigues el pase Navegante gratis para menores de 24 años, te ahorras los 30 € a 40 € al mes que cuesta el abono."
+      }
+    },
+    {
+      "q": {
+        "en": "Where do Erasmus students live in Lisbon?",
+        "es": "¿Dónde viven los Erasmus en Lisboa?"
+      },
+      "a": {
+        "en": "Alameda and Arroios are popular, central and close to Técnico. Saldanha suits ULisboa and NOVA students, while Alvalade and Areeiro are quieter. Bairro Alto and Cais do Sodré are the nightlife areas, and Benfica is further out but usually better value.",
+        "es": "Alameda y Arroios son muy populares, céntricos y están cerca del Técnico. Saldanha te viene bien para la ULisboa y la NOVA, y Alvalade y Areeiro son más tranquilos. Bairro Alto y Cais do Sodré son las zonas de fiesta, y Benfica está más lejos, pero suele salir mejor de precio."
+      }
+    },
+    {
+      "q": {
+        "en": "When does the semester start in Lisbon?",
+        "es": "¿Cuándo empieza el semestre en Lisboa?"
+      },
+      "a": {
+        "en": "ULisboa's 2026/27 calendar runs the first semester, assessments included, from 7 September 2026 to 6 February 2027, and the second from 15 February to 21 July 2027. Classes at individual schools can start a little later: at NOVA FCSH, for example, first semester classes run from 14 September to 18 December 2026. Check your host school's calendar.",
+        "es": "Según el calendario 2026/27 de la ULisboa, el primer semestre, con evaluaciones incluidas, va del 7 de septiembre de 2026 al 6 de febrero de 2027, y el segundo del 15 de febrero al 21 de julio de 2027. Cada facultad puede empezar las clases algo más tarde: en la NOVA FCSH, por ejemplo, las del primer semestre van del 14 de septiembre al 18 de diciembre de 2026. Mira el calendario de tu facultad."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "ULisboa: international student guide",
+      "url": "https://estudanteinternacional.ulisboa.pt/index-en.html"
+    },
+    {
+      "label": "ULisboa: practical information (health, visas)",
+      "url": "https://www.ulisboa.pt/en/info/practical-information"
+    },
+    {
+      "label": "ULisboa: academic calendar 2026/27",
+      "url": "https://www.ulisboa.pt/sites/default/files/documents/page/2026/calendarioescolar2026-27ulisboasigned.pdf"
+    },
+    {
+      "label": "NOVA FCSH: academic calendar 2026/27",
+      "url": "https://www.fcsh.unl.pt/en/calendarios/academic-year-2026-27/"
+    },
+    {
+      "label": "Técnico Lisboa: Portuguese tax number (NIF) for students",
+      "url": "https://aai.tecnico.ulisboa.pt/en/?p=13398"
+    },
+    {
+      "label": "NOVA: student guide, schools and campuses",
+      "url": "https://guia.unl.pt/en/about"
+    },
+    {
+      "label": "Iscte: accommodation guide for students (October 2025)",
+      "url": "https://www.iscte-iul.pt/assets/files/2025/10/14/Accommodation_students_(oct_25).pdf"
+    },
+    {
+      "label": "Católica Medical School (Universidade Católica Portuguesa): cost of living (updated May 2026)",
+      "url": "https://fm.ucp.pt/node/8631"
+    },
+    {
+      "label": "CP: free youth passes and Navegante card",
+      "url": "https://cp.pt/info/w/free-youth-passes"
+    },
+    {
+      "label": "Metropolitano de Lisboa: 2026 fares",
+      "url": "https://www.metrolisboa.pt/wp-content/uploads/2025/12/Tarifas_site_2026_PT.pdf"
+    },
+    {
+      "label": "Diário de Notícias: Navegante prices frozen for 2027 (December 2026)",
+      "url": "https://www.dn.pt/sociedade/passe-navegante-metropolitano-em-lisboa-no-tero-aumento-em-2027"
+    },
+    {
+      "label": "Portal das Finanças: apply for your NIF",
+      "url": "https://info.portaldasfinancas.gov.pt/en/tax-information/getting-started-in-portugal/tax-identification-number/apply-for-your-nif"
+    },
+    {
+      "label": "AIMA: registration certificate for EU nationals",
+      "url": "https://aima.gov.pt/en/nacionais-ue-e-familiares/nacionais-ue/certificado-de-registo-para-nacionais-ue"
+    },
+    {
+      "label": "AIMA: fee table (updated February 2026)",
+      "url": "https://aima.gov.pt/documents/tabela-de-taxas-e-demais-encargos-a-cobrar-pelos-procedimentos-administrativos.pdf"
+    },
+    {
+      "label": "idealista: room rents in Portugal, Q1 2026",
+      "url": "https://www.idealista.pt/news/node/74878"
+    },
+    {
+      "label": "Uniplaces: Erasmus in Lisbon student guide (2026)",
+      "url": "https://www.uniplaces.com/city-explorer/erasmus-in-lisbon-student-guide/"
+    }
+  ]
+}
