@@ -54,6 +54,7 @@ export const DesktopMessagesView = ({
       {selectedThread ? (
       <div className="w-full md:w-2/3 flex flex-col h-full">
         <DirectMessagePanel
+          key={selectedThread.partner.id}
           thread={selectedThread}
           messages={threadMessages}
           currentUserId={currentUserId}

@@ -157,7 +157,6 @@ export const ProfileProvider = ({
         city: form.city,
         personality_tags: form.personality_tags,
         course: form.course,
-        email_notifications: form.email_notifications,
         arrival_date: form.arrival_date,
         departure_date: form.departure_date,
         looking_for: form.looking_for,

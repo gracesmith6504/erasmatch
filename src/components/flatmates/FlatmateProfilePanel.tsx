@@ -33,7 +33,7 @@ export const FlatmateProfilePanel = ({
     return (
       <section className="mt-4 flex flex-col gap-3 rounded-xl border border-border bg-secondary/40 p-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-3">
-          <BedDouble className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
+          <BedDouble className="mt-0.5 h-5 w-5 shrink-0 text-erasmatch-blue" aria-hidden="true" />
           <p className="text-sm text-foreground">
             <span className="font-semibold">{first} is looking for a flatmate.</span>{" "}
             <span className="text-muted-foreground">Start your own search to see their dates and budget.</span>
@@ -56,7 +56,7 @@ export const FlatmateProfilePanel = ({
   return (
     <section aria-label="Flatmate search" className="mt-4 rounded-xl border border-border bg-secondary/40 p-4">
       <div className="flex items-center gap-2">
-        <BedDouble className="h-5 w-5 text-accent" aria-hidden="true" />
+        <BedDouble className="h-5 w-5 text-erasmatch-blue" aria-hidden="true" />
         <h2 className="font-semibold text-foreground">
           {m.mode === "have_room" ? `Has a room in ${m.city_label}` : `Looking for a flatmate in ${m.city_label}`}
         </h2>

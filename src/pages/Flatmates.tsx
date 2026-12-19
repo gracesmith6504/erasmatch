@@ -83,8 +83,8 @@ const RoomsLink = ({ city }: { city: string }) => {
       {...linkProps}
       className="group flex items-center gap-3 rounded-2xl border border-border bg-card p-4 transition-colors hover:border-foreground/30"
     >
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent/10">
-        <Home className="h-5 w-5 text-accent" aria-hidden="true" />
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-erasmatch-blue/10">
+        <Home className="h-5 w-5 text-erasmatch-blue" aria-hidden="true" />
       </span>
       <span className="min-w-0 flex-1">
         <span className="block font-semibold text-foreground">Browse rooms in {city}</span>
@@ -405,7 +405,7 @@ const Flatmates = () => {
               <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-500" aria-hidden="true" />
               <h2 className="mt-3 text-lg font-semibold text-foreground">Nice one. Enjoy {listingCity}!</h2>
               <p className="mx-auto mt-1 max-w-md text-sm text-muted-foreground">
-                Your search is hidden. If it falls through, tap "Start looking again" and everything's still here.
+                Your search is hidden. If it falls through, tap "Look again" and everything's still here.
               </p>
             </div>
           ) : (

@@ -89,7 +89,7 @@ export const NotificationBell = () => {
                   key={n.id}
                   onClick={() => handleClick(n)}
                   className={`w-full flex items-start gap-3 px-4 py-3 text-left hover:bg-secondary/50 transition-colors ${
-                    !n.read ? "bg-accent/5" : ""
+                    !n.read ? "bg-erasmatch-blue/5" : ""
                   }`}
                 >
                   <Avatar className="h-8 w-8 shrink-0 mt-0.5">
