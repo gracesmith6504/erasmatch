@@ -221,7 +221,7 @@ serve(async (req) => {
     const initial = senderFirst.charAt(0).toUpperCase()
     const avatarHtml = senderAvatar
       ? `<img src="${esc(senderAvatar)}" alt="${safeSenderFirst}" width="56" height="56" style="width:56px;height:56px;border-radius:50%;object-fit:cover;display:block;" />`
-      : `<div style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#3B82F6,#22C55E);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;color:#ffffff;"><!--[if mso]><v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" style="width:56px;height:56px;" arcsize="50%" fillcolor="#3B82F6"><v:textbox inset="0,0,0,0" style="mso-fit-shape-to-text:true"><center style="font-size:24px;font-weight:700;color:#ffffff;">${initial}</center></v:textbox></v:roundrect><![endif]--><!--[if !mso]><!--><table cellpadding="0" cellspacing="0" border="0" style="width:56px;height:56px;"><tr><td align="center" valign="middle" style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#3B82F6,#22C55E);font-size:24px;font-weight:700;color:#ffffff;">${initial}</td></tr></table><!--<![endif]--></div>`
+      : `<div style="width:56px;height:56px;border-radius:50%;background:#2F5AE3;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;color:#ffffff;"><!--[if mso]><v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" style="width:56px;height:56px;" arcsize="50%" fillcolor="#2F5AE3"><v:textbox inset="0,0,0,0" style="mso-fit-shape-to-text:true"><center style="font-size:24px;font-weight:700;color:#ffffff;">${initial}</center></v:textbox></v:roundrect><![endif]--><!--[if !mso]><!--><table cellpadding="0" cellspacing="0" border="0" style="width:56px;height:56px;"><tr><td align="center" valign="middle" style="width:56px;height:56px;border-radius:50%;background:#2F5AE3;font-size:24px;font-weight:700;color:#ffffff;">${initial}</td></tr></table><!--<![endif]--></div>`
 
     // ── Send the redesigned email ──
     const emailResponse = await resend.emails.send({
@@ -256,9 +256,9 @@ serve(async (req) => {
 
           <!-- Navy header — compact for notifications -->
           <tr>
-            <td style="background-color:#1e293b;padding:24px 36px;text-align:center;">
+            <td style="background-color:#19202C;padding:24px 36px;text-align:center;">
               <h1 style="margin:0;font-size:22px;font-weight:800;letter-spacing:-0.3px;">
-                <span style="color:#3B82F6;">Eras</span><span style="color:#22C55E;">Match</span>
+                <span style="color:#ffffff;">Eras</span><span style="color:#F6C945;">Match</span>
               </h1>
             </td>
           </tr>
@@ -313,7 +313,7 @@ serve(async (req) => {
           <!-- CTA button -->
           <tr>
             <td align="center" style="padding:24px 36px 28px 36px;">
-              <a href="${replyUrl}" style="display:inline-block;background-color:#22C55E;color:#ffffff;padding:14px 36px;border-radius:50px;text-decoration:none;font-weight:700;font-size:16px;letter-spacing:0.2px;">
+              <a href="${replyUrl}" style="display:inline-block;background-color:#2F5AE3;color:#ffffff;padding:14px 36px;border-radius:50px;text-decoration:none;font-weight:700;font-size:16px;letter-spacing:0.2px;">
                 Reply to ${safeSenderFirst} &rarr;
               </a>
             </td>
@@ -326,7 +326,7 @@ serve(async (req) => {
                 <tr>
                   <td align="center">
                     <p style="margin:0 0 6px 0;font-size:13px;font-weight:600;color:#9CA3AF;">
-                      <span style="color:#3B82F6;">Eras</span><span style="color:#22C55E;">Match</span>
+                      <span style="color:#19202C;">ErasMatch</span>
                     </p>
                     <p style="margin:0;font-size:11px;color:#D1D5DB;">
                       You received this because someone messaged you on ErasMatch.

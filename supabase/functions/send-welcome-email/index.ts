@@ -165,19 +165,19 @@ serve(async (req) => {
 
     const heroHeadline = hasCity
       ? `You're heading to ${city}!`
-      : 'Your Erasmus adventure starts here!'
+      : 'Your exchange starts here!'
 
     const introParagraph = hasCity
-      ? `Welcome to ErasMatch - the easiest way to meet other Erasmus students heading to ${city}.`
-      : 'Welcome to ErasMatch - the easiest way to meet other Erasmus students heading to your city.'
+      ? `Welcome to ErasMatch. Here you can meet the Erasmus and international students moving to ${city}, from every uni, before you land.`
+      : 'Welcome to ErasMatch. Here you can meet the Erasmus and international students moving to your city, from every uni, before you land.'
 
-    const bodyParagraph = "Your first week abroad doesn't have to be figuring everything out alone. Have someone to go to the welcome week events with, find flatmates, and make friends before you even arrive."
+    const bodyParagraph = "Your first week abroad doesn't have to mean figuring everything out alone. Find someone to go to welcome week with, someone to flat-hunt with, and a few friends before you even arrive."
 
     const bullet1 = hasCity
       ? `🔍 See who else is heading to ${city}`
       : '🔍 See who else is heading to your city'
 
-    const bullet2 = '💬 Message someone before you even arrive'
+    const bullet2 = '💬 Message anyone going, at your uni or any other'
 
     const bullet3 = hasCity
       ? `🏙️ Jump into the ${city} group chat`
@@ -217,11 +217,11 @@ serve(async (req) => {
 
           <!-- Navy header -->
           <tr>
-            <td style="background-color:#1e293b;padding:40px 40px 36px 40px;text-align:center;">
+            <td style="background-color:#19202C;padding:40px 40px 36px 40px;text-align:center;">
               <h1 style="margin:0 0 6px 0;font-size:30px;font-weight:800;letter-spacing:-0.5px;">
-                <span style="color:#3B82F6;">Eras</span><span style="color:#22C55E;">Match</span>
+                <span style="color:#ffffff;">Eras</span><span style="color:#F6C945;">Match</span>
               </h1>
-              <p style="margin:0 0 24px 0;font-size:11px;color:rgba(255,255,255,0.45);letter-spacing:2px;text-transform:uppercase;">YOUR ERASMUS NETWORK</p>
+              <p style="margin:0 0 24px 0;font-size:11px;color:rgba(255,255,255,0.45);letter-spacing:2px;text-transform:uppercase;">MEET YOUR CITY BEFORE YOU LAND</p>
               <h2 style="margin:0;font-size:22px;font-weight:700;color:#ffffff;line-height:1.3;">
                 ${heroHeadline}
               </h2>
@@ -255,13 +255,13 @@ serve(async (req) => {
                 </tr>
                 <tr><td style="height:8px;"></td></tr>
                 <tr>
-                  <td style="padding:10px 16px;font-size:15px;line-height:1.5;color:#374151;background-color:#f0fdf4;border-radius:8px;">
+                  <td style="padding:10px 16px;font-size:15px;line-height:1.5;color:#374151;background-color:#FFF4CF;border-radius:8px;">
                     ${bullet2}
                   </td>
                 </tr>
                 <tr><td style="height:8px;"></td></tr>
                 <tr>
-                  <td style="padding:10px 16px;font-size:15px;line-height:1.5;color:#374151;background-color:#f0f9ff;border-radius:8px;">
+                  <td style="padding:10px 16px;font-size:15px;line-height:1.5;color:#374151;background-color:#E8EEFD;border-radius:8px;">
                     ${bullet3}
                   </td>
                 </tr>
@@ -272,7 +272,7 @@ serve(async (req) => {
           <!-- CTA button -->
           <tr>
             <td align="center" style="padding:0 36px 32px 36px;">
-              <a href="${ctaUrl}" style="display:inline-block;background-color:#22C55E;color:#ffffff;padding:14px 36px;border-radius:50px;text-decoration:none;font-weight:700;font-size:16px;letter-spacing:0.2px;">
+              <a href="${ctaUrl}" style="display:inline-block;background-color:#2F5AE3;color:#ffffff;padding:14px 36px;border-radius:50px;text-decoration:none;font-weight:700;font-size:16px;letter-spacing:0.2px;">
                 ${ctaText} &rarr;
               </a>
             </td>
@@ -283,7 +283,7 @@ serve(async (req) => {
             <td style="padding:0 36px 24px 36px;">
               <p style="margin:0;font-size:15px;line-height:1.5;color:#374151;">
                 Welcome aboard!<br>
-                <span style="color:#6B7280;">The ErasMatch team</span>
+                <span style="color:#6B7280;">Grace, who made ErasMatch</span>
               </p>
             </td>
           </tr>
@@ -304,7 +304,7 @@ serve(async (req) => {
                 <tr>
                   <td align="center">
                     <p style="margin:0 0 6px 0;font-size:13px;font-weight:600;color:#9CA3AF;">
-                      <span style="color:#3B82F6;">Eras</span><span style="color:#22C55E;">Match</span>
+                      <span style="color:#19202C;">ErasMatch</span>
                     </p>
                     <p style="margin:0 0 4px 0;font-size:12px;color:#9CA3AF;">
                       <a href="https://www.erasmatch.com?utm_source=erasmatch&utm_medium=email&utm_campaign=welcome&utm_content=footer" style="color:#9CA3AF;text-decoration:none;">erasmatch.com</a>

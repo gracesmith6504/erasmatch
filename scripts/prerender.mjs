@@ -166,7 +166,7 @@ function homeBody(cities, seo, stats) {
     `<h1>Is anyone else going to your city?</h1>` +
     `<p>Don't spend your first week alone. ErasMatch is a free site where Erasmus and international students see who's going to their city, uni and dates, and say hi before they land. ${esc(stats.students)} students have joined.</p>` +
     `<ul><li>Meet people before you land</li><li>Meet people from every uni in your city, not just yours</li><li>Find someone to flat-hunt with</li><li>Ask students who've already been</li></ul>` +
-    `<h2>Message anyone going. Just the two of you.</h2><p>Found someone at your uni or landing the same week? Send them a message straight from their profile. There's also a group chat for your city and your uni.</p>` +
+    `<h2>Message anyone who's going.</h2><p>Found someone at your uni or landing the same week? Send them a message straight from their profile. There's also a group chat for your city and your uni.</p>` +
     `<h2>Find a flatmate</h2><p>Add your dates, budget and how you live. See other students looking in your city, best fit first, and team up to find a place together.</p>` +
     `<h2>Ask someone who's already been</h2><p>Find students who already did their exchange in your city and ask them about neighbourhoods, rent and courses.</p>` +
     `<h2>City guides</h2><ul>${links}</ul>` +
