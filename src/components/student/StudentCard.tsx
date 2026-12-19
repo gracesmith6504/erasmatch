@@ -74,12 +74,12 @@ const StudentCard = ({ profile, isFeatured = false, universityCity = null, prior
           Been there
         </span>
       )}
-      <CardContent className="-mt-10 flex flex-1 sm:-mt-12 flex-col px-5 pb-3 pt-0">
+      <CardContent className="-mt-12 flex flex-1 sm:-mt-14 flex-col px-5 pb-3 pt-0">
         {/* Avatar + Name */}
         <StudentAvatar
           avatarUrl={profile.avatar_url}
           name={profile.name}
-          className="h-20 w-20 sm:h-24 sm:w-24"
+          className="h-24 w-24 sm:h-28 sm:w-28"
           lastActiveAt={profile.last_active_at}
           priority={priority}
         />

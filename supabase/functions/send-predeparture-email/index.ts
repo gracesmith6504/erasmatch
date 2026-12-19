@@ -167,6 +167,20 @@ serve(async (req) => {
   }
   const recipients = (data ?? []) as Recipient[]
 
+  // Who has no photo yet, for the short "add a photo" line. If this lookup
+  // fails, send the email without the line rather than not at all.
+  if (recipients.length > 0) {
+    const { data: photos, error: photoError } = await supabase
+      .from("profiles")
+      .select("id, avatar_url")
+      .in("id", recipients.map((r) => r.user_id))
+    if (photoError) console.error("photo lookup failed", photoError)
+    else {
+      const withPhoto = new Set((photos ?? []).filter((p) => p.avatar_url).map((p) => p.id))
+      for (const r of recipients) r.has_photo = withPhoto.has(r.user_id)
+    }
+  }
+
   if (opts.dry_run) {
     return json({
       dry_run: true,

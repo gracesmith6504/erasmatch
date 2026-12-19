@@ -11,6 +11,8 @@ export interface Recipient {
   days_until: number
   others_count: number
   other_names: string[] | null
+  /** false when the person has no profile photo (adds a short nudge). */
+  has_photo?: boolean
 }
 
 const SITE = "https://www.erasmatch.com"
@@ -116,6 +118,8 @@ export function buildEmail(
   const studentsUrl = `${SITE}/students?city=${encodeURIComponent(r.city)}&${utm("meet_cta")}`
   const groupsUrl = `${SITE}/groups?${utm("group_chat")}`
   const prefsUrl = `${SITE}/profile?${utm("email_prefs")}`
+  const photoUrl = `${SITE}/profile?${utm("add_photo")}`
+  const needsPhoto = r.has_photo === false
   const esim = airaloLink(r.country, today)
   const esimLabel = country ? `See ${country} eSIMs` : "See eSIM plans"
 
@@ -170,7 +174,10 @@ export function buildEmail(
         </td></tr>
 
 ${esimBlock}
-        <tr><td style="padding:16px 36px 28px 36px;">
+${needsPhoto ? `        <tr><td style="padding:16px 36px 0 36px;">
+          <p style="margin:0;font-size:14px;line-height:1.6;color:#4B5563;">📸 You don't have a photo yet. People are more likely to say hi back when they can see who you are. <a href="${photoUrl}" style="color:#22C55E;font-weight:600;">Add a photo</a></p>
+        </td></tr>
+` : ""}        <tr><td style="padding:16px 36px 28px 36px;">
           <p style="margin:0;font-size:14px;line-height:1.6;color:#4B5563;">💬 Your ${city} group chat is the easiest place to plan a first-week meetup. <a href="${groupsUrl}" style="color:#22C55E;font-weight:600;">Open the group chat</a></p>
         </td></tr>
 
@@ -200,6 +207,7 @@ ${esimBlock}
           ``,
         ]
       : []),
+    ...(needsPhoto ? [`You don't have a photo yet. People are more likely to say hi back when they can see who you are. Add one: ${photoUrl}`, ``] : []),
     `Your ${oneLine(r.city)} group chat: ${groupsUrl}`,
     ``,
     `Email preferences: ${prefsUrl}`,
