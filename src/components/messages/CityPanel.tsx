@@ -1,5 +1,5 @@
 
-import { cityLandingData } from "@/data/cityLandingData";
+import { CITY_INDEX } from "@/data/cityIndex";
 import { useState, useEffect, useMemo } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Profile, CityMessage } from "@/types";
@@ -140,7 +140,7 @@ export const CityPanel = ({
   };
   
   // Share the public city page when there is one; /city/... was never a route.
-  const landing = cityLandingData.find((c) => c.name.toLowerCase() === cityName.trim().toLowerCase());
+  const landing = CITY_INDEX.find((c) => c.name.toLowerCase() === cityName.trim().toLowerCase());
   const shareLink = landing ? `https://www.erasmatch.com/erasmus/${landing.slug}` : "https://www.erasmatch.com";
 
   return (

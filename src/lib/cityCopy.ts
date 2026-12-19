@@ -1,5 +1,5 @@
 import type { CityLandingInfo } from "@/data/cityLandingData";
-import { getCityGuide } from "@/data/cityGuides";
+import type { CityGuide } from "@/data/cityGuides";
 
 /**
  * Words for the /erasmus/:city pages, in English and Spanish. Shared by the
@@ -44,8 +44,8 @@ export function roomSource(city: CityLandingInfo, lang: CityLang = "en"): string
 }
 
 /** Every FAQ on a city page: the city guide's questions first, then the common ones, then any extras. */
-export function allCityFaqs(city: CityLandingInfo, lang: CityLang, year: number): CityFaq[] {
-  const guide = getCityGuide(city.slug)?.faqs.map((f) => ({ question: f.q[lang], answer: f.a[lang] })) ?? [];
+export function allCityFaqs(city: CityLandingInfo, lang: CityLang, year: number, cityGuide?: CityGuide): CityFaq[] {
+  const guide = cityGuide?.faqs.map((f) => ({ question: f.q[lang], answer: f.a[lang] })) ?? [];
   return [...guide, ...cityFaqs(city, lang, year), ...(lang === "es" ? city.es?.faqs ?? [] : city.faqs)];
 }
 

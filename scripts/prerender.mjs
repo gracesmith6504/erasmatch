@@ -88,6 +88,7 @@ function checkGuides(all, cities) {
   };
   for (const [slug, g] of Object.entries(all)) {
     if (!slugs.has(slug)) throw new Error(`prerender: city guide "${slug}" has no city page`);
+    if (g.slug !== slug) throw new Error(`prerender: ${slug}.json says slug "${g.slug}"`);
     walk(g, slug);
     const urls = g.sources.map((x) => x.url);
     if (new Set(urls).size !== urls.length) throw new Error(`prerender: duplicate source URL in ${slug}`);
@@ -95,7 +96,7 @@ function checkGuides(all, cities) {
 }
 
 // Loaded in main(): the city guides and their headings.
-let guides, guideUi;
+let guides, guideUi, allGuides;
 
 /** The practical guide for the biggest cities, as plain HTML. */
 function guideHtml(g, lang, name, ui) {
@@ -119,7 +120,7 @@ function cityBody(city, others, lang, copy, seo) {
   const l = copy.local(city, lang);
   const year = seo.intakeYear();
   const room = copy.roomRange(city, lang);
-  const faqs = copy.allCityFaqs(city, lang, year)
+  const faqs = copy.allCityFaqs(city, lang, year, allGuides[city.slug])
     .map((f) => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`)
     .join("");
   const facts = [
@@ -145,7 +146,7 @@ function cityBody(city, others, lang, copy, seo) {
     `<h2>${esc(t.howTitle)}</h2><ol>${how}</ol>` +
     `<h2>${esc(t.flatTitle(l.name))}</h2><p>${esc(t.flatBody(l.name))}${room ? ` ${esc(t.flatRoom(room, city.room.kind === "budget"))}` : ""}</p>` +
     `<h2>${esc(t.factsTitle(l.name))}</h2><p><strong>${esc(l.tagline)}.</strong> ${esc(l.description)}</p><ul>${facts}</ul>` +
-    guideHtml(guides.getCityGuide(city.slug), lang, l.name, guideUi) +
+    guideHtml(allGuides[city.slug], lang, l.name, guideUi) +
     `<h2>${esc(t.faqTitle(l.name))}</h2>${faqs}` +
     `<h2>${esc(t.othersTitle)}</h2><ul>${links}</ul>` +
     `</main>` +
@@ -267,7 +268,12 @@ async function main() {
     const copy = await vite.ssrLoadModule("/src/lib/cityCopy.ts");
     guides = await vite.ssrLoadModule("/src/data/cityGuides.ts");
     guideUi = await vite.ssrLoadModule("/src/lib/cityGuideCopy.ts");
-    checkGuides(guides.CITY_GUIDES, cityLandingData);
+    allGuides = (await vite.ssrLoadModule("/src/data/cityGuidesAll.ts")).CITY_GUIDES;
+    checkGuides(allGuides, cityLandingData);
+    const { CITY_INDEX } = await vite.ssrLoadModule("/src/data/cityIndex.ts");
+    if (JSON.stringify(CITY_INDEX) !== JSON.stringify(cityLandingData.map(({ slug, name, flag }) => ({ slug, name, flag })))) {
+      throw new Error("prerender: src/data/cityIndex.ts is out of date. Run: node scripts/gen-city-index.mjs");
+    }
     const site = await vite.ssrLoadModule("/src/lib/siteSchema.ts");
     const { HOME_STATS } = await vite.ssrLoadModule("/src/lib/homeStats.ts");
     const template = await readFile(path.join(dist, "index.html"), "utf8");
@@ -281,7 +287,7 @@ async function main() {
           title: seo.cityTitle(city, seo.intakeYear(), lang),
           description: seo.cityDescription(city, lang),
           url: `${seo.SITE_URL}${seo.cityPath(city, lang)}`,
-          jsonLd: seo.cityJsonLd(city, lang),
+          jsonLd: seo.cityJsonLd(city, lang, undefined, allGuides[city.slug]),
           body: cityBody(city, others, lang, copy, seo),
           lang,
           alternates: seo.cityAlternates(city),

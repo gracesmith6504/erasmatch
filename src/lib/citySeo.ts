@@ -1,4 +1,4 @@
-import { getCityGuide } from "@/data/cityGuides";
+import { hasCityGuide, type CityGuide } from "@/data/cityGuides";
 import type { CityLandingInfo } from "@/data/cityLandingData";
 import { allCityFaqs, local, roomRange, type CityLang } from "@/lib/cityCopy";
 
@@ -38,7 +38,7 @@ export function intakeYear(now = new Date()): number {
 
 export function cityTitle(city: CityLandingInfo, year = intakeYear(), lang: CityLang = "en"): string {
   const name = local(city, lang).name;
-  if (getCityGuide(city.slug)) {
+  if (hasCityGuide(city.slug)) {
     return lang === "es"
       ? `Erasmus en ${name} ${year}: guía y quién más va | ErasMatch`
       : `Erasmus in ${name} ${year}: Guide & Who's Going | ErasMatch`;
@@ -52,7 +52,7 @@ export function cityDescription(city: CityLandingInfo, lang: CityLang = "en"): s
   const name = local(city, lang).name;
   // Budget estimates (a university's range) aren't a room price, so keep them out.
   const room = city.room?.kind === "budget" ? null : roomRange(city, lang);
-  if (getCityGuide(city.slug)) {
+  if (hasCityGuide(city.slug)) {
     return metaDescription(
       lang === "es"
         ? `Erasmus en ${name}: universidades, barrios, habitaciones, transporte y papeleo. Además, conoce a quienes van a ${name} antes de llegar.`
@@ -76,13 +76,13 @@ export const GUIDE_UPDATED = "2026-12-19";
 
 /** Last real content change for this city's pages (sitemap lastmod, dateModified). */
 export function cityUpdated(city: CityLandingInfo): string {
-  return getCityGuide(city.slug) && GUIDE_UPDATED > CITY_UPDATED ? GUIDE_UPDATED : CITY_UPDATED;
+  return hasCityGuide(city.slug) && GUIDE_UPDATED > CITY_UPDATED ? GUIDE_UPDATED : CITY_UPDATED;
 }
 
-export function cityJsonLd(city: CityLandingInfo, lang: CityLang = "en", year = intakeYear()): Record<string, unknown>[] {
+export function cityJsonLd(city: CityLandingInfo, lang: CityLang = "en", year = intakeYear(), guide?: CityGuide): Record<string, unknown>[] {
   const url = `${SITE_URL}${cityPath(city, lang)}`;
   const l = local(city, lang);
-  const faqs = allCityFaqs(city, lang, year);
+  const faqs = allCityFaqs(city, lang, year, guide);
   return [
     {
       "@context": "https://schema.org",

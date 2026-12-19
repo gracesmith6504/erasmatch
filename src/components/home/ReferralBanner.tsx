@@ -4,7 +4,6 @@ import { supabase } from "@/integrations/supabase/client";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { transformAvatarUrl } from "@/lib/avatar";
 import { Button } from "@/components/ui/button";
-import { motion } from "framer-motion";
 
 export const ReferralBanner = () => {
   const [searchParams] = useSearchParams();
@@ -28,11 +27,8 @@ export const ReferralBanner = () => {
   if (!refCode || !referrer) return null;
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: -10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4 }}
-      className="w-full bg-primary/5 border-b border-primary/20"
+    <div
+      className="w-full animate-fade-in bg-primary/5 border-b border-primary/20"
     >
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-3 flex items-center justify-between gap-3">
         <div className="flex items-center gap-3">
@@ -56,6 +52,6 @@ export const ReferralBanner = () => {
           Sign up free
         </Button>
       </div>
-    </motion.div>
+    </div>
   );
 };
