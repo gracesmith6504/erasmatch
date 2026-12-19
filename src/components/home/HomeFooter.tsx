@@ -5,16 +5,16 @@ import { openCookieSettings } from "@/components/CookieConsent";
 import { LogoMark } from "@/components/layout/navbar/AccountMenu";
 
 const TOP_CITIES = [
-  { slug: "barcelona", name: "Barcelona", flag: "🇪🇸" },
-  { slug: "lisbon", name: "Lisbon", flag: "🇵🇹" },
-  { slug: "milan", name: "Milan", flag: "🇮🇹" },
-  { slug: "prague", name: "Prague", flag: "🇨🇿" },
-  { slug: "budapest", name: "Budapest", flag: "🇭🇺" },
-  { slug: "amsterdam", name: "Amsterdam", flag: "🇳🇱" },
-  { slug: "madrid", name: "Madrid", flag: "🇪🇸" },
-  { slug: "rome", name: "Rome", flag: "🇮🇹" },
-  { slug: "paris", name: "Paris", flag: "🇫🇷" },
-  { slug: "berlin", name: "Berlin", flag: "🇩🇪" },
+  { slug: "barcelona", name: "Barcelona" },
+  { slug: "lisbon", name: "Lisbon" },
+  { slug: "milan", name: "Milan" },
+  { slug: "prague", name: "Prague" },
+  { slug: "budapest", name: "Budapest" },
+  { slug: "amsterdam", name: "Amsterdam" },
+  { slug: "madrid", name: "Madrid" },
+  { slug: "rome", name: "Rome" },
+  { slug: "paris", name: "Paris" },
+  { slug: "berlin", name: "Berlin" },
 ];
 
 const LINK = "text-white/75 transition-colors hover:text-white";
@@ -84,7 +84,7 @@ export const HomeFooter = () => {
               {TOP_CITIES.map((city) => (
                 <li key={city.slug}>
                   <Link to={`/erasmus/${city.slug}`} className={LINK}>
-                    <span aria-hidden="true">{city.flag}</span> {city.name}
+                    {city.name}
                   </Link>
                 </li>
               ))}
