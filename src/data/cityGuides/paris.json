@@ -1,0 +1,215 @@
+{
+  "slug": "paris",
+  "checked": "2026-12",
+  "intro": {
+    "en": "Paris has a very large international student population: Sciences Po alone says it welcomes more than 2,300 exchange students a year. Many courses are in French, and some universities ask for B2 French, but English-taught options exist too. Rent is high and university rooms are scarce, so housing is the thing to sort first.",
+    "es": "París tiene muchísimos estudiantes internacionales: solo Sciences Po dice que recibe a más de 2.300 estudiantes de intercambio al año. Muchas asignaturas son en francés, y algunas universidades piden un B2, aunque también hay opciones en inglés. El alquiler es caro y las residencias universitarias escasean, así que lo primero que tienes que resolver es el alojamiento."
+  },
+  "universities": [
+    {
+      "name": "Sorbonne Université",
+      "en": "Its Faculty of Science and Engineering reserves some CROUS rooms for Bachelor's and Master's exchange students, and Cité Universitaire rooms for Master's students, but it warns places are extremely limited. For 2026/27 the deadlines were 26 June 2026 (autumn or full year) and 27 November 2026 (spring).",
+      "es": "Su Facultad de Ciencias e Ingeniería reserva algunas habitaciones del CROUS para estudiantes de intercambio de grado y máster, y de la Cité Universitaire para los de máster, pero avisa de que las plazas son muy limitadas. Para 2026/27 los plazos fueron el 26 de junio de 2026 (primer semestre o curso completo) y el 27 de noviembre de 2026 (segundo semestre).",
+      "url": "https://sciences.sorbonne-universite.fr/international-1/venir-la-faculte/etudiantes-et-etudiants-internationaux/venir-en-programme-2"
+    },
+    {
+      "name": "Université Paris 1 Panthéon-Sorbonne",
+      "en": "Has exchange agreements with several hundred universities, mostly through Erasmus+. Its Bachelor's and Master's classes need at least B2 French, and English-taught classes need proof of your English.",
+      "es": "Tiene acuerdos de intercambio con varios cientos de universidades, la mayoría por Erasmus+. Para sus clases de grado y máster piden al menos un B2 de francés, y para las clases en inglés, acreditar tu nivel de inglés.",
+      "url": "https://international.pantheonsorbonne.fr/en/join-paris-1-pantheon-sorbonne/exchange-student",
+      "nameEs": "Universidad París 1 Panthéon-Sorbonne"
+    },
+    {
+      "name": "Sciences Po",
+      "en": "Known for social and political sciences, with more than 2,300 exchange students a year. Courses are in English, French or both. Master's exchange students study in Paris, while Bachelor's students may be placed on any of its seven campuses around France.",
+      "es": "Conocida por las ciencias sociales y políticas, con más de 2.300 estudiantes de intercambio al año. Las asignaturas son en inglés, en francés o en ambos. Los de máster estudian en París, pero a los de grado te pueden asignar cualquiera de sus siete campus por Francia.",
+      "url": "https://www.sciencespo.fr/en/academics/exchange-programme/coming/"
+    },
+    {
+      "name": "Université Paris Cité",
+      "en": "A large public university where exchange students go through one of three faculties, Sciences, Humanities and Social Sciences, or Health, each with its own exchange contacts and portal.",
+      "es": "Universidad pública grande en la que los estudiantes de intercambio dependen de una de sus tres facultades, Ciencias, Humanidades y Ciencias Sociales, o Salud, cada una con sus propios contactos y portal de intercambio.",
+      "url": "https://u-paris.fr/en/admission-as-an-exchange-student/",
+      "nameEs": "Universidad París Cité"
+    }
+  ],
+  "neighbourhoods": [
+    {
+      "name": "Quartier Latin (5th)",
+      "nameEs": "Barrio Latino (distrito 5)",
+      "en": "The traditional student area around the Sorbonne. Very central, but expect to pay more and to compete for rooms.",
+      "es": "La zona de estudiantes tradicional, alrededor de la Sorbona. Muy céntrica, pero cuenta con pagar más y con mucha competencia por las habitaciones."
+    },
+    {
+      "name": "13th and 14th, near the Cité Universitaire",
+      "nameEs": "Distritos 13 y 14, junto a la Cité Universitaire",
+      "en": "Near several universities and the Cité Internationale Universitaire, a large campus of student residences. Often better value than the centre.",
+      "es": "Cerca de varias universidades y de la Cité Internationale Universitaire, un gran campus de residencias de estudiantes. Suele salir mejor de precio que el centro."
+    },
+    {
+      "name": "11th",
+      "nameEs": "Distrito 11",
+      "en": "Popular with younger people, and rents tend to be more reasonable for what you get than in the west of the city.",
+      "es": "Muy popular entre gente joven, y los alquileres suelen compensar más que en el oeste de la ciudad."
+    },
+    {
+      "name": "Belleville (19th and 20th)",
+      "nameEs": "Belleville (distritos 19 y 20)",
+      "en": "A mixed, multicultural area in the north east, where rents are generally lower than in central and western Paris.",
+      "es": "Una zona mezclada y multicultural en el noreste, donde los alquileres suelen ser más bajos que en el centro y el oeste de París."
+    }
+  ],
+  "housing": {
+    "en": "CROUS rooms for exchange students mostly come through your host university, and there are very few. Most people end up renting privately, so start early and have your documents and a guarantor ready. If you have no French guarantor, look at Visale, the state guarantee scheme. By law, a deposit can't be more than one month's rent (excluding charges) for an unfurnished flat or two months for a furnished one, and none is allowed on a short bail mobilité lease. Never pay anything before you've seen the place and signed a lease.",
+    "es": "Las habitaciones del CROUS para estudiantes de intercambio llegan sobre todo a través de tu universidad de destino, y hay muy pocas. La mayoría acaba alquilando en el mercado privado, así que empieza pronto y ten preparados los papeles y un avalista. Si no tienes avalista en Francia, mira Visale, la garantía del Estado. Por ley, la fianza no puede superar un mes de alquiler (sin gastos) en un piso sin amueblar ni dos meses en uno amueblado, y con un contrato corto de tipo bail mobilité no se puede pedir fianza. No pagues nada antes de ver el piso y firmar el contrato."
+  },
+  "transport": {
+    "en": "If you're under 26, live in the Paris region and your course is at least 350 hours, you can get the Imagine R Étudiant pass. It covers all zones for 12 months, and you can pay in one go or in 9 monthly instalments. For 2026/27 it cost €401.30 including the €8 admin fee and could start on the first of any month from September to January, but Île-de-France Mobilités' fare table already shows a slightly higher figure, so check the current price on iledefrance-mobilites.fr. Otherwise, a Navigo monthly pass costs €93.40 from January 2027, and a single ticket between Paris and the airports costs €14.90.",
+    "es": "Si tienes menos de 26 años, vives en la región de París y tu curso tiene al menos 350 horas, puedes sacar el abono Imagine R Étudiant. Cubre todas las zonas durante 12 meses, y puedes pagarlo de una vez o en 9 cuotas mensuales. En 2026/27 costaba 401,30 € con los 8 € de gestión incluidos y podía empezar el día 1 de cualquier mes entre septiembre y enero, pero la tabla de tarifas de Île-de-France Mobilités ya muestra una cifra algo más alta, así que mira el precio vigente en iledefrance-mobilites.fr. Si no, el abono mensual Navigo cuesta 93,40 € desde enero de 2027, y un billete sencillo entre París y los aeropuertos, 14,90 €."
+  },
+  "paperwork": [
+    {
+      "en": "EU students: the CAF only asks non-EU students for a residence permit. Bring your passport or ID card, your birth certificate and your European Health Insurance Card (EHIC), because the CAF asks for them (with your certificate of enrolment) when you apply for housing aid.",
+      "es": "Si eres de la UE: la CAF solo pide permiso de residencia a los estudiantes de fuera de la UE. Tráete el pasaporte o DNI, la partida de nacimiento y la Tarjeta Sanitaria Europea, porque la CAF te los pide (junto con el certificado de matrícula) cuando solicitas la ayuda al alquiler."
+    },
+    {
+      "en": "Open a French bank account. The CAF needs French bank details (a RIB) to pay housing aid, and many landlords will ask for one too.",
+      "es": "Abre una cuenta en un banco francés. La CAF necesita unos datos bancarios franceses (un RIB) para pagarte la ayuda al alquiler, y muchos caseros también te los pedirán."
+    },
+    {
+      "en": "Get home insurance (assurance habitation). It's compulsory for tenants of furnished and unfurnished homes, and if you can't show proof, your landlord can go to court to end the lease or take out a policy for you and add the cost to your rent.",
+      "es": "Contrata un seguro de hogar (assurance habitation). Es obligatorio para los inquilinos, con o sin muebles, y si no puedes demostrarlo, el casero puede ir a los tribunales para rescindir el contrato o contratarte él un seguro y cobrártelo con el alquiler."
+    },
+    {
+      "en": "Apply for CAF housing aid online as soon as you move in. The first payment usually arrives about two months after you apply.",
+      "es": "Pide la ayuda al alquiler de la CAF online en cuanto te mudes. El primer pago suele llegar unos dos meses después de solicitarla."
+    },
+    {
+      "en": "Non-EU students on a long-stay student visa (VLS-TS): validate it online within three months of arriving in France. Service-Public gave the fee as €100 in December 2026.",
+      "es": "Si no eres de la UE y tienes un visado de estudiante de larga duración (VLS-TS), valídalo online en los tres meses siguientes a tu llegada a Francia. En diciembre de 2026, Service-Public indicaba una tasa de 100 €."
+    }
+  ],
+  "budget": {
+    "en": "Sciences Po's guide puts average rent in Paris at about €885 a month, and says a budget for food, transport, books and going out should be at least €1,235 a month.",
+    "es": "Según la guía de Sciences Po, el alquiler medio en París ronda los 885 € al mes, y el presupuesto para comida, transporte, libros y ocio debería ser de al menos 1.235 € al mes.",
+    "url": "https://www.sciencespo.fr/students/en/fees-funding/budget"
+  },
+  "faqs": [
+    {
+      "q": {
+        "en": "Is Paris good for Erasmus?",
+        "es": "¿Merece la pena hacer el Erasmus en París?"
+      },
+      "a": {
+        "en": "It can be: there's a wide choice of universities, and Sciences Po alone takes more than 2,300 exchange students a year. The big catch is rent: Sciences Po puts the average at about €885 a month, and university rooms are scarce. If you're under 26, the Imagine R pass (just over €400 a year) brings transport costs down.",
+        "es": "Puede serlo: hay muchas universidades donde elegir, y solo Sciences Po recibe a más de 2.300 estudiantes de intercambio al año. La gran pega es el alquiler: Sciences Po calcula una media de unos 885 € al mes, y las residencias universitarias escasean. Si tienes menos de 26 años, el abono Imagine R (algo más de 400 € al año) abarata el transporte."
+      }
+    },
+    {
+      "q": {
+        "en": "Do I need to speak French to study in Paris?",
+        "es": "¿Necesito hablar francés para estudiar en París?"
+      },
+      "a": {
+        "en": "It depends on the university. Paris 1 Panthéon-Sorbonne asks for at least B2 French for its Bachelor's and Master's classes. Sciences Po teaches in English, French or both, depending on the programme. Even if your classes are in English, some French makes housing and paperwork much easier.",
+        "es": "Depende de la universidad. Paris 1 Panthéon-Sorbonne pide al menos un B2 de francés para sus clases de grado y máster. En Sciences Po las clases son en inglés, en francés o en ambos, según el programa. Aunque tengas las clases en inglés, saber algo de francés te facilita mucho buscar piso y hacer papeleo."
+      }
+    },
+    {
+      "q": {
+        "en": "Can Erasmus students get CAF housing aid (APL) in Paris?",
+        "es": "¿Pueden los Erasmus cobrar la ayuda al alquiler de la CAF (APL) en París?"
+      },
+      "a": {
+        "en": "EU students can qualify if they have the right to live in France (health cover and enough money to live on), rent a decent place from someone who isn't a relative and have a low income. You'll need your ID, birth certificate, proof of enrolment, a copy of your EHIC and a French bank account. Since 1 July 2026, non-EU students on a student permit only qualify if they have a needs-based grant, a job or an apprenticeship contract. Use the CAF simulator on caf.fr to estimate how much you'd get.",
+        "es": "Si eres de la UE, puedes tener derecho siempre que tengas derecho a vivir en Francia (cobertura sanitaria y medios suficientes), alquiles una vivienda digna a alguien que no sea familiar tuyo y tengas pocos ingresos. Te pedirán el DNI o pasaporte, la partida de nacimiento, el certificado de matrícula, una copia de la Tarjeta Sanitaria Europea y una cuenta en un banco francés. Desde el 1 de julio de 2026, los estudiantes de fuera de la UE con permiso de estudios solo tienen derecho si tienen una beca por renta, un trabajo o un contrato de aprendizaje. Con el simulador de caf.fr puedes calcular cuánto te tocaría."
+      }
+    },
+    {
+      "q": {
+        "en": "Is Imagine R worth it if I'm only in Paris for one semester?",
+        "es": "¿Me compensa el Imagine R si solo estoy un semestre en París?"
+      },
+      "a": {
+        "en": "It depends on your dates. The pass runs for 12 months, but you can pay in 9 monthly instalments and cancel. Under the 2026/27 terms, cancelling in the first month after you subscribe costs the €8 fee plus one instalment, and you can't cancel in the last three months. For 2026/27 it could only start between September and January, so spring students should check the options. Compare it with the Navigo monthly pass at €93.40 from January 2027.",
+        "es": "Depende de tus fechas. El abono dura 12 meses, pero puedes pagarlo en 9 cuotas mensuales y darlo de baja. Según las condiciones de 2026/27, si lo cancelas durante el primer mes después de contratarlo pagas los 8 € de gestión más una cuota, y en los tres últimos meses no se puede cancelar. En 2026/27 solo podía empezar entre septiembre y enero, así que si llegas en el segundo semestre, mira qué opciones tienes. Compáralo con el abono mensual Navigo, que cuesta 93,40 € desde enero de 2027."
+      }
+    },
+    {
+      "q": {
+        "en": "Where do Erasmus students live in Paris?",
+        "es": "¿Dónde viven los Erasmus en París?"
+      },
+      "a": {
+        "en": "The Quartier Latin is the traditional student area, but it's expensive. Many people look in the 13th and 14th, near the Cité Universitaire, or in the 11th, 19th and 20th, where rents tend to be lower. A few get CROUS or Cité Universitaire rooms through their host university.",
+        "es": "El Barrio Latino es la zona de estudiantes tradicional, pero es cara. Mucha gente busca en los distritos 13 y 14, cerca de la Cité Universitaire, o en el 11, el 19 y el 20, donde los alquileres suelen ser más bajos. Unos pocos consiguen habitación del CROUS o de la Cité Universitaire a través de su universidad de destino."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "Île-de-France Mobilités: Imagine R Étudiant pass",
+      "url": "https://www.iledefrance-mobilites.fr/titres-et-tarifs/detail/forfait-imagine-r-etudiant"
+    },
+    {
+      "label": "RATP: Imagine R student travel pass 2026/27",
+      "url": "https://www.ratp.fr/en/titres-et-tarifs/imagine-r-student-travel-pass"
+    },
+    {
+      "label": "Île-de-France Mobilités: Imagine R Student terms and conditions 2026/27",
+      "url": "https://www.iledefrance-mobilites.fr/en/cgvu-forfait-imagine-r-etudiant-2026-2027"
+    },
+    {
+      "label": "Île-de-France Mobilités: fares from 1 January 2027",
+      "url": "https://www.iledefrance-mobilites.fr/tarifs-titres-de-transport-en-commun"
+    },
+    {
+      "label": "Service-Public.fr: housing aid for students (APL, ALS)",
+      "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1563?lang=fr"
+    },
+    {
+      "label": "CAF: student housing aid documents (outside CROUS, 2025)",
+      "url": "https://www.caf.fr/sites/default/files/medias/061/logement/TutoALE_LogementHorsCrous_FR_2025.pdf"
+    },
+    {
+      "label": "CAF: rights of foreign students and researchers",
+      "url": "https://www.caf.fr/sites/default/files/medias/388/ALE/Etudiants-chercheurs-%C3%A9trangers-2022-planche.pdf"
+    },
+    {
+      "label": "Sorbonne Université: coming on an exchange programme",
+      "url": "https://sciences.sorbonne-universite.fr/international-1/venir-la-faculte/etudiantes-et-etudiants-internationaux/venir-en-programme-2"
+    },
+    {
+      "label": "Paris 1 Panthéon-Sorbonne: exchange students",
+      "url": "https://international.pantheonsorbonne.fr/en/join-paris-1-pantheon-sorbonne/exchange-student"
+    },
+    {
+      "label": "Sciences Po: coming on exchange",
+      "url": "https://www.sciencespo.fr/en/academics/exchange-programme/coming/"
+    },
+    {
+      "label": "Sciences Po: student budget",
+      "url": "https://www.sciencespo.fr/students/en/fees-funding/budget"
+    },
+    {
+      "label": "Université Paris Cité: admission as an exchange student",
+      "url": "https://u-paris.fr/en/admission-as-an-exchange-student/"
+    },
+    {
+      "label": "Service-Public.fr: rental deposit rules",
+      "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F31269"
+    },
+    {
+      "label": "Service-Public.fr: tenants' home insurance obligation",
+      "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1349"
+    },
+    {
+      "label": "Service-Public.fr: foreign students, long-stay visa (VLS-TS)",
+      "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2231?lang=en"
+    },
+    {
+      "label": "Uniplaces: Erasmus in Paris student guide (2026)",
+      "url": "https://www.uniplaces.com/city-explorer/erasmus-in-paris-student-guide/"
+    }
+  ]
+}
