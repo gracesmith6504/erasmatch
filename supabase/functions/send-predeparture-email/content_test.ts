@@ -69,3 +69,10 @@ Deno.test("email mentions arrival, people, eSIM and disclosure", () => {
   ok(html.includes("ErasMatch partner"))
   ok(text.includes("students?city=Madrid"))
 })
+
+Deno.test("photo nudge only when there's no photo", () => {
+  ok(buildEmail({ ...base, has_photo: false }, "2027-01-17").html.includes("Add a photo"))
+  ok(buildEmail({ ...base, has_photo: false }, "2027-01-17").text.includes("Add one:"))
+  ok(!buildEmail({ ...base, has_photo: true }, "2027-01-17").html.includes("Add a photo"))
+  ok(!buildEmail(base, "2027-01-17").html.includes("Add a photo"))
+})
