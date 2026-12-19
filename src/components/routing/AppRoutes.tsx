@@ -38,6 +38,7 @@ const PublicProfile = lazy(() => import("@/pages/PublicProfile"));
 const Students = lazy(() => import("@/pages/Students"));
 const Messages = lazy(() => import("@/pages/Messages"));
 const Groups = lazy(() => import("@/pages/Groups"));
+const GroupsLanding = lazy(() => import("@/pages/GroupsLanding"));
 const Flatmates = lazy(() => import("@/pages/Flatmates"));
 const About = lazy(() => import("@/pages/About"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
@@ -135,7 +136,7 @@ const AppRoutes = () => {
         <Route 
           path="/groups" 
           element={
-            <ProtectedRoute>
+            <ProtectedRoute publicFallback={<GroupsLanding />}>
               <ProfileProvider 
                 profile={currentUserProfile} 
                 onProfileUpdate={handleProfileUpdate}

@@ -226,6 +226,7 @@ function llmsTxt(cities, seo, site, stats) {
 
 - [Home](${seo.SITE_URL}/)
 - [About](${seo.SITE_URL}/about)
+- [Group chats for every city and uni](${seo.SITE_URL}/groups)
 - [Privacy policy](${seo.SITE_URL}/privacy-policy)
 - [Terms](${seo.SITE_URL}/terms)
 
@@ -320,6 +321,29 @@ async function main() {
         body: TERMS_BODY,
       },
     ];
+    // Public /groups page (signed-out view): what the group chats are.
+    const gc = await vite.ssrLoadModule("/src/lib/groupsCopy.ts");
+    const G = gc.GROUPS;
+    info.push({
+      file: "groups.html",
+      title: G.title,
+      description: G.description,
+      url: `${seo.SITE_URL}${gc.GROUPS_PATH}`,
+      jsonLd: gc.groupsJsonLd(),
+      body:
+        `<main class="container mx-auto px-4 py-12 max-w-3xl">` +
+        `<nav aria-label="Breadcrumb"><a href="/">ErasMatch</a> › Group chats</nav>` +
+        `<h1>${esc(G.h1)}</h1><p>${esc(G.sub)}</p><p><a href="/auth?mode=signup">${esc(G.cta)}</a>. ${esc(G.free)}</p>` +
+        `<h2>${esc(G.chatsTitle)}</h2><ul>${G.chats.map((c) => `<li><strong>${esc(c.name)}:</strong> ${esc(c.body)}</li>`).join("")}</ul>` +
+        `<h2>${esc(G.howTitle)}</h2><ol>${G.how.map(([a, b]) => `<li><strong>${esc(a)}.</strong> ${esc(b)}</li>`).join("")}</ol>` +
+        `<h2>${esc(G.whyTitle)}</h2><ul>${G.why.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>` +
+        `<h2>${esc(G.faqTitle)}</h2>${G.faqs.map((f) => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join("")}` +
+        `<h2>${esc(G.citiesTitle)}</h2><p>${esc(G.citiesSub)}</p><ul>${cityLandingData.map((c) => `<li><a href="${esc(seo.cityPath(c))}">Erasmus in ${esc(c.name)}</a></li>`).join("")}</ul>` +
+        `<h2>${esc(G.finalTitle)}</h2><p>${esc(G.finalSub)}</p>` +
+        `</main>` +
+        FOOTER,
+      lastmod: gc.GROUPS_UPDATED,
+    });
     for (const p of info) await writeFile(path.join(dist, p.file), pageHtml(template, p));
 
     // Signed-in pages and unknown URLs: the app, but never indexed. 404.html is
@@ -348,6 +372,7 @@ async function main() {
     const urls = [
       { loc: `${seo.SITE_URL}/`, lastmod: SITE_UPDATED },
       { loc: `${seo.SITE_URL}/about`, lastmod: SITE_UPDATED },
+      { loc: `${seo.SITE_URL}/groups`, lastmod: "2026-12-19" },
       ...cityLandingData.map((c) => ({ loc: `${seo.SITE_URL}${seo.cityPath(c)}`, lastmod: seo.cityUpdated(c) })),
       ...cityLandingData.filter(seo.hasSpanish).map((c) => ({ loc: `${seo.SITE_URL}${seo.cityPath(c, "es")}`, lastmod: seo.cityUpdated(c) })),
       { loc: `${seo.SITE_URL}/privacy-policy`, lastmod: SITE_UPDATED },

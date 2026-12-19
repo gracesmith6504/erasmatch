@@ -168,7 +168,7 @@
       ]
     },
     {
-      "source": "/groups(.*)",
+      "source": "/groups/(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",
@@ -229,10 +229,6 @@
     },
     {
       "source": "/messages/:path*",
-      "destination": "/app"
-    },
-    {
-      "source": "/groups",
       "destination": "/app"
     },
     {

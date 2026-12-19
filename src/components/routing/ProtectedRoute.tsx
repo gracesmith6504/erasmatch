@@ -6,6 +6,8 @@ import { supabase } from "@/integrations/supabase/client";
 
 type ProtectedRouteProps = {
   children: JSX.Element;
+  /** Shown to signed-out visitors instead of sending them to sign in (e.g. a public /groups page). */
+  publicFallback?: JSX.Element;
 };
 
 const Spinner = () => (
@@ -14,7 +16,7 @@ const Spinner = () => (
   </div>
 );
 
-const ProtectedRoute = ({ children }: ProtectedRouteProps) => {
+const ProtectedRoute = ({ children, publicFallback }: ProtectedRouteProps) => {
   const { loading, isAuthenticated } = useAuth();
   const location = useLocation();
   // Guard against the race between supabase.auth.signUp/signIn returning
@@ -35,6 +37,7 @@ const ProtectedRoute = ({ children }: ProtectedRouteProps) => {
   if (loading || !sessionChecked) return <Spinner />;
 
   if (!isAuthenticated && !hasSession) {
+    if (publicFallback) return publicFallback;
     const returnTo = encodeURIComponent(location.pathname + location.search);
     return <Navigate to={`/auth?mode=login&returnTo=${returnTo}`} replace />;
   }
