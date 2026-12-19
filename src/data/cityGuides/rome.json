@@ -2,20 +2,20 @@
   "slug": "rome",
   "checked": "2026-12",
   "intro": {
-    "en": "Rome has several big public universities plus private ones, so there is a large and spread-out exchange student scene. Most teaching is in Italian, with some courses in English, and rent is a little cheaper than in Milan but still the biggest cost. Day to day, the city is beautiful and social, but public transport is slower and less reliable than in many northern European cities.",
-    "es": "Roma tiene varias universidades públicas enormes y también privadas, así que hay mucho ambiente de intercambio, aunque repartido por toda la ciudad. La mayoría de las clases son en italiano, con algunas asignaturas en inglés, y el alquiler es algo más barato que en Milán, pero sigue siendo el gasto principal. En el día a día la ciudad es preciosa y muy social, pero el transporte público es más lento y menos fiable que en muchas ciudades del norte de Europa."
+    "en": "Rome has several big public universities plus private ones, so the exchange student scene is large but spread out. Most teaching is in Italian, with some courses and degrees in English, and rent is a little cheaper than in Milan but still the biggest cost. The metro only has a few lines and buses don't always keep to time, so where you live matters for getting to class.",
+    "es": "Roma tiene varias universidades públicas grandes y también privadas, así que hay mucho ambiente de intercambio, aunque repartido por toda la ciudad. La mayoría de las clases son en italiano, con algunas asignaturas y grados en inglés, y el alquiler es algo más barato que en Milán, pero sigue siendo el gasto principal. El metro tiene pocas líneas y los autobuses no siempre cumplen el horario, así que dónde vivas importa mucho para llegar a clase."
   },
   "universities": [
     {
       "name": "Sapienza Università di Roma",
-      "en": "Rome's main public university, next to San Lorenzo. It runs free Italian courses for Erasmus students and marks its English-taught courses clearly.",
-      "es": "La gran universidad pública de Roma, junto a San Lorenzo. Ofrece cursos de italiano gratis a los Erasmus y marca bien qué asignaturas se dan en inglés.",
+      "en": "Rome's main public university, with its main campus in the San Lorenzo area. Its Italian courses are free for exchange students, but you must pick them on your application form before the deadline.",
+      "es": "La gran universidad pública de Roma, con su campus principal en la zona de San Lorenzo. Sus cursos de italiano son gratis para estudiantes de intercambio, pero tienes que marcarlos en tu solicitud antes de que cierre el plazo.",
       "url": "https://www.uniroma1.it/it/pagina/students-coming-sapienza"
     },
     {
       "name": "Università di Roma Tor Vergata",
-      "en": "Public university on a campus in the eastern suburbs, reached by bus from Anagnina metro. It has a student residence, CX Rome Student Place.",
-      "es": "Universidad pública con campus en las afueras del este, al que se llega en autobús desde el metro de Anagnina. Tiene una residencia, CX Rome Student Place.",
+      "en": "Public university in the south-east of the city, reached by bus from Anagnina metro. It has a student residence, CX Rome Student Place.",
+      "es": "Universidad pública en el sureste de la ciudad, a la que se llega en autobús desde el metro de Anagnina. Tiene una residencia, CX Rome Student Place.",
       "url": "https://web.uniroma2.it/en/contenuto/incoming_students79424"
     },
     {
@@ -34,18 +34,18 @@
   "neighbourhoods": [
     {
       "name": "San Lorenzo",
-      "en": "The classic student area right next to Sapienza, full of bars and markets, and cheaper than the historic centre.",
-      "es": "El barrio estudiantil de toda la vida, pegado a la Sapienza, lleno de bares y mercados y más barato que el centro histórico."
+      "en": "Sapienza's own neighbourhood and the traditional student area, with plenty of bars, markets and second-hand shops.",
+      "es": "El barrio de la Sapienza y la zona estudiantil de siempre, con muchos bares, mercados y tiendas de segunda mano."
     },
     {
       "name": "Piazza Bologna and Nomentano",
-      "en": "Quieter and more residential, good value and close to several Sapienza buildings.",
-      "es": "Más tranquilo y residencial, con buena relación calidad precio y cerca de varios edificios de la Sapienza."
+      "en": "A calmer, mostly residential area near some of Sapienza's other faculties, where rents tend to be fair for what you get.",
+      "es": "Una zona más tranquila y sobre todo residencial, cerca de otras facultades de la Sapienza, donde el alquiler suele estar bien de precio para lo que ofrece."
     },
     {
       "name": "Pigneto",
-      "en": "Trendy, with good nightlife and some of the more affordable rooms in the city.",
-      "es": "Barrio de moda, con buena vida nocturna y algunas de las habitaciones más asequibles de la ciudad."
+      "en": "An alternative, fashionable area with a strong bar scene, and rooms here are often cheaper than in much of the city.",
+      "es": "Un barrio alternativo y de moda, con mucho ambiente de bares, y aquí las habitaciones suelen salir más baratas que en buena parte de la ciudad."
     },
     {
       "name": "Ostiense, Garbatella and Testaccio",
@@ -54,22 +54,22 @@
     },
     {
       "name": "Trastevere",
-      "en": "Lively and very international, but one of the pricier places to rent a room.",
-      "es": "Con mucha vida y muy internacional, pero de los sitios más caros para alquilar habitación."
+      "en": "Pretty, busy and full of international students, but rooms here cost more than in most student areas.",
+      "es": "Bonito, con mucho movimiento y lleno de estudiantes internacionales, pero las habitaciones cuestan más que en la mayoría de zonas estudiantiles."
     }
   ],
   "housing": {
-    "en": "University places are limited and go fast: Luiss residences are booked first come, first served, Tor Vergata has one residence, and the regional body DiSCo Lazio has residences mainly for grant holders. Sapienza works with housing companies that help you search for free, and Luiss partners with HousingAnywhere, Spotahome and Uniplaces for discounts on their fees. Start looking three to four months ahead, see the place before paying, and never pay a deposit to 'hold' a room without a signed agreement. Ask for a contract registered with the Agenzia delle Entrate, and remember a deposit can't legally be more than three months' rent.",
-    "es": "Las plazas universitarias son pocas y vuelan: las residencias de la Luiss se reservan por orden de llegada, Tor Vergata tiene una residencia y el organismo regional DiSCo Lazio tiene residencias pensadas sobre todo para becarios. La Sapienza colabora con empresas de alojamiento que te ayudan a buscar gratis, y la Luiss tiene acuerdos con HousingAnywhere, Spotahome y Uniplaces para que pagues menos comisión. Empieza a buscar con tres o cuatro meses de antelación, mira el piso antes de pagar y nunca des una señal para 'reservar' sin un acuerdo firmado. Pide que el contrato esté registrado en la Agenzia delle Entrate y recuerda que, por ley, la fianza no puede superar tres meses de alquiler."
+    "en": "University places are limited and go fast: Luiss residences are booked first come, first served, and Tor Vergata has one residence. Sapienza works with housing companies that help you search for free, and Luiss partners with HousingAnywhere, Spotahome and Uniplaces for discounts on their fees. Start looking three to four months ahead, see the place before paying, and never pay a deposit to 'hold' a room without a signed agreement. Ask for a contract registered with the Agenzia delle Entrate, and remember a deposit can't legally be more than three months' rent.",
+    "es": "Las plazas universitarias son pocas y vuelan: las residencias de la Luiss se reservan por orden de llegada y Tor Vergata tiene una residencia. La Sapienza colabora con empresas de alojamiento que te ayudan a buscar gratis, y la Luiss tiene acuerdos con HousingAnywhere, Spotahome y Uniplaces para que pagues menos comisión. Empieza a buscar con tres o cuatro meses de antelación, mira el piso antes de pagar y nunca des una señal para 'reservar' sin un acuerdo firmado. Pide que el contrato esté registrado en la Agenzia delle Entrate y recuerda que, por ley, la fianza no puede superar tres meses de alquiler."
   },
   "transport": {
-    "en": "Rome's cheap student pass (€130 to €150 a year) is only for Rome residents under 26 or students with a DiSCo grant or residence, so most Erasmus students pay the normal rate: €35 a month or €250 a year. A single BIT ticket costs €1.50 and lasts 100 minutes on buses and trams, or one metro ride. From Fiumicino airport the Leonardo Express train to Termini costs €14, takes about 32 minutes and runs every 15 minutes, and normal city tickets aren't valid on it.",
-    "es": "El abono barato para estudiantes (de 130 € a 150 € al año) es solo para residentes en Roma menores de 26 o para quien tenga beca o residencia de DiSCo, así que la mayoría de los Erasmus pagan la tarifa normal: 35 € al mes o 250 € al año. El billete sencillo BIT cuesta 1,50 € y vale 100 minutos en bus y tranvía o un viaje en metro. Desde el aeropuerto de Fiumicino, el tren Leonardo Express hasta Termini cuesta 14 €, tarda unos 32 minutos y sale cada 15, y los billetes normales de la ciudad no valen en él."
+    "en": "Rome's cheap annual student pass (€130 to €150, depending on family income) is for Rome residents with a low Italian ISEE income statement, or for non-resident students under 26 who have won a DiSCo grant or residence place, so most Erasmus students pay the normal rate: €35 a month or €250 a year. A single BIT ticket costs €1.50 and lasts 100 minutes. From Fiumicino airport the Leonardo Express train to Termini costs €14, takes about 32 minutes and runs every 15 minutes, and normal city tickets aren't valid on it.",
+    "es": "El abono anual barato para estudiantes (de 130 € a 150 €, según los ingresos familiares) es para residentes en Roma con un ISEE italiano bajo o para estudiantes no residentes menores de 26 que hayan ganado una beca o plaza de residencia de DiSCo, así que la mayoría de los Erasmus pagan la tarifa normal: 35 € al mes o 250 € al año. El billete sencillo BIT cuesta 1,50 € y dura 100 minutos. Desde el aeropuerto de Fiumicino, el tren Leonardo Express hasta Termini cuesta 14 €, tarda unos 32 minutos y sale cada 15, y los billetes normales de la ciudad no valen en él."
   },
   "paperwork": [
     {
-      "en": "Get your codice fiscale (Italian tax code). You need it to open a bank account and get a university canteen card, and landlords and phone shops will ask for it too. Ask the Italian consulate before you leave, go to the Agenzia delle Entrate office on Via Ippolito Nievo, or (at Sapienza) request it by email and allow about 10 days.",
-      "es": "Saca tu codice fiscale (el número fiscal italiano). Lo necesitas para abrir una cuenta en el banco y sacarte la tarjeta del comedor universitario, y también te lo pedirán al alquilar o contratar el móvil. Pídelo en el consulado italiano antes de irte, ve a la oficina de la Agenzia delle Entrate en Via Ippolito Nievo o, si vas a la Sapienza, solicítalo por email y cuenta con unos 10 días."
+      "en": "Get your codice fiscale (Italian tax code). You need it to open a bank account and get a university canteen card, and in Italy you generally need it to sign contracts such as a rental agreement. Ask the Italian consulate before you leave, go to the Agenzia delle Entrate office on Via Ippolito Nievo, or (at Sapienza) request it by email and allow about 10 days.",
+      "es": "Saca tu codice fiscale (el número fiscal italiano). Lo necesitas para abrir una cuenta en el banco y sacarte la tarjeta del comedor universitario, y en Italia suele hacer falta para firmar contratos, como el del piso. Pídelo en el consulado italiano antes de irte, ve a la oficina de la Agenzia delle Entrate en Via Ippolito Nievo o, si vas a la Sapienza, solicítalo por email y cuenta con unos 10 días."
     },
     {
       "en": "Check in with your host faculty or international office when you arrive. At Sapienza, for example, your student number only becomes active once you register your arrival with your faculty.",
@@ -89,8 +89,8 @@
     }
   ],
   "budget": {
-    "en": "Luiss estimates a room in a shared flat at €350 to €650 a month, a single room at €500 to €900, plus about €60 to €100 for bills. Add the €35 monthly transport pass, then food and going out on top.",
-    "es": "La Luiss calcula que una habitación compartida cuesta entre 350 € y 650 € al mes y una individual entre 500 € y 900 €, más unos 60 € a 100 € de gastos. Súmale los 35 € del abono mensual de transporte, y luego la comida y el ocio.",
+    "en": "Luiss estimates a shared (double) room at €350 to €650 a month and a single room at €500 to €900, plus about €60 to €100 for bills. Add the €35 monthly transport pass, then food and going out on top.",
+    "es": "La Luiss calcula que una habitación doble compartida cuesta entre 350 € y 650 € al mes y una individual entre 500 € y 900 €, más unos 60 € a 100 € de gastos. Súmale los 35 € del abono mensual de transporte, y luego la comida y el ocio.",
     "url": "https://www.luiss.it/en/international/incoming-exchange-students/erasmus-bilateral-exchanges/living-rome"
   },
   "faqs": [
@@ -100,8 +100,8 @@
         "es": "¿Merece la pena hacer el Erasmus en Roma?"
       },
       "a": {
-        "en": "It's a good fit if you want a big, social city where history is part of daily life. Rent is lower than in Milan, but still not cheap. The main downside is transport: the metro is limited and buses can be irregular, so living near your campus or on a direct line helps a lot.",
-        "es": "Encaja muy bien si buscas una ciudad grande, con mucha vida y donde la historia forma parte del día a día. El alquiler es más barato que en Milán, aunque tampoco es barato. Lo peor es el transporte: el metro tiene pocas líneas y los autobuses no son muy puntuales, así que vivir cerca del campus o en una línea directa te cambia la vida."
+        "en": "It's a good fit if you want a big, social city where history is part of daily life. Rent is lower than in Milan, but still not cheap. The main downside is getting around: there are only a few metro lines and buses can run late, so living near your campus or on a direct line helps a lot.",
+        "es": "Encaja bien si buscas una ciudad grande, con mucha vida y donde la historia forma parte del día a día. El alquiler es más barato que en Milán, aunque tampoco es barato. Lo peor es moverse: hay pocas líneas de metro y los autobuses se retrasan, así que vivir cerca del campus o en una línea directa ayuda mucho."
       }
     },
     {
@@ -130,8 +130,8 @@
         "es": "¿Cuánto dinero necesito al mes en Roma?"
       },
       "a": {
-        "en": "Rent is the big one: Luiss puts a shared room at €350 to €650 and a single room at €500 to €900 a month, plus about €60 to €100 for bills. A 2025 report covered by Il Sole 24 Ore put the average single room at about €620. Add €35 a month for transport, plus food and going out.",
-        "es": "Lo que más pesa es el alquiler: la Luiss calcula entre 350 € y 650 € al mes por una habitación compartida y entre 500 € y 900 € por una individual, más unos 60 € a 100 € de gastos. Un informe de 2025 recogido por Il Sole 24 Ore situaba la media de una habitación individual en unos 620 €. Súmale 35 € al mes de transporte, la comida y el ocio."
+        "en": "Rent is the big one: Luiss puts a shared (double) room at €350 to €650 and a single room at €500 to €900 a month, plus about €60 to €100 for bills. A 2025 report covered by Il Sole 24 Ore put the average single room at about €620. Add €35 a month for transport, plus food and going out.",
+        "es": "Lo que más pesa es el alquiler: la Luiss calcula entre 350 € y 650 € al mes por una habitación doble compartida y entre 500 € y 900 € por una individual, más unos 60 € a 100 € de gastos. Un informe de 2025 recogido por Il Sole 24 Ore situaba la media de una habitación individual en unos 620 €. Súmale 35 € al mes de transporte, la comida y el ocio."
       }
     },
     {
@@ -140,8 +140,8 @@
         "es": "¿Cuándo empieza el semestre en Roma?"
       },
       "a": {
-        "en": "At Sapienza, the 2026/27 autumn semester runs from late September to late December, with exams in January and February. The spring semester runs from late February to late May, with exams in June and July. Roma Tre's autumn Welcome Day is on 23 September 2026, so plan to arrive in mid to late September.",
-        "es": "En la Sapienza, el semestre de otoño del curso 2026/27 va de finales de septiembre a finales de diciembre, con exámenes en enero y febrero. El de primavera va de finales de febrero a finales de mayo, con exámenes en junio y julio. El Welcome Day de otoño de Roma Tre es el 23 de septiembre de 2026, así que intenta llegar a mediados o finales de septiembre."
+        "en": "At Sapienza, the 2026/27 autumn semester runs from late September to late December, with exams in January and February. The spring semester runs from late February to late May, with exams in June and July. Roma Tre's autumn Welcome Day is on 23 September 2026 and its spring one is in the second half of February 2027. Dates for 2027/28 are not out yet, so check your university's calendar before you book travel.",
+        "es": "En la Sapienza, el semestre de otoño del curso 2026/27 va de finales de septiembre a finales de diciembre, con exámenes en enero y febrero. El de primavera va de finales de febrero a finales de mayo, con exámenes en junio y julio. El Welcome Day de otoño de Roma Tre es el 23 de septiembre de 2026, y el de primavera, en la segunda quincena de febrero de 2027. Las fechas de 2027/28 aún no se han publicado, así que mira el calendario de tu universidad antes de reservar el viaje."
       }
     }
   ],

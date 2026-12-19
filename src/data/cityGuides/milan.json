@@ -2,8 +2,8 @@
   "slug": "milan",
   "checked": "2026-12",
   "intro": {
-    "en": "Milan is a big, busy, expensive city with several large universities, so there is a sizeable international student scene spread across different campuses. Many exchange students come for engineering, design or business, and a good number of courses are taught in English, especially at the private universities. Rent is the main cost, so sort housing early.",
-    "es": "Milán es una ciudad grande, con mucho ritmo y cara, con varias universidades enormes, así que hay bastante ambiente internacional repartido entre distintos campus. Mucha gente viene a estudiar ingeniería, diseño o empresa, y hay bastantes asignaturas en inglés, sobre todo en las universidades privadas. El alquiler es el gasto más fuerte, así que busca piso pronto."
+    "en": "Milan is a big, busy and expensive city with several large universities, so the international student scene is spread across different campuses. The universities cover everything from engineering and design to economics, business and law, and you can take courses in English at all of the main ones. Rent is the main cost, so sort housing early.",
+    "es": "Milán es una ciudad grande, con mucho ritmo y cara, con varias universidades grandes, así que el ambiente internacional está repartido entre distintos campus. Hay de todo, desde ingeniería y diseño hasta economía, empresa y derecho, y en las universidades principales puedes cursar asignaturas en inglés. El alquiler es el gasto más fuerte, así que busca piso pronto."
   },
   "universities": [
     {
@@ -26,14 +26,14 @@
     },
     {
       "name": "Università di Milano-Bicocca",
-      "en": "Public university with its campus at Piazza dell'Ateneo Nuovo in Bicocca. English-taught courses need B2 English, Italian-taught ones need B1 Italian.",
-      "es": "Universidad pública con campus en Piazza dell'Ateneo Nuovo, en Bicocca. Para las asignaturas en inglés piden un B2 de inglés y para las de italiano un B1.",
+      "en": "Public university with its campus at Piazza dell'Ateneo Nuovo in Bicocca. English-taught courses need B2 English. For Italian-taught ones you need B1 Italian or must take its Italian course before the semester.",
+      "es": "Universidad pública con campus en Piazza dell'Ateneo Nuovo, en Bicocca. Para las asignaturas en inglés piden un B2 de inglés, y para las de italiano, un B1 de italiano o hacer su curso de italiano antes del semestre.",
       "url": "https://en.unimib.it/study/erasmus"
     },
     {
       "name": "Università Cattolica del Sacro Cuore",
-      "en": "Private university based at Largo Gemelli. Its Cattolica International Curriculum is taught fully in English.",
-      "es": "Universidad privada con sede en Largo Gemelli. Su Cattolica International Curriculum se imparte entero en inglés.",
+      "en": "Private university based at Largo Gemelli. Its Cattolica International Curriculum is taught in English, and you need B2 English to apply.",
+      "es": "Universidad privada con sede en Largo Gemelli. Su Cattolica International Curriculum se imparte en inglés, y para acceder piden un B2 de inglés.",
       "url": "https://international.unicatt.it/ucscinternational-semester-programs-exchange-program-in-milan"
     }
   ],
@@ -45,28 +45,28 @@
     },
     {
       "name": "Bovisa and Dergano",
-      "en": "Cheaper than most of the city and close to Polimi's Bovisa campus, with decent metro and train links.",
-      "es": "Más barato que casi todo Milán y cerca del campus de Bovisa del Polimi, con buenas conexiones de metro y tren."
+      "en": "One of the more affordable areas, close to Polimi's Bovisa campus, with good metro links.",
+      "es": "Una de las zonas más asequibles, cerca del campus de Bovisa del Polimi y bien conectada en metro."
     },
     {
       "name": "Porta Romana",
       "en": "Where many Bocconi students look first. Lively and on the M3 metro line, but on the pricier side.",
-      "es": "Donde suelen buscar primero los de la Bocconi. Tiene vida y está en la línea M3 de metro, pero es de lo más caro."
+      "es": "Donde suelen buscar primero los de la Bocconi. Tiene vida y está en la línea M3 de metro, pero tirando a caro."
     },
     {
       "name": "Navigli",
       "en": "The canal area, known for bars and nightlife and popular with design students. Fun to live in, but rents are higher.",
-      "es": "La zona de los canales, famosa por sus bares y la vida nocturna, y muy popular entre estudiantes de diseño. Está genial, pero los alquileres son más altos."
+      "es": "La zona de los canales, famosa por sus bares y la vida nocturna, y muy popular entre estudiantes de diseño. Tiene mucho ambiente, pero los alquileres son más altos."
     },
     {
       "name": "Isola and NoLo",
-      "en": "Trendy areas a short metro ride from the centre that can be better value than the classic central districts.",
-      "es": "Barrios de moda a pocas paradas de metro del centro, que pueden salir más a cuenta que las zonas céntricas clásicas."
+      "en": "Fashionable areas just a few metro stops from the centre, where rent is often more reasonable than in the classic central districts.",
+      "es": "Barrios de moda a pocas paradas de metro del centro, donde el alquiler suele ser más razonable que en las zonas céntricas clásicas."
     }
   ],
   "housing": {
-    "en": "University rooms are limited: La Statale offers Erasmus students shared double rooms at €300 a month (2026/27 deadlines were 30 June for the first semester and 30 November for the second), and Bocconi's residence places are first come, first served and not guaranteed. Most people end up in a room in a shared flat, so start looking around May or June for a September start, or November or December for February. Never pay to 'hold' a room you haven't seen, never pay a deposit without a signed written agreement, and ask for a contract registered with the Agenzia delle Entrate. By Italian law a deposit can't be more than three months' rent.",
-    "es": "Las plazas universitarias son pocas: La Statale ofrece a los Erasmus habitaciones dobles compartidas por 300 € al mes (para 2026/27 el plazo era el 30 de junio para el primer semestre y el 30 de noviembre para el segundo), y en la Bocconi las residencias se adjudican por orden de llegada y sin garantía. Casi todo el mundo acaba en una habitación de piso compartido, así que empieza a buscar en mayo o junio si llegas en septiembre, o en noviembre o diciembre si llegas en febrero. No pagues nunca por 'reservar' una habitación que no has visto ni des una señal sin un acuerdo firmado por escrito, y pide que el contrato esté registrado en la Agenzia delle Entrate. Por ley, la fianza no puede superar tres meses de alquiler."
+    "en": "University rooms are limited: La Statale offers Erasmus students shared double rooms at €300 a month (2026/27 deadlines were 30 June for the first semester and 30 November for the second), and Bocconi's residence places are first come, first served and not guaranteed. Many people end up in a room in a shared flat, so start looking around May or June for a September start, or November or December for February. Always see a room before paying anything, never pay a deposit without a signed written agreement, and ask for a contract registered with the Agenzia delle Entrate. By Italian law a deposit can't be more than three months' rent.",
+    "es": "Las plazas universitarias son pocas: La Statale ofrece a los Erasmus habitaciones dobles compartidas por 300 € al mes (para 2026/27 el plazo era el 30 de junio para el primer semestre y el 30 de noviembre para el segundo), y en la Bocconi las residencias se adjudican por orden de llegada y sin garantía. Mucha gente acaba en una habitación de piso compartido, así que empieza a buscar en mayo o junio si llegas en septiembre, o en noviembre o diciembre si llegas en febrero. No pagues nada sin haber visto antes la habitación, no des una señal sin un acuerdo firmado por escrito y pide que el contrato esté registrado en la Agenzia delle Entrate. Por ley, la fianza no puede superar tres meses de alquiler."
   },
   "transport": {
     "en": "If you're under 27 when it starts, the ATM pass for the city of Milan costs €22 a month or €200 a year (over 27 it's €39 a month). You load it onto a personal ATM card, which costs €10 and lasts four years, and you can request a digital card in the ATM app with a photo. From Malpensa airport the Malpensa Express train costs €15 one way, and Linate airport is on the M4 metro line, where a normal €2.20 ticket covers you.",
@@ -74,12 +74,12 @@
   },
   "paperwork": [
     {
-      "en": "Get your codice fiscale (Italian tax code). You need it to open a bank account or sign contracts, including your rental and phone contracts. You can ask the Italian consulate at home before you leave, or the Agenzia delle Entrate once you're in Milan. Bring your passport.",
-      "es": "Saca tu codice fiscale (el número fiscal italiano). Lo necesitas para abrir una cuenta en el banco o firmar cualquier contrato, incluidos el del piso y el del móvil. Puedes pedirlo en el consulado italiano antes de irte o en la Agenzia delle Entrate cuando ya estés en Milán. Lleva el pasaporte."
+      "en": "Get your codice fiscale (Italian tax code). You need it to open a bank account or sign contracts, such as your rental contract. You can ask the Italian consulate at home before you leave, or the Agenzia delle Entrate once you're in Milan. Bring your passport.",
+      "es": "Saca tu codice fiscale (el número fiscal italiano). Lo necesitas para abrir una cuenta en el banco o firmar contratos, como el del piso. Puedes pedirlo en el consulado italiano antes de irte o en la Agenzia delle Entrate cuando ya estés en Milán. Lleva el pasaporte."
     },
     {
-      "en": "EU students: bring your European Health Insurance Card (EHIC). You'll need it to register as a resident, and if you want a local family doctor you can sign up with the Italian health service (SSN) by paying a €700 fee.",
-      "es": "Si eres de la UE, llévate la Tarjeta Sanitaria Europea. Te la pedirán para empadronarte, y si quieres médico de cabecera allí puedes darte de alta en la sanidad italiana (SSN) pagando 700 €."
+      "en": "EU students: bring your European Health Insurance Card (EHIC). You'll need it to register as a resident, and if you want a local family doctor you can sign up with the Italian health service (SSN) by paying a €700 fee, which covers one calendar year.",
+      "es": "Si eres de la UE, llévate la Tarjeta Sanitaria Europea. Te la pedirán para empadronarte, y si quieres médico de cabecera allí puedes darte de alta en la sanidad italiana (SSN) pagando 700 €, que cubren un año natural."
     },
     {
       "en": "EU students staying more than three months: register with the Milan Anagrafe (registry office) as a temporary resident. Book online and bring your ID, codice fiscale, proof of enrolment, EHIC and a signed statement that you have enough money to live on.",
@@ -91,8 +91,8 @@
     }
   ],
   "budget": {
-    "en": "Politecnico di Milano estimates rent at €400 to €700 a month, food at €150 to €200, social life at €100 to €200 and the student transport pass at €22. Add those up and you're looking at roughly €700 to €1,100 a month before travel and phone costs.",
-    "es": "Según el Politecnico di Milano, el alquiler va de 400 € a 700 € al mes, la comida de 150 € a 200 €, el ocio de 100 € a 200 € y el abono de transporte para estudiantes cuesta 22 €. Sumándolo, salen más o menos entre 700 € y 1.100 € al mes, sin contar viajes ni móvil.",
+    "en": "Politecnico di Milano's rough guide puts rent at €400 to €700 a month, food at €150 to €200, social life at €100 to €200 and the student transport pass at €22. Add those up and you're looking at roughly €700 to €1,100 a month before travel and phone costs.",
+    "es": "Según la guía orientativa del Politecnico di Milano, el alquiler va de 400 € a 700 € al mes, la comida de 150 € a 200 €, el ocio de 100 € a 200 € y el abono de transporte para estudiantes cuesta 22 €. Sumándolo, salen más o menos entre 700 € y 1.100 € al mes, sin contar viajes ni móvil.",
     "url": "https://www.polimi.it/en/international-prospective-students/life/living-in-italy/useful-information/cost-of-living/"
   },
   "faqs": [
@@ -102,8 +102,8 @@
         "es": "¿Merece la pena hacer el Erasmus en Milán?"
       },
       "a": {
-        "en": "It's a strong choice if you study engineering, design, business or economics, and there are plenty of English-taught courses. The trade-off is cost: a 2025 report put the average single room at about €675 a month, higher than in Rome. Getting around is cheap with the €22 Under 27 pass.",
-        "es": "Es muy buena opción si estudias ingeniería, diseño, empresa o economía, y hay muchas asignaturas en inglés. La pega es el precio: un informe de 2025 situaba la media de una habitación individual en unos 675 € al mes, más que en Roma. Moverte sale barato con el abono de 22 € para menores de 27."
+        "en": "It can be a good fit if you study engineering, design, business or economics, and all the main universities offer courses in English. The trade-off is cost: a 2025 report put the average single room at about €675 a month, higher than in Rome. Getting around is cheap with the €22 Under 27 pass.",
+        "es": "Puede encajarte bien si estudias ingeniería, diseño, empresa o economía, y todas las universidades principales tienen asignaturas en inglés. La pega es el precio: un informe de 2025 situaba la media de una habitación individual en unos 675 € al mes, más que en Roma. Moverte sale barato con el abono de 22 € para menores de 27."
       }
     },
     {
@@ -112,8 +112,8 @@
         "es": "¿Necesito hablar italiano para estudiar en Milán?"
       },
       "a": {
-        "en": "Not always. Many courses are in English, and Cattolica runs a full English curriculum, but you usually need B2 English for them. If you take courses in Italian, Bicocca for example asks for B1 Italian and a compulsory Italian course before the semester.",
-        "es": "No siempre. Hay muchas asignaturas en inglés y la Cattolica tiene un programa entero en inglés, aunque suelen pedir un B2. Si eliges asignaturas en italiano, la Bicocca, por ejemplo, pide un B1 de italiano y un curso obligatorio de italiano antes del semestre."
+        "en": "Not always. Many courses are in English, and Cattolica runs a full curriculum in English, but expect to need B2 English for them (Bicocca and Cattolica both ask for it). If you take courses in Italian, Bicocca for example asks for B1 Italian, or else you take its compulsory Italian course before the semester.",
+        "es": "No siempre. Hay muchas asignaturas en inglés y la Cattolica tiene un programa entero en inglés, pero cuenta con que te pidan un B2 (la Bicocca y la Cattolica lo piden). Si eliges asignaturas en italiano, la Bicocca, por ejemplo, pide un B1 de italiano o, si no lo tienes, hacer su curso obligatorio de italiano antes del semestre."
       }
     },
     {

@@ -2,8 +2,8 @@
   "slug": "budapest",
   "checked": "2026-12",
   "intro": {
-    "en": "Budapest has several big universities that teach exchange students in English, from ELTE and the technical university BME to Corvinus for business and economics. Living costs are moderate: ELTE puts a private flat at about HUF 120,000 to 200,000 a month (about €310 to €530), and the student transport pass is cheap. Nightlife is concentrated in the central districts, especially District VII with its ruin bars.",
-    "es": "Budapest tiene varias universidades grandes que dan clase en inglés a estudiantes de intercambio: desde la ELTE y la técnica BME hasta Corvinus, para empresa y economía. El coste de vida es moderado: según la ELTE, un piso privado sale por unos 120.000 a 200.000 HUF al mes (unos 310 a 530 €), y el abono de transporte para estudiantes es barato. La fiesta se concentra en los distritos céntricos, sobre todo en el VII, con sus ruin bars."
+    "en": "Budapest has several big universities that teach exchange students in English, from ELTE and the technical university BME to Corvinus for business and economics. Living costs are moderate: ELTE puts a private flat at about HUF 120,000 to 200,000 a month (about €310 to €530), and the student transport pass is cheap. For nightlife, District VII, with its ruin bars, is the city's main hub.",
+    "es": "Budapest tiene varias universidades grandes que dan clase en inglés a estudiantes de intercambio: desde la ELTE y la técnica BME hasta Corvinus, para empresa y economía. El coste de vida es moderado: según la ELTE, un piso privado sale por unos 120.000 a 200.000 HUF al mes (unos 310 a 530 €), y el abono de transporte para estudiantes es barato. Para salir, el gran punto de encuentro es el distrito VII, con sus ruin bars."
   },
   "universities": [
     {
@@ -20,32 +20,32 @@
     },
     {
       "name": "Corvinus University of Budapest",
-      "en": "Business, economics and social sciences, with most exchange courses taught in English (some in German). Main buildings on the Pest side, plus a campus on Gellért Hill.",
-      "es": "Empresa, economía y ciencias sociales, con la mayoría de asignaturas de intercambio en inglés (algunas en alemán). Sus edificios principales están en Pest, y tiene otro campus en la colina Gellért.",
+      "en": "Business, economics and social sciences, with most exchange courses taught in English (some in German). Its main campus is on the Pest side of the Danube, with a second campus across the river in Buda.",
+      "es": "Empresa, economía y ciencias sociales, con la mayoría de asignaturas de intercambio en inglés (algunas en alemán). Su campus principal está en Pest, y tiene otro al otro lado del Danubio, en Buda.",
       "url": "https://www.uni-corvinus.hu/post/landing-page/incoming-and-exchange-students/?lang=en"
     },
     {
       "name": "Budapest University of Economics and Business (BGE)",
-      "en": "Business, tourism, management and finance, with faculties in District V and District XIV. Exchange students can take language courses for free.",
-      "es": "Empresa, turismo, gestión y finanzas, con facultades en el distrito V y el XIV. Los estudiantes de intercambio pueden hacer cursos de idiomas gratis.",
+      "en": "Business, tourism, management and finance, with faculties in District V and District XIV. Exchange students can take English, Hungarian, German or Russian classes for free, and get credits for them.",
+      "es": "Empresa, turismo, gestión y finanzas, con facultades en el distrito V y el XIV. Los estudiantes de intercambio pueden estudiar inglés, húngaro, alemán o ruso gratis, y además les cuenta en créditos.",
       "url": "https://uni-bge.hu/en/for-students/incoming-erasmus-students"
     }
   ],
   "neighbourhoods": [
     {
       "name": "Erzsébetváros (District VII)",
-      "en": "The old Jewish Quarter and the city's nightlife centre, full of ruin bars. Very central, but can be loud at night.",
-      "es": "El antiguo barrio judío y el centro de la fiesta de la ciudad, lleno de ruin bars. Muy céntrico, pero puede haber ruido por la noche."
+      "en": "The old Jewish Quarter and the city's nightlife centre, full of ruin bars. Very central, but if you sleep lightly, choose your street carefully.",
+      "es": "El antiguo barrio judío y el centro de la fiesta de la ciudad, lleno de ruin bars. Muy céntrico, pero si tienes el sueño ligero, elige bien la calle."
     },
     {
       "name": "Józsefváros (District VIII)",
-      "en": "A revived area with cafés, wine bars and university buildings. Two metro lines and lower prices than Districts V and VII.",
-      "es": "Una zona renovada con cafeterías, bares de vino y edificios universitarios. Tiene dos líneas de metro y es más barata que los distritos V y VII."
+      "en": "Its Palace Quarter mixes grand old mansions, university buildings and small squares with cafés and wine bars. It is on two metro lines and cheaper than Districts V and VII.",
+      "es": "Su Barrio de los Palacios mezcla antiguas mansiones, edificios universitarios y plazas pequeñas con cafeterías y bares de vino. Tiene dos líneas de metro y es más barato que los distritos V y VII."
     },
     {
       "name": "Ferencváros (District IX)",
-      "en": "Along the river from the Great Market Hall. Ráday utca is popular with students, and rent is better value, though it is a bit less central.",
-      "es": "Junto al río, desde el Mercado Central. La calle Ráday es muy popular entre estudiantes y el alquiler sale mejor de precio, aunque está algo menos céntrico."
+      "en": "Runs south from the Great Market Hall. Ráday utca, a pedestrian street of restaurants and terraces, is popular with students, and you get better value for a little less centrality.",
+      "es": "Se extiende hacia el sur desde el Mercado Central. La calle Ráday, peatonal y llena de restaurantes y terrazas, es muy popular entre estudiantes, y sales ganando en precio a cambio de estar algo menos en el centro."
     },
     {
       "name": "Újbuda (District XI)",
@@ -54,8 +54,8 @@
     }
   ],
   "housing": {
-    "en": "Dorm places are limited, so many exchange students rent a room or flat privately. ELTE's Housing Office has about 5,000 dorm places and also forwards private offers from partner agencies if you fill in its online form, and Corvinus has its own dorms, so ask your university first and book as early as you can. For private rentals, ingatlan.com is the biggest site, alongside alberlet.hu and Facebook flat groups, and the deposit is usually two months' rent (sometimes three for foreigners). Always get a written, signed contract and ask the owner for a recent property deed (tulajdoni lap, no older than 30 days) to check they really own the flat.",
-    "es": "Las plazas en residencias son limitadas, así que muchos Erasmus alquilan una habitación o un piso por su cuenta. La oficina de alojamiento de la ELTE tiene unas 5.000 plazas en residencias y, si rellenas su formulario online, te reenvía ofertas privadas de agencias colaboradoras; Corvinus también tiene residencias propias. Pregunta primero a tu universidad y reserva cuanto antes. Para alquilar por tu cuenta, la web más usada es ingatlan.com, junto con alberlet.hu y los grupos de pisos de Facebook, y la fianza suele ser de dos meses (a veces tres si eres extranjero). Pide siempre un contrato por escrito y firmado, y que el propietario te enseñe una nota del registro de la propiedad reciente (tulajdoni lap, de menos de 30 días) para comprobar que el piso es suyo."
+    "en": "Dorm places are limited, so many exchange students rent a room or flat privately. ELTE's Housing Office has about 5,000 dorm places and also forwards private offers from partner agencies if you fill in its online form, and Corvinus has its own dorms, so ask your university first and book as early as you can. For private rentals, ingatlan.com is the most popular site, alongside alberlet.hu and Facebook flat groups, and the deposit is usually two months' rent (sometimes three for foreigners). Always get a written, signed contract and ask the owner for a recent property deed (tulajdoni lap, no older than 30 days) to check they really own the flat.",
+    "es": "Las plazas en residencias son limitadas, así que muchos Erasmus alquilan una habitación o un piso por su cuenta. La oficina de alojamiento de la ELTE tiene unas 5.000 plazas en residencias y, si rellenas su formulario online, te reenvía ofertas privadas de agencias colaboradoras; Corvinus también tiene residencias propias. Pregunta primero a tu universidad y reserva cuanto antes. Para alquilar por tu cuenta, la web más popular es ingatlan.com, junto con alberlet.hu y los grupos de pisos de Facebook, y la fianza suele ser de dos meses (a veces tres si eres extranjero). Pide siempre un contrato por escrito y firmado, y que el propietario te enseñe una nota del registro de la propiedad reciente (tulajdoni lap, de menos de 30 días) para comprobar que el piso es suyo."
   },
   "transport": {
     "en": "The monthly Budapest pass for students costs HUF 3,450 (about €9) and you can buy it in the BudapestGO app. You qualify with a Hungarian student ID or a QR-code student certificate from your Hungarian university, and since 15 June 2026 a foreign EU student card or ISIC only counts if you also show a Hungarian address card or accommodation certificate. From the airport, the 100E express bus goes to Deák Ferenc tér via Kálvin tér in about 40 minutes for a special HUF 2,500 ticket, or HUF 1,000 extra if you already have a Budapest pass.",
@@ -84,8 +84,8 @@
     }
   ],
   "budget": {
-    "en": "BME's exchange office estimates a dorm at about HUF 35,000 a month (about €110) or a room in a shared flat at about HUF 55,500 (about €174), plus about HUF 40,000 (about €125) a month for basic food. These figures date from early 2025, so treat them as a minimum.",
-    "es": "La oficina de intercambio de la BME calcula unos 35.000 HUF al mes (unos 110 €) por una residencia o unos 55.500 HUF (unos 174 €) por una habitación en piso compartido, más unos 40.000 HUF (unos 125 €) al mes de comida básica. Son cifras de principios de 2025, así que tómalas como un mínimo.",
+    "en": "BME's exchange office gives rough monthly guide prices: about HUF 35,000 (about €110) for a dorm, HUF 55,500 (about €174) for a room in a shared flat or HUF 124,500 (about €390) for a private flat, plus about HUF 40,000 (about €125) for basic food. BME says these are guidelines, not actual prices, and the page was last updated in March 2025, so expect to pay more.",
+    "es": "La oficina de intercambio de la BME da unos precios orientativos al mes: unos 35.000 HUF (unos 110 €) por una residencia, 55.500 HUF (unos 174 €) por una habitación en piso compartido o 124.500 HUF (unos 390 €) por un piso entero, más unos 40.000 HUF (unos 125 €) de comida básica. La propia BME dice que son orientativos y no precios reales, y la página se actualizó por última vez en marzo de 2025, así que cuenta con pagar algo más.",
     "url": "https://xplore.bme.hu/useful_info/"
   },
   "faqs": [
@@ -95,8 +95,8 @@
         "es": "¿Se puede hacer el Erasmus en cualquier universidad de Budapest?"
       },
       "a": {
-        "en": "Yes. From 2022, 21 Hungarian universities run by foundations, including Corvinus and Semmelweis, lost some Erasmus+ funding, although they could still host incoming students. In October 2026 the EU lifted those restrictions, so all Hungarian universities have full access again.",
-        "es": "Sí. Desde 2022, 21 universidades húngaras gestionadas por fundaciones, entre ellas Corvinus y Semmelweis, perdieron parte de la financiación Erasmus+, aunque podían seguir recibiendo estudiantes de fuera. En octubre de 2026 la UE levantó esas restricciones, así que todas las universidades húngaras vuelven a tener acceso completo."
+        "en": "Yes. From 2022, 21 Hungarian universities run by foundations, including Corvinus and Semmelweis, lost some Erasmus+ funding, although they could still host incoming students. In autumn 2026 the EU lifted those restrictions, and all Hungarian universities get full Erasmus+ access again from the next funding call.",
+        "es": "Sí. Desde 2022, 21 universidades húngaras gestionadas por fundaciones, entre ellas Corvinus y Semmelweis, perdieron parte de la financiación Erasmus+, aunque podían seguir recibiendo estudiantes de fuera. En otoño de 2026 la UE levantó esas restricciones, y todas las universidades húngaras recuperan el acceso completo a Erasmus+ a partir de la próxima convocatoria."
       }
     },
     {
@@ -125,8 +125,8 @@
         "es": "¿Cuánto dinero necesito al mes en Budapest?"
       },
       "a": {
-        "en": "Rent is the big variable. ELTE puts a private flat at about HUF 120,000 to 200,000 a month (about €310 to €530), while BME estimates a shared flat room at about HUF 55,500 and basic food at about HUF 40,000. The student transport pass is only HUF 3,450 a month.",
-        "es": "Lo que más cambia es el alquiler. La ELTE calcula unos 120.000 a 200.000 HUF al mes (unos 310 a 530 €) por un piso privado, y la BME, unos 55.500 HUF por una habitación en piso compartido y unos 40.000 HUF de comida básica. El abono de transporte para estudiantes cuesta solo 3.450 HUF al mes."
+        "en": "Rent is the big variable. ELTE puts a private flat at about HUF 120,000 to 200,000 a month (about €310 to €530), while BME's rough guide prices (from 2025) are about HUF 55,500 for a room in a shared flat and HUF 40,000 for basic food. The student transport pass is only HUF 3,450 a month.",
+        "es": "Lo que más cambia es el alquiler. La ELTE calcula unos 120.000 a 200.000 HUF al mes (unos 310 a 530 €) por un piso privado, y los precios orientativos de la BME (de 2025) son unos 55.500 HUF por una habitación en piso compartido y 40.000 HUF de comida básica. El abono de transporte para estudiantes cuesta solo 3.450 HUF al mes."
       }
     },
     {
@@ -135,8 +135,8 @@
         "es": "¿Cuándo empieza el semestre en Budapest?"
       },
       "a": {
-        "en": "Dates vary by university. At Corvinus, autumn 2026 classes run from 7 September to 13 December, with exams until late January 2027, and the spring semester begins on 8 February 2027.",
-        "es": "Depende de la universidad. En Corvinus, las clases del otoño de 2026 van del 7 de septiembre al 13 de diciembre, con exámenes hasta finales de enero de 2027, y el semestre de primavera empieza el 8 de febrero de 2027."
+        "en": "Dates vary by university. At Corvinus, autumn 2026 classes run from 7 September to 13 December, with exams until late January 2027. The spring semester officially begins on 8 February 2027, with classes from 15 February to 23 May.",
+        "es": "Depende de la universidad. En Corvinus, las clases del otoño de 2026 van del 7 de septiembre al 13 de diciembre, con exámenes hasta finales de enero de 2027. El semestre de primavera empieza oficialmente el 8 de febrero de 2027, con clases del 15 de febrero al 23 de mayo."
       }
     }
   ],
