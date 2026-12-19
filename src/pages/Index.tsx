@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
+import { savePendingRef } from "@/lib/pendingSignup";
 import { ReferralBanner } from "@/components/home/ReferralBanner";
 import { HomeAlumni, HomeCities, HomeFinal, HomeFlatmates, HomeDirectMessages, HomeHero } from "@/components/home/HomeSections";
 import { HomeFooter } from "@/components/home/HomeFooter";
@@ -18,11 +19,7 @@ const Index = () => {
   // if they wander to a city page before signing up.
   useEffect(() => {
     if (safeRef) {
-      try {
-        sessionStorage.setItem("pendingRefCode", safeRef);
-      } catch {
-        // storage blocked: the ?ref= on the secondary links still works
-      }
+      savePendingRef(safeRef);
     }
   }, [safeRef]);
 

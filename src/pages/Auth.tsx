@@ -12,6 +12,9 @@ import { Check, Eye, EyeOff } from "lucide-react";
 import { HOME_STATS } from "@/lib/homeStats";
 import { supabase } from "@/integrations/supabase/client";
 import { GoogleAuthHandler } from "@/components/auth/GoogleAuthHandler";
+import { InAppBrowserNotice } from "@/components/auth/InAppBrowserNotice";
+import { detectInAppBrowser } from "@/lib/inAppBrowser";
+import { getPendingRef, savePendingRef } from "@/lib/pendingSignup";
 import { SEO } from "@/components/SEO";
 
 const AUTH_TIMEOUT_MS = 12_000;
@@ -43,7 +46,8 @@ const Auth = ({ onLogin }: AuthProps) => {
   const [referrerProfile, setReferrerProfile] = useState<{name: string | null; avatar_url: string | null} | null>(null);
   
   const activeTab = searchParams.get("mode") || "login";
-  const refCode = searchParams.get("ref");
+  const refCode = searchParams.get("ref") || getPendingRef();
+  const inApp = useMemo(() => detectInAppBrowser(), []);
   const returnTo = safeReturnTo(searchParams.get("returnTo"));
 
   // Fetch the referrer's profile when ref code is present
@@ -74,7 +78,7 @@ const Auth = ({ onLogin }: AuthProps) => {
   const handleGoogleAuth = async () => {
     setGoogleLoading(true);
 
-    if (refCode) sessionStorage.setItem("pendingRefCode", refCode);
+    savePendingRef(refCode);
     if (returnTo) sessionStorage.setItem("pendingReturnTo", returnTo);
 
     try {
@@ -137,10 +141,8 @@ const Auth = ({ onLogin }: AuthProps) => {
 
     try {
       if (isSignUp) {
-        const ref = searchParams.get("ref");
-        if (ref) {
-          sessionStorage.setItem("pendingRefCode", ref);
-        }
+        const ref = refCode;
+        savePendingRef(ref);
 
         const { data, error } = await withTimeout(
           supabase.auth.signUp({
@@ -291,7 +293,11 @@ const Auth = ({ onLogin }: AuthProps) => {
               {isSignup ? "Create your free account" : "Sign in to ErasMatch"}
             </h2>
 
-            {/* Google Sign In Button */}
+            {inApp.inApp && <InAppBrowserNotice info={inApp} />}
+
+            {/* Google Sign In Button: Google blocks sign-in inside app browsers */}
+            {!inApp.inApp && (
+            <>
             <Button
               type="button"
               variant="outline"
@@ -307,13 +313,14 @@ const Auth = ({ onLogin }: AuthProps) => {
               </svg>
               {googleLoading ? "Connecting..." : "Continue with Google"}
             </Button>
-            {isSignup && (
-              <p className="mt-2 text-center text-xs leading-relaxed text-muted-foreground">
+            <p className="mt-2 text-center text-xs leading-relaxed text-muted-foreground">
                 By continuing with Google you confirm you're 16 or older and agree to the{" "}
                 <Link to="/privacy-policy" className="font-semibold text-foreground underline underline-offset-2">Privacy Policy</Link>{" "}
                 and{" "}
                 <Link to="/terms" className="font-semibold text-foreground underline underline-offset-2">Terms</Link>.
               </p>
+            
+            </>
             )}
 
             {/* Divider */}

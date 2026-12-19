@@ -8,7 +8,8 @@
  * a separate chunk on first navigation.
  */
 import { lazy, Suspense, useEffect, useState } from "react";
-import { Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
+import { captureFromSearch } from "@/lib/pendingSignup";
 import ProtectedRoute from "./ProtectedRoute";
 import ScrollToTop from "./ScrollToTop";
 import { ProfileProvider } from "@/components/profile/ProfileContext";
@@ -25,6 +26,15 @@ const AuthedRedirect = ({ onboarded }: { onboarded: boolean }) => {
     if (onboarded) sessionStorage.removeItem("pendingReturnTo");
   }, [onboarded]);
   return <Navigate to={onboarded ? pending ?? "/students" : "/onboarding"} replace />;
+};
+
+/** Remembers ?ref= and ?signupCity= from whatever page someone lands on. */
+const CaptureSignupParams = () => {
+  const { search } = useLocation();
+  useEffect(() => {
+    if (search) captureFromSearch(search);
+  }, [search]);
+  return null;
 };
 
 // Landing page stays eager — it's the most common first paint.
@@ -63,6 +73,7 @@ const AppRoutes = () => {
   return (
     <Suspense fallback={<RouteFallback />}>
       <ScrollToTop />
+      <CaptureSignupParams />
       <Routes>
         {/* Public routes */}
         <Route path="/" element={<Index />} />
