@@ -16,6 +16,7 @@ import { generateUniqueRefCode } from "@/utils/refCodeGenerator";
 import { supabase } from "@/integrations/supabase/client";
 import { Profile } from "@/types";
 import { fetchAll } from "@/lib/fetchAll";
+import { clearPendingCity, getPendingCity } from "@/lib/pendingSignup";
 
 
 const slideVariants = {
@@ -163,6 +164,7 @@ export const OnboardingFlow = () => {
       await handleProfileUpdate(completionUpdate);
 
       sessionStorage.setItem("justCompletedOnboarding", "true");
+      clearPendingCity();
       localStorage.removeItem("welcomeBannerDismissed");
 
       if (currentUserProfile?.city) {
@@ -284,7 +286,7 @@ export const OnboardingFlow = () => {
         return (
           <DestinationUniversityStep
             initialValue={currentUserProfile?.university || ""}
-            initialCity={currentUserProfile?.city || ""}
+            initialCity={currentUserProfile?.city || getPendingCity() || ""}
             onNext={goToNextStep}
             onUpdateProfile={handleUpdateProfile}
             onBack={goToPreviousStep}

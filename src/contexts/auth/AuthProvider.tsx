@@ -6,6 +6,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { Profile } from "@/types";
 import { AuthContext } from "./AuthContext";
 import { fetchUserProfile, createUserProfile, updateUserProfile } from "./authUtils";
+import { finishNewUserSetup } from "./newUserSetup";
+import { clearPendingRef, getPendingRef } from "@/lib/pendingSignup";
 // window.posthog is typed in src/types/posthog.d.ts
 
 type AuthProviderProps = {
@@ -62,6 +64,12 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
           return;
         }
 
+        // First-time setup for accounts that skipped the email signup trigger
+        // (Google): record consent, give them a ref code, credit the inviter.
+        if (!profileData.onboarding_complete) {
+          profileData = await finishNewUserSetup(profileData);
+        }
+
         setCurrentUserProfile(profileData);
 
         // Account ID only: no email or name goes to analytics (data minimisation).
@@ -82,8 +90,8 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
         const userData = session.user.user_metadata || {};
         const defaultName = userData.name || userData.full_name || null;
 
-        const pendingRef = sessionStorage.getItem("pendingRefCode");
-        if (pendingRef) sessionStorage.removeItem("pendingRefCode");
+        const pendingRef = getPendingRef();
+        if (pendingRef) clearPendingRef();
 
         try {
           const newProfile = await createUserProfile(

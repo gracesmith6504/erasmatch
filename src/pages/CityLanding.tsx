@@ -65,8 +65,9 @@ const CityLanding = () => {
   // Wait for auth before choosing where the buttons go: signed-in people go
   // straight to the city's students.
   const authed = !authLoading && isAuthenticated;
-  const ctaLink = authed ? `/students?city=${encodeURIComponent(cityInfo.name)}` : "/auth?mode=signup";
-  const flatLink = authed ? "/flatmates" : "/auth?mode=signup";
+  const signupLink = `/auth?mode=signup&signupCity=${encodeURIComponent(cityInfo.name)}`;
+  const ctaLink = authed ? `/students?city=${encodeURIComponent(cityInfo.name)}` : signupLink;
+  const flatLink = authed ? "/flatmates" : signupLink;
   const ctaLabel = authed ? t.ctaSee(l.name) : t.ctaJoin;
 
   return (
@@ -336,7 +337,7 @@ const CityLanding = () => {
           hrefFor={(name) =>
             authed
               ? `/students?city=${encodeURIComponent(cityInfo.name)}&university=${encodeURIComponent(name)}`
-              : "/auth?mode=signup"
+              : signupLink
           }
         />
       )}
