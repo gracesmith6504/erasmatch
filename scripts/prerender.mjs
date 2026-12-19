@@ -116,6 +116,7 @@ function cityBody(city, others, lang, copy, seo) {
 
 const FOOTER =
   `<footer><p><a href="/">ErasMatch</a> · <a href="/about">About</a> · <a href="/privacy-policy">Privacy policy</a> · <a href="/terms">Terms</a></p>` +
+  `<p>Contact: erasmatchbusiness@gmail.com</p>` +
   `<p>ErasMatch is an independent student project. It isn't affiliated with the European Commission or the Erasmus+ programme.</p></footer>`;
 
 /** Readable content for the homepage and info pages, for crawlers that don't run JavaScript. */
