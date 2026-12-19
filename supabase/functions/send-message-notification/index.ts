@@ -235,7 +235,6 @@ serve(async (req) => {
     const emailResponse = await resend.emails.send({
       from: "ErasMatch <team@erasmatch.com>",
       to: [to],
-      reply_to: "erasmatchbusiness@gmail.com",
       subject,
       headers: {
         'X-Entity-Ref-ID': messageId,
@@ -324,6 +323,7 @@ serve(async (req) => {
               <a href="${replyUrl}" style="display:inline-block;background-color:#2F5AE3;color:#ffffff;padding:14px 36px;border-radius:50px;text-decoration:none;font-weight:700;font-size:16px;letter-spacing:0.2px;">
                 Reply to ${safeSenderFirst} &rarr;
               </a>
+              <p style="margin:14px 0 0 0;font-size:12px;color:#6B7280;">Replying to this email won't reach ${safeSenderFirst}. Tap the button to answer on ErasMatch.</p>
             </td>
           </tr>
 
@@ -336,7 +336,7 @@ serve(async (req) => {
                     <p style="margin:0 0 6px 0;font-size:13px;font-weight:600;color:#9CA3AF;">
                       <span style="color:#19202C;">ErasMatch</span>
                     </p>
-                    <p style="margin:0;font-size:11px;color:#D1D5DB;">
+                    <p style="margin:0;font-size:11px;color:#6B7280;">
                       You received this because someone messaged you on ErasMatch.
                       <a href="https://www.erasmatch.com/profile?utm_source=erasmatch&utm_medium=email&utm_campaign=message_notification&utm_content=email_prefs" style="color:#D1D5DB;text-decoration:underline;">Email preferences</a>
                     </p>

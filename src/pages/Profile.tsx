@@ -22,7 +22,7 @@ import { useNavigate } from "react-router-dom";
 import { ShareModal } from "@/components/share/ShareModal";
 
 const Profile = () => {
-  const { currentUserId, currentUserProfile, handleProfileUpdate } = useAuth();
+  const { currentUserId, currentUserProfile, handleProfileUpdate, refreshProfile } = useAuth();
   const [emailNotifications, setEmailNotifications] = useState(true);
   const [showShareModal, setShowShareModal] = useState(false);
   const { viewers, isLoading: isLoadingViewers } = useProfileViewers(currentUserId);
@@ -45,10 +45,11 @@ const Profile = () => {
         .update({ email_notifications: checked } as any)
         .eq('id', currentUserId);
       if (error) throw error;
-      toast.success(checked ? "Email notifications enabled" : "Email notifications disabled");
+      await refreshProfile();
+      toast.success(checked ? "Email notifications on" : "Email notifications off");
     } catch (err: any) {
       setEmailNotifications(!checked);
-      toast.error("Failed to update notification preference");
+      toast.error("Couldn't save that. Try again in a moment.");
     }
   };
 

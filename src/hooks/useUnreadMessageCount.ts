@@ -26,7 +26,7 @@ export function useUnreadMessageCount(currentUserId: string | null) {
         .from("messages")
         .select("*", { count: "exact", head: true })
         .eq("receiver_id", currentUserId)
-        .not("read_by", "cs", `{${currentUserId}}`)
+        .or(`read_by.is.null,read_by.not.cs.{${currentUserId}}`)
         .gte("created_at", thirtyDaysAgo.toISOString());
 
       if (error) {

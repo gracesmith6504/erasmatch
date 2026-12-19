@@ -53,7 +53,7 @@ import { useAuth } from "@/contexts/AuthContext";
 
 const RouteFallback = () => (
   <div className="flex items-center justify-center min-h-screen bg-background">
-    <div className="w-10 h-10 rounded-full border-4 border-erasmatch-green border-t-transparent animate-spin" />
+    <div className="w-10 h-10 rounded-full border-4 border-erasmatch-blue border-t-transparent animate-spin" />
   </div>
 );
 

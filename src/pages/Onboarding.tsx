@@ -26,8 +26,8 @@ const Onboarding = () => {
     return (
       <div className="flex items-center justify-center min-h-screen bg-background">
         <div className="flex flex-col items-center">
-          <div className="w-12 h-12 rounded-full border-4 border-erasmatch-green border-t-transparent animate-spin"></div>
-          <p className="mt-4 text-erasmatch-green font-medium">Loading...</p>
+          <div className="w-12 h-12 rounded-full border-4 border-erasmatch-blue border-t-transparent animate-spin"></div>
+          <p className="mt-4 text-erasmatch-blue font-medium">Loading...</p>
         </div>
       </div>
     );
