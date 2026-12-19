@@ -90,7 +90,7 @@ const PrivacyPolicy = () => {
 
         <section className="mb-8">
           <h2 className="font-display text-xl font-extrabold tracking-[-0.01em] text-foreground md:text-2xl mb-3">Emails</h2>
-          <p className="text-base text-foreground/80 mb-4">We send: a welcome email when you join, an email when someone messages you (at most three a day), a reminder if you have unread messages, and a tips email about a week before your arrival date that shows who else is arriving in your city around the same time. That email includes the first names of up to three other students arriving then, and your first name may appear in theirs. We don't send partner offers by email. You can turn off emails at any time in your profile under Privacy and data, or by emailing us.</p>
+          <p className="text-base text-foreground/80 mb-4">We send: a welcome email when you join, an email when someone messages you (at most three a day), a reminder if you have unread messages, and a tips email about a week before your arrival date that shows who else is arriving in your city around the same time. That email includes the first names of up to three other students arriving then, and your first name may appear in theirs. Now and then we may also email you to ask how ErasMatch worked for you; we only ever publish what you say with your permission. We don't send partner offers by email. You can turn off emails at any time in your profile under Privacy and data, or by emailing us.</p>
         </section>
 
         <section className="mb-8">
@@ -133,7 +133,7 @@ const PrivacyPolicy = () => {
         </section>
 
         <div className="text-center mt-10 text-sm text-muted-foreground">
-          <p>Last updated: December 18, 2026</p>
+          <p>Last updated: December 19, 2026</p>
         </div>
       </div>
     </div>
