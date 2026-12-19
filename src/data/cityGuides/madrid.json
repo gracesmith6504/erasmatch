@@ -1,0 +1,216 @@
+{
+  "slug": "madrid",
+  "checked": "2026-12",
+  "intro": {
+    "en": "Madrid is a huge, lively capital with several big public universities, so you'll find exchange students all over the city. A lot of the teaching is in Spanish, although UC3M, UAM and URJC also offer courses or whole degrees in English. Rooms have got expensive, but public transport is very cheap if you're 25 or under.",
+    "es": "Madrid es una capital enorme y con mucha vida, con varias universidades públicas grandes, así que hay estudiantes de intercambio por toda la ciudad. Muchas clases son en español, aunque la UC3M, la UAM y la URJC también tienen asignaturas o grados enteros en inglés. Las habitaciones se han puesto caras, pero el transporte público sale muy barato si tienes 25 años o menos."
+  },
+  "universities": [
+    {
+      "name": "Universidad Complutense de Madrid (UCM)",
+      "en": "A very large public university centred on Ciudad Universitaria, in Moncloa. It only takes exchange students nominated by a partner university under an exchange agreement, so free movers can't apply.",
+      "es": "Una universidad pública muy grande, con su centro en Ciudad Universitaria, en Moncloa. Solo admite estudiantes de intercambio nominados por una universidad con convenio, así que los free movers no pueden solicitar plaza.",
+      "url": "https://ucm.es/english/incoming-mobility-1"
+    },
+    {
+      "name": "Universidad Carlos III de Madrid (UC3M)",
+      "en": "Campuses in Getafe (law, social sciences, humanities, health), Leganés (engineering), Colmenarejo and Puerta de Toledo in the city. It expects B2 in Spanish or English, but doesn't ask for a certificate.",
+      "es": "Tiene campus en Getafe (derecho, ciencias sociales, humanidades y salud), Leganés (ingeniería), Colmenarejo y Puerta de Toledo, en la ciudad. Espera un B2 de español o de inglés, pero no te pide certificado.",
+      "url": "https://www.uc3m.es/studies/international-exchange-students-in-UC3M-/bachelor-degrees"
+    },
+    {
+      "name": "Universidad Autónoma de Madrid (UAM)",
+      "en": "Based on the Cantoblanco campus in the north of Madrid. It publishes a list of courses taught in English, and its welcome office (Oficina de Acogida) helps with housing, visas and NIE or TIE paperwork.",
+      "es": "Está en el campus de Cantoblanco, al norte de Madrid. Publica una lista de asignaturas en inglés, y su Oficina de Acogida te echa una mano con el alojamiento, los visados y los papeles del NIE o la TIE.",
+      "url": "https://www.uam.es/uam/en/international/incoming/estudiantes-intercambio"
+    },
+    {
+      "name": "Universidad Politécnica de Madrid (UPM)",
+      "en": "Technical university for engineering and architecture. Teaching is mainly in Spanish and it advises having at least A2 to B1, with intensive Spanish courses from early September. It has no student residences of its own, but lists other housing options.",
+      "es": "Universidad técnica de ingeniería y arquitectura. Las clases son sobre todo en español y aconseja tener al menos un A2 o B1, con cursos intensivos de español desde principios de septiembre. No tiene residencias propias, pero publica una lista de opciones de alojamiento.",
+      "url": "https://www.upm.es/internacional/Students/ExchangeMobilityPrograms/InternationalProgram/Erasmus+%20Programme"
+    },
+    {
+      "name": "Universidad Rey Juan Carlos (URJC)",
+      "en": "Seven campuses, including Madrid-Vicálvaro, Móstoles, Fuenlabrada, Alcorcón and Aranjuez. You need B2 for English-taught degrees, B1 Spanish for most Spanish-taught ones and B2 for health sciences, with the certificate before you start.",
+      "es": "Siete campus, entre ellos Madrid-Vicálvaro, Móstoles, Fuenlabrada, Alcorcón y Aranjuez. Para los grados en inglés piden un B2, para la mayoría de los grados en español un B1 y para ciencias de la salud un B2, con el certificado antes de empezar.",
+      "url": "https://www.urjc.es/images/Internacional/erasmus%20y%20movilidad/erasmus%20plus/incoming/00_ENG_FACTSHEET_00_2026_2027.pdf"
+    }
+  ],
+  "neighbourhoods": [
+    {
+      "name": "Moncloa / Argüelles",
+      "en": "Right by Ciudad Universitaria, so it's the practical pick for UCM and UPM. Full of students and well served by the metro.",
+      "es": "Pegado a Ciudad Universitaria, así que es lo más cómodo si vas a la UCM o a la UPM. Lleno de estudiantes y con buen metro."
+    },
+    {
+      "name": "Malasaña",
+      "en": "Central and known for its nightlife, with plenty of bars and small shops. Good if you like going out, less so if you want quiet or low rent.",
+      "es": "Céntrico y famoso por la vida nocturna, con muchos bares y tiendecitas. Genial si te gusta salir, no tanto si buscas tranquilidad o un alquiler bajo."
+    },
+    {
+      "name": "Lavapiés",
+      "en": "A central area with a very mixed, international population. Rents tend to be lower than in some other central barrios.",
+      "es": "Un barrio céntrico con gente de todas partes. Los alquileres suelen ser algo más bajos que en otros barrios del centro."
+    },
+    {
+      "name": "Chamberí / Tetuán",
+      "en": "Chamberí is residential and calmer while still close to the centre. Tetuán, to the north, is usually cheaper and has good metro links.",
+      "es": "Chamberí es residencial y más tranquilo, pero está cerca del centro. Tetuán, más al norte, suele ser más barato y tiene buen metro."
+    },
+    {
+      "name": "Getafe / Leganés",
+      "en": "Popular with UC3M students because the campuses are here and Cercanías trains run into Madrid. UC3M says rooms here cost much less than in central Madrid.",
+      "es": "Muy habitual entre los de la UC3M, porque los campus están aquí y el Cercanías te lleva a Madrid. Según la UC3M, las habitaciones cuestan bastante menos que en el centro."
+    }
+  ],
+  "housing": {
+    "en": "Most exchange students rent a room in a shared flat, and it isn't cheap: consumer group OCU put the average student room in Madrid at €689 a month, based on listings at the end of August 2026. University options are limited (UPM has no residences of its own), so ask your university's housing or welcome office, such as UAM's Oficina de Acogida, and look on platforms such as Idealista, Spotahome or Uniplaces. Housing platform Uniplaces suggests starting in May for a September move, since demand picks up in July. Don't send money for a room you haven't seen or booked through a verified platform. For a standard long-term rental contract the legal deposit (fianza) is one month's rent, but room and short-stay contracts can work differently, so read yours before you pay.",
+    "es": "Casi todos los estudiantes de intercambio alquilan una habitación en piso compartido, y no es barato: según la OCU, una habitación para estudiantes en Madrid costaba de media 689 € al mes, con anuncios de finales de agosto de 2026. Las plazas universitarias son pocas (la UPM no tiene residencias propias), así que pregunta en la oficina de alojamiento o de acogida de tu universidad, como la Oficina de Acogida de la UAM, y busca en plataformas como Idealista, Spotahome o Uniplaces. La plataforma Uniplaces recomienda empezar en mayo si llegas en septiembre, porque en julio se dispara la demanda. No mandes dinero por una habitación que no hayas visto o reservado en una plataforma verificada. En un contrato de alquiler de vivienda habitual la fianza legal es de un mes, pero los contratos por habitaciones o de temporada pueden ser distintos, así que léete el tuyo antes de pagar."
+  },
+  "transport": {
+    "en": "If you're 15 to 25, the Abono Joven costs €10 a month for the whole Madrid region, covering Metro, buses and Cercanías trains. That's the official 2026 price, and the press reports it stays at €10 in 2027. It goes on a personal transport card, which costs €4 and needs your ID or passport, a photo and a padrón (address registration) certificate issued in the last three months. Once you're registered you can apply online or at a transport office with an appointment. From Barajas airport, Metro line 8 and the Cercanías from T4 are covered by the pass (with a single or 10-trip ticket the Metro adds a €3 airport supplement), while the Exprés Aeropuerto bus isn't, and costs a flat €5.",
+    "es": "Si tienes entre 15 y 25 años, el Abono Joven cuesta 10 € al mes para toda la Comunidad de Madrid y vale para Metro, autobuses y Cercanías. Es el precio oficial de 2026, y según la prensa sigue a 10 € en 2027. Se carga en la Tarjeta Transporte Público personal, que cuesta 4 € y para la que necesitas tu documento de identidad o pasaporte, una foto y un certificado o volante de empadronamiento de menos de tres meses. Cuando ya estés empadronado, puedes pedirla online o con cita en una oficina de gestión. Desde Barajas, la línea 8 de Metro y el Cercanías desde la T4 entran en el abono (con billete sencillo o de 10 viajes el Metro cobra un suplemento de aeropuerto de 3 €), pero el autobús Exprés Aeropuerto no, y cuesta 5 € fijos."
+  },
+  "paperwork": [
+    {
+      "en": "Register your address on the padrón (empadronamiento) with the Ayuntamiento. You need an appointment (cita previa), which you can book online or by calling 010. Keep the certificate, as you'll need one under three months old for the transport card.",
+      "es": "Empadrónate en el Ayuntamiento. Hace falta cita previa, que puedes pedir online o llamando al 010. Guarda el volante, porque para la tarjeta de transporte te piden uno de menos de tres meses."
+    },
+    {
+      "en": "EU students staying more than three months: apply for the EU registration certificate, which shows your NIE number, within three months of entering Spain. Book 'Certificados UE' for the Madrid province on the police appointment website and bring form EX-18, your passport or ID, your Erasmus or admission letter and proof you've paid the €12 fee (form 790, code 012). The police also ask for documents showing you meet the conditions for students, so bring proof of health cover and of enough money to live on.",
+      "es": "Si eres de la UE y te quedas más de tres meses, pide el certificado de registro de ciudadano de la UE, donde aparece tu NIE, en los tres meses siguientes a tu entrada en España. Pide cita de 'Certificados UE' en la provincia de Madrid en la web de cita previa de la Policía y lleva el formulario EX-18, tu pasaporte o DNI, la credencial Erasmus o la carta de admisión y el justificante de la tasa de 12 € (modelo 790, código 012). La Policía también pide documentos que acrediten que cumples los requisitos como estudiante, así que lleva un justificante de cobertura sanitaria y de medios económicos suficientes."
+    },
+    {
+      "en": "EU students: bring a European Health Insurance Card (EHIC) that's valid for your whole stay, so you can use public healthcare.",
+      "es": "Si eres de la UE, llévate la Tarjeta Sanitaria Europea con validez para toda tu estancia, para poder usar la sanidad pública."
+    },
+    {
+      "en": "Non-EU students with a study stay of more than six months: apply in person for your TIE (foreigner identity card) within one month of arriving. The first card costs €16.08 (form 790, code 012), and you go back to the same office to collect it.",
+      "es": "Si no eres de la UE y tu estancia por estudios dura más de seis meses, pide en persona la TIE (Tarjeta de Identidad de Extranjero) en el mes siguiente a tu llegada. La primera tarjeta cuesta 16,08 € (modelo 790, código 012) y luego vuelves a la misma oficina a recogerla."
+    }
+  ],
+  "budget": {
+    "en": "UC3M's 2026/27 fact sheet estimates about €700 to €800 a month for a shared flat, food and transport, while UCM's cost of living page gives about €900 to €1,300 a month. Rent decides where you land: OCU's average for a student room in Madrid was €689 a month in August 2026.",
+    "es": "La ficha de la UC3M para 2026/27 calcula unos 700 € a 800 € al mes entre piso compartido, comida y transporte, y la página de coste de vida de la UCM habla de unos 900 € a 1.300 € al mes. El alquiler es lo que más pesa: según la OCU, la habitación media para estudiantes en Madrid costaba 689 € al mes en agosto de 2026.",
+    "url": "https://ucm.es/english/cost-of-living"
+  },
+  "faqs": [
+    {
+      "q": {
+        "en": "Is Madrid good for Erasmus?",
+        "es": "¿Merece la pena hacer el Erasmus en Madrid?"
+      },
+      "a": {
+        "en": "It's a big, sociable city with a large exchange scene spread across several universities. Transport is very cheap at €10 a month with the Abono Joven if you're 25 or under. The downside is rent: OCU's average for a student room was €689 a month in August 2026.",
+        "es": "Es una ciudad grande y muy social, con mucho ambiente de intercambio repartido entre varias universidades. El transporte sale muy barato, 10 € al mes con el Abono Joven si tienes 25 años o menos. La pega es el alquiler: según la OCU, la habitación media para estudiantes costaba 689 € al mes en agosto de 2026."
+      }
+    },
+    {
+      "q": {
+        "en": "Do I need to speak Spanish to study in Madrid?",
+        "es": "¿Necesito hablar español para estudiar en Madrid?"
+      },
+      "a": {
+        "en": "It helps a lot, because a lot of the teaching is in Spanish. UPM advises at least A2 to B1, and URJC asks for B1 Spanish for most Spanish-taught degrees. If your Spanish is weak, look at English-taught options: UC3M expects B2 in English or Spanish, URJC has English-taught degrees and UAM publishes a list of courses in English.",
+        "es": "Ayuda muchísimo, porque muchas clases son en español. La UPM aconseja al menos un A2 o B1, y la URJC pide un B1 de español para la mayoría de sus grados en español. Si vas flojo, mira las opciones en inglés: la UC3M espera un B2 de inglés o de español, la URJC tiene grados en inglés y la UAM publica una lista de asignaturas en inglés."
+      }
+    },
+    {
+      "q": {
+        "en": "How much money do I need per month in Madrid?",
+        "es": "¿Cuánto dinero necesito al mes en Madrid?"
+      },
+      "a": {
+        "en": "University estimates range from about €700 to €800 a month (UC3M, including a shared flat, food and transport) up to about €900 to €1,300 (UCM). Rent makes the difference: the average student room in Madrid was €689 in August 2026 according to OCU, while UC3M says rooms in Getafe or Leganés cost much less. Transport is only €10 a month if you're 25 or under.",
+        "es": "Las universidades calculan desde unos 700 € a 800 € al mes (la UC3M, con piso compartido, comida y transporte) hasta unos 900 € a 1.300 € (la UCM). Lo que marca la diferencia es el alquiler: según la OCU, la habitación media para estudiantes en Madrid costaba 689 € en agosto de 2026, y según la UC3M en Getafe o Leganés sale bastante más barata. El transporte son solo 10 € al mes si tienes 25 años o menos."
+      }
+    },
+    {
+      "q": {
+        "en": "Where do Erasmus students live in Madrid?",
+        "es": "¿Dónde viven los Erasmus en Madrid?"
+      },
+      "a": {
+        "en": "UCM and UPM students often live in Moncloa or Argüelles, next to Ciudad Universitaria. Malasaña and Lavapiés are popular central areas, while Chamberí is calmer and Tetuán is usually cheaper. Many UC3M students live in Getafe or Leganés, close to campus.",
+        "es": "Los de la UCM y la UPM suelen vivir en Moncloa o Argüelles, al lado de Ciudad Universitaria. Malasaña y Lavapiés son barrios céntricos muy populares, Chamberí es más tranquilo y Tetuán suele ser más barato. Mucha gente de la UC3M vive en Getafe o Leganés, cerca del campus."
+      }
+    },
+    {
+      "q": {
+        "en": "When does the semester start in Madrid?",
+        "es": "¿Cuándo empieza el semestre en Madrid?"
+      },
+      "a": {
+        "en": "It depends on the university. At URJC, for example, the 2026/27 first semester starts on 10 September 2026 with exams until 26 January, and the second semester starts on 27 January 2027. Other universities have their own calendars, so check your host university's.",
+        "es": "Depende de la universidad. En la URJC, por ejemplo, el primer cuatrimestre de 2026/27 empieza el 10 de septiembre de 2026, con exámenes hasta el 26 de enero, y el segundo empieza el 27 de enero de 2027. Cada universidad tiene su propio calendario, así que mira el de la tuya."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "CRTM: 2026 public transport prices (Abono Joven €10, ages 15 to 25)",
+      "url": "https://www.crtm.es/comunicacion/sala-de-prensa/noticias/noticias/29122025-la-comunidad-de-madrid-mantiene-los-precios-del-transporte-publico/"
+    },
+    {
+      "label": "Vozpópuli: Madrid transport prices in 2027 (December 2026)",
+      "url": "https://www.vozpopuli.com/economia/transporte/asi-quedan-los-precios-del-abono-y-transporte-publico-en-madrid-en-2027.html"
+    },
+    {
+      "label": "CRTM: personal public transport card",
+      "url": "https://crtm.es/tarjeta-transporte-publico-personal"
+    },
+    {
+      "label": "CRTM: public transport tickets to Madrid airport",
+      "url": "https://crtm.es/billetes-transporte-publico-aeropuerto-madrid"
+    },
+    {
+      "label": "Universidad de Navarra: padrón registration in Madrid (November 2026)",
+      "url": "https://www.unav.edu/documents/d/guest/empadronamiento_esp_eng_mad_nov_2026"
+    },
+    {
+      "label": "Policía Nacional: EU citizen registration certificate",
+      "url": "https://sede.policia.gob.es/portalCiudadano/_es/tramites_extranjeria_tramite_certificadoregistro_ciudadanoue.php"
+    },
+    {
+      "label": "Policía Nacional: immigration fees (form 790, code 012)",
+      "url": "https://sede.policia.gob.es/portalCiudadano/_es/tramites_extranjeria_tasas.php"
+    },
+    {
+      "label": "UCM: procedures for EU students",
+      "url": "https://www.ucm.es/tramitacion-para-estudiantes-de-la-union-europea"
+    },
+    {
+      "label": "UCM: foreigner identity card (TIE) for non-EU students",
+      "url": "https://www.ucm.es/tarjeta-de-identidad-como-extranjero-(tie)"
+    },
+    {
+      "label": "UCM: cost of living",
+      "url": "https://ucm.es/english/cost-of-living"
+    },
+    {
+      "label": "UC3M: fact sheet 2026/27",
+      "url": "https://intl.hkbu.edu.hk/f/partner/3737/UC3M%20Fact%20Sheet%202026_2027.pdf"
+    },
+    {
+      "label": "UC3M: cost of living in Madrid",
+      "url": "https://uc3m.es/living-madrid/need-know/social-cost-life"
+    },
+    {
+      "label": "URJC: incoming fact sheet 2026/27",
+      "url": "https://www.urjc.es/images/Internacional/erasmus%20y%20movilidad/erasmus%20plus/incoming/00_ENG_FACTSHEET_00_2026_2027.pdf"
+    },
+    {
+      "label": "OCU: student room prices (September 2026)",
+      "url": "https://www.ocu.org/organizacion/prensa/notas-de-prensa/2026/preciohabitaciones110926"
+    },
+    {
+      "label": "Idealista: deposit and guarantees you can be asked for (August 2026)",
+      "url": "https://www.idealista.com/news/node/905445"
+    },
+    {
+      "label": "Uniplaces: Erasmus in Madrid student guide (2026)",
+      "url": "https://www.uniplaces.com/city-explorer/erasmus-in-madrid-student-guide/"
+    }
+  ]
+}
