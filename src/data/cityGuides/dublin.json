@@ -1,0 +1,217 @@
+{
+  "slug": "dublin",
+  "checked": "2026-12",
+  "intro": {
+    "en": "Dublin is a compact, English-speaking capital with several universities taking exchange students, from Trinity in the city centre to UCD and DCU in the suburbs. Teaching is in English, which makes it an easy choice language-wise. The catch is cost: rent is very high and rooms are scarce, so housing needs planning from the moment you're accepted.",
+    "es": "Dublín es una capital pequeña y de habla inglesa con varias universidades que reciben estudiantes de intercambio, desde Trinity en pleno centro hasta la UCD y la DCU en las afueras. Las clases son en inglés, así que con el idioma lo tienes fácil. La pega es el dinero: el alquiler es carísimo y hay muy pocas habitaciones, así que tienes que ponerte con el alojamiento en cuanto te acepten."
+  },
+  "universities": [
+    {
+      "name": "Trinity College Dublin (TCD)",
+      "en": "University with its main campus in the city centre. Exchange students do 30 ECTS a semester and have a compulsory orientation week before teaching starts.",
+      "es": "Universidad con el campus principal en pleno centro. Los de intercambio cursan 30 ECTS por semestre y tienen una semana de orientación obligatoria antes de empezar las clases.",
+      "url": "https://www.tcd.ie/global/mobility/inbound/how-to-apply/eu-and-erasmus-exchange/"
+    },
+    {
+      "name": "University College Dublin (UCD)",
+      "en": "Large university on its Belfield campus in Dublin 4, south of the centre. On-campus rooms for exchange students aren't guaranteed, but you can apply if you meet the deadlines.",
+      "es": "Universidad grande con campus en Belfield, en Dublín 4, al sur del centro. Las habitaciones en el campus para los de intercambio no están garantizadas, pero puedes pedirlas si cumples los plazos.",
+      "url": "https://www.ucd.ie/global/learningabroad/exchanges/inboundexchange-students/"
+    },
+    {
+      "name": "Dublin City University (DCU)",
+      "nameEs": "Universidad de la Ciudad de Dublín (DCU)",
+      "en": "Campuses in Glasnevin, All Hallows and St Patrick's on the north side. Asks for B2 English, and campus rooms go by lottery with no guarantee.",
+      "es": "Campus en Glasnevin, All Hallows y St Patrick's, en el norte de la ciudad. Pide un B2 de inglés, y las habitaciones del campus se sortean sin garantía.",
+      "url": "https://www.dcu.ie/placement/dcu-incoming-erasmus-programme"
+    },
+    {
+      "name": "Technological University Dublin (TU Dublin)",
+      "nameEs": "Universidad Tecnológica de Dublín (TU Dublin)",
+      "en": "Large technological university with a city campus plus campuses in Blanchardstown and Tallaght. Offers optional English for Academic Purposes modules for exchange students.",
+      "es": "Universidad tecnológica grande con un campus en la ciudad y otros en Blanchardstown y Tallaght. Ofrece módulos opcionales de inglés académico para los de intercambio.",
+      "url": "https://www.tudublin.ie/study/international/study-abroad-erasmus/incoming-erasmus-plus-exchange-students/"
+    }
+  ],
+  "neighbourhoods": [
+    {
+      "name": "Rathmines",
+      "en": "Classic student area in Dublin 6, a short bike or bus ride to Trinity and about 15 minutes by bike to UCD. Usually a bit cheaper than the centre.",
+      "es": "Zona estudiantil de siempre en Dublín 6, a un rato en bici o en bus de Trinity y a unos 15 minutos en bici de la UCD. Suele ser algo más barata que el centro."
+    },
+    {
+      "name": "Ranelagh",
+      "en": "Quieter, residential area close to UCD, on the Luas Green Line into town. Good for cycling.",
+      "es": "Barrio más tranquilo y residencial, cerca de la UCD y con la línea verde del Luas hasta el centro. Va muy bien para moverse en bici."
+    },
+    {
+      "name": "Stoneybatter / Phibsborough",
+      "en": "North-side areas near TU Dublin's Grangegorman campus, with cafés and pubs. Phibsborough is on the Luas Green Line and is seen as one of the more affordable options.",
+      "es": "Barrios del norte cerca del campus de Grangegorman de TU Dublin, con cafeterías y pubs. Phibsborough tiene parada de la línea verde del Luas y se considera de las opciones más asequibles."
+    },
+    {
+      "name": "Glasnevin / Drumcondra",
+      "en": "Where you'll want to be if you're at DCU, since its main campuses are on this side of the city.",
+      "es": "Lo que te interesa si vas a la DCU, porque sus campus principales están en esta parte de la ciudad."
+    },
+    {
+      "name": "Belfield (UCD campus)",
+      "nameEs": "Belfield (campus de la UCD)",
+      "en": "UCD's own residences are on campus. Handy if you get a place, but it's a bus ride from the centre.",
+      "es": "Las residencias de la UCD están en el propio campus. Muy cómodo si consigues plaza, pero el centro te queda a un trayecto en bus."
+    }
+  ],
+  "housing": {
+    "en": "Campus rooms are limited and not guaranteed: UCD lets exchange students who meet its deadlines apply for UCD Residences, and DCU allocates rooms by lottery and says it can't house everyone. Most people end up renting privately; UCD's off-campus page points to listing sites such as Daft.ie and Rent.ie, and its April 2026 estimate puts rent at €830 a month at the low end and €1,200 at the median. Scams are a real risk: Gardaí had over 230 reports of rental and booking scams across Ireland in the first seven months of 2026, with over €400,000 lost, so view the place in person, check the keys open the locks before paying anything, and pay only by a traceable method such as a credit card. For a normal tenancy, the landlord can ask for at most one month's deposit plus one month's rent in advance, but 'digs' (renting a room in the owner's home) are licences, not tenancies, and fall outside the RTB's remit.",
+    "es": "Hay pocas habitaciones en los campus y no están garantizadas: la UCD deja pedir plaza en UCD Residences a los de intercambio que cumplan sus plazos, y la DCU las sortea y avisa de que no puede alojar a todos. La mayoría acaba alquilando en el mercado privado; la página de alojamiento de la UCD remite a webs de anuncios como Daft.ie y Rent.ie, y según su cálculo de abril de 2026 el alquiler va desde 830 € al mes en lo más barato hasta 1.200 € de mediana. Las estafas son un riesgo real: la Garda recibió más de 230 denuncias por estafas de alquiler y reservas en toda Irlanda en los siete primeros meses de 2026, con más de 400.000 € perdidos, así que ve a ver el piso en persona, comprueba que las llaves abren antes de pagar nada y paga solo con un método que deje rastro, como una tarjeta de crédito. En un alquiler normal, el casero puede pedirte como mucho un mes de fianza y un mes de alquiler por adelantado, pero las 'digs' (alquilar una habitación en casa del propietario) son licencias, no contratos de arrendamiento, y quedan fuera del RTB."
+  },
+  "transport": {
+    "en": "If you're 19 to 25, get a Young Adult Leap Card: apply online at leapcard.ie with your passport or driving licence and a live selfie, and it's posted to you. If you're 26 or over, the Student Leap Card is for full-time courses of at least six months (25 weeks), so check you qualify if you're only here for one semester. With either card, a TFI 90 minute fare in the Dublin area is €1, capped at €3 a day and €12 a week, and the card itself has a €5 refundable deposit. From the airport, Dublin Bus routes 16 and 41 go into the city (the 41 runs 24 hours), or the Dublin Express coach costs €9 one way.",
+    "es": "Si tienes entre 19 y 25 años, sácate la Young Adult Leap Card: se pide online en leapcard.ie con el pasaporte o el carné de conducir y un selfie en directo, y te la mandan por correo. Si tienes 26 o más, la Student Leap Card es para cursos a tiempo completo de al menos seis meses (25 semanas), así que comprueba si cumples si solo vienes un semestre. Con cualquiera de las dos, un billete TFI de 90 minutos en la zona de Dublín cuesta 1 €, con un tope de 3 € al día y 12 € a la semana, y la tarjeta lleva una fianza reembolsable de 5 €. Desde el aeropuerto, las líneas 16 y 41 de Dublin Bus van al centro (la 41 funciona las 24 horas), o puedes coger el autocar Dublin Express por 9 € el trayecto."
+  },
+  "paperwork": [
+    {
+      "en": "EU, EEA and Swiss students don't need a visa and don't have to register with the immigration authorities. You just show your passport or national ID card when you arrive.",
+      "es": "Si eres de la UE, del EEE o de Suiza, no necesitas visado ni tienes que registrarte en inmigración. Basta con enseñar el pasaporte o el DNI al llegar."
+    },
+    {
+      "en": "Make sure you have health insurance valid in Ireland for your whole stay, which Trinity, for example, requires of visiting students. EU students should get a European Health Insurance Card at home before leaving: it covers necessary treatment in the public system, but not private care, and Trinity says it doesn't replace travel or health insurance.",
+      "es": "Asegúrate de tener un seguro médico válido en Irlanda para toda la estancia, que Trinity, por ejemplo, pide a los estudiantes visitantes. Si eres de la UE, pide la Tarjeta Sanitaria Europea en tu país antes de salir: cubre la atención necesaria en la sanidad pública, pero no la privada, y Trinity avisa de que no sustituye a un seguro de viaje o médico."
+    },
+    {
+      "en": "Only get a PPS number (Irish personal public service number) if you need one, for example to work. Apply on MyWelfare with your passport or ID card, proof of why you need it (for work, a signed job offer) and proof of address dated within the last three months, such as your lease. You'll then be given an in-person appointment.",
+      "es": "Saca el PPS number (el número personal irlandés) solo si lo necesitas, por ejemplo para trabajar. Se pide en MyWelfare con el pasaporte o el DNI, una prueba de para qué lo necesitas (para trabajar, una oferta de empleo firmada) y un justificante de domicilio de menos de tres meses, como el contrato de alquiler. Después te dan cita presencial."
+    },
+    {
+      "en": "You probably don't need an Irish bank account: Trinity says one-semester and full-year visiting students don't, though some open one anyway.",
+      "es": "Seguramente no te haga falta una cuenta en un banco irlandés: Trinity dice que los visitantes de un semestre o de un curso no la necesitan, aunque algunos la abren igualmente."
+    },
+    {
+      "en": "Non-EU students staying more than 90 days: register with Immigration Service Delivery (in Dublin, at the Burgh Quay office, by appointment) before the date stamped in your passport at the airport, usually up to 90 days. It costs €300, paid by card, and you need your passport, proof of registration at your university, medical insurance with hospital cover and proof of an Irish address.",
+      "es": "Si no eres de la UE y te quedas más de 90 días, regístrate en Immigration Service Delivery (en Dublín, en la oficina de Burgh Quay, con cita) antes de la fecha que te sellan en el pasaporte en el aeropuerto, normalmente de hasta 90 días. Cuesta 300 €, se paga con tarjeta, y necesitas el pasaporte, el justificante de matrícula de tu universidad, un seguro médico con cobertura hospitalaria y una dirección en Irlanda."
+    }
+  ],
+  "budget": {
+    "en": "UCD's April 2026 estimate puts a student's monthly living costs at €1,735 at the lowest, with a median of €2,445, of which rent is €830 and €1,200. DCU's sample budget is a bit lower, at €1,540 to €1,940 a month including €800 to €1,200 rent.",
+    "es": "Según el cálculo de la UCD de abril de 2026, un estudiante gasta al mes como mínimo 1.735 €, con una mediana de 2.445 €, de los que el alquiler son 830 € y 1.200 €. El presupuesto orientativo de la DCU es algo más bajo: entre 1.540 € y 1.940 € al mes, con 800 € a 1.200 € de alquiler.",
+    "url": "https://www.ucd.ie/global/study-at-ucd/scholarshipsfinances/livingcosts"
+  },
+  "faqs": [
+    {
+      "q": {
+        "en": "Is Dublin good for Erasmus?",
+        "es": "¿Merece la pena hacer el Erasmus en Dublín?"
+      },
+      "a": {
+        "en": "It's a good fit if you want to study in English in a small, walkable capital, and the €1 student fare makes getting around cheap. The big downside is rent and the shortage of rooms, which also makes it a target for scams. Budget carefully and start looking for housing early.",
+        "es": "Te encaja si quieres estudiar en inglés en una capital pequeña que se recorre andando, y con el billete de estudiante a 1 € moverte sale barato. La gran pega es el alquiler y la falta de habitaciones, que además atrae muchas estafas. Haz bien las cuentas y empieza pronto a buscar alojamiento."
+      }
+    },
+    {
+      "q": {
+        "en": "Do EU students need to register when they move to Dublin?",
+        "es": "¿Los estudiantes de la UE tienen que registrarse al llegar a Dublín?"
+      },
+      "a": {
+        "en": "No. EU, EEA and Swiss students don't need a visa or immigration registration in Ireland. You only need a PPS number if you plan to work or need it for another official reason. Non-EU students staying over 90 days must register with immigration, which costs €300.",
+        "es": "No. Los estudiantes de la UE, del EEE y de Suiza no necesitan visado ni registro de inmigración en Irlanda. Solo te hace falta el PPS number si vas a trabajar o lo necesitas para otro trámite oficial. Los de fuera de la UE que se quedan más de 90 días sí tienen que registrarse, y cuesta 300 €."
+      }
+    },
+    {
+      "q": {
+        "en": "How much money do I need per month in Dublin?",
+        "es": "¿Cuánto dinero necesito al mes en Dublín?"
+      },
+      "a": {
+        "en": "A lot, mainly because of rent. UCD estimates €1,735 a month at the lowest and €2,445 at the median, and DCU's sample budget is €1,540 to €1,940. Transport is the cheap part, with student fares capped at €12 a week.",
+        "es": "Bastante, sobre todo por el alquiler. La UCD calcula 1.735 € al mes como mínimo y 2.445 € de mediana, y el presupuesto orientativo de la DCU va de 1.540 € a 1.940 €. Lo barato es el transporte, con un tope de 12 € a la semana para estudiantes."
+      }
+    },
+    {
+      "q": {
+        "en": "Where do Erasmus students live in Dublin?",
+        "es": "¿Dónde viven los Erasmus en Dublín?"
+      },
+      "a": {
+        "en": "Rathmines and Ranelagh on the south side are popular for Trinity and UCD. Stoneybatter and Phibsborough on the north side suit TU Dublin's Grangegorman campus, and Glasnevin and Drumcondra are close to DCU. Some students get a room in their university's own residences, but these aren't guaranteed.",
+        "es": "Rathmines y Ranelagh, en el sur, son muy populares para ir a Trinity y a la UCD. Stoneybatter y Phibsborough, en el norte, van bien para el campus de Grangegorman de TU Dublin, y Glasnevin y Drumcondra quedan cerca de la DCU. Algunos consiguen habitación en las residencias de su universidad, pero no está garantizado."
+      }
+    },
+    {
+      "q": {
+        "en": "When does the semester start in Dublin?",
+        "es": "¿Cuándo empieza el semestre en Dublín?"
+      },
+      "a": {
+        "en": "Earlier than in many countries, and the second semester starts in January. At Trinity, teaching in 2026/27 starts on 14 September 2026 and 18 January 2027, with compulsory orientation the week before. DCU's provisional dates are 7 September 2026 and 11 January 2027.",
+        "es": "Antes que en muchos países, y el segundo semestre empieza en enero. En Trinity, las clases de 2026/27 empiezan el 14 de septiembre de 2026 y el 18 de enero de 2027, con una semana de orientación obligatoria justo antes. Las fechas provisionales de la DCU son el 7 de septiembre de 2026 y el 11 de enero de 2027."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "Transport for Ireland: TFI 90 minute fare and fare caps",
+      "url": "https://www.transportforireland.ie/fares/leap-card/tfi-90-minute-fare/"
+    },
+    {
+      "label": "TFI Leap Card: Young Adult and Student cards (ages, deposit, how to apply)",
+      "url": "https://about.leapcard.ie/young-adult-and-student-card-launch"
+    },
+    {
+      "label": "Trinity College Dublin: getting from Dublin Airport",
+      "url": "https://tcd.ie/study/international/arriving-in-ireland/airport"
+    },
+    {
+      "label": "Trinity College Dublin: immigration registration on arrival",
+      "url": "https://www.tcd.ie/study/international/arriving-in-ireland/visa-immigration/arriving-to-ireland/"
+    },
+    {
+      "label": "Trinity College Dublin: Global Mobility pre-arrival guide 2026",
+      "url": "https://www.tcd.ie/media/tcd/global/global-mobility/pdfs/Trinity-Global-Mobility-Pre-Arrival-Guide-2026.pdf"
+    },
+    {
+      "label": "UCD: Dublin cost of living (April 2026)",
+      "url": "https://www.ucd.ie/global/study-at-ucd/scholarshipsfinances/livingcosts"
+    },
+    {
+      "label": "DCU: exchange fact sheet 2026/27",
+      "url": "https://www.dcu.ie/sites/default/files/inline-files/dcu-fact-sheet-2026-2027_5.pdf"
+    },
+    {
+      "label": "An Garda Síochána: student fraud warning (August 2026)",
+      "url": "https://www.garda.ie/en/about-us/our-departments/office-of-corporate-communications/press-releases/2026/august/25-08-2026-an-garda-siochana-issues-student-fraud-warning-ahead-of-cao-offers-25th-august-2026.html"
+    },
+    {
+      "label": "Residential Tenancies Board: student renting handbook (2026)",
+      "url": "https://rtb.ie/wp-content/uploads/2026/08/Student-Renting-Handbook-WEB-English.pdf"
+    },
+    {
+      "label": "Dublin.ie: student visas and immigration",
+      "url": "https://dublin.ie/study/plan-your-study/student-visas/"
+    },
+    {
+      "label": "gov.ie: get a PPS number",
+      "url": "https://www.gov.ie/en/department-of-social-protection/services/get-a-personal-public-service-pps-number"
+    },
+    {
+      "label": "Erasmus Play: student neighbourhoods in Dublin (2026)",
+      "url": "https://erasmusplay.com/en/dublin/student-neighbourhoods-in-dublin.html"
+    },
+    {
+      "label": "Education in Ireland: registering with immigration on arrival",
+      "url": "https://www.educationinireland.com/en/living-in-ireland/on-arrival/register-with-the-gnib"
+    },
+    {
+      "label": "HSE: using an EHIC as a visitor to Ireland",
+      "url": "https://www2.hse.ie/services/schemes-allowances/ehic/visitors-to-ireland"
+    },
+    {
+      "label": "Trinity College Dublin: health insurance for international students",
+      "url": "https://www.tcd.ie/study/international/arriving-in-ireland/health-insurance/index.php"
+    },
+    {
+      "label": "UCD: off-campus student accommodation",
+      "url": "https://www.ucd.ie/global/study-at-ucd/accommodation/offcampusaccommodation"
+    }
+  ]
+}

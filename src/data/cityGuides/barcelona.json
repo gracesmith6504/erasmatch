@@ -1,0 +1,202 @@
+{
+  "slug": "barcelona",
+  "checked": "2026-12",
+  "intro": {
+    "en": "Barcelona has a big international student scene spread over several large universities, some in the city and one, UAB, on a campus outside it. Teaching is in Catalan, Spanish and English, and how much is in English depends a lot on the university and the course. Transport is cheap if you're under 30, but rent is high and the room market moves fast, so housing is the hard part.",
+    "es": "Barcelona tiene muchísimos estudiantes internacionales repartidos entre varias universidades grandes, unas en la ciudad y otra, la UAB, en un campus a las afueras. Las clases se dan en catalán, castellano e inglés, y cuánto hay en inglés depende mucho de la universidad y de la asignatura. Si tienes menos de 30 años, el transporte sale barato, pero el alquiler es caro y las habitaciones vuelan, así que lo difícil es encontrar piso."
+  },
+  "universities": [
+    {
+      "name": "Universitat de Barcelona (UB)",
+      "nameEs": "Universidad de Barcelona (UB)",
+      "en": "Large public university with faculties all over the city. It asks exchange students for health, accident and repatriation insurance for the whole stay, and points them to the BCU housing service.",
+      "es": "Universidad pública grande con facultades por toda la ciudad. A los de intercambio les pide un seguro médico, de accidentes y de repatriación para toda la estancia, y les recomienda el servicio de alojamiento del BCU.",
+      "url": "https://www.ub.edu/mobilitat-internacional/en/incoming-students/information-students-other-universities"
+    },
+    {
+      "name": "Universitat Autònoma de Barcelona (UAB)",
+      "nameEs": "Universidad Autónoma de Barcelona (UAB)",
+      "en": "Public university on its own campus in Bellaterra, outside the city. Most subjects are taught in Catalan or Spanish, with some in English, and it has an on-campus residence, the Vila Universitària.",
+      "es": "Universidad pública con campus propio en Bellaterra, fuera de la ciudad. La mayoría de asignaturas son en catalán o castellano, con algunas en inglés, y tiene residencia en el mismo campus, la Vila Universitària.",
+      "url": "https://www.uab.cat/web/mobility-international-exchange/mobility-international-exchange-programmes/erasmus-uab-exchange-in/erasmus-exchange-studies-incoming-1345895725317.html"
+    },
+    {
+      "name": "Universitat Pompeu Fabra (UPF)",
+      "nameEs": "Universidad Pompeu Fabra (UPF)",
+      "en": "Public university in the city centre and Poblenou that runs on three terms a year, not two semesters. Courses are in English, Spanish or Catalan, and it asks for B1 Spanish or Catalan, or B2 English.",
+      "es": "Universidad pública en el centro y en el Poblenou que funciona por trimestres, no por semestres. Hay asignaturas en inglés, castellano o catalán, y piden un B1 de castellano o catalán, o un B2 de inglés.",
+      "url": "https://www.upf.edu/web/incoming/exchange-students"
+    },
+    {
+      "name": "Universitat Politècnica de Catalunya (UPC)",
+      "nameEs": "Universidad Politécnica de Cataluña (UPC)",
+      "en": "Technical university for engineering, architecture and computer science. Its international office tells incoming students to budget at least €1,300 to €1,500 a month for rent and living costs.",
+      "es": "Universidad técnica de ingeniería, arquitectura e informática. Su oficina internacional aconseja a los estudiantes que llegan contar con al menos 1.300 € a 1.500 € al mes entre alquiler y gastos.",
+      "url": "https://www.upc.edu/sri/en/mobility_office"
+    }
+  ],
+  "neighbourhoods": [
+    {
+      "name": "Eixample",
+      "en": "The central grid, with plenty of metro lines, so it's a practical base for getting to most universities. It's a popular choice, so expect competition for rooms.",
+      "es": "La cuadrícula del centro, con muchas líneas de metro, así que es una base práctica para llegar a casi todas las universidades. Es de las zonas más buscadas, así que hay competencia por las habitaciones."
+    },
+    {
+      "name": "Gràcia",
+      "en": "Its own little world of plazas and narrow streets, popular with students. The FGC trains from here are handy for UAB.",
+      "es": "Un barrio con personalidad propia, de plazas y calles estrechas, y con mucho estudiante. Los trenes de FGC que salen de aquí van bien para la UAB."
+    },
+    {
+      "name": "Ciutat Vella (El Raval, Born, Gòtic)",
+      "en": "The old town, a short walk from UB's main building and UPF's Ciutadella campus. Lively and very central, but busy and noisy.",
+      "es": "El casco antiguo, a un paseo del edificio histórico de la UB y del campus de la Ciutadella de la UPF. Tiene mucha vida y está en pleno centro, pero hay mucho jaleo y ruido."
+    },
+    {
+      "name": "Poblenou",
+      "en": "Former industrial area by the beach, next to UPF's Poblenou campus, with wider streets and newer buildings than the old town.",
+      "es": "Antigua zona industrial junto a la playa y al lado del campus del Poblenou de la UPF, con calles más anchas y edificios más nuevos que el casco antiguo."
+    },
+    {
+      "name": "Bellaterra / Cerdanyola",
+      "en": "Where UAB is. Many UAB students live on campus at the Vila Universitària, which is quieter but further from Barcelona's nightlife.",
+      "es": "Donde está la UAB. Muchos estudiantes de la UAB viven en el campus, en la Vila Universitària, que es más tranquilo pero queda lejos del ambiente de Barcelona."
+    }
+  ],
+  "housing": {
+    "en": "Most universities don't house exchange students themselves: UPF, UB and UAB all point you to the Barcelona Centre Universitari (BCU) housing service, and UAB also has rooms on campus at the Vila Universitària. The Catalan government's study portal puts typical rent in Barcelona at €500 to €700 a month in 2026, and UPC says to have about three months' rent ready when you move in, because of the deposit. Start early: for September, don't leave it until August. Fake listings are common: in 2025 police arrested a man over about fifty fake rental scams in which the 'owner' was always abroad and asked for a deposit before any viewing, so never pay before you've seen the room or checked who owns it.",
+    "es": "La mayoría de universidades no alojan a los de intercambio: la UPF, la UB y la UAB te mandan al servicio de alojamiento del Barcelona Centre Universitari (BCU), y la UAB además tiene habitaciones en el campus, en la Vila Universitària. El portal de estudios de la Generalitat sitúa el alquiler habitual en Barcelona entre 500 € y 700 € al mes en 2026, y la UPC aconseja tener unos tres meses de alquiler ahorrados para entrar, por la fianza. Empieza pronto: si llegas en septiembre, no lo dejes para agosto. Hay muchos anuncios falsos: en 2025 la policía detuvo a un hombre por unas cincuenta estafas con pisos que no existían, en las que el 'propietario' siempre estaba fuera y pedía la fianza antes de enseñar nada, así que no pagues nunca sin haber visto la habitación o comprobado quién es el dueño."
+  },
+  "transport": {
+    "en": "If you're under 30, get the T-jove: 90 days of unlimited travel on metro, bus, tram and train across all zones. The ATM approved a price of €47.35 from 1 January 2027 (up from €45.50 in 2026), which is under €20 a month, but check t-mobilitat.cat for the current price. You load it onto a personalised T-mobilitat card (€4.70 in 2027) or a virtual card on an NFC phone, and the under-30 discount is applied automatically when you register. It's also valid at the airport stations on metro line L9 Sud.",
+    "es": "Si tienes menos de 30 años, sácate la T-jove: 90 días de viajes ilimitados en metro, bus, tranvía y tren por todas las zonas. La ATM aprobó un precio de 47,35 € desde el 1 de enero de 2027 (en 2026 costaba 45,50 €), o sea, menos de 20 € al mes, pero mira el precio actual en t-mobilitat.cat. Se carga en una T-mobilitat personalizada (4,70 € en 2027) o en una tarjeta virtual en un móvil con NFC, y el descuento de menores de 30 se aplica solo al registrarte. También vale en las estaciones del aeropuerto de la línea L9 Sud del metro."
+  },
+  "paperwork": [
+    {
+      "en": "Register on the padró (empadronament) at Barcelona City Council. Book an appointment online and bring your passport or ID. If you rent, you normally need a current tenancy agreement of at least six months (with an expired one, a recent rent receipt or utility bill as well), so ask your landlord about it before you sign. You need the padró for public healthcare and for your EU registration certificate.",
+      "es": "Empadrónate en el Ayuntamiento de Barcelona. Pide cita online y lleva el pasaporte o el DNI. Si alquilas, normalmente te piden un contrato en vigor de al menos seis meses (si está vencido, también un recibo reciente del alquiler o una factura de suministros), así que pregúntale a tu casero antes de firmar. Necesitas el padrón para la sanidad pública y para el certificado de registro de la UE."
+    },
+    {
+      "en": "EU students staying more than three months: apply for the certificate of registration as an EU citizen, which gives you your NIE number, within three months of arriving. Book an appointment at the police station online as soon as you can, because slots go fast, and pay the €12 fee (form 790, code 012) at a bank beforehand. Being on an EU exchange programme counts as proof of money and health cover.",
+      "es": "Si eres de la UE y te quedas más de tres meses, pide el certificado de registro de ciudadano de la UE, que lleva tu NIE, en los tres meses siguientes a tu llegada. Pide cita en la policía por internet cuanto antes, porque se agotan, y paga antes en el banco la tasa de 12 € (modelo 790, código 012). Estar en un programa de intercambio de la UE vale como prueba de medios y de cobertura sanitaria."
+    },
+    {
+      "en": "EU students: bring your European Health Insurance Card, requested from your home country's health service before you leave. UB, for example, also asks for accident and repatriation cover, and says ordinary travel insurance isn't accepted.",
+      "es": "Si eres de la UE, llévate la Tarjeta Sanitaria Europea, que se pide en tu país antes de salir. La UB, por ejemplo, también pide un seguro de accidentes y de repatriación, y avisa de que un seguro de viaje normal no sirve."
+    },
+    {
+      "en": "Non-EU students staying more than 90 days need a student stay authorisation for the length of the course, usually a student visa from the Spanish consulate. If your stay is longer than six months, apply for your TIE (foreigner identity card) within one month of entering Spain.",
+      "es": "Si no eres de la UE y te quedas más de 90 días, necesitas una autorización de estancia por estudios para todo el curso, normalmente un visado de estudios del consulado español. Si la estancia dura más de seis meses, pide la TIE (tarjeta de identidad de extranjero) en el mes siguiente a tu entrada en España."
+    }
+  ],
+  "budget": {
+    "en": "UPF's exchange fact sheet estimates about €800 to €1,050 a month if you live in a shared flat (€350 to €500 rent, €300 food, €50 transport, €200 other), or €950 to €1,350 in a residence hall. Rent on the private market is often higher than UPF's figure, so plan for the top of that range.",
+    "es": "Según la ficha de intercambio de la UPF, en piso compartido necesitas unos 800 € a 1.050 € al mes (350 € a 500 € de alquiler, 300 € de comida, 50 € de transporte y 200 € de otros gastos), o 950 € a 1.350 € en una residencia. En el mercado privado el alquiler suele ser más alto que lo que dice la UPF, así que cuenta con la parte alta.",
+    "url": "https://www.upf.edu/documents/d/incoming/factsheet-upf_2027_er"
+  },
+  "faqs": [
+    {
+      "q": {
+        "en": "Is Barcelona good for Erasmus?",
+        "es": "¿Merece la pena hacer el Erasmus en Barcelona?"
+      },
+      "a": {
+        "en": "It has a lot going for it: several big universities, a large international crowd, the beach and cheap transport if you're under 30. The downside is housing. Rooms are expensive and scams are common, so start your search early and never pay before checking the place is real.",
+        "es": "Tiene mucho a favor: varias universidades grandes, muchísima gente internacional, playa y transporte barato si tienes menos de 30 años. La pega es la vivienda. Las habitaciones son caras y hay muchas estafas, así que empieza a buscar pronto y no pagues nada sin comprobar que el piso existe."
+      }
+    },
+    {
+      "q": {
+        "en": "Do I need to speak Spanish or Catalan to study in Barcelona?",
+        "es": "¿Necesito hablar castellano o catalán para estudiar en Barcelona?"
+      },
+      "a": {
+        "en": "It depends on the university. At UAB most subjects are in Catalan or Spanish, with some in English. UPF teaches in all three languages and asks for B1 Spanish or Catalan, or B2 English. Catalan is widely used locally, but you can get by day to day with Spanish or English.",
+        "es": "Depende de la universidad. En la UAB la mayoría de asignaturas son en catalán o castellano, con algunas en inglés. La UPF da clases en los tres idiomas y pide un B1 de castellano o catalán, o un B2 de inglés. En la calle se usa mucho el catalán, pero en el día a día te apañas con castellano o inglés."
+      }
+    },
+    {
+      "q": {
+        "en": "How much money do I need per month in Barcelona?",
+        "es": "¿Cuánto dinero necesito al mes en Barcelona?"
+      },
+      "a": {
+        "en": "UPF estimates about €800 to €1,050 a month in a shared flat, while UPC tells its incoming students to budget at least €1,300 to €1,500. The gap is mostly rent: the Catalan government's study portal puts typical rent at €500 to €700 a month. Transport is cheap, as the T-jove comes to under €20 a month at the 2027 price.",
+        "es": "La UPF calcula unos 800 € a 1.050 € al mes en piso compartido, y la UPC aconseja a sus estudiantes de intercambio contar con al menos 1.300 € a 1.500 €. La diferencia es sobre todo el alquiler: el portal de estudios de la Generalitat lo sitúa entre 500 € y 700 € al mes. El transporte sale barato, porque con el precio de 2027 la T-jove se queda en menos de 20 € al mes."
+      }
+    },
+    {
+      "q": {
+        "en": "Where do Erasmus students live in Barcelona?",
+        "es": "¿Dónde viven los Erasmus en Barcelona?"
+      },
+      "a": {
+        "en": "Eixample and Gràcia are popular all-rounders, Ciutat Vella is handy for UB and UPF's Ciutadella campus, and Poblenou is close to the beach and UPF. If you're at UAB, living on campus at the Vila Universitària in Bellaterra saves a daily commute.",
+        "es": "El Eixample y Gràcia son opciones que van bien para casi todo, Ciutat Vella te queda cerca de la UB y del campus de la Ciutadella de la UPF, y el Poblenou está al lado de la playa y de la UPF. Si vas a la UAB, vivir en la Vila Universitària, en Bellaterra, te ahorra el trayecto diario."
+      }
+    },
+    {
+      "q": {
+        "en": "When does the semester start in Barcelona?",
+        "es": "¿Cuándo empieza el semestre en Barcelona?"
+      },
+      "a": {
+        "en": "It varies. At UAB the 2026/27 first semester runs from 9 September 2026 to 5 February 2027 and the second from 8 February to 2 July 2027 (provisional dates). UPF works in three terms instead: September to December, January to March and April to June.",
+        "es": "Depende. En la UAB, el primer semestre de 2026/27 va del 9 de septiembre de 2026 al 5 de febrero de 2027 y el segundo, del 8 de febrero al 2 de julio de 2027 (fechas provisionales). La UPF, en cambio, va por trimestres: de septiembre a diciembre, de enero a marzo y de abril a junio."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "Ara: 2027 Barcelona transport fares, T-jove keeps 50% discount (December 2026)",
+      "url": "https://en.ara.cat/society/transport-prices-rise-4-2-in-2027-but-the-t-usual-and-the-t-jove-maintain-the-50-discount_1_5943986.html"
+    },
+    {
+      "label": "T-mobilitat: T-jove for under 30s",
+      "url": "https://t-mobilitat.cat/en/web/t-mobilitat/fares/t-jove"
+    },
+    {
+      "label": "Barcelona City Council: certificate of registration as an EU national",
+      "url": "https://www.barcelona.cat/internationalwelcome/en/certificate-registration-eu-national"
+    },
+    {
+      "label": "Barcelona City Council: registering on the municipal register (padró)",
+      "url": "https://www.barcelona.cat/internationalwelcome/en/registration-barcelona-municipal-register-residents"
+    },
+    {
+      "label": "UPF: registration for EU students",
+      "url": "https://www.upf.edu/en/web/barcelona/visats"
+    },
+    {
+      "label": "UPF: exchange fact sheet (calendar, languages, costs)",
+      "url": "https://www.upf.edu/documents/d/incoming/factsheet-upf_2027_er"
+    },
+    {
+      "label": "UAB: exchange fact sheet 2026/27",
+      "url": "https://www.uab.cat/doc/uabfactsheet2026_27"
+    },
+    {
+      "label": "University of Barcelona: arriving at the UB (insurance, housing)",
+      "url": "https://www.ub.edu/mobilitat-internacional/en/incoming-students/information-students-other-universities/arriving-ub"
+    },
+    {
+      "label": "UPC: cost of living and prices",
+      "url": "https://www.upc.edu/sri/en/mobility_office/students-mobility-office/incomings/studying-at-the-upc/copy_of_cost-of-living-and-prices"
+    },
+    {
+      "label": "Study in Catalonia (Generalitat): cost of living 2026",
+      "url": "https://studyincatalonia.gencat.cat/en/living-in-catalonia/practical-information/cost-living/"
+    },
+    {
+      "label": "Uniplaces: Erasmus in Barcelona student guide (2026)",
+      "url": "https://www.uniplaces.com/city-explorer/erasmus-in-barcelona-student-guide/"
+    },
+    {
+      "label": "Ara: arrest over fifty fake rental scams in Barcelona (May 2025)",
+      "url": "https://en.ara.cat/society/arrested-for-fifty-scams-involving-fake-rentals-in-barcelona_1_5383489.html"
+    },
+    {
+      "label": "Spanish Ministry of Foreign Affairs: TIE for stays over six months",
+      "url": "https://www.exteriores.gob.es/Embajadas/ottawa/es/ServiciosConsulares/Paginas/Tarjeta-de-Identidad-de-Extranjero-%28TIE%29.aspx"
+    }
+  ]
+}
