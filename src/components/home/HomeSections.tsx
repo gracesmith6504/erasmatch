@@ -216,7 +216,7 @@ export const HomeDirectMessages = ({ primaryHref }: HomeSectionsProps) => (
           <MessageCircle className="h-4 w-4 text-[#F6C945]" aria-hidden="true" /> Direct messages
         </span>
         <h2 className="mt-5 font-display text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] [text-wrap:balance] sm:text-5xl">
-          Message anyone going. Just the two of you.
+          Message anyone who's going.
         </h2>
         <p className="mt-5 max-w-lg text-lg leading-relaxed text-[#19202C]/85">
           Found someone at your uni or landing the same week? Send them a message straight from their profile.

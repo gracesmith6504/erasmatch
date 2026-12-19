@@ -130,7 +130,7 @@ export function buildEmail(
             <tr><td style="padding:20px;">
               <p style="margin:0 0 6px 0;font-size:16px;font-weight:700;color:#111827;">📶 Land with data that works</p>
               <p style="margin:0 0 16px 0;font-size:14px;line-height:1.5;color:#4B5563;">Skip the airport SIM queue. Install an eSIM${forCountry} at home and you're online the moment you land. <strong>${esim.discount}, applied automatically at checkout.</strong></p>
-              <a href="${esc(esim.url)}" rel="sponsored" style="display:inline-block;background-color:#1e293b;color:#ffffff;padding:12px 28px;border-radius:50px;text-decoration:none;font-weight:700;font-size:15px;">${esimLabel} &rarr;</a>
+              <a href="${esc(esim.url)}" rel="sponsored" style="display:inline-block;background-color:#19202C;color:#ffffff;padding:12px 28px;border-radius:50px;text-decoration:none;font-weight:700;font-size:15px;">${esimLabel} &rarr;</a>
               <p style="margin:10px 0 0 0;font-size:11px;color:#9CA3AF;">Airalo is an ErasMatch partner. If you buy through this link we may earn a small commission, at no extra cost to you.</p>
             </td></tr>
           </table>
@@ -155,8 +155,8 @@ export function buildEmail(
   <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#f4f5f7;padding:40px 16px;">
     <tr><td align="center">
       <table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background-color:#ffffff;border-radius:16px;overflow:hidden;">
-        <tr><td style="background-color:#1e293b;padding:24px 36px;text-align:center;">
-          <h1 style="margin:0;font-size:22px;font-weight:800;letter-spacing:-0.3px;"><span style="color:#3B82F6;">Eras</span><span style="color:#22C55E;">Match</span></h1>
+        <tr><td style="background-color:#19202C;padding:24px 36px;text-align:center;">
+          <h1 style="margin:0;font-size:22px;font-weight:800;letter-spacing:-0.3px;"><span style="color:#ffffff;">Eras</span><span style="color:#F6C945;">Match</span></h1>
         </td></tr>
 
         <tr><td style="padding:28px 36px 0 36px;">
@@ -168,21 +168,21 @@ export function buildEmail(
           <table cellpadding="0" cellspacing="0" width="100%" style="background-color:#f8fafc;border-radius:12px;border:1px solid #e2e8f0;">
             <tr><td style="padding:20px;">
               ${peopleBlock}
-              <a href="${studentsUrl}" style="display:inline-block;background-color:#22C55E;color:#ffffff;padding:12px 28px;border-radius:50px;text-decoration:none;font-weight:700;font-size:15px;">Say hi before you land &rarr;</a>
+              <a href="${studentsUrl}" style="display:inline-block;background-color:#2F5AE3;color:#ffffff;padding:12px 28px;border-radius:50px;text-decoration:none;font-weight:700;font-size:15px;">Say hi before you land &rarr;</a>
             </td></tr>
           </table>
         </td></tr>
 
 ${esimBlock}
 ${needsPhoto ? `        <tr><td style="padding:16px 36px 0 36px;">
-          <p style="margin:0;font-size:14px;line-height:1.6;color:#4B5563;">📸 You don't have a photo yet. People are more likely to say hi back when they can see who you are. <a href="${photoUrl}" style="color:#22C55E;font-weight:600;">Add a photo</a></p>
+          <p style="margin:0;font-size:14px;line-height:1.6;color:#4B5563;">📸 You don't have a photo yet. People are more likely to say hi back when they can see who you are. <a href="${photoUrl}" style="color:#2F5AE3;font-weight:600;">Add a photo</a></p>
         </td></tr>
 ` : ""}        <tr><td style="padding:16px 36px 28px 36px;">
-          <p style="margin:0;font-size:14px;line-height:1.6;color:#4B5563;">💬 Your ${city} group chat is the easiest place to plan a first-week meetup. <a href="${groupsUrl}" style="color:#22C55E;font-weight:600;">Open the group chat</a></p>
+          <p style="margin:0;font-size:14px;line-height:1.6;color:#4B5563;">💬 Your ${city} group chat is the easiest place to plan a first-week meetup. <a href="${groupsUrl}" style="color:#2F5AE3;font-weight:600;">Open the group chat</a></p>
         </td></tr>
 
         <tr><td style="padding:20px 36px 24px 36px;border-top:1px solid #e5e7eb;" align="center">
-          <p style="margin:0 0 6px 0;font-size:13px;font-weight:600;color:#9CA3AF;"><span style="color:#3B82F6;">Eras</span><span style="color:#22C55E;">Match</span></p>
+          <p style="margin:0 0 6px 0;font-size:13px;font-weight:600;color:#9CA3AF;"><span style="color:#19202C;">ErasMatch</span></p>
           <p style="margin:0;font-size:11px;color:#9CA3AF;">You're getting this because your arrival date on ErasMatch is coming up. <a href="${prefsUrl}" style="color:#9CA3AF;text-decoration:underline;">Email preferences</a></p>
         </td></tr>
       </table>
