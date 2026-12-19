@@ -1,0 +1,209 @@
+{
+  "slug": "amsterdam",
+  "checked": "2026-12",
+  "intro": {
+    "en": "Amsterdam is a big, international student city: the University of Amsterdam alone has more than 15,000 international students, and most exchange courses are taught in English. It is expensive, mainly because of rent, and finding a room is usually the hardest part of the move. Day to day, most students get around by bike.",
+    "es": "Ámsterdam es una ciudad universitaria grande y muy internacional: solo la Universidad de Ámsterdam tiene más de 15.000 estudiantes internacionales, y la mayoría de asignaturas para estudiantes de intercambio se imparten en inglés. Es cara, sobre todo por el alquiler, y encontrar habitación suele ser lo más difícil de la mudanza. En el día a día, casi todo el mundo se mueve en bici."
+  },
+  "universities": [
+    {
+      "name": "University of Amsterdam (Universiteit van Amsterdam, UvA)",
+      "en": "Large research university with four campuses in the city, including Roeterseiland in the centre and Science Park in the east. It offers 88 English-taught programmes.",
+      "es": "Gran universidad de investigación con cuatro campus en la ciudad, entre ellos Roeterseiland, en el centro, y Science Park, en el este. Ofrece 88 programas en inglés.",
+      "url": "https://www.uva.nl/exchange",
+      "nameEs": "Universidad de Ámsterdam (Universiteit van Amsterdam, UvA)"
+    },
+    {
+      "name": "Vrije Universiteit Amsterdam (VU Amsterdam)",
+      "en": "Research university in Buitenveldert, in the south of the city. Exchange students can choose from about 1,100 Bachelor's and Master's courses in English.",
+      "es": "Universidad de investigación en Buitenveldert, al sur de la ciudad. Los estudiantes de intercambio pueden elegir entre unas 1.100 asignaturas de grado y máster en inglés.",
+      "url": "https://www.vu.nl/exchange"
+    },
+    {
+      "name": "Amsterdam University of Applied Sciences (Hogeschool van Amsterdam, AUAS)",
+      "en": "University of applied sciences with exchange options in nine subject areas, including business, IT, health, education, sport and technology.",
+      "es": "Universidad de ciencias aplicadas con opciones de intercambio en nueve áreas, entre ellas empresa, informática, salud, educación, deporte y tecnología.",
+      "url": "https://www.amsterdamuas.com/study/education/exchange",
+      "nameEs": "Universidad de Ciencias Aplicadas de Ámsterdam (Hogeschool van Amsterdam, AUAS)"
+    },
+    {
+      "name": "Inholland University of Applied Sciences",
+      "en": "University of applied sciences with an Amsterdam campus in the new Sluisbuurt district, where it rents studios to exchange students right next to campus.",
+      "es": "Universidad de ciencias aplicadas con campus en Ámsterdam, en el nuevo barrio de Sluisbuurt, donde alquila estudios a estudiantes de intercambio justo al lado del campus.",
+      "url": "https://www.inholland.nl/inhollandcom/exchange/",
+      "nameEs": "Universidad de Ciencias Aplicadas Inholland"
+    }
+  ],
+  "neighbourhoods": [
+    {
+      "name": "Oud-West",
+      "en": "Mid-priced area with lots of students, five to ten minutes from the centre.",
+      "es": "Zona de precio medio con muchos estudiantes, a entre cinco y diez minutos del centro."
+    },
+    {
+      "name": "De Pijp",
+      "en": "Once fairly cheap, now trendy and gentrifying. Lots of students live here, five to ten minutes from the centre.",
+      "es": "Antes era bastante barato y ahora está de moda y aburguesándose. Viven muchos estudiantes, a entre cinco y diez minutos del centro."
+    },
+    {
+      "name": "Watergraafsmeer / Science Park",
+      "en": "Quiet area in the east, about 20 minutes from the centre. Science Park has around 1,000 student rooms, its own train station and the UvA science faculty.",
+      "es": "Zona tranquila del este, a unos 20 minutos del centro. En Science Park hay unas 1.000 habitaciones para estudiantes, estación de tren propia y la facultad de ciencias de la UvA."
+    },
+    {
+      "name": "Oost / Kattenburg",
+      "en": "Five to ten minutes from the centre, with the Bijltjespad and Kattenburg flats that the UvA reserves for international students.",
+      "es": "A entre cinco y diez minutos del centro, con los pisos de Bijltjespad y Kattenburg que la UvA reserva para estudiantes internacionales."
+    },
+    {
+      "name": "Diemen",
+      "en": "Quiet suburb just outside the city, with a large student complex on Rode Kruislaan (five blocks, about 900 students). About 10 minutes to the city by train or 30 by bike.",
+      "es": "Municipio tranquilo justo a las afueras, con un gran complejo de estudiantes en Rode Kruislaan (cinco bloques, unos 900 estudiantes). A unos 10 minutos de la ciudad en tren o 30 en bici."
+    }
+  ],
+  "housing": {
+    "en": "Housing is the hardest part of moving to Amsterdam because demand is far higher than supply, so start early and try to have a place before you arrive. Your host university's housing office is the safest route: the UvA, for example, charges a non-refundable fee of €245 for one semester (€485 for two), rents run from €400 to €1,000 a month including bills, and deposits depend on the provider, from none up to €1,500. By law, landlords can't ask for more than two months' basic rent as a deposit. If you search privately, the city's I amsterdam site lists platforms such as Kamernet, Pararius, HousingAnywhere and the Studentenwoningweb waiting list, and !WOON gives tenants free advice. Watch out for scams: students are sometimes targeted, and a deal that looks too cheap usually isn't real.",
+    "es": "El alojamiento es lo más difícil de mudarse a Ámsterdam porque hay mucha más demanda que oferta, así que empieza pronto e intenta tener sitio antes de llegar. Lo más seguro es pasar por la oficina de alojamiento de tu universidad: la UvA, por ejemplo, cobra una tasa no reembolsable de 245 € por un semestre (485 € por dos), los alquileres van de 400 € a 1.000 € al mes con gastos incluidos y la fianza depende del proveedor, desde nada hasta 1.500 €. Por ley, el casero no puede pedirte más de dos meses de alquiler básico como fianza. Si buscas por tu cuenta, la web municipal I amsterdam recomienda plataformas como Kamernet, Pararius, HousingAnywhere y la lista de espera de Studentenwoningweb, y !WOON asesora gratis a los inquilinos. Ojo con las estafas: a veces van a por estudiantes, y un chollo demasiado barato normalmente no es real."
+  },
+  "transport": {
+    "en": "Most students get around by bike, and the UvA says a second-hand one costs about €100 to €200. For trams, buses and metro, GVB's unlimited monthly pass is due to drop from €129 to €126 a month in January 2027, according to regional broadcaster NH Nieuws, so check gvb.nl for the current price. From Schiphol airport, the NS train to Amsterdam Centraal takes 14 to 17 minutes. NS fares rise by an average of 4.7% from January 2027, so check the fare in the NS app or at the ticket machine.",
+    "es": "La mayoría de estudiantes se mueve en bici, y según la UvA una de segunda mano cuesta entre 100 € y 200 €. Para tranvía, bus y metro, el abono mensual ilimitado de GVB bajará de 129 € a 126 € al mes en enero de 2027, según la cadena regional NH Nieuws, así que confirma el precio en gvb.nl. Desde el aeropuerto de Schiphol, el tren de NS a Amsterdam Centraal tarda entre 14 y 17 minutos. Las tarifas de NS suben de media un 4,7 % desde enero de 2027, así que mira el precio en la app de NS o en la máquina de billetes."
+  },
+  "paperwork": [
+    {
+      "en": "If you'll live in the Netherlands for more than four months, register in person with the municipality (gemeente) where you live within five days of arriving. It's free, and you can only do it once your rental contract has started.",
+      "es": "Si vas a vivir en Países Bajos más de cuatro meses, empadrónate en persona en el ayuntamiento (gemeente) donde vivas en los cinco días siguientes a tu llegada. Es gratis, y solo puedes hacerlo cuando ya haya empezado tu contrato de alquiler."
+    },
+    {
+      "en": "Staying less than four months? You don't register as a resident, but you can register at one of the 19 RNI municipalities instead.",
+      "es": "¿Te quedas menos de cuatro meses? No te empadronas como residente, pero puedes inscribirte en uno de los 19 ayuntamientos RNI."
+    },
+    {
+      "en": "If your university runs registration days at the start of the semester, use them instead of a regular council appointment. You usually pre-register online first, and at AUAS you get your citizen service number (BSN) on the day rather than weeks later.",
+      "es": "Si tu universidad organiza días de registro al empezar el semestre, apúntate en vez de pedir cita normal en el ayuntamiento. Normalmente hay que hacer antes una preinscripción online, y en la AUAS te dan el número de ciudadano (BSN) ese mismo día en lugar de semanas después."
+    },
+    {
+      "en": "Bring your EHIC if you're only studying, and the UvA recommends extra private insurance for things it doesn't cover, such as repatriation. If you take a job, paid internship or volunteer work, Dutch basic health insurance (basisverzekering) becomes compulsory.",
+      "es": "Si solo vas a estudiar, lleva tu Tarjeta Sanitaria Europea; la UvA recomienda además un seguro privado para lo que no cubre, como la repatriación. Si trabajas, haces prácticas pagadas o voluntariado, el seguro médico básico neerlandés (basisverzekering) pasa a ser obligatorio."
+    }
+  ],
+  "budget": {
+    "en": "The University of Amsterdam tells students to budget €975 to €1,500 a month including rent, with rent alone at €650 to €1,200 and general living costs at €400 to €500.",
+    "es": "La Universidad de Ámsterdam recomienda calcular entre 975 € y 1.500 € al mes con el alquiler incluido: solo el alquiler va de 650 € a 1.200 €, y los gastos del día a día de 400 € a 500 €.",
+    "url": "https://www.uva.nl/en/education/practical-information/living-in-amsterdam/living-expenses/living-expenses.html"
+  },
+  "faqs": [
+    {
+      "q": {
+        "en": "Is Amsterdam good for Erasmus?",
+        "es": "¿Merece la pena Ámsterdam para el Erasmus?"
+      },
+      "a": {
+        "en": "For many students, yes: teaching is largely in English, there is a big international crowd and the city is easy to get around by bike. The downsides are cost and housing, which is scarce and expensive, so sort out a room as early as you can.",
+        "es": "Para mucha gente, sí: casi todo se enseña en inglés, hay mucha gente internacional y la ciudad se recorre fácil en bici. Lo malo es el coste y el alojamiento, que escasea y es caro, así que busca habitación lo antes posible."
+      }
+    },
+    {
+      "q": {
+        "en": "Do I need to speak Dutch to study in Amsterdam?",
+        "es": "¿Tengo que hablar neerlandés para estudiar en Ámsterdam?"
+      },
+      "a": {
+        "en": "Not for most courses. The UvA offers 88 English-taught programmes and VU Amsterdam lists about 1,100 courses in English for exchange students. Medical internships do need good Dutch, and the UvA runs Dutch language courses if you want to learn.",
+        "es": "Para la mayoría de asignaturas, no. La UvA ofrece 88 programas en inglés y la VU tiene unas 1.100 asignaturas en inglés para estudiantes de intercambio. Las prácticas de medicina sí piden buen nivel de neerlandés, y la UvA tiene cursos si quieres aprenderlo."
+      }
+    },
+    {
+      "q": {
+        "en": "Where do Erasmus students live in Amsterdam?",
+        "es": "¿Dónde viven los Erasmus en Ámsterdam?"
+      },
+      "a": {
+        "en": "Many live in university-linked housing such as Science Park, Bijltjespad in Oost or Rode Kruislaan in Diemen. Others rent rooms privately in areas like Oud-West or De Pijp.",
+        "es": "Muchos viven en alojamientos vinculados a la universidad, como Science Park, Bijltjespad en Oost o Rode Kruislaan en Diemen. Otros alquilan habitación por su cuenta en barrios como Oud-West o De Pijp."
+      }
+    },
+    {
+      "q": {
+        "en": "How much money do I need per month in Amsterdam?",
+        "es": "¿Cuánto dinero necesito al mes en Ámsterdam?"
+      },
+      "a": {
+        "en": "The UvA's estimate is €975 to €1,500 a month including rent. Rent is the biggest chunk at €650 to €1,200, so where you live makes the biggest difference. Add one-off costs like a bike, housing fees and a deposit.",
+        "es": "La UvA calcula entre 975 € y 1.500 € al mes con el alquiler incluido. El alquiler se lleva la mayor parte, de 650 € a 1.200 €, así que dónde vivas es lo que más cambia la cuenta. Suma gastos puntuales como la bici, las tasas del alojamiento y la fianza."
+      }
+    },
+    {
+      "q": {
+        "en": "When does the semester start in Amsterdam?",
+        "es": "¿Cuándo empieza el semestre en Ámsterdam?"
+      },
+      "a": {
+        "en": "At the UvA, the first semester runs from September to January and the second from February to June. Each semester is split into blocks of eight, eight and four weeks. Check exact dates with your host university, as they vary by year and faculty.",
+        "es": "En la UvA, el primer semestre va de septiembre a enero y el segundo de febrero a junio. Cada semestre se divide en bloques de ocho, ocho y cuatro semanas. Confirma las fechas exactas con tu universidad de destino, porque cambian según el año y la facultad."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "University of Amsterdam: living expenses",
+      "url": "https://www.uva.nl/en/education/practical-information/living-in-amsterdam/living-expenses/living-expenses.html"
+    },
+    {
+      "label": "University of Amsterdam: Studying in Amsterdam, exchange programmes 2027/28 (PDF)",
+      "url": "https://www.uva.nl/binaries/content/assets/uva/en/education/exchange/general/studying-in-amsterdam---exchange-programmes-2027-2028.pdf"
+    },
+    {
+      "label": "University of Amsterdam: Amsterdam neighbourhoods",
+      "url": "https://www.uva.nl/en/education/bachelor-s/practical-matters/living-in-amsterdam/amsterdam-neighbourhoods"
+    },
+    {
+      "label": "University of Amsterdam: costs of UvA student housing",
+      "url": "https://uva.nl/en/education/practical-information/housing/costs/costs-of-uva-student-housing.html"
+    },
+    {
+      "label": "University of Amsterdam: health insurance for EU students",
+      "url": "https://student.uva.nl/en/information/health-insurance-for-eu-students"
+    },
+    {
+      "label": "VU Amsterdam: exchange programme",
+      "url": "https://www.vu.nl/exchange"
+    },
+    {
+      "label": "Amsterdam University of Applied Sciences: exchange",
+      "url": "https://www.amsterdamuas.com/study/education/exchange"
+    },
+    {
+      "label": "Amsterdam University of Applied Sciences: register with the municipality",
+      "url": "https://amsterdamuas.com/study/international-admissions/upon-arrival/register-with-the-municipality"
+    },
+    {
+      "label": "Inholland: exchange student housing in Amsterdam (Sluisbuurt)",
+      "url": "https://inholland.nl/inhollandcom/student-life-and-housing/student-housing/amsterdam/exchange"
+    },
+    {
+      "label": "I amsterdam: find student accommodation",
+      "url": "https://iamsterdam.com/en/live-work-study/study/find-student-accommodation"
+    },
+    {
+      "label": "I amsterdam: from Schiphol to Amsterdam",
+      "url": "https://www.iamsterdam.com/en/travel-stay/getting-around/from-schiphol-to-amsterdam"
+    },
+    {
+      "label": "NH Nieuws: GVB lowers monthly pass price for 2027 (Nov 2026)",
+      "url": "https://www.nhnieuws.nl/nieuws/365396/gvb-verlaagt-maandabonnement-maar-ov-tarief-stijgt-in-2027"
+    },
+    {
+      "label": "Netherlands Worldwide: when do I have to register with a Dutch municipality?",
+      "url": "https://netherlandsworldwide.nl/personal-records-database-brp/when-register"
+    },
+    {
+      "label": "Rijksoverheid: rules for landlords (deposit cap)",
+      "url": "https://www.rijksoverheid.nl/vraag-en-antwoord/woning-verhuren/regels-voor-verhuurders-en-verhuurbemiddelaars"
+    },
+    {
+      "label": "NL Times: NS raises ticket prices 4.7% from January 2027 (Oct 2026)",
+      "url": "https://nltimes.nl/2026/10/20/dutch-rail-operator-ns-raise-ticket-prices-47-starting-january-2027"
+    }
+  ]
+}

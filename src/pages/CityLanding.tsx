@@ -9,9 +9,11 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { ArrowRight, BedDouble, CalendarDays, Check, GraduationCap, Home, Lightbulb, MessageCircle, Search, Users } from "lucide-react";
 import { SEO } from "@/components/SEO";
 import { cityAlternates, cityDescription, cityJsonLd, cityPath, cityTitle, hasSpanish, intakeYear } from "@/lib/citySeo";
-import { CITY_UI, cityFaqs, local, roomRange, roomSource, type CityLang } from "@/lib/cityCopy";
+import { CITY_UI, allCityFaqs, local, roomRange, roomSource, type CityLang } from "@/lib/cityCopy";
 import { ESimRecommendation } from "@/components/esim/ESimRecommendation";
 import { CityUniversities } from "@/components/city/CityUniversities";
+import { CityGuide } from "@/components/city/CityGuide";
+import { getCityGuide } from "@/data/cityGuides";
 
 const AVATAR_COLORS = ["#F6C945", "#2F5AE3", "#F2564A", "#10B981", "#8B5CF6"];
 
@@ -45,9 +47,10 @@ const CityLanding = () => {
   const l = local(cityInfo, lang);
   const year = intakeYear();
   const room = roomRange(cityInfo, lang);
-  const faqs = [...cityFaqs(cityInfo, lang, year), ...(lang === "es" ? cityInfo.es?.faqs ?? [] : cityInfo.faqs)];
+  const faqs = allCityFaqs(cityInfo, lang, year);
   const otherCities = cityLandingData.filter((c) => c.slug !== cityInfo.slug && (lang === "en" || hasSpanish(c)));
   const budget = cityInfo.room?.kind === "budget";
+  const guide = getCityGuide(cityInfo.slug);
 
   // Wait for auth before choosing where the buttons go: signed-in people go
   // straight to the city's students.
@@ -273,6 +276,9 @@ const CityLanding = () => {
           )}
         </dl>
       </section>
+
+      {/* Practical guide (biggest cities only) */}
+      {guide && <CityGuide guide={guide} lang={lang} cityName={l.name} />}
 
       {/* FAQ */}
       <section className="mx-auto max-w-3xl px-5 py-14 sm:px-8 md:py-20">

@@ -1,0 +1,215 @@
+{
+  "slug": "berlin",
+  "checked": "2026-12",
+  "intro": {
+    "en": "Berlin has several big universities and a large exchange scene, and Freie Universität describes itself as one of the most popular German universities with Erasmus students. Much teaching is in German, though many departments run courses in English, and HU and TU both offer German courses before term. One university puts student living costs at around €1,000 a month, but affordable long-term rooms are hard to find.",
+    "es": "Berlín tiene varias universidades grandes y mucho ambiente de intercambio, y la Freie Universität dice ser una de las universidades alemanas más populares entre los Erasmus. Gran parte de la docencia es en alemán, aunque muchos departamentos tienen asignaturas en inglés, y tanto la HU como la TU ofrecen cursos de alemán antes de empezar. Una de sus universidades calcula unos 1.000 € al mes de coste de vida, pero encontrar una habitación asequible para varios meses es complicado."
+  },
+  "universities": [
+    {
+      "name": "Freie Universität Berlin (FU)",
+      "en": "Large research university in the south-west of the city, popular with Erasmus students. Orientation runs in the first week of each semester.",
+      "es": "Gran universidad de investigación en el suroeste de la ciudad, muy popular entre los Erasmus. La orientación es la primera semana de cada semestre.",
+      "url": "https://www.fu-berlin.de/en/studium/international/studium_fu/auslandssemester/erasmus_in/index.html"
+    },
+    {
+      "name": "Humboldt-Universität zu Berlin (HU)",
+      "en": "Historic university with three campuses: Mitte (law, humanities and social sciences), Nord and Adlershof. Not every department teaches in English, especially at undergraduate level.",
+      "es": "Universidad histórica con tres campus: Mitte (derecho, humanidades y ciencias sociales), Nord y Adlershof. No todos los departamentos dan clases en inglés, sobre todo en grado.",
+      "url": "https://www.hu-berlin.de/en/university/international/coming-to-hu/overview"
+    },
+    {
+      "name": "Technische Universität Berlin (TU)",
+      "en": "Technical university where most Bachelor's and Master's programmes are taught in German. Its Erasmus fact sheet asks for B1 German, with conditional acceptance possible at A2, and it runs a paid German course before each semester.",
+      "es": "Universidad técnica donde la mayoría de grados y másteres se imparten en alemán. Su ficha Erasmus pide un B1 de alemán, con admisión condicional posible con un A2, y organiza un curso de alemán de pago antes de cada semestre.",
+      "url": "https://www.tu.berlin/en/international/students-1/international-students/exchange-studies-at-tu-berlin/exchange-application"
+    },
+    {
+      "name": "HTW Berlin (University of Applied Sciences)",
+      "en": "University of applied sciences with partnerships with over 180 institutions and English-taught courses for exchange students through its HORIZON programme.",
+      "es": "Universidad de ciencias aplicadas con más de 180 universidades socias y asignaturas en inglés para estudiantes de intercambio a través de su programa HORIZON.",
+      "url": "https://www.htw-berlin.de/en/international/pathways-to-htw-berlin/student-exchange-programmes-at-htw-berlin/",
+      "nameEs": "HTW Berlin (Universidad de Ciencias Aplicadas)"
+    }
+  ],
+  "neighbourhoods": [
+    {
+      "name": "Neukölln",
+      "en": "Diverse, creative area with markets, street food and vintage shops, and without the higher rents of more central districts.",
+      "es": "Barrio diverso y creativo, con mercados, comida callejera y tiendas vintage, y sin los alquileres más altos de las zonas más céntricas."
+    },
+    {
+      "name": "Friedrichshain-Kreuzberg",
+      "en": "Young and lively, known for nightlife, street art and markets, with U-Bahn and S-Bahn links.",
+      "es": "Joven y animado, famoso por la vida nocturna, el arte urbano y los mercados, y bien conectado por U-Bahn y S-Bahn."
+    },
+    {
+      "name": "Wedding",
+      "en": "Culturally diverse part of the Mitte district, with rents generally lower than in many central areas.",
+      "es": "Zona culturalmente diversa del distrito de Mitte, con alquileres en general más bajos que en muchas zonas céntricas."
+    },
+    {
+      "name": "Steglitz-Zehlendorf / Schlachtensee",
+      "en": "Quiet, green area with lakes and parks in the south-west. Studentendorf Schlachtensee, a student village open to students at any Berlin university, is here, about 30 minutes from FU by public transport.",
+      "es": "Zona tranquila y verde del suroeste, con lagos y parques. Aquí está el Studentendorf Schlachtensee, una residencia abierta a estudiantes de cualquier universidad de Berlín, a unos 30 minutos de la FU en transporte público."
+    },
+    {
+      "name": "Adlershof",
+      "en": "South-east district with an HU campus and the Adlershof student village, which HU exchange students can apply for.",
+      "es": "Zona del sureste con un campus de la HU y la residencia de estudiantes de Adlershof, que pueden pedir los estudiantes de intercambio de la HU."
+    }
+  ],
+  "housing": {
+    "en": "Dorm places for exchange students are limited and not guaranteed, and you usually apply through your host university rather than directly with the Studierendenwerk (HU and TU both work this way, and HU's usual deadline for the winter semester is the end of May). Many students end up in a shared flat (WG), found on sites such as WG-Gesucht, with rooms at around €650 a month according to FU. Expect a deposit (Kaution) of two to three months' rent, but TU advises against paying a deposit or rent in advance. If you need to search on the spot, TU suggests a hostel or staying with friends for the first few days.",
+    "es": "Las plazas en residencia para estudiantes de intercambio son pocas y no están garantizadas, y normalmente se piden a través de tu universidad de destino, no directamente al Studierendenwerk (así funcionan la HU y la TU, y en la HU el plazo habitual para el semestre de invierno acaba a finales de mayo). Mucha gente acaba en un piso compartido (WG), que se busca en webs como WG-Gesucht, con habitaciones de unos 650 € al mes según la FU. Cuenta con una fianza (Kaution) de dos o tres meses de alquiler, pero la TU desaconseja pagar fianza o alquiler por adelantado. Si tienes que buscar allí, la TU recomienda un hostal o quedarte con amigos los primeros días."
+  },
+  "transport": {
+    "en": "At FU, every student, exchange students included, pays for the Deutschlandsemesterticket in the semester fees: about €230 a semester (FU lists €226.80 for summer 2027). Its price is tied to the Deutschlandticket, which goes up in January 2027, so it may rise. It's a digital ticket in the S-Bahn Berlin app and covers local and regional transport across Germany, but not long-distance trains such as ICE or IC. From BER airport, the FEX Airport Express reaches Berlin Hauptbahnhof in about 23 minutes and runs every 15 minutes for most of the day. You need an ABC ticket.",
+    "es": "En la FU, todos los estudiantes, también los de intercambio, pagan el Deutschlandsemesterticket dentro de las tasas del semestre: unos 230 € por semestre (la FU indica 226,80 € para el verano de 2027). Su precio va ligado al del Deutschlandticket, que sube en enero de 2027, así que podría encarecerse. Es un billete digital en la app de S-Bahn Berlin y vale para el transporte local y regional de toda Alemania, pero no para trenes de larga distancia como el ICE o el IC. Desde el aeropuerto BER, el FEX Airport Express llega a Berlin Hauptbahnhof en unos 23 minutos y pasa cada 15 minutos casi todo el día. Necesitas un billete ABC."
+  },
+  "paperwork": [
+    {
+      "en": "Register your address (Anmeldung) at any Bürgeramt within 14 days of moving in. It's free and you get a registration certificate (Meldebestätigung). You don't need to register if you stay less than three months.",
+      "es": "Empadrónate (Anmeldung) en cualquier Bürgeramt en los 14 días siguientes a mudarte. Es gratis y te dan un certificado de empadronamiento (Meldebestätigung). Si te quedas menos de tres meses, no hace falta."
+    },
+    {
+      "en": "Before enrolment, email your EHIC, ID and Erasmus confirmation to one German public health insurer (FU names AOK, TK or BARMER) to get the exemption certificate your university needs. Allow four to six weeks.",
+      "es": "Antes de matricularte, manda por email tu Tarjeta Sanitaria Europea, tu documento de identidad y la confirmación Erasmus a una aseguradora pública alemana (la FU menciona AOK, TK o BARMER) para conseguir el certificado de exención que pide la universidad. Cuenta con cuatro a seis semanas."
+    },
+    {
+      "en": "After your first registration in Germany, your tax ID (Steuer-ID) arrives by post, so make sure your name is on the mailbox or add \"c/o\" to your address.",
+      "es": "Tras empadronarte por primera vez en Alemania, te llega por correo el número fiscal (Steuer-ID), así que asegúrate de que tu nombre esté en el buzón o añade \"c/o\" a tu dirección."
+    },
+    {
+      "en": "Every flat pays the broadcasting fee (Rundfunkbeitrag), usually split between flatmates. It's €18.36 a month, and a small rise from 2027 has been recommended but not yet decided.",
+      "es": "Cada vivienda paga la tasa de radiodifusión (Rundfunkbeitrag), que normalmente se reparte entre los compañeros de piso. Son 18,36 € al mes, y se ha propuesto una pequeña subida desde 2027, aunque aún no está decidida."
+    },
+    {
+      "en": "Book Bürgeramt appointments through the official Berlin service. Appointments sold by third parties are not official and are often scams.",
+      "es": "Pide cita en el Bürgeramt por la web oficial de Berlín. Las citas que venden terceros no son oficiales y muchas veces son estafas."
+    }
+  ],
+  "budget": {
+    "en": "The Berlin University of the Arts (UdK) estimates student living costs at around €1,000 a month, with a room in a shared flat at €350 to €750 and food at €150 to €220. That figure includes German health insurance, which EU students covered by their EHIC don't need to buy.",
+    "es": "La Universidad de las Artes de Berlín (UdK) calcula unos 1.000 € al mes de coste de vida para un estudiante, con una habitación en piso compartido de 350 € a 750 € y comida de 150 € a 220 €. Esa cifra incluye el seguro médico alemán, que no tienes que contratar si eres de la UE y usas tu Tarjeta Sanitaria Europea.",
+    "url": "https://www.udk-berlin.de/en/service/student-advisory-service-and-psychological-counselling/study-financing/"
+  },
+  "faqs": [
+    {
+      "q": {
+        "en": "Is Berlin good for Erasmus?",
+        "es": "¿Merece la pena Berlín para el Erasmus?"
+      },
+      "a": {
+        "en": "It suits a lot of people: there are several large universities, a semester ticket of about €230 that covers local transport across Germany, and lots of different neighbourhoods. The main catch is housing, which is tight, so start your search early. Expect some admin too, such as registering your address and sorting health insurance before enrolment.",
+        "es": "A mucha gente le encaja: hay varias universidades grandes, un abono semestral de unos 230 € que vale para el transporte local de toda Alemania y muchos barrios distintos. El gran problema es el alojamiento, que está muy difícil, así que empieza a buscar pronto. Prepárate también para algo de papeleo, como empadronarte y resolver el seguro médico antes de matricularte."
+      }
+    },
+    {
+      "q": {
+        "en": "Do I need to speak German to study in Berlin?",
+        "es": "¿Tengo que hablar alemán para estudiar en Berlín?"
+      },
+      "a": {
+        "en": "It depends on your university and subject. Most TU Berlin programmes are taught in German and its Erasmus fact sheet asks for B1, not every HU department teaches in English, and HTW offers English-taught courses through HORIZON. Some German will make daily life and admin much easier.",
+        "es": "Depende de la universidad y de la carrera. En la TU la mayoría de programas son en alemán y su ficha Erasmus pide un B1, en la HU no todos los departamentos dan clases en inglés y la HTW ofrece asignaturas en inglés con HORIZON. Saber algo de alemán te facilitará mucho el día a día y el papeleo."
+      }
+    },
+    {
+      "q": {
+        "en": "Where do Erasmus students live in Berlin?",
+        "es": "¿Dónde viven los Erasmus en Berlín?"
+      },
+      "a": {
+        "en": "Some get dorm rooms, for example in the student villages at Schlachtensee or Adlershof. Many others share flats in areas like Neukölln, Friedrichshain-Kreuzberg or Wedding. Check the U-Bahn or S-Bahn journey to your campus before you sign, as Berlin is big.",
+        "es": "Algunos consiguen residencia, por ejemplo en las de Schlachtensee o Adlershof. Muchos otros comparten piso en barrios como Neukölln, Friedrichshain-Kreuzberg o Wedding. Mira bien el trayecto en U-Bahn o S-Bahn hasta tu campus antes de firmar, porque Berlín es muy grande."
+      }
+    },
+    {
+      "q": {
+        "en": "How much money do I need per month in Berlin?",
+        "es": "¿Cuánto dinero necesito al mes en Berlín?"
+      },
+      "a": {
+        "en": "The UdK suggests around €1,000 a month. Rent is the biggest cost: FU puts a room in a shared flat at around €650. On top of that, budget for the semester fee, which includes your transport ticket, and a deposit of two to three months' rent.",
+        "es": "La UdK calcula unos 1.000 € al mes. El alquiler es el mayor gasto: según la FU, una habitación en piso compartido ronda los 650 €. Además, cuenta con la tasa semestral, que incluye el abono de transporte, y una fianza de dos o tres meses de alquiler."
+      }
+    },
+    {
+      "q": {
+        "en": "When does the semester start in Berlin?",
+        "es": "¿Cuándo empieza el semestre en Berlín?"
+      },
+      "a": {
+        "en": "German semesters are long. At FU, the winter semester runs from 1 October to 31 March and the summer semester from 1 April to 30 September, with orientation in the first week. Lectures don't fill the whole period, so check exact class dates with your host university.",
+        "es": "Los semestres alemanes son largos. En la FU, el de invierno va del 1 de octubre al 31 de marzo y el de verano del 1 de abril al 30 de septiembre, con orientación la primera semana. Las clases no ocupan todo ese periodo, así que confirma las fechas exactas con tu universidad de destino."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "Freie Universität Berlin: Erasmus+ incoming students",
+      "url": "https://www.fu-berlin.de/en/studium/international/studium_fu/auslandssemester/erasmus_in/index.html"
+    },
+    {
+      "label": "Freie Universität Berlin: fees and contributions for exchange students",
+      "url": "https://www.fu-berlin.de/en/studium/international/studium_fu/auslandssemester/erasmus_in/infos_incomingstudents/gebuehren_beitraege_exchange.html"
+    },
+    {
+      "label": "Freie Universität Berlin: semester fees overview",
+      "url": "https://www.fu-berlin.de/en/studium/studieren/studienorganisation/gebuehren/index.html"
+    },
+    {
+      "label": "Freie Universität Berlin: health insurance for Erasmus incoming students",
+      "url": "https://www.fu-berlin.de/en/studium/international/studium_fu/auslandssemester/erasmus_in/Krankenversicherung.html"
+    },
+    {
+      "label": "Freie Universität Berlin: housing costs FAQ",
+      "url": "https://www.fu-berlin.de/en/studium/international/degree_seeking/housing/_inhaltselemente/faq_costs/index.html"
+    },
+    {
+      "label": "Freie Universität Berlin: Studentendorf Schlachtensee",
+      "url": "https://www.fu-berlin.de/en/sites/unterbringung/optionen-programmstudenten/studentendorf/index.html"
+    },
+    {
+      "label": "German Federal Government: questions and answers on the Deutschlandticket",
+      "url": "https://www.bundesregierung.de/breg-en/news/deutschlandticket-2134074"
+    },
+    {
+      "label": "TU Berlin: housing for exchange students",
+      "url": "https://www.auslandsamt.tu-berlin.de/international_office/information_for_exchange_students/housing/parameter/en/?type=1"
+    },
+    {
+      "label": "TU Berlin Erasmus+ fact sheet 2025/26 (via Aristotle University of Thessaloniki)",
+      "url": "https://eurep.auth.gr/sites/default/files/fact_sheets/D%20BERLIN%2002_Factsheet_25_26.pdf"
+    },
+    {
+      "label": "Queen Mary University of London: Humboldt University of Berlin exchange",
+      "url": "https://www.qmul.ac.uk/international/global-opportunities/outgoing-students/exchange-programmes/where-can-i-go/destinations-in-europe/humboldt-university-of-berlin/index.html"
+    },
+    {
+      "label": "HTW Berlin: student exchange programmes",
+      "url": "https://www.htw-berlin.de/en/international/pathways-to-htw-berlin/student-exchange-programmes-at-htw-berlin/"
+    },
+    {
+      "label": "UdK Berlin: study financing",
+      "url": "https://www.udk-berlin.de/en/service/student-advisory-service-and-psychological-counselling/study-financing/"
+    },
+    {
+      "label": "Berlin Welcome Center: registration of residence",
+      "url": "https://willkommenszentrum.berlin.de/en/housing/registration-residence"
+    },
+    {
+      "label": "BER Airport: public transport",
+      "url": "https://ber.berlin-airport.de/en/getting-here/public-transport.html"
+    },
+    {
+      "label": "ESCP Business School: where to live in Berlin (Oct 2026)",
+      "url": "https://escp.eu/blog-masters/2026/10/06/where-to-live-in-berlin/"
+    },
+    {
+      "label": "Stuttgarter Zeitung: possible Rundfunkbeitrag rise from 2027 (Nov 2026)",
+      "url": "https://www.stuttgarter-zeitung.de/wirtschaft/moegliche-erhoehung-rundfunkbeitrag-koennte-ab-januar-steigen-79686013.html"
+    }
+  ]
+}
