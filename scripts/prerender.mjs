@@ -329,8 +329,8 @@ async function main() {
     const urls = [
       { loc: `${seo.SITE_URL}/`, lastmod: SITE_UPDATED },
       { loc: `${seo.SITE_URL}/about`, lastmod: SITE_UPDATED },
-      ...cityLandingData.map((c) => ({ loc: `${seo.SITE_URL}${seo.cityPath(c)}`, lastmod: seo.CITY_UPDATED })),
-      ...cityLandingData.filter(seo.hasSpanish).map((c) => ({ loc: `${seo.SITE_URL}${seo.cityPath(c, "es")}`, lastmod: seo.CITY_UPDATED })),
+      ...cityLandingData.map((c) => ({ loc: `${seo.SITE_URL}${seo.cityPath(c)}`, lastmod: seo.cityUpdated(c) })),
+      ...cityLandingData.filter(seo.hasSpanish).map((c) => ({ loc: `${seo.SITE_URL}${seo.cityPath(c, "es")}`, lastmod: seo.cityUpdated(c) })),
       { loc: `${seo.SITE_URL}/privacy-policy`, lastmod: SITE_UPDATED },
       { loc: `${seo.SITE_URL}/terms`, lastmod: SITE_UPDATED },
     ];

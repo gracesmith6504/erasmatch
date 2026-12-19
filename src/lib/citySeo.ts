@@ -1,3 +1,4 @@
+import { getCityGuide } from "@/data/cityGuides";
 import type { CityLandingInfo } from "@/data/cityLandingData";
 import { allCityFaqs, local, roomRange, type CityLang } from "@/lib/cityCopy";
 
@@ -37,6 +38,11 @@ export function intakeYear(now = new Date()): number {
 
 export function cityTitle(city: CityLandingInfo, year = intakeYear(), lang: CityLang = "en"): string {
   const name = local(city, lang).name;
+  if (getCityGuide(city.slug)) {
+    return lang === "es"
+      ? `Erasmus en ${name} ${year}: guía y quién más va | ErasMatch`
+      : `Erasmus in ${name} ${year}: Guide & Who's Going | ErasMatch`;
+  }
   return lang === "es"
     ? `Erasmus en ${name} ${year}: descubre quién más va | ErasMatch`
     : `Erasmus in ${name} ${year}: Meet Who's Going | ErasMatch`;
@@ -46,6 +52,13 @@ export function cityDescription(city: CityLandingInfo, lang: CityLang = "en"): s
   const name = local(city, lang).name;
   // Budget estimates (a university's range) aren't a room price, so keep them out.
   const room = city.room?.kind === "budget" ? null : roomRange(city, lang);
+  if (getCityGuide(city.slug)) {
+    return metaDescription(
+      lang === "es"
+        ? `Erasmus en ${name}: universidades, barrios, habitaciones, transporte y papeleo. Y conoce a quien va a ${name} antes de llegar.`
+        : `Erasmus in ${name}: universities, where students live, rooms, transport and paperwork. And meet the students going to ${name} before you arrive.`,
+    );
+  }
   if (lang === "es") {
     return metaDescription(
       `Conoce a los Erasmus que van a ${name}: mira quién va a tu uni y en tus fechas, y busca compi de piso.${room ? ` Habitación: ${room}/mes.` : ""}`,
@@ -58,6 +71,13 @@ export function cityDescription(city: CityLandingInfo, lang: CityLang = "en"): s
 
 /** When the city guides were last reviewed. Bump this when their content changes. */
 export const CITY_UPDATED = "2026-12-18";
+/** When the practical guides (src/data/cityGuides) last changed. */
+export const GUIDE_UPDATED = "2026-12-19";
+
+/** Last real content change for this city's pages (sitemap lastmod, dateModified). */
+export function cityUpdated(city: CityLandingInfo): string {
+  return getCityGuide(city.slug) ? GUIDE_UPDATED : CITY_UPDATED;
+}
 
 export function cityJsonLd(city: CityLandingInfo, lang: CityLang = "en", year = intakeYear()): Record<string, unknown>[] {
   const url = `${SITE_URL}${cityPath(city, lang)}`;
@@ -71,7 +91,7 @@ export function cityJsonLd(city: CityLandingInfo, lang: CityLang = "en", year = 
       description: cityDescription(city, lang),
       url,
       inLanguage: lang,
-      dateModified: CITY_UPDATED,
+      dateModified: cityUpdated(city),
       isPartOf: { "@id": `${SITE_URL}/#website` },
       about: {
         "@type": "Place",
