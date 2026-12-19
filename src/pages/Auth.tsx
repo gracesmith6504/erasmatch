@@ -123,6 +123,12 @@ const Auth = ({ onLogin }: AuthProps) => {
       return;
     }
 
+    if (isSignUp && password.length < 8) {
+      toast.error("Your password needs at least 8 characters");
+      setLoading(false);
+      return;
+    }
+
     if (isSignUp && !privacyConsent) {
       toast.error("Please confirm you're 16 or older and agree to the Privacy Policy and Terms");
       setLoading(false);

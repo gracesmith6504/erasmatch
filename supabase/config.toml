@@ -27,3 +27,8 @@ verify_jwt = false
 # service-role key and nothing else.
 [functions.send-predeparture-email]
 verify_jwt = false
+
+# Daily cron job with a purpose-limited job token (x-job-token): removes photos
+# no profile uses any more.
+[functions.cleanup-avatars]
+verify_jwt = false

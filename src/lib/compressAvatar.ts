@@ -7,7 +7,7 @@ export async function compressAvatar(file: File): Promise<File> {
     const compressed = await imageCompression(file, {
       maxSizeMB: 0.2,
       maxWidthOrHeight: 512,
-      useWebWorker: true,
+      useWebWorker: false, // the worker loads its code from a CDN; one photo is quick on the main thread
       fileType: "image/webp",
       initialQuality: 0.82,
     });

@@ -116,7 +116,7 @@ serve(async (req) => {
     // ── Fetch the exact message by ID and verify the sender owns it ──
     const { data: message } = await supabase
       .from('messages')
-      .select('content')
+      .select('content, created_at')
       .eq('id', messageId)
       .eq('sender_id', senderId)
       .eq('receiver_id', receiverId)
@@ -125,6 +125,14 @@ serve(async (req) => {
     if (!message) {
       return new Response(JSON.stringify({ error: "Message not found or sender mismatch" }), {
         status: 403,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      })
+    }
+
+    // Only notify for a message sent just now. Replaying old message ids would
+    // otherwise let one sender use up the receiver's daily email allowance.
+    if (Date.now() - Date.parse(message.created_at) > 5 * 60 * 1000) {
+      return new Response(JSON.stringify({ skipped: true, reason: "stale" }), {
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       })
     }
@@ -369,14 +377,14 @@ serve(async (req) => {
       })
     }
 
-    return new Response(JSON.stringify(emailResponse), {
+    return new Response(JSON.stringify({ sent: true }), {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     })
   } catch (error) {
     console.error("Error sending email:", error)
     try { await releaseClaim() } catch (e) { console.error("Failed to release email slot", e) }
     return new Response(
-      JSON.stringify({ error: error instanceof Error ? error.message : String(error) }),
+      JSON.stringify({ error: "internal_error" }),
       {
         status: 500,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' }
