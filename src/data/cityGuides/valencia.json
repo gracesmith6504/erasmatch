@@ -1,0 +1,188 @@
+{
+  "slug": "valencia",
+  "checked": "2026-12",
+  "intro": {
+    "en": "Valencia is a large city on the coast with two big public universities, the Universitat de València and the Universitat Politècnica de València, plus private ones. The UPV says living costs are up to 30% lower than in Madrid or Barcelona. Most classes are in Spanish or Valencian (the local name for Catalan), with only a small share in other languages, so check the language of each course before you choose it.",
+    "es": "Valencia es una ciudad grande junto al mar, con dos grandes universidades públicas, la Universitat de València y la Universitat Politècnica de València, además de otras privadas. La UPV dice que vivir allí sale hasta un 30 % más barato que en Madrid o Barcelona. La mayoría de las clases son en castellano o en valenciano, y solo una pequeña parte en otros idiomas, así que mira en qué idioma se da cada asignatura antes de elegirla."
+  },
+  "universities": [
+    {
+      "name": "Universitat de València (UV)",
+      "en": "The big public university, with its main campuses at Blasco Ibáñez, Tarongers and Burjassot-Paterna. About 46% of bachelor's classes are in Valencian, 46% in Spanish and 8% in other languages.",
+      "es": "La gran universidad pública, con sus campus principales en Blasco Ibáñez, Tarongers y Burjassot-Paterna. Más o menos el 46 % de las clases de grado son en valenciano, otro 46 % en castellano y un 8 % en otros idiomas.",
+      "url": "https://www.uv.es/uvinternational/en/erasmus/studies/incoming/admitted-students.html"
+    },
+    {
+      "name": "Universitat Politècnica de València (UPV)",
+      "en": "The technical university. Its main campus is in Valencia (Vera), with two more in Gandia and Alcoy. It doesn't offer housing to exchange students, but its mentoring scheme and ESN Valencia UPV can help you find a place.",
+      "es": "La universidad politécnica. Su campus principal está en Valencia (Vera), y tiene otros dos en Gandia y Alcoy. No ofrece alojamiento a estudiantes de intercambio, pero su programa de mentores y ESN Valencia UPV te pueden ayudar a encontrar piso.",
+      "url": "https://www.upv.es/entidades/sint/en/prepare-your-stay/"
+    },
+    {
+      "name": "Universidad Católica de Valencia (UCV)",
+      "en": "A Catholic university with campuses in Valencia and nearby towns. Exchange students can take English-taught courses in areas such as business, psychology, nursing, physiotherapy and marine sciences, usually with B1 English (B2 for business and marine sciences).",
+      "es": "Universidad católica con campus en Valencia y en localidades cercanas. Los estudiantes de intercambio pueden cursar asignaturas en inglés en áreas como empresa, psicología, enfermería, fisioterapia y ciencias del mar, normalmente con un B1 de inglés (B2 en empresa y ciencias del mar).",
+      "url": "https://www.ucv.es/eng/international-office/mobilities/incoming-students"
+    }
+  ],
+  "neighbourhoods": [
+    {
+      "name": "Benimaclet",
+      "en": "Probably the best known student area, beside the Tarongers campus and a short walk from the UPV. Lots of shared flats.",
+      "es": "Seguramente el barrio de estudiantes más conocido, junto al campus de Tarongers y a poca distancia de la UPV. Hay muchos pisos compartidos."
+    },
+    {
+      "name": "Algirós",
+      "en": "Even nearer the campuses, with easy transport links. Avinguda de Blasco Ibáñez, nearby, is a long-standing spot for student nights out.",
+      "es": "Aún más cerca de los campus y bien comunicado. Muy cerca está la avenida de Blasco Ibáñez, un clásico para salir de fiesta entre estudiantes."
+    },
+    {
+      "name": "Ruzafa (Russafa)",
+      "en": "A central area known for its cafés and nightlife. Rooms here are in demand, so they go early.",
+      "es": "Una zona céntrica conocida por sus cafeterías y su vida nocturna. Las habitaciones tienen mucha demanda, así que vuelan pronto."
+    },
+    {
+      "name": "El Carmen",
+      "en": "Part of the old town, with narrow historic streets. Good if you want to live in the centre, but it's further from the main campuses.",
+      "es": "Parte del casco antiguo, con calles estrechas e históricas. Bien si quieres vivir en el centro, aunque queda más lejos de los campus principales."
+    },
+    {
+      "name": "Cabanyal / Malvarrosa",
+      "en": "The areas by the beach, calm for much of the year.",
+      "es": "Los barrios junto a la playa, tranquilos buena parte del año."
+    }
+  ],
+  "housing": {
+    "en": "Most exchange students rent a room in a shared flat: the UV puts it at €350 to €450 a month before bills, and the UPV at €300 to €500. University halls are limited. The UV has Colegio Mayor Rector Peset in the old town and Damià Bonet on the Tarongers campus, and the UPV puts residence rooms at €700 to €1,000 a month. The UPV lists platforms such as aluni.net, Spotahome, HousingAnywhere and Erasmus Play (it notes the list isn't official), and student guides suggest booking a couple of months ahead for popular areas like Benimaclet and Ruzafa. Don't pay for a room you haven't seen or checked, and get a written contract that states the deposit.",
+    "es": "La mayoría de estudiantes de intercambio alquila una habitación en piso compartido: la UV calcula entre 350 y 450 € al mes sin gastos, y la UPV entre 300 y 500 €. Las plazas en residencias universitarias son pocas. La UV tiene el Colegio Mayor Rector Peset en el centro histórico y la residencia Damià Bonet en el campus de Tarongers, y la UPV sitúa las residencias entre 700 y 1.000 € al mes. La UPV menciona plataformas como aluni.net, Spotahome, HousingAnywhere y Erasmus Play (aclara que la lista no es oficial), y las guías para estudiantes aconsejan reservar con un par de meses de antelación en barrios con mucha demanda como Benimaclet y Ruzafa. No pagues por una habitación que no hayas visto o comprobado, y pide un contrato por escrito donde figure la fianza."
+  },
+  "transport": {
+    "en": "EMT runs the city buses. Its EMT Jove pass for under 30s gives unlimited trips for €12.50 a month, which is half the official €25 price. The city kept that discount through 2026 and proposed freezing official fares for 2027, but whether the 50% discount continues depends on national funding, so check the price when you arrive. For metro, tram and local trains, look at the regional SUMA cards. From the airport, metro lines 3 and 5 reach the city in about 20 minutes: Visit València gives €4.80 for the trip, plus about €1 to €2 for the card the first time.",
+    "es": "Los autobuses urbanos son de la EMT. Su abono EMT Jove, para menores de 30 años, da viajes ilimitados por 12,50 € al mes, la mitad del precio oficial de 25 €. El Ayuntamiento mantuvo ese descuento durante 2026 y propuso congelar las tarifas oficiales para 2027, pero que siga el descuento del 50 % depende de las ayudas estatales, así que confirma el precio cuando llegues. Para metro, tranvía y Cercanías, mira las tarjetas SUMA de la Generalitat. Desde el aeropuerto, las líneas 3 y 5 de metro llegan a la ciudad en unos 20 minutos: según Visit València, el viaje cuesta 4,80 €, más 1 o 2 € por la tarjeta la primera vez."
+  },
+  "paperwork": [
+    {
+      "en": "EU students staying more than three months: register in person at the Central Registry of Foreigners in the Bailén police station (C/ Bailén 9) within three months of entering Spain. Book through the national police appointment system and bring the registration application form (EX-18) and the paid 790-012 fee. The UV says the certificate, which shows your NIE (foreigner number), is issued on the spot.",
+      "es": "Si eres de la UE y te quedas más de tres meses, inscríbete en persona en el Registro Central de Extranjeros de la comisaría de Bailén (C/ Bailén 9) en los tres meses siguientes a tu entrada en España. Pide cita en el sistema de la Policía Nacional y lleva la solicitud de registro (EX-18) y la tasa 790-012 pagada. Según la UV, el certificado, donde figura tu NIE, te lo dan en el momento."
+    },
+    {
+      "en": "Register on the padró (empadronamiento) at the Oficina del Padró Municipal or a district office, or online through the city's e-office. It's free, and you can book an appointment to skip the queue.",
+      "es": "Empadrónate en la Oficina del Padró Municipal o en una junta de distrito, o por internet en la sede electrónica del Ayuntamiento. Es gratis, y puedes pedir cita para no hacer cola."
+    },
+    {
+      "en": "EU students: bring your European Health Insurance Card (EHIC) and take it to your local health centre (ambulatorio) to get a SIP card and a family doctor. Call 012 on weekdays to find out which centre is yours. The UV also recommends private insurance for all international students.",
+      "es": "Si eres de la UE, tráete la Tarjeta Sanitaria Europea y llévala a tu centro de salud (ambulatorio) para que te den la tarjeta SIP y un médico de cabecera. Llama al 012 entre semana para saber cuál es tu centro. La UV recomienda además un seguro privado a todos los estudiantes internacionales."
+    },
+    {
+      "en": "Non-EU students: the UPV says a study stay of up to 180 days needs a short-stay student visa. If you stay longer, apply for your TIE (foreigner identity card) within one month of entering Spain and before your visa runs out.",
+      "es": "Si no eres de la UE: según la UPV, para una estancia de estudios de hasta 180 días necesitas un visado de estudios de corta duración. Si te quedas más tiempo, pide la TIE (tarjeta de identidad de extranjero) en el mes siguiente a tu entrada en España y antes de que caduque el visado."
+    }
+  ],
+  "budget": {
+    "en": "The Universitat de València estimates a room in a shared flat at €350 to €450 a month before bills, about €50 a month each for electricity, water and gas, and about €250 a month for groceries and small expenses. A cafeteria set menu on campus is around €10.",
+    "es": "Según la Universitat de València, una habitación en piso compartido cuesta entre 350 y 450 € al mes sin gastos, la luz, el agua y el gas salen por unos 50 € al mes por persona, y la compra y pequeños gastos, por unos 250 € al mes. El menú del día en la cafetería del campus ronda los 10 €.",
+    "url": "https://www.uv.es/uvinternational/en/erasmus/studies/incoming/admitted-students.html"
+  },
+  "faqs": [
+    {
+      "q": {
+        "en": "Is Valencia good for Erasmus?",
+        "es": "¿Merece la pena hacer el Erasmus en Valencia?"
+      },
+      "a": {
+        "en": "It's a common choice if you want a large city by the sea with lower costs than Madrid or Barcelona, which the UPV puts at up to 30% cheaper. There are two big public universities and several private ones, so the choice of subjects is wide. The main thing to plan for is language, as most classes are in Spanish or Valencian.",
+        "es": "Es una opción muy habitual si buscas una ciudad grande junto al mar y más barata que Madrid o Barcelona; la UPV habla de hasta un 30 % menos. Hay dos grandes universidades públicas y varias privadas, así que tienes mucho donde elegir. Lo que más tienes que prever es el idioma, porque casi todas las clases son en castellano o en valenciano."
+      }
+    },
+    {
+      "q": {
+        "en": "Do I need to speak Valencian to study in Valencia?",
+        "es": "¿Necesito saber valenciano para estudiar en Valencia?"
+      },
+      "a": {
+        "en": "Not necessarily, but check each course. At the UV about 46% of bachelor's classes are in Valencian and 46% in Spanish, and you can ask questions, hand in work and sit exams in either language. The UV runs an introductory Valencian course for new incoming students, and its Language Centre offers Spanish courses at 50% off for students.",
+        "es": "No necesariamente, pero mira cada asignatura. En la UV, más o menos el 46 % de las clases de grado son en valenciano y otro 46 % en castellano, y puedes preguntar, entregar trabajos y hacer los exámenes en cualquiera de las dos lenguas. La UV organiza un curso de introducción al valenciano para los recién llegados, y su Centro de Idiomas ofrece cursos de español con un 50 % de descuento para estudiantes."
+      }
+    },
+    {
+      "q": {
+        "en": "How much money do I need per month in Valencia?",
+        "es": "¿Cuánto dinero necesito al mes en Valencia?"
+      },
+      "a": {
+        "en": "The UV gives these figures: a room at €350 to €450 a month before bills, about €50 for electricity, water and gas, and about €250 for groceries and small expenses. Transport and going out come on top. If you're under 30, the EMT Jove bus pass has been €12.50 a month. A residence costs much more: the UPV puts it at €700 to €1,000 a month.",
+        "es": "La UV da estas cifras: una habitación de 350 a 450 € al mes sin gastos, unos 50 € de luz, agua y gas, y unos 250 € de compra y pequeños gastos. Aparte van el transporte y el ocio. Si tienes menos de 30 años, el abono EMT Jove ha costado 12,50 € al mes. Una residencia sale bastante más cara: la UPV habla de 700 a 1.000 € al mes."
+      }
+    },
+    {
+      "q": {
+        "en": "Where do Erasmus students live in Valencia?",
+        "es": "¿Dónde viven los Erasmus en Valencia?"
+      },
+      "a": {
+        "en": "Benimaclet is the best known student area, beside the Tarongers campus, and Algirós is even closer to the campuses. Ruzafa and El Carmen are central and popular, but further from the main campuses. Cabanyal and Malvarrosa are the beach areas.",
+        "es": "Benimaclet es el barrio de estudiantes más conocido, junto al campus de Tarongers, y Algirós queda aún más cerca de los campus. Ruzafa y El Carmen son céntricos y muy buscados, pero quedan más lejos de los campus principales. El Cabanyal y la Malvarrosa son los barrios de playa."
+      }
+    },
+    {
+      "q": {
+        "en": "When does the semester start in Valencia?",
+        "es": "¿Cuándo empieza el semestre en Valencia?"
+      },
+      "a": {
+        "en": "At the UV in 2026/27, first semester classes run from 14 September to 23 December 2026, with exams in January 2027. Second semester classes run from 1 February to 21 May 2027. Check the 2027/28 calendar once it's out, and note that other universities, like the UPV, publish their own.",
+        "es": "En la UV, en el curso 2026/27, las clases del primer semestre van del 14 de septiembre al 23 de diciembre de 2026, con exámenes en enero de 2027. Las del segundo semestre van del 1 de febrero al 21 de mayo de 2027. Consulta el calendario 2027/28 cuando salga, y ten en cuenta que otras universidades, como la UPV, publican el suyo."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "Universitat de València: information for admitted Erasmus students (costs, registration, health)",
+      "url": "https://www.uv.es/uvinternational/en/erasmus/studies/incoming/admitted-students.html"
+    },
+    {
+      "label": "Universitat de València: languages for incoming students",
+      "url": "https://www.uv.es/uvinternational/en/erasmus/studies/incoming/languages.html"
+    },
+    {
+      "label": "Universitat de València: academic calendar 2026/27",
+      "url": "https://www.uv.es/uvweb/estudiants-uv/es/grados/grados-informacion-academica/calendarios/calendario-academico-1285852879819.html"
+    },
+    {
+      "label": "UPV: prepare your stay (housing, health insurance, transport)",
+      "url": "https://www.upv.es/entidades/sint/en/prepare-your-stay/"
+    },
+    {
+      "label": "UPV: living in Spain (costs, visas and TIE)",
+      "url": "https://www.upv.es/admision/internacional/en/living-in-spain/"
+    },
+    {
+      "label": "Universidad Católica de Valencia: incoming students",
+      "url": "https://www.ucv.es/eng/international-office/mobilities/incoming-students"
+    },
+    {
+      "label": "València City Council: EMT fares for the first half of 2026",
+      "url": "https://www.valencia.es/es/-/mantenimiento-tarifas-emt-primer-semestre-2026"
+    },
+    {
+      "label": "València City Council: EMT fares from July 2025 (EMT Jove official price)",
+      "url": "https://www.valencia.es/cas/actualidad/-/content/tarifas-emt"
+    },
+    {
+      "label": "Official Press: EMT fares frozen for 2027, discounts pending (November 2026)",
+      "url": "https://officialpress.es/tarifas-emt-valencia/"
+    },
+    {
+      "label": "Visit València: metro and airport",
+      "url": "https://www.visitvalencia.com/planifica-tu-viaje-a-valencia/como-moverse/metro"
+    },
+    {
+      "label": "València City Council: Oficina del Padró Municipal",
+      "url": "https://www.valencia.es/ca/val/oficina-del-padro-municipal"
+    },
+    {
+      "label": "Uniplaces: Erasmus in Valencia student guide (2026)",
+      "url": "https://www.uniplaces.com/city-explorer/?p=23150"
+    }
+  ]
+}

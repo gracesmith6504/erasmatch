@@ -1,0 +1,184 @@
+{
+  "slug": "granada",
+  "checked": "2026-12",
+  "intro": {
+    "en": "Granada is a city of about 240,000 people, and more than 65,000 of them are students or staff, according to the Universidad de Granada. In November 2025 the university said its Erasmus+ funding would let it welcome more than 2,000 international students. Teaching is mainly in Spanish, so it suits people who want to improve their Spanish, and UGR says the coast is about 40 minutes away and the Sierra Nevada ski resort about 30.",
+    "es": "Granada tiene unos 240.000 habitantes y, según la Universidad de Granada, más de 65.000 son estudiantes o personal universitario. En noviembre de 2025 la universidad explicó que su financiación Erasmus+ le permitiría acoger a más de 2.000 estudiantes internacionales. Las clases son sobre todo en español, así que encaja si quieres mejorar tu nivel, y según la UGR la costa queda a unos 40 minutos y la estación de esquí de Sierra Nevada a unos 30."
+  },
+  "universities": [
+    {
+      "name": "Universidad de Granada (UGR)",
+      "en": "The big public university, and the one that runs almost all of Granada's exchange places. It has five campuses in the city: Fuentenueva, Cartuja (the largest), Aynadamar, the city centre campus and the PTS health sciences campus in Zaidín. Its language centre, the CLM, runs Spanish courses for foreign students.",
+      "es": "La gran universidad pública, que es la que gestiona casi todas las plazas de intercambio en Granada. Tiene cinco campus en la ciudad: Fuentenueva, Cartuja (el más grande), Aynadamar, el campus del centro y el de ciencias de la salud del PTS, en el Zaidín. Su centro de idiomas, el CLM, ofrece cursos de español para extranjeros.",
+      "url": "https://www.ugr.es/en/study/undergraduate/about-studying-at-the-ugr"
+    }
+  ],
+  "neighbourhoods": [
+    {
+      "name": "Camino de Ronda / Pajaritos",
+      "en": "A common pick if you want to be near the Fuentenueva campus and also close to where people go out at night.",
+      "es": "Una opción habitual si quieres estar cerca del campus de Fuentenueva y también de la zona donde se sale de noche."
+    },
+    {
+      "name": "Plaza de Toros / San Juan de Dios",
+      "en": "Handy for the city centre and Fuentenueva campuses, with plenty of students and rents that tend to be a bit lower.",
+      "es": "Bien situada para los campus del centro y de Fuentenueva, con mucha gente joven y alquileres que suelen ser algo más bajos."
+    },
+    {
+      "name": "Cartuja / La Chana",
+      "en": "The obvious choice if you study on the Cartuja campus. UGR lists La Chana among the areas with the lowest rents, but you are further from the old town.",
+      "es": "La opción lógica si estudias en el campus de Cartuja. La UGR cita La Chana entre las zonas con alquileres más bajos, aunque quedas más lejos del casco antiguo."
+    },
+    {
+      "name": "Zaidín / PTS",
+      "en": "Worth a look if your classes are on the health sciences campus, which sits in this area.",
+      "es": "Merece la pena si tienes clase en el campus de ciencias de la salud, que está en esta zona."
+    },
+    {
+      "name": "Realejo / Albaicín",
+      "en": "The historic areas near the Alhambra. UGR notes that the Albaicín is one of the pricier districts and that very few buses go up there, so you walk a lot.",
+      "es": "Los barrios históricos junto a la Alhambra. La UGR avisa de que el Albaicín es de las zonas más caras y de que apenas suben autobuses, así que toca andar mucho."
+    }
+  ],
+  "housing": {
+    "en": "Most exchange students rent a room in a shared flat. UGR's international office gives an average of €300 to €350 a month for a room in a flat with three or four people, while other UGR pages give lower figures, so treat it as a rough guide. Colegios mayores and residences have stricter rules on things like curfews and visitors, so read them first. UGR's Accommodation Office (alojamiento.ugr.es) is a free portal once you register. Start looking before you arrive, see the flat before you sign or pay anything, and expect a deposit (fianza) of about one month's rent, plus a fee of about another month if you use an agency.",
+    "es": "La mayoría de estudiantes de intercambio alquila una habitación en un piso compartido. La oficina internacional de la UGR da una media de 300 a 350 € al mes por habitación en pisos de tres o cuatro personas, aunque otras páginas de la UGR dan cifras más bajas, así que tómalo como referencia. Los colegios mayores y las residencias tienen normas más estrictas, por ejemplo de horarios y visitas, así que léelas antes. La Oficina de Gestión de Alojamientos de la UGR (alojamiento.ugr.es) es un portal gratuito una vez te registras. Empieza a buscar antes de llegar, no firmes ni pagues nada sin ver el piso, y cuenta con una fianza de más o menos un mes de alquiler, más unos honorarios de otro mes si vas por inmobiliaria."
+  },
+  "transport": {
+    "en": "Alsa runs Granada's city buses. In the city's official fare table (2024), a single ticket costs €1.60, a trip with a rechargeable Credibús card about 90 cents and the monthly pass €41, but temporary discounts funded by the city and the Spanish government have cut these prices in recent years, so check the current fare when you arrive. From the airport, Alsa's bus takes about 45 minutes and stops in the centre and at the bus station.",
+    "es": "Los autobuses urbanos de Granada los gestiona Alsa. En la tabla oficial de tarifas del Ayuntamiento (2024), el billete sencillo cuesta 1,60 €, cada viaje con la tarjeta recargable Credibús unos 90 céntimos y el bono mensual 41 €, pero en los últimos años ha habido descuentos temporales pagados por el Ayuntamiento y el Gobierno que han bajado estos precios, así que mira la tarifa vigente cuando llegues. Desde el aeropuerto, el autobús de Alsa tarda unos 45 minutos y para en el centro y en la estación de autobuses."
+  },
+  "paperwork": [
+    {
+      "en": "EU students staying more than three months, Erasmus included: get the EU registration certificate, which also shows your NIE (foreigner number), within three months of entering Spain. In Granada it's done at the Oficina de Extranjería, C/ San Agapito 2. UGR lists the EX-18 form, your passport or ID, proof of your Erasmus place, a copy of your EHIC or other health insurance, and proof you paid the €12 fee (form 790-012).",
+      "es": "Si eres de la UE y vas a estar más de tres meses, Erasmus incluido, tienes que sacar el certificado de registro de ciudadano de la UE, donde además figura tu NIE, en los tres meses siguientes a tu entrada en España. En Granada se hace en la Oficina de Extranjería, C/ San Agapito 2. La UGR pide el formulario EX-18, el pasaporte o DNI, el documento que acredite tu plaza Erasmus, una copia de la Tarjeta Sanitaria Europea u otro seguro médico y el justificante de la tasa de 12 € (modelo 790-012)."
+    },
+    {
+      "en": "Register on the padrón (empadronamiento) within 90 days of arriving. It's free and compulsory, and you can do it in person at the Oficina de Atención al Ciudadano or online. Foreigners need a passport, NIE or national ID, and the city's page lists the other documents.",
+      "es": "Empadrónate en los 90 días siguientes a tu llegada. Es gratis y obligatorio, y puedes hacerlo en persona en la Oficina de Atención al Ciudadano o por la sede electrónica. Si eres extranjero, necesitas pasaporte, NIE o documento de identidad, y en la web del Ayuntamiento tienes el resto de documentos."
+    },
+    {
+      "en": "EU students: bring your European Health Insurance Card (EHIC). UGR asks for a copy of it, or of another health insurance policy, for the registration certificate.",
+      "es": "Si eres de la UE, tráete la Tarjeta Sanitaria Europea. La UGR pide una copia, o la de otro seguro médico, para el certificado de registro."
+    },
+    {
+      "en": "Non-EU students on a visa of more than 180 days: get your TIE (foreigner identity card) at the same office within one month of entering Spain. UGR gives the fee as €16.08. If your visa is for less than 180 days, you don't need to go, because your NIE is already on the visa.",
+      "es": "Si no eres de la UE y tu visado es de más de 180 días, saca la TIE (tarjeta de identidad de extranjero) en la misma oficina en el mes siguiente a tu entrada en España. Según la UGR, la tasa es de 16,08 €. Si el visado es de menos de 180 días, no tienes que ir, porque el NIE ya viene en el visado."
+    }
+  ],
+  "budget": {
+    "en": "The Universidad de Granada estimates living costs at about €650 to €850 a month, depending on your lifestyle. It also gives €3.50 for the set menu in its canteens.",
+    "es": "La Universidad de Granada calcula unos gastos de vida de 650 a 850 € al mes, según tu estilo de vida. También indica que el menú del día de sus comedores cuesta 3,50 €.",
+    "url": "https://www.ugr.es/en/study/undergraduate/about-studying-at-the-ugr"
+  },
+  "faqs": [
+    {
+      "q": {
+        "en": "Is Granada good for Erasmus?",
+        "es": "¿Merece la pena hacer el Erasmus en Granada?"
+      },
+      "a": {
+        "en": "It suits you if you want a city where the university is a big part of daily life and you're happy to study in Spanish. UGR says it is the Spanish university with the most Erasmus+ funding. The catch is the language: teaching is mainly in Spanish, and in the Faculty of Arts most English-taught courses belong to the English Studies degree.",
+        "es": "Te encaja si buscas una ciudad donde la universidad se note en el día a día y no te importa estudiar en español. La UGR dice que es la universidad española con más financiación Erasmus+. La pega es el idioma: las clases son sobre todo en español, y en la Facultad de Filosofía y Letras casi todas las asignaturas en inglés son del grado de Estudios Ingleses."
+      }
+    },
+    {
+      "q": {
+        "en": "Do I need to speak Spanish to study in Granada?",
+        "es": "¿Necesito hablar español para estudiar en Granada?"
+      },
+      "a": {
+        "en": "It isn't compulsory, but UGR teaches mainly in Spanish and strongly recommends at least a B2. The Faculty of Arts recommends B1 and asks for B2 if you take Hispanic Philology courses. UGR's language centre, the CLM, runs intensive and non-intensive Spanish courses for foreign students.",
+        "es": "No es obligatorio, pero la UGR imparte casi todo en español y recomienda mucho tener al menos un B2. La Facultad de Filosofía y Letras recomienda un B1 y pide un B2 si coges asignaturas de Filología Hispánica. El centro de idiomas de la UGR, el CLM, tiene cursos de español intensivos y no intensivos para extranjeros."
+      }
+    },
+    {
+      "q": {
+        "en": "How much money do I need per month in Granada?",
+        "es": "¿Cuánto dinero necesito al mes en Granada?"
+      },
+      "a": {
+        "en": "UGR estimates about €650 to €850 a month, depending on your lifestyle. Its international office puts a room in a shared flat at about €300 to €350. Also budget for a deposit of about one month's rent when you move in.",
+        "es": "La UGR calcula unos 650 a 850 € al mes, según tu estilo de vida. Su oficina internacional sitúa una habitación en piso compartido en unos 300 a 350 €. Ten en cuenta también la fianza, de más o menos un mes de alquiler, al entrar al piso."
+      }
+    },
+    {
+      "q": {
+        "en": "Where do Erasmus students live in Granada?",
+        "es": "¿Dónde viven los Erasmus en Granada?"
+      },
+      "a": {
+        "en": "It mostly depends on your campus. Camino de Ronda and Pajaritos are near Fuentenueva, Cartuja and La Chana suit the Cartuja campus, and Zaidín is next to the health sciences campus. Realejo and the Albaicín are the historic options, but the Albaicín is hilly and has few buses.",
+        "es": "Depende sobre todo de tu campus. Camino de Ronda y Pajaritos quedan cerca de Fuentenueva, Cartuja y La Chana van bien para el campus de Cartuja, y el Zaidín está junto al campus de ciencias de la salud. El Realejo y el Albaicín son la opción histórica, aunque el Albaicín tiene muchas cuestas y pocos autobuses."
+      }
+    },
+    {
+      "q": {
+        "en": "When does the semester start in Granada?",
+        "es": "¿Cuándo empieza el semestre en Granada?"
+      },
+      "a": {
+        "en": "In UGR's 2026/27 calendar, second semester classes run from 15 February to 31 May 2027, with exams from 4 to 18 June. For 2026/27, first semester classes ran from 14 September to 22 December 2026, so expect a similar pattern in 2027/28, but check the new calendar once UGR publishes it.",
+        "es": "En el calendario 2026/27 de la UGR, las clases del segundo semestre van del 15 de febrero al 31 de mayo de 2027, con exámenes del 4 al 18 de junio. En 2026/27 el primer semestre fue del 14 de septiembre al 22 de diciembre de 2026, así que el curso 2027/28 debería ser parecido, pero confírmalo cuando la UGR publique el nuevo calendario."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "Universidad de Granada: accommodation and living in Granada",
+      "url": "https://www.ugr.es/en/study/living-in-granada"
+    },
+    {
+      "label": "Universidad de Granada: accommodation for international students",
+      "url": "https://internacional.ugr.es/en/students/ugr-services/acommodation"
+    },
+    {
+      "label": "Universidad de Granada: about studying at the UGR (language, living costs)",
+      "url": "https://www.ugr.es/en/study/undergraduate/about-studying-at-the-ugr"
+    },
+    {
+      "label": "Universidad de Granada: legal procedures for foreign students",
+      "url": "https://internacional.ugr.es/en/students/incoming-mobility/legal-procedures-foreigners"
+    },
+    {
+      "label": "Universidad de Granada: academic calendar 2026/27",
+      "url": "https://secretariageneral.ugr.es/sites/webugr/secretariageneral/public/ficheros/puntoCGh_calendarioacademico2627.pdf"
+    },
+    {
+      "label": "Universidad de Granada: top Spanish university for Erasmus+ funding (November 2025)",
+      "url": "https://www.ugr.es/en/about/news/ugr-remains-top-spanish-university-erasmus-funding"
+    },
+    {
+      "label": "UGR Faculty of Arts: fact sheet 2026/27",
+      "url": "https://filosofiayletras.ugr.es/movilidad/internacional/factsheet"
+    },
+    {
+      "label": "Granada City Council: empadronamiento",
+      "url": "https://www.granada.org/inet/nndd.nsf/byclave/05Tram04-Es"
+    },
+    {
+      "label": "Policía Nacional: EU citizen registration certificate",
+      "url": "https://sede.policia.gob.es/portalCiudadano/_es/tramites_extranjeria_tramite_certificadoregistro_ciudadanoue.php"
+    },
+    {
+      "label": "Alsa: Granada airport bus",
+      "url": "https://www.alsa.com/en/airports/granada-jaen"
+    },
+    {
+      "label": "idealista: university areas in Granada (November 2025)",
+      "url": "https://www.idealista.com/en/news/erasmus-in-spain/2025/11/06/868005-university-areas-in-granada-recommended-neighborhoods-for-students"
+    },
+    {
+      "label": "Granada City Council: urban bus fare ordinance (BOP Granada, 28 August 2024)",
+      "url": "https://transparencia.granada.org//images/gallerys/pages/files/BOP%2028-08-2024%20firmado-1724799638420-final-35b01dbd-2.pdf"
+    },
+    {
+      "label": "Granada City Council: bus fare discount (January 2025)",
+      "url": "https://www.granada.org/inet/wprensa.nsf/xnotweb/FE733832E1629577C1258C0C0045873F"
+    },
+    {
+      "label": "UGR Centro de Lenguas Modernas: Spanish courses",
+      "url": "https://clm-granada.com/en/"
+    }
+  ]
+}

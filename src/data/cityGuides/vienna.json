@@ -1,0 +1,219 @@
+{
+  "slug": "vienna",
+  "checked": "2026-12",
+  "intro": {
+    "en": "Vienna is a big university city with several large public universities, from the University of Vienna to TU Wien, WU and BOKU, so you'll meet plenty of other exchange students. Most University of Vienna courses are taught in German, though there are English-taught options. For costs, the University of Vienna's guideline is about €1,400 a month including rent.",
+    "es": "Viena es una gran ciudad universitaria, con varias universidades públicas grandes, desde la Universidad de Viena hasta la TU Wien, la WU o la BOKU, así que conocerás a muchos estudiantes de intercambio. La mayoría de las asignaturas de la Universidad de Viena son en alemán, aunque también hay opciones en inglés. En cuanto a gastos, la Universidad de Viena calcula unos 1.400 € al mes con alquiler incluido."
+  },
+  "universities": [
+    {
+      "name": "University of Vienna (Universität Wien)",
+      "en": "Most courses are in German and need B2 German (C1 for German Studies), while English-taught courses need B2 English. It has no dorms of its own and points students to providers such as OeAD and STUWO.",
+      "es": "La mayoría de las asignaturas son en alemán y piden un B2 (C1 en Estudios Alemanes), y para las de inglés piden un B2 de inglés. No tiene residencias propias y remite a proveedores como OeAD y STUWO.",
+      "url": "https://international.univie.ac.at/en/information-for-incoming-exchange-students/exchange-semester-at-the-university-of-vienna",
+      "nameEs": "Universidad de Viena (Universität Wien)"
+    },
+    {
+      "name": "TU Wien",
+      "en": "The technical university, with its international office in the 4th district (Wieden). Exchange students get a discounted price on German courses from A1 to C1, worth 6 ECTS.",
+      "es": "La universidad técnica, con la oficina internacional en el distrito 4 (Wieden). Los estudiantes de intercambio tienen precio reducido en cursos de alemán del A1 al C1, que valen 6 ECTS.",
+      "url": "https://www.tuwien.at/en/studies/international/incoming-exchange-students/erasmus-study-joint-study/german-courses-at-tu-wien",
+      "nameEs": "TU Wien (Universidad Técnica de Viena)"
+    },
+    {
+      "name": "WU (Vienna University of Economics and Business)",
+      "en": "Business and economics, with around 22,000 students on a campus in the 2nd district next to the Prater park. Its Erasmus Buddy Network matches each incoming student with a local volunteer.",
+      "es": "Empresa y economía, con unos 22.000 estudiantes en un campus del distrito 2, junto al parque del Prater. Su Erasmus Buddy Network asigna a cada estudiante de intercambio un voluntario local.",
+      "url": "https://www.wu.ac.at/en/programs/incoming-students/exchange-semester/for-prospective-exchange-students-student-life-in-vienna/",
+      "nameEs": "WU (Universidad de Economía y Empresa de Viena)"
+    },
+    {
+      "name": "BOKU (University of Natural Resources and Life Sciences)",
+      "en": "The university for natural resources and life sciences. Its own estimate is that most Erasmus students need about €1,000 to €1,500 a month.",
+      "es": "La universidad de recursos naturales y ciencias de la vida. Según su propio cálculo, la mayoría de los Erasmus necesitan entre unos 1.000 € y 1.500 € al mes.",
+      "url": "https://boku.ac.at/en/international/themen/international-students-coming-to-boku/wie-plane-ich-mein-leben-in-wien/wie-plane-ich-mein-leben-in-wien-vor-der-ankunft/lebenshaltungskosten",
+      "nameEs": "BOKU (Universidad de Recursos Naturales y Ciencias de la Vida)"
+    }
+  ],
+  "neighbourhoods": [
+    {
+      "name": "Leopoldstadt (2nd)",
+      "nameEs": "Leopoldstadt (distrito 2)",
+      "en": "Home to the WU campus and close to the centre. HousingAnywhere puts private rooms at about €630 to €700 a month. Stay alert around Praterstern late at night.",
+      "es": "Aquí está el campus de la WU, y queda cerca del centro. Según HousingAnywhere, una habitación cuesta unos 630 € a 700 € al mes. Ojo por Praterstern a altas horas de la noche."
+    },
+    {
+      "name": "Alsergrund (9th)",
+      "nameEs": "Alsergrund (distrito 9)",
+      "en": "The main university district, handy for the University of Vienna. HousingAnywhere puts rooms at about €590 to €600 a month.",
+      "es": "El gran distrito universitario, práctico para la Universidad de Viena. Según HousingAnywhere, las habitaciones rondan los 590 € a 600 € al mes."
+    },
+    {
+      "name": "Margareten (5th)",
+      "nameEs": "Margareten (distrito 5)",
+      "en": "The cheapest district in HousingAnywhere's data, with rooms at about €599 to €630 a month, and not far from TU Wien.",
+      "es": "El distrito más barato en los datos de HousingAnywhere, con habitaciones de unos 599 € a 630 € al mes, y no muy lejos de la TU Wien."
+    },
+    {
+      "name": "Neubau (7th) and Mariahilf (6th)",
+      "nameEs": "Neubau (distrito 7) y Mariahilf (distrito 6)",
+      "en": "Lots going on, from culture to nightlife, but pricier: HousingAnywhere has rooms from about €649. The main streets get loud, so a side street is quieter.",
+      "es": "Mucha vida, de cultura a fiesta, pero más caros: HousingAnywhere da habitaciones desde unos 649 €. Las calles principales son ruidosas, así que una calle secundaria es más tranquila."
+    },
+    {
+      "name": "Ottakring (16th)",
+      "nameEs": "Ottakring (distrito 16)",
+      "en": "Further out, with rooms from about €458 in HousingAnywhere's data. Take more care near the U-Bahn station and the Gürtel at night.",
+      "es": "Más alejado, con habitaciones desde unos 458 € según HousingAnywhere. De noche, más cuidado cerca de la estación de U-Bahn y del Gürtel."
+    }
+  ],
+  "housing": {
+    "en": "Student residences are the easiest start. OeAD guarantees a room if you book by 20 May for the winter semester or 20 November for the summer semester, from €437 a month with a minimum of one semester. WU also lists ÖJAB (from €347), STUWO (from €586, with a €750 deposit), Akademikerhilfe and others, and TU Wien lists Home4Students. For private flats and shared flats (WGs), TU Wien points to WG Gesucht, willhaben and ImmoScout24, and agents can no longer charge tenants for rental flats. Never pay before a viewing, and be wary of a landlord who says they're abroad and offers to post you the keys.",
+    "es": "Las residencias son lo más fácil para empezar. OeAD te garantiza habitación si reservas antes del 20 de mayo para el semestre de invierno o del 20 de noviembre para el de verano, desde 437 € al mes y con un mínimo de un semestre. La WU también menciona ÖJAB (desde 347 €), STUWO (desde 586 €, con 750 € de fianza), Akademikerhilfe y otras, y la TU Wien, Home4Students. Para pisos y pisos compartidos (WG), la TU Wien recomienda WG Gesucht, willhaben e ImmoScout24, y las agencias ya no pueden cobrar comisión al inquilino en pisos de alquiler. No pagues nada antes de ver el piso, y desconfía del casero que dice estar en el extranjero y te ofrece mandarte las llaves por correo."
+  },
+  "transport": {
+    "en": "The student Semesterticket is no longer sold: since February 2026 Wiener Linien's youth annual pass has replaced it, for anyone under 26, whatever they study or do. Wiener Linien lists it at €310.40 from 1 January 2027. It runs for 365 days from the first day of the month you choose, and you can buy it digitally in the WienMobil ticket shop or as a card at a ticket office (bring a passport photo and photo ID). If you're only staying one semester, check the cancellation terms before you buy. Your pass only covers you to the city limits, so for the airport add a ticket from there: ÖBB says the Railjet takes about 15 minutes from the Hauptbahnhof, and until the end of October 2027 the S7 runs from St. Marx (about 18 minutes).",
+    "es": "El Semesterticket para estudiantes ya no se vende: desde febrero de 2026 lo sustituye el abono anual juvenil de Wiener Linien, para cualquiera menor de 26 años, estudie o haga lo que haga. Wiener Linien lo anuncia a 310,40 € desde el 1 de enero de 2027. Dura 365 días a partir del día 1 del mes que elijas, y puedes comprarlo en digital en la tienda de WienMobil o en tarjeta en una oficina de venta (con una foto de carné y un documento con foto). Si solo vas a estar un semestre, mira bien las condiciones de baja antes de comprarlo. El abono solo vale hasta el límite de la ciudad, así que para ir al aeropuerto añade un billete desde ahí: según ÖBB, el Railjet tarda unos 15 minutos desde la Hauptbahnhof, y hasta finales de octubre de 2027 el S7 sale de St. Marx (unos 18 minutos)."
+  },
+  "paperwork": [
+    {
+      "en": "Register your address (Meldezettel) within three days of moving in, at a Magistratisches Bezirksamt (district office). Your landlord has to sign the form, you bring your passport or ID card, and it's free. Online registration is only for people who have been registered in Austria before. Not registering can mean a fine of up to €726.",
+      "es": "Registra tu domicilio (Meldezettel) en los tres días siguientes a mudarte, en un Magistratisches Bezirksamt (oficina de distrito). El casero tiene que firmar el formulario, tú llevas el pasaporte o el DNI y es gratis. El trámite online solo sirve si ya has estado registrado antes en Austria. Si no lo haces, la multa puede llegar a 726 €."
+    },
+    {
+      "en": "EU students staying more than three months: apply for a registration certificate (Anmeldebescheinigung) at MA 35 within four months of arriving. You have to apply in person, and oesterreich.gv.at gave the fee as €44 in August 2026. Bring your ID, proof of enrolment, proof of comprehensive health insurance and proof that you have enough money.",
+      "es": "Si eres de la UE y te quedas más de tres meses, pide el certificado de registro (Anmeldebescheinigung) en la MA 35 en los cuatro meses siguientes a tu llegada. Hay que solicitarlo en persona, y en agosto de 2026 oesterreich.gv.at indicaba una tasa de 44 €. Lleva el DNI o pasaporte, el certificado de matrícula, el justificante de un seguro médico completo y una prueba de que tienes medios suficientes."
+    },
+    {
+      "en": "EU students: bring your European Health Insurance Card (EHIC). The University of Vienna says it covers medically necessary treatment, but not regular check-ups or screenings.",
+      "es": "Si eres de la UE, tráete la Tarjeta Sanitaria Europea. Según la Universidad de Viena, cubre la atención médica necesaria, pero no las revisiones periódicas ni las pruebas de cribado."
+    },
+    {
+      "en": "Non-EU students: the University of Vienna says stays of up to six months need a C or D visa (D for 91 days to six months), and longer stays need a student residence permit. You apply yourself, so start early, as it can take weeks or even months.",
+      "es": "Si no eres de la UE: según la Universidad de Viena, para estancias de hasta seis meses necesitas un visado C o D (el D, de 91 días a seis meses), y para estancias más largas, un permiso de residencia de estudiante. Lo tramitas tú, así que empieza pronto, porque puede tardar semanas o incluso meses."
+    }
+  ],
+  "budget": {
+    "en": "The University of Vienna's guideline for exchange students is about €1,400 a month: €450 to €700 for accommodation including heating and electricity, about €350 for food and €400 to €500 for study and personal costs.",
+    "es": "La Universidad de Viena calcula para los estudiantes de intercambio unos 1.400 € al mes: de 450 € a 700 € de alojamiento con calefacción y luz incluidas, unos 350 € de comida y de 400 € a 500 € para estudios y gastos personales.",
+    "url": "https://international.univie.ac.at/en/information-for-incoming-exchange-students/living-and-studying-in-vienna"
+  },
+  "faqs": [
+    {
+      "q": {
+        "en": "Is Vienna good for Erasmus?",
+        "es": "¿Merece la pena hacer el Erasmus en Viena?"
+      },
+      "a": {
+        "en": "It suits a lot of students. There are several large universities, ESN runs a buddy system at the University of Vienna, and university estimates for living costs range from about €1,000 to €2,050 a month. The main thing to check is whether your courses are in German or English.",
+        "es": "Encaja con muchos estudiantes. Hay varias universidades grandes, ESN organiza un sistema de buddies en la Universidad de Viena y las universidades calculan un coste de vida de entre unos 1.000 € y 2.050 € al mes. Lo principal es mirar si tus asignaturas son en alemán o en inglés."
+      }
+    },
+    {
+      "q": {
+        "en": "Do I need to speak German to study in Vienna?",
+        "es": "¿Necesito hablar alemán para estudiar en Viena?"
+      },
+      "a": {
+        "en": "Not if you stick to English-taught courses, but at the University of Vienna most courses are in German and need B2 German, while English courses need B2 English. TU Wien offers its exchange students German courses at a discounted price, so you can improve while you're there.",
+        "es": "No, si te quedas con asignaturas en inglés, pero en la Universidad de Viena la mayoría son en alemán y piden un B2, y para las de inglés piden un B2 de inglés. La TU Wien ofrece a sus estudiantes de intercambio cursos de alemán a precio reducido, así que puedes mejorar mientras estás allí."
+      }
+    },
+    {
+      "q": {
+        "en": "Is there still a Semesterticket in Vienna?",
+        "es": "¿Sigue existiendo el Semesterticket en Viena?"
+      },
+      "a": {
+        "en": "No. Wiener Linien replaced it with the youth annual pass in early 2026. Anyone under 26 can buy it, and Wiener Linien lists it at €310.40 from January 2027, for 365 days. If you're 26 or older, the standard annual pass costs €483.10 paid in one go.",
+        "es": "No. Wiener Linien lo sustituyó por el abono anual juvenil a principios de 2026. Puede comprarlo cualquiera menor de 26 años, y Wiener Linien lo anuncia a 310,40 € desde enero de 2027, para 365 días. Si tienes 26 o más, el abono anual normal cuesta 483,10 € pagado de una vez."
+      }
+    },
+    {
+      "q": {
+        "en": "How much money do I need per month in Vienna?",
+        "es": "¿Cuánto dinero necesito al mes en Viena?"
+      },
+      "a": {
+        "en": "The University of Vienna suggests about €1,400 a month including accommodation. BOKU says most Erasmus students need about €1,000 to €1,500, and WU estimates €1,250 to €2,050. Rent is the biggest variable: WU lists residences from about €350 to €450 a month, while HousingAnywhere's private room prices in popular districts are often €600 or more.",
+        "es": "La Universidad de Viena calcula unos 1.400 € al mes con alojamiento incluido. La BOKU dice que la mayoría de los Erasmus necesitan entre unos 1.000 € y 1.500 €, y la WU, de 1.250 € a 2.050 €. Lo que más cambia es el alquiler: la WU menciona residencias desde unos 350 € a 450 € al mes, y en HousingAnywhere las habitaciones en barrios populares suelen pasar de 600 €."
+      }
+    },
+    {
+      "q": {
+        "en": "Where do Erasmus students live in Vienna?",
+        "es": "¿Dónde viven los Erasmus en Viena?"
+      },
+      "a": {
+        "en": "Many start in student residences run by OeAD, ÖJAB, STUWO and others, which are spread across the city. In the private market, Leopoldstadt (near WU), Alsergrund (near the University of Vienna) and Margareten are common choices, and Neubau and Mariahilf suit people who want to be near cafés and nightlife.",
+        "es": "Muchos empiezan en residencias de OeAD, ÖJAB, STUWO y otras, repartidas por toda la ciudad. En el mercado privado son habituales Leopoldstadt (cerca de la WU), Alsergrund (cerca de la Universidad de Viena) y Margareten, y Neubau y Mariahilf van bien si quieres tener cerca cafeterías y vida nocturna."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "label": "Wiener Linien: tickets for students",
+      "url": "https://www.wienerlinien.at/en/web/wl-en/tickets-for-students"
+    },
+    {
+      "label": "Wiener Linien: new fare structure from 1 January 2026",
+      "url": "https://www.wienerlinien.at/web/wl-en/news/new-fare-structure-from-1-january-2026"
+    },
+    {
+      "label": "Wiener Linien: new fares from 1 January 2027",
+      "url": "https://www.wienerlinien.at/en/web/wl-en/new-fares-from-1-january-2027"
+    },
+    {
+      "label": "oesterreich.gv.at: registering a new residence (Meldezettel)",
+      "url": "https://www.oesterreich.gv.at/themen/persoenliche_dokumente_und_bestaetigungen/an__abmeldung_des_wohnsitzes/Seite.1180200.html"
+    },
+    {
+      "label": "oesterreich.gv.at: registration certificate for EU citizens (Anmeldebescheinigung)",
+      "url": "https://www.oesterreich.gv.at/de/themen/menschen_aus_anderen_staaten/aufenthalt/4/2/Seite.120810"
+    },
+    {
+      "label": "University of Vienna: entry and residence regulations",
+      "url": "https://international.univie.ac.at/en/student-mobility/incoming-students/erasmus-international-mobility/entry-and-residence-regulations"
+    },
+    {
+      "label": "University of Vienna: living and studying in Vienna",
+      "url": "https://international.univie.ac.at/en/information-for-incoming-exchange-students/living-and-studying-in-vienna"
+    },
+    {
+      "label": "University of Vienna: exchange semester",
+      "url": "https://international.univie.ac.at/en/information-for-incoming-exchange-students/exchange-semester-at-the-university-of-vienna"
+    },
+    {
+      "label": "WU: accommodation for exchange students",
+      "url": "https://www.wu.ac.at/en/programs/international-and-exchange-students/incoming-exchange-students/exchange-semester/your-semester-at-wu-from-start-to-finish/accommodation"
+    },
+    {
+      "label": "WU: student life in Vienna",
+      "url": "https://www.wu.ac.at/en/programs/incoming-students/exchange-semester/for-prospective-exchange-students-student-life-in-vienna/"
+    },
+    {
+      "label": "BOKU: cost of living",
+      "url": "https://boku.ac.at/en/international/themen/international-students-coming-to-boku/wie-plane-ich-mein-leben-in-wien/wie-plane-ich-mein-leben-in-wien-vor-der-ankunft/lebenshaltungskosten"
+    },
+    {
+      "label": "TU Wien: housing guide for international students",
+      "url": "https://www.tuwien.at/fileadmin/Assets/dienstleister/international_office/International_Welcome_and_Engagement_Center/IWEC_Files/Housing_Guide_for_International_Degree-Seeking_Students.pdf"
+    },
+    {
+      "label": "TU Wien: German courses for exchange students",
+      "url": "https://www.tuwien.at/en/studies/international/incoming-exchange-students/erasmus-study-joint-study/german-courses-at-tu-wien"
+    },
+    {
+      "label": "ÖBB: getting to Vienna Airport",
+      "url": "https://www.oebb.at/en/reiseplanung-services/oebb-zugverbindungen/anreise-zum-flughafen-wien"
+    },
+    {
+      "label": "Arbeiterkammer Wien: rental scams online",
+      "url": "https://wien.arbeiterkammer.at/beratung/Wohnen/makler/Betrug_mit_Wohnungsangeboten_im_Internet.html"
+    },
+    {
+      "label": "HousingAnywhere: Vienna neighbourhood guide (November 2026)",
+      "url": "https://housinganywhere.com/Vienna--Austria/vienna-neighborhood-guide"
+    }
+  ]
+}
