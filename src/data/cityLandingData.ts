@@ -63,14 +63,14 @@ export const cityLandingData: CityLandingInfo[] = [
     description: "Prague's universities, led by Charles University and Czech Technical University, take thousands of exchange students each year. Most of the city is walkable or a short tram ride away.",
     faqs: [],
     arrivals: "Usually mid to late September for the winter semester, and mid February for summer. Orientation often starts a week or two earlier, so check your host university's calendar.",
-    tip: "Students aged 18 to 26 get heavily discounted travel passes: CZK 130 a month (about €5). Check which proof of study your university gives you.",
+    tip: "Students aged 18 to 26 get heavily discounted travel passes: CZK 130 a month (about €5). If your university is abroad, you need a valid ISIC card to prove it.",
     nameEs: "Praga",
     countryEs: "Chequia",
     es: {
       tagline: "Una ciudad compacta con transporte barato para estudiantes",
       description: "Las universidades de Praga, con la Universidad Carolina y la Técnica a la cabeza, reciben a miles de estudiantes de intercambio cada año. Casi todo está a pie o a un tranvía de distancia.",
       arrivals: "Normalmente a mediados o finales de septiembre para el semestre de invierno, y a mediados de febrero para el de verano. Las jornadas de bienvenida suelen ser una o dos semanas antes, así que revisa el calendario de tu universidad de destino.",
-      tip: "Los estudiantes de 18 a 26 años tienen abonos muy rebajados: 130 CZK al mes (unos 5 €). Comprueba qué justificante de estudios te da tu universidad.",
+      tip: "Los estudiantes de 18 a 26 años tienen abonos muy rebajados: 130 CZK al mes (unos 5 €). Si tu universidad es extranjera, necesitas un carné ISIC válido.",
     },
   },
   {
@@ -83,13 +83,13 @@ export const cityLandingData: CityLandingInfo[] = [
     faqs: [],
     arrivals: "Usually early September for the autumn semester, and early February for spring. Orientation often starts a week or two earlier, so check your host university's calendar.",
     room: { min: 370, max: 419, source: "HousingAnywhere and Erasmus Play", sourceEs: "HousingAnywhere y Erasmus Play", url: "https://housinganywhere.com/rent-index-by-city-Q4-2025", date: "2025–26", dateEs: "2025–26" },
-    tip: "Since June 2026 the discounted student pass (HUF 3,450 a month) also needs a Hungarian address card. Register your address early or you'll pay full price.",
+    tip: "Since 15 June 2026, a foreign student card or ISIC only gets you the student pass (HUF 3,450 a month) with a Hungarian address card or accommodation certificate. Register early or you'll pay full price.",
     countryEs: "Hungría",
     es: {
       tagline: "Alquiler asequible y muchísimos estudiantes de intercambio",
       description: "Budapest es de las capitales más baratas de la UE para estudiantes y tiene una gran comunidad Erasmus en torno a la ELTE, la BME y la Corvinus. Alquilar un piso entero con amigos es habitual.",
       arrivals: "Normalmente a principios de septiembre para el primer semestre, y a principios de febrero para el segundo. Las jornadas de bienvenida suelen ser una o dos semanas antes, así que revisa el calendario de tu universidad de destino.",
-      tip: "Desde junio de 2026 el abono de estudiante (3.450 HUF al mes) exige también la tarjeta de domicilio húngara. Empadrónate cuanto antes o pagarás la tarifa completa.",
+      tip: "Desde el 15 de junio de 2026, con un carné de estudiante extranjero o ISIC solo tienes el abono de estudiante (3.450 HUF al mes) si enseñas también la tarjeta de domicilio húngara o un certificado de alojamiento. Empadrónate cuanto antes o pagarás la tarifa completa.",
     },
   },
   {

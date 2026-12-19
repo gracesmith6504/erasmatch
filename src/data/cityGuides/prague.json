@@ -10,52 +10,61 @@
       "name": "Charles University (Univerzita Karlova)",
       "en": "A big public university with 17 faculties, mostly in Prague, plus halls and faculties in Hradec Králové and Plzeň.",
       "es": "Una gran universidad pública con 17 facultades, casi todas en Praga, y también con sedes en Hradec Králové y Plzeň.",
-      "url": "https://cuni.cz/UKEN-365.html"
+      "url": "https://cuni.cz/UKEN-365.html",
+      "nameEs": "Universidad Carolina (Univerzita Karlova)"
     },
     {
       "name": "Czech Technical University in Prague (ČVUT)",
       "en": "Prague's big technical university. Exchange students book dorms through its SÚZ office and usually live in Strahov, Sinkuleho or Masarykova.",
       "es": "La gran universidad técnica de Praga. Los estudiantes de intercambio reservan residencia a través de su oficina SÚZ y suelen vivir en Strahov, Sinkuleho o Masarykova.",
-      "url": "https://international.cvut.cz/students/incoming-students/erasmus-and-exchange/accommodation/"
+      "url": "https://international.cvut.cz/students/incoming-students/erasmus-and-exchange/accommodation/",
+      "nameEs": "Universidad Técnica Checa de Praga (ČVUT)"
     },
     {
       "name": "Prague University of Economics and Business (VŠE)",
       "en": "Prague's public university for business and economics. Its exchange dorms are in Žižkov, about 15 minutes from campus by tram 9.",
       "es": "La universidad pública de Praga para empresa y economía. Sus residencias de intercambio están en Žižkov, a unos 15 minutos del campus en el tranvía 9.",
-      "url": "https://exchange.vse.cz/?p=5510"
+      "url": "https://exchange.vse.cz/?p=5510",
+      "nameEs": "Universidad de Economía y Empresa de Praga (VŠE)"
     },
     {
       "name": "Czech University of Life Sciences Prague (ČZU)",
       "en": "Based in Suchdol, in north-west Prague, with faculties covering agriculture, forestry, environment, economics and management, engineering and tropical agriculture.",
       "es": "Está en Suchdol, al noroeste de Praga, y tiene facultades de agricultura, ciencias forestales, medio ambiente, economía y gestión, ingeniería y agricultura tropical.",
-      "url": "https://www.czu.cz/en/r-9190-international-relations/r-17446-czu-prague-fact-sheet"
+      "url": "https://www.czu.cz/en/r-9190-international-relations/r-17446-czu-prague-fact-sheet",
+      "nameEs": "Universidad Checa de Ciencias de la Vida de Praga (ČZU)"
     }
   ],
   "neighbourhoods": [
     {
       "name": "Strahov (Prague 6)",
       "en": "CTU's big dorm complex and one of the usual homes for its international students. Rooms are shared, usually with two beds.",
-      "es": "El gran complejo de residencias de la ČVUT y uno de los sitios habituales para sus estudiantes internacionales. Las habitaciones son compartidas, normalmente dobles."
+      "es": "El gran complejo de residencias de la ČVUT y uno de los sitios habituales para sus estudiantes internacionales. Las habitaciones son compartidas, normalmente dobles.",
+      "nameEs": "Strahov (Praga 6)"
     },
     {
       "name": "Prague 6 (Dejvice)",
       "en": "Home to CTU's Masarykova and Sinkuleho dorms, on its Dejvice campus. Prague 6 is the city's biggest district and has lots of parks, but it is further from the centre than some areas.",
-      "es": "Aquí están las residencias Masarykova y Sinkuleho de la ČVUT, en su campus de Dejvice. Praga 6 es el distrito más grande de la ciudad y tiene muchos parques, aunque queda más lejos del centro que otras zonas."
+      "es": "Aquí están las residencias Masarykova y Sinkuleho de la ČVUT, en su campus de Dejvice. Praga 6 es el distrito más grande de la ciudad y tiene muchos parques, aunque queda más lejos del centro que otras zonas.",
+      "nameEs": "Praga 6 (Dejvice)"
     },
     {
       "name": "Žižkov (Jarov, Prague 3)",
       "en": "Where VŠE puts its exchange students, in the Eislerova and Thalerova dorms. Single rooms are possible and tram 9 takes you to the university.",
-      "es": "Donde la VŠE aloja a sus estudiantes de intercambio, en las residencias Eislerova y Thalerova. Hay habitaciones individuales y el tranvía 9 te lleva a la universidad."
+      "es": "Donde la VŠE aloja a sus estudiantes de intercambio, en las residencias Eislerova y Thalerova. Hay habitaciones individuales y el tranvía 9 te lleva a la universidad.",
+      "nameEs": "Žižkov (Jarov, Praga 3)"
     },
     {
       "name": "Hostivař (Prague 10)",
       "en": "One of the Charles University halls for Erasmus students, where almost every double room has its own bathroom. Prague 10 is an up-and-coming district with good parks, though it is a bit hilly.",
-      "es": "Una de las residencias de la Universidad Carolina para Erasmus, donde casi todas las habitaciones dobles tienen baño propio. Praga 10 es un distrito en auge, con buenos parques, aunque tiene algunas cuestas."
+      "es": "Una de las residencias de la Universidad Carolina para Erasmus, donde casi todas las habitaciones dobles tienen baño propio. Praga 10 es un distrito en auge, con buenos parques, aunque tiene algunas cuestas.",
+      "nameEs": "Hostivař (Praga 10)"
     },
     {
       "name": "Vinohrady (Prague 2)",
       "en": "A popular choice if you rent privately: quiet, well-kept streets close to the centre. Central areas cost more: VŠE puts a small one-bedroom flat (a \"1+1\") in central Prague at about €650 to €800 a month.",
-      "es": "Una opción muy elegida si alquilas por tu cuenta: calles tranquilas y cuidadas, cerca del centro. Las zonas céntricas son más caras: según la VŠE, un piso pequeño de un dormitorio (un \"1+1\") en el centro ronda los 650 a 800 € al mes."
+      "es": "Una opción muy elegida si alquilas por tu cuenta: calles tranquilas y cuidadas, cerca del centro. Las zonas céntricas son más caras: según la VŠE, un piso pequeño de un dormitorio (un \"1+1\") en el centro ronda los 650 a 800 € al mes.",
+      "nameEs": "Vinohrady (Praga 2)"
     }
   ],
   "housing": {

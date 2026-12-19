@@ -55,7 +55,7 @@ export function cityDescription(city: CityLandingInfo, lang: CityLang = "en"): s
   if (getCityGuide(city.slug)) {
     return metaDescription(
       lang === "es"
-        ? `Erasmus en ${name}: universidades, barrios, habitaciones, transporte y papeleo. Y conoce a quien va a ${name} antes de llegar.`
+        ? `Erasmus en ${name}: universidades, barrios, habitaciones, transporte y papeleo. Además, conoce a quienes van a ${name} antes de llegar.`
         : `Erasmus in ${name}: universities, where students live, rooms, transport and paperwork. And meet the students going to ${name} before you arrive.`,
     );
   }
@@ -76,7 +76,7 @@ export const GUIDE_UPDATED = "2026-12-19";
 
 /** Last real content change for this city's pages (sitemap lastmod, dateModified). */
 export function cityUpdated(city: CityLandingInfo): string {
-  return getCityGuide(city.slug) ? GUIDE_UPDATED : CITY_UPDATED;
+  return getCityGuide(city.slug) && GUIDE_UPDATED > CITY_UPDATED ? GUIDE_UPDATED : CITY_UPDATED;
 }
 
 export function cityJsonLd(city: CityLandingInfo, lang: CityLang = "en", year = intakeYear()): Record<string, unknown>[] {

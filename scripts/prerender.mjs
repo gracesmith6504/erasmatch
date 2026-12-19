@@ -76,6 +76,24 @@ function pageHtml(template, { title, description, url, jsonLd = [], body = "", l
   return html;
 }
 
+/** Fail the build on a guide that would silently vanish or show "undefined". */
+function checkGuides(all, cities) {
+  const slugs = new Set(cities.map((c) => c.slug));
+  const walk = (v, where) => {
+    if (v && typeof v === "object" && "en" in v && "es" in v && typeof v.en === "string") {
+      if (!v.en.trim() || !String(v.es ?? "").trim()) throw new Error(`prerender: empty en/es text in ${where}`);
+      if (/[\u2013\u2014]/.test(v.en + v.es)) throw new Error(`prerender: dash in ${where}`);
+    }
+    if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) walk(x, `${where}.${k}`);
+  };
+  for (const [slug, g] of Object.entries(all)) {
+    if (!slugs.has(slug)) throw new Error(`prerender: city guide "${slug}" has no city page`);
+    walk(g, slug);
+    const urls = g.sources.map((x) => x.url);
+    if (new Set(urls).size !== urls.length) throw new Error(`prerender: duplicate source URL in ${slug}`);
+  }
+}
+
 // Loaded in main(): the city guides and their headings.
 let guides, guideUi;
 
@@ -86,8 +104,8 @@ function guideHtml(g, lang, name, ui) {
   const li = (items, f) => items.map((x) => `<li>${f(x)}</li>`).join("");
   return (
     `<h2>${esc(t.title(name))}</h2><p>${esc(g.intro[lang])}</p>` +
-    `<h3>${esc(t.unis)}</h3><ul>${li(g.universities, (u) => `<strong>${esc(u.name)}</strong>: ${esc(u[lang])}${u.url ? ` (<a href="${esc(u.url)}">${esc(t.exchangePage)}</a>)` : ""}`)}</ul>` +
-    `<h3>${esc(t.areas)}</h3><ul>${li(g.neighbourhoods, (n) => `<strong>${esc(n.name)}</strong>: ${esc(n[lang])}`)}</ul>` +
+    `<h3>${esc(t.unis)}</h3><ul>${li(g.universities, (u) => `<strong>${esc(guides.guideName(u, lang))}</strong>: ${esc(u[lang])}${u.url ? ` (<a href="${esc(u.url)}">${esc(t.more)}</a>)` : ""}`)}</ul>` +
+    `<h3>${esc(t.areas)}</h3><ul>${li(g.neighbourhoods, (n) => `<strong>${esc(guides.guideName(n, lang))}</strong>: ${esc(n[lang])}`)}</ul>` +
     `<h3>${esc(t.housing)}</h3><p>${esc(g.housing[lang])}</p>` +
     `<h3>${esc(t.transport)}</h3><p>${esc(g.transport[lang])}</p>` +
     `<h3>${esc(t.paperwork)}</h3><ol>${li(g.paperwork, (p) => esc(p[lang]))}</ol>` +
@@ -247,7 +265,8 @@ async function main() {
     const seo = await vite.ssrLoadModule("/src/lib/citySeo.ts");
     const copy = await vite.ssrLoadModule("/src/lib/cityCopy.ts");
     guides = await vite.ssrLoadModule("/src/data/cityGuides.ts");
-    guideUi = await vite.ssrLoadModule("/src/components/city/CityGuide.tsx");
+    guideUi = await vite.ssrLoadModule("/src/lib/cityGuideCopy.ts");
+    checkGuides(guides.CITY_GUIDES, cityLandingData);
     const site = await vite.ssrLoadModule("/src/lib/siteSchema.ts");
     const { HOME_STATS } = await vite.ssrLoadModule("/src/lib/homeStats.ts");
     const template = await readFile(path.join(dist, "index.html"), "utf8");

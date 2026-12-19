@@ -1,40 +1,8 @@
 import { Bus, ClipboardList, ExternalLink, GraduationCap, Home, MapPin, Wallet } from "lucide-react";
 import type { CityGuide as Guide } from "@/data/cityGuides";
 import type { CityLang } from "@/lib/cityCopy";
-
-export const GUIDE_UI = {
-  en: {
-    title: (city: string) => `Moving to ${city}: the practical bits`,
-    unis: "The main universities",
-    areas: "Where exchange students live",
-    housing: "Finding a room",
-    transport: "Getting around",
-    paperwork: "Your first weeks: paperwork",
-    budget: "Monthly budget",
-    sources: "Sources",
-    checked: (d: string) => `Facts checked ${d}. Prices and rules change, so confirm with your host university.`,
-    exchangePage: "exchange page",
-  },
-  es: {
-    title: (city: string) => `Mudarte a ${city}: lo práctico`,
-    unis: "Las universidades principales",
-    areas: "Dónde viven los estudiantes de intercambio",
-    housing: "Encontrar habitación",
-    transport: "Moverte por la ciudad",
-    paperwork: "Tus primeras semanas: papeleo",
-    budget: "Presupuesto al mes",
-    sources: "Fuentes",
-    checked: (d: string) => `Datos revisados en ${d}. Los precios y las normas cambian, así que confírmalo con tu universidad de destino.`,
-    exchangePage: "página de intercambio",
-  },
-};
-
-/** "2026-12" → "December 2026" / "diciembre de 2026". */
-export function checkedLabel(checked: string, lang: CityLang): string {
-  const [y, m] = checked.split("-").map(Number);
-  const month = new Date(Date.UTC(y, (m || 1) - 1, 1)).toLocaleString(lang === "es" ? "es-ES" : "en-GB", { month: "long", timeZone: "UTC" });
-  return lang === "es" ? `${month} de ${y}` : `${month} ${y}`;
-}
+import { guideName } from "@/data/cityGuides";
+import { GUIDE_UI, checkedLabel } from "@/lib/cityGuideCopy";
 
 const Card = ({ icon: Icon, title, children, className = "" }: { icon: typeof Home; title: string; children: React.ReactNode; className?: string }) => (
   <div className={`mb-4 break-inside-avoid rounded-3xl border-2 border-border/70 p-6 ${className}`}>
@@ -59,7 +27,7 @@ export const CityGuide = ({ guide, lang, cityName }: { guide: Guide; lang: CityL
           <ul className="space-y-3">
             {guide.universities.map((u) => (
               <li key={u.name}>
-                <span className="font-semibold text-foreground">{u.name}</span>
+                <span className="font-semibold text-foreground">{guideName(u, lang)}</span>
                 {u.url && (
                   <a
                     href={u.url}
@@ -67,7 +35,8 @@ export const CityGuide = ({ guide, lang, cityName }: { guide: Guide; lang: CityL
                     rel="noopener noreferrer"
                     className="ml-1.5 inline-flex items-center gap-0.5 text-sm text-muted-foreground underline underline-offset-2 hover:text-foreground"
                   >
-                    {t.exchangePage}
+                    {t.more}
+                    <span className="sr-only">: {guideName(u, lang)} {t.newTab}</span>
                     <ExternalLink className="h-3 w-3" aria-hidden="true" />
                   </a>
                 )}
@@ -82,7 +51,7 @@ export const CityGuide = ({ guide, lang, cityName }: { guide: Guide; lang: CityL
           <ul className="space-y-3">
             {guide.neighbourhoods.map((n) => (
               <li key={n.name}>
-                <span className="font-semibold text-foreground">{n.name}.</span> {n[lang]}
+                <span className="font-semibold text-foreground">{guideName(n, lang)}.</span> {n[lang]}
               </li>
             ))}
           </ul>
@@ -120,6 +89,7 @@ export const CityGuide = ({ guide, lang, cityName }: { guide: Guide; lang: CityL
             <li key={s.url}>
               <a href={s.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-foreground">
                 {s.label}
+                <span className="sr-only"> {t.newTab}</span>
               </a>
             </li>
           ))}

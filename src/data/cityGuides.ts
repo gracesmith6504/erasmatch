@@ -9,8 +9,8 @@ export interface CityGuide {
   /** Year and month the facts were last checked, e.g. "2026-12". */
   checked: string;
   intro: Bi;
-  universities: (Bi & { name: string; url?: string })[];
-  neighbourhoods: (Bi & { name: string })[];
+  universities: (Bi & { name: string; nameEs?: string; url?: string })[];
+  neighbourhoods: (Bi & { name: string; nameEs?: string })[];
   housing: Bi;
   transport: Bi;
   paperwork: Bi[];
@@ -26,3 +26,7 @@ export const CITY_GUIDES: Record<string, CityGuide> = Object.fromEntries(
 );
 
 export const getCityGuide = (slug: string): CityGuide | undefined => CITY_GUIDES[slug];
+
+/** A university or area name in this language (most names are the same in both). */
+export const guideName = (x: { name: string; nameEs?: string }, lang: "en" | "es"): string =>
+  (lang === "es" && x.nameEs) || x.name;

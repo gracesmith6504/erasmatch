@@ -3,54 +3,62 @@
   "checked": "2026-12",
   "intro": {
     "en": "Budapest has several big universities that teach exchange students in English, from ELTE and the technical university BME to Corvinus for business and economics. Living costs are moderate: ELTE puts a private flat at about HUF 120,000 to 200,000 a month (about €310 to €530), and the student transport pass is cheap. For nightlife, District VII, with its ruin bars, is the city's main hub.",
-    "es": "Budapest tiene varias universidades grandes que dan clase en inglés a estudiantes de intercambio: desde la ELTE y la técnica BME hasta Corvinus, para empresa y economía. El coste de vida es moderado: según la ELTE, un piso privado sale por unos 120.000 a 200.000 HUF al mes (unos 310 a 530 €), y el abono de transporte para estudiantes es barato. Para salir, el gran punto de encuentro es el distrito VII, con sus ruin bars."
+    "es": "Budapest tiene varias universidades grandes que dan clase en inglés a estudiantes de intercambio: desde la ELTE y la técnica BME hasta Corvinus, para empresa y economía. El coste de vida es moderado: según la ELTE, un piso privado sale por unos 120.000 a 200.000 HUF al mes (unos 310 a 530 €), y el abono de transporte para estudiantes es barato. Para salir, el gran punto de encuentro es el distrito VII, con sus bares en ruinas (ruin bars)."
   },
   "universities": [
     {
       "name": "Eötvös Loránd University (ELTE)",
       "en": "A large public university with faculties from humanities, law and social sciences to informatics and science, and about 1,200 Erasmus+ partner agreements.",
       "es": "Una gran universidad pública con facultades que van de humanidades, derecho y ciencias sociales a informática y ciencias, y unos 1.200 acuerdos Erasmus+.",
-      "url": "https://www.elte.hu/en/erasmus"
+      "url": "https://www.elte.hu/en/erasmus",
+      "nameEs": "Universidad Eötvös Loránd (ELTE)"
     },
     {
       "name": "Budapest University of Technology and Economics (BME)",
       "en": "The big technical university, offering engineering, natural sciences and economics. Its main address is on the Buda riverside in District XI.",
       "es": "La gran universidad técnica, con ingeniería, ciencias naturales y economía. Su sede principal está junto al río, en el lado de Buda, en el distrito XI.",
-      "url": "https://xplore.bme.hu/?p=8362"
+      "url": "https://xplore.bme.hu/?p=8362",
+      "nameEs": "Universidad de Tecnología y Economía de Budapest (BME)"
     },
     {
       "name": "Corvinus University of Budapest",
       "en": "Business, economics and social sciences, with most exchange courses taught in English (some in German). Its main campus is on the Pest side of the Danube, with a second campus across the river in Buda.",
       "es": "Empresa, economía y ciencias sociales, con la mayoría de asignaturas de intercambio en inglés (algunas en alemán). Su campus principal está en Pest, y tiene otro al otro lado del Danubio, en Buda.",
-      "url": "https://www.uni-corvinus.hu/post/landing-page/incoming-and-exchange-students/?lang=en"
+      "url": "https://www.uni-corvinus.hu/post/landing-page/incoming-and-exchange-students/?lang=en",
+      "nameEs": "Universidad Corvinus de Budapest"
     },
     {
       "name": "Budapest University of Economics and Business (BGE)",
       "en": "Business, tourism, management and finance, with faculties in District V and District XIV. Exchange students can take English, Hungarian, German or Russian classes for free, and get credits for them.",
       "es": "Empresa, turismo, gestión y finanzas, con facultades en el distrito V y el XIV. Los estudiantes de intercambio pueden estudiar inglés, húngaro, alemán o ruso gratis, y además les cuenta en créditos.",
-      "url": "https://uni-bge.hu/en/for-students/incoming-erasmus-students"
+      "url": "https://uni-bge.hu/en/for-students/incoming-erasmus-students",
+      "nameEs": "Universidad de Economía y Empresa de Budapest (BGE)"
     }
   ],
   "neighbourhoods": [
     {
       "name": "Erzsébetváros (District VII)",
       "en": "The old Jewish Quarter and the city's nightlife centre, full of ruin bars. Very central, but if you sleep lightly, choose your street carefully.",
-      "es": "El antiguo barrio judío y el centro de la fiesta de la ciudad, lleno de ruin bars. Muy céntrico, pero si tienes el sueño ligero, elige bien la calle."
+      "es": "El antiguo barrio judío y el centro de la fiesta de la ciudad, lleno de ruin bars. Muy céntrico, pero si tienes el sueño ligero, elige bien la calle.",
+      "nameEs": "Erzsébetváros (Distrito VII)"
     },
     {
       "name": "Józsefváros (District VIII)",
       "en": "Its Palace Quarter mixes grand old mansions, university buildings and small squares with cafés and wine bars. It is on two metro lines and cheaper than Districts V and VII.",
-      "es": "Su Barrio de los Palacios mezcla antiguas mansiones, edificios universitarios y plazas pequeñas con cafeterías y bares de vino. Tiene dos líneas de metro y es más barato que los distritos V y VII."
+      "es": "Su Barrio de los Palacios mezcla antiguas mansiones, edificios universitarios y plazas pequeñas con cafeterías y bares de vino. Tiene dos líneas de metro y es más barato que los distritos V y VII.",
+      "nameEs": "Józsefváros (Distrito VIII)"
     },
     {
       "name": "Ferencváros (District IX)",
       "en": "Runs south from the Great Market Hall. Ráday utca, a pedestrian street of restaurants and terraces, is popular with students, and you get better value for a little less centrality.",
-      "es": "Se extiende hacia el sur desde el Mercado Central. La calle Ráday, peatonal y llena de restaurantes y terrazas, es muy popular entre estudiantes, y sales ganando en precio a cambio de estar algo menos en el centro."
+      "es": "Se extiende hacia el sur desde el Mercado Central. La calle Ráday, peatonal y llena de restaurantes y terrazas, es muy popular entre estudiantes, y sales ganando en precio a cambio de estar algo menos en el centro.",
+      "nameEs": "Ferencváros (Distrito IX)"
     },
     {
       "name": "Újbuda (District XI)",
       "en": "A big residential district on the Buda side and home to BME. The M4 metro gets you to the centre quickly, and it is often cheaper than across the river.",
-      "es": "Un distrito residencial grande en el lado de Buda, donde está la BME. El metro M4 te deja rápido en el centro y suele ser más barato que al otro lado del río."
+      "es": "Un distrito residencial grande en el lado de Buda, donde está la BME. El metro M4 te deja rápido en el centro y suele ser más barato que al otro lado del río.",
+      "nameEs": "Újbuda (Distrito XI)"
     }
   ],
   "housing": {
@@ -84,8 +92,8 @@
     }
   ],
   "budget": {
-    "en": "BME's exchange office gives rough monthly guide prices: about HUF 35,000 (about €110) for a dorm, HUF 55,500 (about €174) for a room in a shared flat or HUF 124,500 (about €390) for a private flat, plus about HUF 40,000 (about €125) for basic food. BME says these are guidelines, not actual prices, and the page was last updated in March 2025, so expect to pay more.",
-    "es": "La oficina de intercambio de la BME da unos precios orientativos al mes: unos 35.000 HUF (unos 110 €) por una residencia, 55.500 HUF (unos 174 €) por una habitación en piso compartido o 124.500 HUF (unos 390 €) por un piso entero, más unos 40.000 HUF (unos 125 €) de comida básica. La propia BME dice que son orientativos y no precios reales, y la página se actualizó por última vez en marzo de 2025, así que cuenta con pagar algo más.",
+    "en": "BME's exchange office gives rough monthly guide prices: about HUF 35,000 for a dorm, HUF 55,500 for a room in a shared flat or HUF 124,500 for a private flat, plus about HUF 40,000 for basic food. BME says these are guidelines, not actual prices, and the page was last updated in March 2025, so expect to pay more.",
+    "es": "La oficina de intercambio de la BME da unos precios orientativos al mes: unos 35.000 HUF por una residencia, 55.500 HUF por una habitación en piso compartido o 124.500 HUF por un piso entero, más unos 40.000 HUF de comida básica. La propia BME dice que son orientativos y no precios reales, y la página se actualizó por última vez en marzo de 2025, así que cuenta con pagar algo más.",
     "url": "https://xplore.bme.hu/useful_info/"
   },
   "faqs": [
@@ -125,8 +133,8 @@
         "es": "¿Cuánto dinero necesito al mes en Budapest?"
       },
       "a": {
-        "en": "Rent is the big variable. ELTE puts a private flat at about HUF 120,000 to 200,000 a month (about €310 to €530), while BME's rough guide prices (from 2025) are about HUF 55,500 for a room in a shared flat and HUF 40,000 for basic food. The student transport pass is only HUF 3,450 a month.",
-        "es": "Lo que más cambia es el alquiler. La ELTE calcula unos 120.000 a 200.000 HUF al mes (unos 310 a 530 €) por un piso privado, y los precios orientativos de la BME (de 2025) son unos 55.500 HUF por una habitación en piso compartido y 40.000 HUF de comida básica. El abono de transporte para estudiantes cuesta solo 3.450 HUF al mes."
+        "en": "Rent is the big variable. ELTE puts a private flat at about HUF 120,000 to 200,000 a month. A room in a shared flat costs less: BME's 2025 guide price is HUF 55,500, but BME says real prices are often higher, so budget more. Basic food is about HUF 40,000 a month and the student transport pass HUF 3,450.",
+        "es": "Lo que más cambia es el alquiler. La ELTE calcula unos 120.000 a 200.000 HUF al mes por un piso privado. Una habitación en piso compartido sale más barata: el precio orientativo de la BME en 2025 es de 55.500 HUF, pero la propia BME avisa de que los precios reales suelen ser más altos, así que cuenta con más. La comida básica son unos 40.000 HUF al mes y el abono de transporte para estudiantes, 3.450 HUF."
       }
     },
     {

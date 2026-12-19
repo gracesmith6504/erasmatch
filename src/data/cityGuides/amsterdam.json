@@ -10,7 +10,8 @@
       "name": "University of Amsterdam (Universiteit van Amsterdam, UvA)",
       "en": "Large research university with four campuses in the city, including Roeterseiland in the centre and Science Park in the east. It offers 88 English-taught programmes.",
       "es": "Gran universidad de investigación con cuatro campus en la ciudad, entre ellos Roeterseiland, en el centro, y Science Park, en el este. Ofrece 88 programas en inglés.",
-      "url": "https://www.uva.nl/exchange"
+      "url": "https://www.uva.nl/exchange",
+      "nameEs": "Universidad de Ámsterdam (Universiteit van Amsterdam, UvA)"
     },
     {
       "name": "Vrije Universiteit Amsterdam (VU Amsterdam)",
@@ -22,13 +23,15 @@
       "name": "Amsterdam University of Applied Sciences (Hogeschool van Amsterdam, AUAS)",
       "en": "University of applied sciences with exchange options in nine subject areas, including business, IT, health, education, sport and technology.",
       "es": "Universidad de ciencias aplicadas con opciones de intercambio en nueve áreas, entre ellas empresa, informática, salud, educación, deporte y tecnología.",
-      "url": "https://www.amsterdamuas.com/study/education/exchange"
+      "url": "https://www.amsterdamuas.com/study/education/exchange",
+      "nameEs": "Universidad de Ciencias Aplicadas de Ámsterdam (Hogeschool van Amsterdam, AUAS)"
     },
     {
       "name": "Inholland University of Applied Sciences",
       "en": "University of applied sciences with an Amsterdam campus in the new Sluisbuurt district, where it rents studios to exchange students right next to campus.",
       "es": "Universidad de ciencias aplicadas con campus en Ámsterdam, en el nuevo barrio de Sluisbuurt, donde alquila estudios a estudiantes de intercambio justo al lado del campus.",
-      "url": "https://www.inholland.nl/inhollandcom/exchange/"
+      "url": "https://www.inholland.nl/inhollandcom/exchange/",
+      "nameEs": "Universidad de Ciencias Aplicadas Inholland"
     }
   ],
   "neighbourhoods": [
@@ -102,8 +105,8 @@
     },
     {
       "q": {
-        "en": "Do I need to speak Dutch?",
-        "es": "¿Tengo que hablar neerlandés?"
+        "en": "Do I need to speak Dutch to study in Amsterdam?",
+        "es": "¿Tengo que hablar neerlandés para estudiar en Ámsterdam?"
       },
       "a": {
         "en": "Not for most courses. The UvA offers 88 English-taught programmes and VU Amsterdam lists about 1,100 courses in English for exchange students. Medical internships do need good Dutch, and the UvA runs Dutch language courses if you want to learn.",
